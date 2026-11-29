@@ -58,6 +58,11 @@
       "lead": "Wklej link i nadaj mu styl. Podgląd zmienia się w trakcie pisania, a projektowanie jest darmowe.",
       "reveal": "Dobre rzeczy są o jedno skanowanie stąd."
     },
+    "henny": {
+      "title": "Kod Henny jest prawdziwy. Zeskanuj go, a potem stwórz własny.",
+      "cta": "Utwórz swój kod QR",
+      "alt": "Plakat HeyQR: Henny, szczeniak golden retrievera, pod nagłówkiem „Hey! I’m Henny.”, kod QR z podpisem „Scan me”, który otwiera heyqr.me, i zdanie „I’ll fetch you a QR code that looks like your brand.” („Przyniosę ci kod QR w stylu twojej marki”)."
+    },
     "tool": {
       "typesLabel": "Co ma otwierać kod?",
       "more": "Więcej +",

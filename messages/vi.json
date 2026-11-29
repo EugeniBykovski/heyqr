@@ -58,6 +58,11 @@
       "lead": "Dán một liên kết và tạo kiểu ngay tại đây. Bản xem trước cập nhật khi bạn gõ, và thiết kế hoàn toàn miễn phí.",
       "reveal": "Điều tuyệt vời chỉ cách một lần quét."
     },
+    "henny": {
+      "title": "Mã của Henny là thật. Hãy quét thử, rồi tạo mã của bạn.",
+      "cta": "Tạo mã QR của bạn",
+      "alt": "Áp phích HeyQR: chú chó con golden retriever Henny dưới tiêu đề “Hey! I’m Henny.”, cùng mã QR “Scan me” mở heyqr.me và dòng chữ “I’ll fetch you a QR code that looks like your brand.” (“Mình sẽ mang đến cho bạn một mã QR mang phong cách thương hiệu của bạn.”)"
+    },
     "tool": {
       "typesLabel": "Mã sẽ mở gì?",
       "more": "Thêm +",

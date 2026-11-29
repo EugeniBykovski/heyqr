@@ -58,6 +58,11 @@
       "lead": "粘贴链接，在这里设置样式。预览随输入实时更新，设计完全免费。",
       "reveal": "美好只需扫码一下。"
     },
+    "henny": {
+      "title": "Henny 的二维码是真的。扫一扫，再做一个你自己的。",
+      "cta": "创建你的二维码",
+      "alt": "HeyQR 海报：金毛幼犬 Henny 位于标题“Hey! I’m Henny.”下方，旁边是写着“Scan me”、可打开 heyqr.me 的二维码，以及一句“I’ll fetch you a QR code that looks like your brand.”（“我帮你叼来一个有你品牌风格的二维码。”）"
+    },
     "tool": {
       "typesLabel": "二维码要打开什么？",
       "more": "更多 +",

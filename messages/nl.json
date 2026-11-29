@@ -58,6 +58,11 @@
       "lead": "Plak een link en geef hem hier stijl. Het voorbeeld wordt bijgewerkt terwijl je typt, en ontwerpen is gratis.",
       "reveal": "Mooie dingen zijn maar één scan verwijderd."
     },
+    "henny": {
+      "title": "De code van Henny is echt. Scan hem en maak dan je eigen code.",
+      "cta": "Maak je QR-code",
+      "alt": "HeyQR-poster: Henny, een goldenretrieverpup, onder de kop ‘Hey! I’m Henny.’, met een QR-code ‘Scan me’ die heyqr.me opent en de zin ‘I’ll fetch you a QR code that looks like your brand.’ (‘Ik haal een QR-code voor je die bij je merk past.’)"
+    },
     "tool": {
       "typesLabel": "Wat moet de code openen?",
       "more": "Meer +",

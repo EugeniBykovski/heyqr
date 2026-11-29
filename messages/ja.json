@@ -58,6 +58,11 @@
       "lead": "リンクを貼り付けて、ここでスタイルを整えましょう。入力に合わせてプレビューが更新され、デザインは無料です。",
       "reveal": "いいことは、スキャンひとつ先に。"
     },
+    "henny": {
+      "title": "Hennyのコードは本物です。スキャンしてから、あなたのコードを作りましょう。",
+      "cta": "QRコードを作成",
+      "alt": "HeyQRのポスター：見出し「Hey! I’m Henny.」の下にゴールデンレトリバーの子犬Henny、heyqr.meを開く「Scan me」のQRコード、そして「I’ll fetch you a QR code that looks like your brand.」（あなたのブランドらしいQRコードを取ってきます）の一文。"
+    },
     "tool": {
       "typesLabel": "コードで何を開きますか？",
       "more": "その他 +",

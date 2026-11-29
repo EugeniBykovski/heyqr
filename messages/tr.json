@@ -58,6 +58,11 @@
       "lead": "Bir bağlantı yapıştırın ve burada biçimlendirin. Önizleme siz yazdıkça güncellenir ve tasarım ücretsizdir.",
       "reveal": "Güzel şeyler bir tarama uzağınızda."
     },
+    "henny": {
+      "title": "Henny’nin kodu gerçek. Önce onu tara, sonra kendi kodunu oluştur.",
+      "cta": "QR kodunuzu oluşturun",
+      "alt": "HeyQR afişi: “Hey! I’m Henny.” başlığının altında golden retriever yavrusu Henny, heyqr.me adresini açan “Scan me” yazılı bir QR kod ve “I’ll fetch you a QR code that looks like your brand.” (“Sana markana yakışan bir QR kod getiririm.”) cümlesi."
+    },
     "tool": {
       "typesLabel": "Kod neyi açmalı?",
       "more": "Daha fazla +",

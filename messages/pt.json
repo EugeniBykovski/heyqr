@@ -58,6 +58,11 @@
       "lead": "Cole um link e personalize aqui. A prévia é atualizada enquanto você digita, e criar é grátis.",
       "reveal": "Coisas boas estão a um escaneamento de distância."
     },
+    "henny": {
+      "title": "O código da Henny é real. Escaneie e depois crie o seu.",
+      "cta": "Crie seu QR code",
+      "alt": "Pôster da HeyQR: Henny, um filhote de golden retriever, sob o título “Hey! I’m Henny.”, com um QR code “Scan me” que abre heyqr.me e a frase “I’ll fetch you a QR code that looks like your brand.” (“Eu busco para você um QR code com a cara da sua marca.”)"
+    },
     "tool": {
       "typesLabel": "O que o código deve abrir?",
       "more": "Mais +",
