@@ -25,6 +25,7 @@ import { Badge } from "@/shared/ui/badge";
 import { Button } from "@/shared/ui/button";
 import { Card } from "@/shared/ui/card";
 import { Container } from "@/shared/ui/container";
+import { HennyShowcase } from "@/widgets/henny-showcase";
 import { HomeFooter } from "@/widgets/site-footer";
 import { PrintPackShowcase } from "@/widgets/print-pack";
 import { SampleWorkspace, Studio, StudioSkeleton } from "@/widgets/studio";
@@ -87,6 +88,9 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           </>
         }
       />
+
+      {/* Brand campaign: Henny follows the quick generator, for visitors who aren't signed in. */}
+      {session ? null : <HennyShowcase />}
 
       {/* Design 10.1: Explore QR types sits right under the hero. */}
       <section aria-labelledby="home-types" className={section}>

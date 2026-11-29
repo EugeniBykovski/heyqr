@@ -178,18 +178,12 @@ export function ExploreTypes({ shortLabel }: { shortLabel: string }) {
             const isHosted = isHostedType(key);
             return (
               <div className="flex flex-col items-start gap-3">
-                <Badge variant={isHosted ? "accent" : "neutral"} className="h-auto min-h-6 max-w-full py-1 whitespace-normal">
+                <Badge variant={isHosted ? "accent" : "neutral"}>
                   {isHosted ? t("hostedBadge") : key === "website" ? t("websiteBadge") : t("directBadge")}
                 </Badge>
                 <h3 className="text-h2">{t(`types.${key}.short`)}</h3>
                 <p className="text-secondary-foreground">{t(`types.${key}.use`)}</p>
-                {/* HEY-187: a long CTA ("Crear un QR de redes sociales") wraps instead of widening a 320 px phone. */}
-                <Button
-                  variant="primary"
-                  size="lg"
-                  className="h-auto max-w-full shrink py-2.5 text-balance whitespace-normal"
-                  onClick={create}
-                >
+                <Button variant="primary" size="lg" onClick={create}>
                   {t(`types.${key}.cta`)}
                   <ArrowRightIcon aria-hidden />
                 </Button>

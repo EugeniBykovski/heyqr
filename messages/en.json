@@ -58,6 +58,11 @@
       "lead": "Paste a link and style it here. The preview updates as you type, and designing is free.",
       "reveal": "Good things are one scan away."
     },
+    "henny": {
+      "title": "Henny’s code is real. Scan it, then make yours.",
+      "cta": "Create your QR code",
+      "alt": "HeyQR poster: Henny, a golden retriever puppy, under the headline “Hey! I’m Henny.”, with a “Scan me” QR code that opens heyqr.me and the line “I’ll fetch you a QR code that looks like your brand.”"
+    },
     "tool": {
       "typesLabel": "What should the code open?",
       "more": "More +",

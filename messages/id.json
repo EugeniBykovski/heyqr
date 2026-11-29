@@ -58,6 +58,11 @@
       "lead": "Tempel tautan dan atur gayanya di sini. Pratinjau diperbarui saat Anda mengetik, dan mendesain itu gratis.",
       "reveal": "Hal-hal baik hanya sejauh satu pindaian."
     },
+    "henny": {
+      "title": "Kode Henny itu asli. Pindai, lalu buat milikmu.",
+      "cta": "Buat kode QR Anda",
+      "alt": "Poster HeyQR: Henny, anak anjing golden retriever, di bawah judul “Hey! I’m Henny.”, dengan kode QR “Scan me” yang membuka heyqr.me dan kalimat “I’ll fetch you a QR code that looks like your brand.” (“Akan kuambilkan kode QR yang sesuai dengan merekmu.”)"
+    },
     "tool": {
       "typesLabel": "Apa yang harus dibuka kode ini?",
       "more": "Lainnya +",

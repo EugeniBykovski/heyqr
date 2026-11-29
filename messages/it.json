@@ -58,6 +58,11 @@
       "lead": "Incolla un link e personalizzalo qui. L’anteprima si aggiorna mentre scrivi, e progettare è gratis.",
       "reveal": "Le cose belle sono a una scansione di distanza."
     },
+    "henny": {
+      "title": "Il codice di Henny è vero. Scansionalo, poi crea il tuo.",
+      "cta": "Crea il tuo codice QR",
+      "alt": "Poster HeyQR: Henny, un cucciolo di golden retriever, sotto il titolo «Hey! I’m Henny.», con un codice QR «Scan me» che apre heyqr.me e la frase «I’ll fetch you a QR code that looks like your brand.» («Ti porto un codice QR con lo stile del tuo brand»)."
+    },
     "tool": {
       "typesLabel": "Cosa deve aprire il codice?",
       "more": "Altro +",

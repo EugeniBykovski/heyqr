@@ -235,7 +235,7 @@ export function DesignStep({
             <StageCanvas actual={view.fit === "actual" ? dims.actual : undefined} className="select-none">
               {canvas}
             </StageCanvas>
-            <div className="pointer-events-none absolute inset-x-2 bottom-2 flex items-end justify-between gap-2">
+            <div className="pointer-events-none absolute inset-x-2 bottom-2 flex flex-wrap items-end justify-between gap-2">
               <span
                 className={cn(
                   "rounded-full px-2 py-0.5 text-[0.75rem] font-semibold",
@@ -244,7 +244,7 @@ export function DesignStep({
               >
                 {view.fit === "actual" ? ts("actual") : ts("scaledToFit")}
               </span>
-              <span className="pointer-events-auto flex items-center gap-2 lg:hidden">
+              <span className="pointer-events-auto ms-auto flex items-center gap-2 lg:hidden">
                 {scan ? (
                   <span className="flex items-center gap-2 sm:hidden">
                     <ScanStatus report={scan} compact checking={shown.rebuilding} decode={scanCheck.decode} />

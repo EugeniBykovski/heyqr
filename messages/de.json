@@ -58,6 +58,11 @@
       "lead": "Füg einen Link ein und gestalte ihn hier. Die Vorschau aktualisiert sich beim Tippen, und das Gestalten ist kostenlos.",
       "reveal": "Gute Dinge sind nur einen Scan entfernt."
     },
+    "henny": {
+      "title": "Hennys Code ist echt. Scanne ihn und erstelle dann deinen.",
+      "cta": "QR-Code erstellen",
+      "alt": "HeyQR-Plakat: Henny, ein Golden-Retriever-Welpe, unter der Überschrift „Hey! I’m Henny.“, mit einem QR-Code „Scan me“, der heyqr.me öffnet, und dem Satz „I’ll fetch you a QR code that looks like your brand.“ („Ich hole dir einen QR-Code im Look deiner Marke.“)"
+    },
     "tool": {
       "typesLabel": "Was soll der Code öffnen?",
       "more": "Mehr +",

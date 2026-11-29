@@ -58,6 +58,11 @@
       "lead": "Klistra in en länk och ge den stil här. Förhandsvisningen uppdateras medan du skriver, och att designa är gratis.",
       "reveal": "Bra saker finns bara en skanning bort."
     },
+    "henny": {
+      "title": "Hennys kod är äkta. Skanna den och skapa sedan din egen.",
+      "cta": "Skapa din QR-kod",
+      "alt": "HeyQR-affisch: Henny, en golden retriever-valp, under rubriken ”Hey! I’m Henny.”, med en QR-kod ”Scan me” som öppnar heyqr.me och raden ”I’ll fetch you a QR code that looks like your brand.” (”Jag apporterar en QR-kod som ser ut som ditt varumärke.”)"
+    },
     "tool": {
       "typesLabel": "Vad ska koden öppna?",
       "more": "Mer +",

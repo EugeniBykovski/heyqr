@@ -58,6 +58,11 @@
       "lead": "링크를 붙여 넣고 여기서 꾸며 보세요. 입력하는 대로 미리보기가 바뀌며, 디자인은 무료예요.",
       "reveal": "좋은 일은 스캔 한 번이면 시작돼요."
     },
+    "henny": {
+      "title": "Henny의 코드는 진짜예요. 스캔해 보고 나만의 코드를 만들어 보세요.",
+      "cta": "QR 코드 만들기",
+      "alt": "HeyQR 포스터: “Hey! I’m Henny.”라는 제목 아래 골든 리트리버 강아지 Henny, heyqr.me로 연결되는 “Scan me” QR 코드, 그리고 “I’ll fetch you a QR code that looks like your brand.”(브랜드에 꼭 맞는 QR 코드를 물어다 줄게요)라는 문구."
+    },
     "tool": {
       "typesLabel": "코드로 무엇을 열까요?",
       "more": "더 보기 +",
