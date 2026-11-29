@@ -27,11 +27,14 @@ export function EditorSteps<T extends string>({
         const active = i === index;
         return (
           <Fragment key={s.value}>
-            {i > 0 ? <span aria-hidden className="h-px w-4 shrink-0 bg-border-hover sm:w-7" /> : null}
+            {i > 0 ? <span aria-hidden className="h-px w-3 shrink-0 bg-border-hover sm:w-7" /> : null}
             <TabsPrimitive.Trigger
               value={s.value}
               className={cn(
-                "group inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-2 rounded-full py-1 ps-1 pe-3 text-label text-muted-foreground",
+                // Phones show only the current step's name: the others are a number in a circle with a tight end padding, and
+                // the current name can truncate as a last resort, so the steps fit beside Back at 320 px in every locale.
+                "group inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-2 rounded-full py-1 ps-1 pe-3 text-label text-muted-foreground max-sm:not-data-[state=active]:pe-1",
+                "data-[state=active]:min-w-0 data-[state=active]:shrink",
                 "transition-colors duration-(--motion-fast) hover:bg-subtle",
                 "data-[state=active]:bg-subtle data-[state=active]:text-foreground",
                 done && "text-foreground",
@@ -46,7 +49,7 @@ export function EditorSteps<T extends string>({
               >
                 {done ? <CheckIcon aria-hidden strokeWidth={3} className="size-3.5" /> : i + 1}
               </span>
-              <span className={cn(!active && "max-sm:sr-only")}>{s.label}</span>
+              <span className={cn("min-w-0 truncate", !active && "max-sm:sr-only")}>{s.label}</span>
             </TabsPrimitive.Trigger>
           </Fragment>
         );

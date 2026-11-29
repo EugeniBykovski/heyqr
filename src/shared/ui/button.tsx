@@ -11,13 +11,17 @@ import { cn } from "@/shared/lib/utils";
  * Disabled: 40 % opacity (45 % for solid danger). Focus: 2 px violet outline, 2 px offset (globals.css :focus-visible).
  * Transitions: background colour on motion-fast with the design ease; border, transform and shadow on motion-fast.
  *
+ * Width: a button keeps its label on one line while it fits, is never wider than its container, and wraps a label
+ * that can't fit (a long translation in a 320 px phone or a narrow panel) onto balanced lines inside the pill, so an
+ * action never pushes the page sideways or gets clipped. Its height grows from the control height with the lines.
+ *
  * HEY-191 progress (design `.is-loading`): `loading` keeps the button at full strength and focusable, shows the
  * spinner, marks it busy (aria-busy, aria-disabled) with a progress cursor, and swallows clicks, so a pending action
  * can't run twice; `loadingText` replaces the label while it runs ("Preparing…", "Saving…").
  */
 const buttonVariants = cva(
   [
-    "inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full border leading-[1.1] font-semibold whitespace-nowrap no-underline select-none",
+    "inline-flex max-w-full shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full border text-center leading-[1.1] font-semibold text-balance no-underline select-none",
     "[transition:background-color_var(--motion-fast)_var(--motion-ease),border-color_var(--motion-fast),transform_var(--motion-fast),scale_var(--motion-fast),box-shadow_var(--motion-fast)]",
     "active:scale-[.985] active:animate-none",
     "disabled:cursor-not-allowed disabled:opacity-40 disabled:active:scale-100",
@@ -49,9 +53,9 @@ const buttonVariants = cva(
         "ghost-danger": "border-transparent bg-transparent text-danger hover:bg-danger-soft",
       },
       size: {
-        sm: "min-h-control-sm px-3.5 text-[0.875rem]",
-        md: "min-h-control px-4.5 text-[0.9375rem]",
-        lg: "min-h-control-lg px-6.5 text-[1rem]",
+        sm: "min-h-control-sm px-3.5 py-1.5 text-[0.875rem]",
+        md: "min-h-control px-4.5 py-2 text-[0.9375rem]",
+        lg: "min-h-control-lg px-5 py-2.5 text-[1rem] sm:px-6.5",
         icon: "size-control text-[0.9375rem]",
         "icon-sm": "size-control-sm text-[0.875rem]",
       },

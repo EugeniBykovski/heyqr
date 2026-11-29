@@ -67,7 +67,7 @@ export async function SampleWorkspace() {
           {/* Design 6.1 guest: the trial needs an account, so it signs in first and opens the trial page, where the
               server says whether this account can still start one. */}
           {/* HEY-187: long translations ("Rozpocznij 7-dniowy darmowy okres próbny") wrap inside the screen. */}
-          <Button asChild variant="primary" size="lg" className="h-auto max-w-full shrink py-2.5 text-balance whitespace-normal">
+          <Button asChild variant="primary" size="lg">
             <Link href="/sign-in?next=/dashboard/trial">{t("startTrial")}</Link>
           </Button>
           <Button asChild size="lg">

@@ -276,14 +276,14 @@ function LayoutGroup({ design, onChange, onNotice }: GroupProps) {
                 onChange(quickStylePatch(s), { step: true });
                 onNotice?.(tq("applied", { name: tq(`names.${s.id}`) }));
               }}
-              className="flex cursor-pointer flex-col items-stretch gap-1.5 rounded-lg border border-border bg-surface p-1.5 pb-2 text-start transition-[border-color,box-shadow] duration-(--motion-fast) hover:border-border-hover hover:shadow-2"
+              className="flex min-w-0 cursor-pointer flex-col items-stretch gap-1.5 rounded-lg border border-border bg-surface p-1.5 pb-2 text-start transition-[border-color,box-shadow] duration-(--motion-fast) hover:border-border-hover hover:shadow-2"
             >
               <span className="grid aspect-square place-items-center rounded-sm p-2" style={{ backgroundColor: s.bg }}>
                 <svg viewBox="3.4 3.4 5.2 5.2" aria-hidden className="size-full">
                   <path d={moduleSwatch(s.pattern)} fill={s.fg} />
                 </svg>
               </span>
-              <span className="px-0.5 text-[0.75rem] font-semibold">{tq(`names.${s.id}`)}</span>
+              <span className="px-0.5 text-[0.75rem] font-semibold break-words hyphens-auto">{tq(`names.${s.id}`)}</span>
             </button>
           ))}
         </div>

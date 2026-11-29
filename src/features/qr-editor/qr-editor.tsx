@@ -292,7 +292,8 @@ export function QrEditor({ signedIn, resume }: { signedIn: boolean; resume: bool
     <TabsPrimitive.Root value={step} onValueChange={(v) => requestStep(v as EditorStep)} className="flex flex-col">
       <div className={editorTopBar}>
         <div className={editorTopBarInner}>
-          <div className="flex min-w-0 flex-1">{back}</div>
+          {/* min-w-fit: the icon-only Back keeps its 44 px target next to the steps on a 320 px phone. */}
+          <div className="flex min-w-fit flex-1">{back}</div>
           <EditorSteps label={t("stepsLabel")} current={step} steps={EDITOR_STEPS.map((s) => ({ value: s, label: t(`steps.${s}`) }))} />
           <div className="flex min-w-0 flex-1 items-center justify-end">
             {step === "design" ? (

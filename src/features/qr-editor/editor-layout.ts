@@ -27,7 +27,7 @@ export const editorPanel = cn(
 );
 
 export const editorTopBar = "border-b border-border bg-surface";
-export const editorTopBarInner = "mx-auto flex min-h-14 max-w-wide items-center gap-2 px-2 sm:px-4";
+export const editorTopBarInner = "mx-auto flex min-h-14 max-w-wide items-center gap-1 px-2 sm:gap-2 sm:px-4";
 
 /* Content step (design 1.3–1.5, 5.1), shared with its loading skeleton: form | "After scanning" phone from 1024 px. */
 export const contentStepGrid = cn(

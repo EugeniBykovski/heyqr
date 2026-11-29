@@ -4,7 +4,7 @@ import { cn } from "@/shared/lib/utils";
 
 /** Design "Badge": 24 px pill, 12 px / 600, hairline border. Status chips use the soft status fills. */
 const badgeVariants = cva(
-  "inline-flex h-6 w-fit items-center gap-1 rounded-full border px-2.25 text-[0.75rem] leading-none font-semibold whitespace-nowrap [&_svg]:size-3.5 [&_svg]:shrink-0",
+  "inline-flex min-h-6 w-fit max-w-full items-center gap-1 rounded-full border px-2.25 py-1 text-[0.75rem] leading-[1.15] font-semibold text-balance [&_svg]:size-3.5 [&_svg]:shrink-0",
   {
     variants: {
       variant: {

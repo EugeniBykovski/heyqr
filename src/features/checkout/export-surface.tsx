@@ -726,9 +726,10 @@ export function ExportSurface(props: ExportSurfaceProps) {
             </section>
           ) : null}
 
-          <fieldset disabled={frozen} className="flex flex-col gap-2">
+          <fieldset disabled={frozen} className="@container flex flex-col gap-2">
             <legend className="mb-2 text-[0.875rem] font-bold">{t("format")}</legend>
-            <div className="grid grid-cols-3 gap-2">
+            {/* Three cards side by side when the panel has room for their hints; a list in a narrow panel (320 px). */}
+            <div className="grid grid-cols-[minmax(0,1fr)] gap-2 @[22rem]:grid-cols-3">
               {(["png", "svg", "pdf"] as const).map((f) => (
                 <button
                   key={f}
@@ -751,7 +752,7 @@ export function ExportSurface(props: ExportSurfaceProps) {
                       <CheckIcon className="size-3.5" strokeWidth={3} />
                     </span>
                   ) : null}
-                  <span id={`format-${f}-hint`} className="text-caption text-secondary-foreground">
+                  <span id={`format-${f}-hint`} className="text-caption break-words hyphens-auto text-secondary-foreground">
                     {t(`${f}Hint`)}
                   </span>
                 </button>

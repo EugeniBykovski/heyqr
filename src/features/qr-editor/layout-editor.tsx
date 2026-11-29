@@ -306,7 +306,7 @@ export function LayoutEditor({
       </Dialog>
       <div className={editorTopBar}>
         <div className={editorTopBarInner}>
-          <div className="flex min-w-0 flex-1">
+          <div className="flex min-w-fit flex-1">
             <Button asChild variant="ghost" size="sm">
               <Link href={detailsHref}>
                 <ArrowLeftIcon aria-hidden />

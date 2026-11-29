@@ -105,11 +105,10 @@ export async function PrintPackShowcase({
             </div>
           </dl>
           <div className="mt-auto flex flex-wrap gap-2">
-            {/* HEY-187: long labels («Відкрити попередній перегляд друку») wrap inside a 320 px phone. */}
-            <Button asChild variant="primary" className="h-auto max-w-full shrink py-2.5 text-balance whitespace-normal">
+            <Button asChild variant="primary">
               <Link href="/pricing#print-pack">{t("details")}</Link>
             </Button>
-            <Button asChild className="h-auto max-w-full shrink py-2.5 text-balance whitespace-normal">
+            <Button asChild>
               <Link href="/print/sample">{t("preview")}</Link>
             </Button>
           </div>
