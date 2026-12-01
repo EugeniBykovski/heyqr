@@ -76,6 +76,14 @@ revision it checked. Two conclusive failures in a row open an incident (`link_in
 email outbox (`monitor_email`, Resend idempotency keys). A destination change reschedules the monitor in the same
 transaction. Checks never run in the scan's redirect and never touch `scan_daily`. Policy: `docs/MONITORING_LINKS.md`.
 
+**QR placements (HEY-210).** `/dashboard/qr/<id>/placements` turns one Dynamic website code into several, one per
+place it is printed: `POST /api/placements/<id>` creates them all or none in one transaction that locks the account row
+first (as activation does), checks the plan's Dynamic slots (`accountUsage`, the source counts while active) and is
+keyed by an idempotency key (`placement_group`). Each placement is a full active Dynamic code (`placement`) with its own
+short link, a copy of the source's layouts and destination. `POST …/files` renders each placement's PNG and SVG through
+`renderExport` under `canDownload` and keeps them (`placement_file`), so a retry renders only what failed; `GET …/zip`
+serves the ready ones. Scans by placement read `scan_daily` by UTC day. Hosted pages aren't supported as sources.
+
 **Dynamic redirect.** `/r/[code]` looks up the code, redirects with 302 + `no-store`, and increments
 `scan_daily` after the response is sent.
 

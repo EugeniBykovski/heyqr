@@ -34,6 +34,7 @@ import { HostedPageCard } from "./hosted-page-card";
 import { CHECK_EVERY, FAILURE_THRESHOLD, monitorViews } from "@/server/monitor/monitor";
 import { rememberLocale } from "@/server/monitor/locale";
 import { coverageOf, MonitorCard, monitorDisplay } from "@/widgets/link-monitor";
+import { placementsOf } from "@/server/placements/placements";
 import { dailyScans, everScanned, getQrCode } from "@/server/qr/repository";
 import { Badge } from "@/shared/ui/badge";
 import { Button } from "@/shared/ui/button";
@@ -115,6 +116,9 @@ export default async function QrDetailPage({ params, searchParams }: PageProps<"
     coverageOf(qr, isHostedContent(qr.content), access.plan),
     qr.model === "dynamic" ? ((await monitorViews(db, [qr.id], { checks: 5 })).get(qr.id) ?? null) : null,
   );
+  // HEY-210: placements of this code (other Dynamic codes printed elsewhere with the same design).
+  const placementCount = qr.model === "dynamic" && !isHostedContent(qr.content) ? (await placementsOf(db, user.id, qr.id)).length : 0;
+  const tPl = await getTranslations("placements.entry");
   // Alert emails go out in the language the owner last used here.
   await rememberLocale(user.id, locale);
 
@@ -282,6 +286,17 @@ export default async function QrDetailPage({ params, searchParams }: PageProps<"
                   threshold={FAILURE_THRESHOLD}
                   everyMinutes={CHECK_EVERY}
                 />
+              ) : null}
+              {shortLink && !hosted ? (
+                <Card aria-labelledby="placements-entry" className="gap-3">
+                  <CardTitle id="placements-entry">{tPl("title")}</CardTitle>
+                  <p className="text-caption text-secondary-foreground">{tPl("text")}</p>
+                  <Button asChild size="sm" className="self-start">
+                    <Link href={`/dashboard/qr/${qr.id}/placements`}>
+                      {placementCount ? tPl("open", { count: placementCount }) : tPl("action")}
+                    </Link>
+                  </Button>
+                </Card>
               ) : null}
               {scans ? (
                 <Card>

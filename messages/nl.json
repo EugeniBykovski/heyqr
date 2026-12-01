@@ -4796,5 +4796,130 @@
       "secondary": "Gebeurt dit vaak? Vraag je webhost naar de beschikbaarheid."
     },
     "footer": "Je krijgt deze e-mail omdat bewaking van de bestemming bij je abonnement hoort voor “{name}”, een Dynamische QR-code. HeyQR"
+  },
+  "placements": {
+    "title": "Plaatsingen",
+    "lead": "Hetzelfde ontwerp ({design}) en dezelfde bestemming ({dest}). Elke locatie krijgt een eigen Dynamische QR-code, zodat je scans kunt vergelijken.",
+    "leadGeneric": "Print één ontwerp op meerdere locaties met voor elke locatie een eigen Dynamische QR-code, en vergelijk daarna de scans per locatie.",
+    "quick": "Tafel 01|Tafel 02|Etalage|Verpakking|Toonbank",
+    "unsupported": {
+      "not_found": {
+        "title": "Deze code is niet beschikbaar",
+        "text": "Hij is misschien verwijderd."
+      },
+      "not_dynamic": {
+        "title": "Plaatsingen zijn voor Dynamische codes",
+        "text": "Een statische code bevat de inhoud in het patroon zelf, dus hij kan geen aparte links krijgen. Gebruik een Dynamische code om één ontwerp op meerdere locaties te printen."
+      },
+      "hosted": {
+        "title": "Gehoste pagina’s kunnen nog geen plaatsingen hebben",
+        "text": "Plaatsingen kopiëren het webadres van een code. Een menukaart of pagina die door HeyQR wordt gehost, wordt nog niet ondersteund: gebruik een Dynamische code die het webadres van je menukaart opent."
+      },
+      "no_destination": {
+        "title": "Voeg eerst een bestemming toe",
+        "text": "Plaatsingen kopiëren waar deze code naartoe leidt. Voeg het webadres toe en kom daarna terug."
+      },
+      "taken_down": {
+        "title": "Deze code is niet beschikbaar",
+        "text": "Hij is na een melding offline gehaald, dus hij kan geen plaatsingen hebben."
+      }
+    },
+    "noPlan": {
+      "title": "Plaatsingen gebruiken Dynamische plekken",
+      "text": "Elke plaatsing is een Dynamische QR-code met een eigen link. Starter heeft {starter} plekken en Studio {studio}.",
+      "action": "Abonnementen bekijken"
+    },
+    "wizard": {
+      "title": "Waar ga je hem printen?",
+      "count": "{count, plural, one {# plaatsing} other {# plaatsingen}}",
+      "emptyTitle": "Nog geen plaatsingen",
+      "emptyText": "Geef elke locatie waar dit ontwerp komt een naam, zoals een tafelnummer of ‘Etalage’.",
+      "rowLabel": "Naam van plaatsing {n}",
+      "remove": "{name} verwijderen",
+      "problem": {
+        "empty": "Geef deze plaatsing een naam.",
+        "duplicate": "Elke plaatsing heeft een eigen naam nodig.",
+        "too_long": "Gebruik maximaal {max} tekens.",
+        "exists": "Er is al een plaatsing met deze naam."
+      },
+      "quickAdd": "Toevoegen:",
+      "add": "Plaatsing toevoegen",
+      "rules": "Maximaal {max} plaatsingen tegelijk, elk {chars} tekens.",
+      "plan": {
+        "starter": "Starter",
+        "studio": "Studio"
+      },
+      "slots": {
+        "title": "Dynamische plekken · {plan}",
+        "inUse": "Nu in gebruik",
+        "available": "Beschikbaar",
+        "required": "Nodig",
+        "over": "Nodig: {required} · vrij in {plan}: {available}. Elke plaatsing heeft een eigen Dynamische link en gebruikt één plek.",
+        "ok": "Elke plaatsing heeft een eigen Dynamische link en gebruikt één plek. Hierna blijven er {left} over.",
+        "fewer": "{count, plural, one {# plaatsing houden} other {# plaatsingen houden}}",
+        "free": "Plekken vrijmaken: pauzeer of verwijder een code",
+        "upgrade": "Upgraden naar Studio · {limit} plekken",
+        "largest": "Studio is het grootste abonnement. Extra plekken zijn niet beschikbaar."
+      },
+      "gets": {
+        "title": "Elke code krijgt",
+        "design": "Hetzelfde ontwerp, in elke lay-out",
+        "destination": "Dezelfde bestemming, nu gekopieerd (later per code apart te wijzigen)",
+        "link": "Een eigen korte link en scantelling",
+        "files": "PNG- en SVG-bestanden"
+      },
+      "errors": {
+        "failed": "We konden de plaatsingen niet maken. Er is niets gemaakt; probeer het opnieuw.",
+        "changed": "Je vrije plekken zijn veranderd. De aantallen zijn bijgewerkt: pas de lijst aan en probeer het opnieuw.",
+        "no_plan": "Voor plaatsingen heb je een actief Starter- of Studio-abonnement nodig."
+      },
+      "create": "{count, plural, =0 {Plaatsingen maken} one {# QR-code maken} other {# QR-codes maken}}"
+    },
+    "codes": {
+      "title": "{count, plural, one {# plaatsing} other {# plaatsingen}}",
+      "preview": "QR-code voor {name}",
+      "scans": "scans"
+    },
+    "zip": {
+      "title": "{count, plural, one {Bestanden voor # plaatsing} other {Bestanden voor # plaatsingen}}",
+      "contents": "PNG en SVG van elke lay-out, elk met de eigen korte link van de plaatsing.",
+      "action": "Alles downloaden als ZIP",
+      "building": "Bestanden voorbereiden…",
+      "partial": {
+        "title": "{ready} van {total} plaatsingen zijn compleet in de ZIP.",
+        "text": "De bestanden voor {names} zijn niet gelukt. De ZIP met de andere wordt gedownload; je codes en links werken gewoon.",
+        "retryOne": "{name} opnieuw proberen",
+        "retry": "Mislukte bestanden opnieuw proberen"
+      },
+      "done": "De ZIP wordt gedownload: {files} bestanden voor {count, plural, one {# plaatsing} other {# plaatsingen}}.",
+      "error": "We konden de bestanden niet voorbereiden. Je codes en links werken gewoon; probeer het opnieuw.",
+      "file": {
+        "ready": "In de ZIP",
+        "failed": "Mislukt · opnieuw proberen",
+        "pending": "Nog niet voorbereid",
+        "building": "Voorbereiden…"
+      }
+    },
+    "report": {
+      "title": "Scans per plaatsing",
+      "range": "Periode",
+      "7d": "Afgelopen 7 dagen",
+      "30d": "Afgelopen 30 dagen",
+      "custom": "Aangepaste periode",
+      "from": "Van",
+      "to": "Tot",
+      "apply": "Tonen",
+      "period": "{from} – {to} · UTC-dagen",
+      "emptyTitle": "Nog geen scans in deze periode",
+      "emptyText": "Elke plaatsing staat op 0 totdat de geprinte code wordt gescand.",
+      "share": "{pct}% van de scans",
+      "note": "De aantallen komen van echte scans van elke geprinte code. Telefoontests en linkcontroles tellen niet mee, en de scans van de oorspronkelijke code staan apart."
+    },
+    "entry": {
+      "title": "Plaatsingen",
+      "text": "Print dit ontwerp op meerdere locaties met voor elke locatie een eigen Dynamische QR-code, en vergelijk daarna de scans per locatie.",
+      "action": "Plaatsingen instellen",
+      "open": "{count, plural, one {# plaatsing openen} other {# plaatsingen openen}}"
+    }
   }
 }

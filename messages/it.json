@@ -4796,5 +4796,130 @@
       "secondary": "Se succede spesso, chiedi al tuo provider di hosting della disponibilità del sito."
     },
     "footer": "Ricevi questa email perché il monitoraggio della destinazione fa parte del tuo piano per “{name}”, un codice QR Dinamico. HeyQR"
+  },
+  "placements": {
+    "title": "Collocazioni",
+    "lead": "Stesso design ({design}) e stessa destinazione ({dest}). Ogni luogo riceve il suo codice QR Dinamico, così puoi confrontare le scansioni.",
+    "leadGeneric": "Stampa un design in più luoghi con un codice QR Dinamico separato per ciascuno, poi confronta le scansioni per luogo.",
+    "quick": "Tavolo 01|Tavolo 02|Vetrina|Confezione|Bancone",
+    "unsupported": {
+      "not_found": {
+        "title": "Questo codice non è disponibile",
+        "text": "Potrebbe essere stato eliminato."
+      },
+      "not_dynamic": {
+        "title": "Le collocazioni sono per i codici Dinamici",
+        "text": "Un codice statico contiene i dati nel motivo stesso, quindi non può avere link separati. Usa un codice Dinamico per stampare un design in più luoghi."
+      },
+      "hosted": {
+        "title": "Le pagine ospitate non supportano ancora le collocazioni",
+        "text": "Le collocazioni copiano l’indirizzo web di un codice. Un menu o una pagina ospitati su HeyQR non sono ancora supportati: usa un codice Dinamico che apre l’indirizzo web del tuo menu."
+      },
+      "no_destination": {
+        "title": "Aggiungi prima una destinazione",
+        "text": "Le collocazioni copiano dove porta questo codice. Aggiungi il suo indirizzo web, poi torna qui."
+      },
+      "taken_down": {
+        "title": "Questo codice non è disponibile",
+        "text": "È stato rimosso dopo una segnalazione, quindi non può avere collocazioni."
+      }
+    },
+    "noPlan": {
+      "title": "Le collocazioni usano i posti Dinamici",
+      "text": "Ogni collocazione è un codice QR Dinamico con il suo link. Starter ha {starter} posti e Studio {studio}.",
+      "action": "Vedi i piani"
+    },
+    "wizard": {
+      "title": "Dove lo stamperai?",
+      "count": "{count, plural, one {# collocazione} many {# collocazioni} other {# collocazioni}}",
+      "emptyTitle": "Ancora nessuna collocazione",
+      "emptyText": "Dai un nome a ogni luogo in cui comparirà questo design, come un numero di tavolo o “Vetrina”.",
+      "rowLabel": "Nome della collocazione {n}",
+      "remove": "Rimuovi {name}",
+      "problem": {
+        "empty": "Dai un nome a questa collocazione.",
+        "duplicate": "Ogni collocazione deve avere un nome diverso.",
+        "too_long": "Usa al massimo {max} caratteri.",
+        "exists": "Esiste già una collocazione con questo nome."
+      },
+      "quickAdd": "Aggiungi:",
+      "add": "Aggiungi collocazione",
+      "rules": "Fino a {max} collocazioni alla volta, {chars} caratteri ciascuna.",
+      "plan": {
+        "starter": "Starter",
+        "studio": "Studio"
+      },
+      "slots": {
+        "title": "Posti Dinamici · {plan}",
+        "inUse": "In uso ora",
+        "available": "Disponibili",
+        "required": "Necessari",
+        "over": "Necessari: {required} · liberi con {plan}: {available}. Ogni collocazione ha il suo link Dinamico e usa un posto.",
+        "ok": "Ogni collocazione ha il suo link Dinamico e usa un posto. Dopo ne resteranno {left}.",
+        "fewer": "{count, plural, one {Tieni # collocazione} many {Tieni # collocazioni} other {Tieni # collocazioni}}",
+        "free": "Libera posti: metti in pausa o elimina un codice",
+        "upgrade": "Passa a Studio · {limit} posti",
+        "largest": "Studio è il piano più grande. Non sono disponibili pacchetti di posti."
+      },
+      "gets": {
+        "title": "Ogni codice riceve",
+        "design": "Lo stesso design, in ogni layout",
+        "destination": "La stessa destinazione, copiata ora (poi puoi cambiarla per ogni codice)",
+        "link": "Il suo link breve e il suo conteggio delle scansioni",
+        "files": "File PNG e SVG"
+      },
+      "errors": {
+        "failed": "Non siamo riusciti a creare le collocazioni. Non è stato creato nulla; riprova.",
+        "changed": "I tuoi posti liberi sono cambiati. I numeri sono aggiornati: modifica l’elenco e riprova.",
+        "no_plan": "Le collocazioni richiedono un piano Starter o Studio attivo."
+      },
+      "create": "{count, plural, =0 {Crea collocazioni} one {Crea # codice QR} many {Crea # codici QR} other {Crea # codici QR}}"
+    },
+    "codes": {
+      "title": "{count, plural, one {# collocazione} many {# collocazioni} other {# collocazioni}}",
+      "preview": "Codice QR per {name}",
+      "scans": "scansioni"
+    },
+    "zip": {
+      "title": "{count, plural, one {File per # collocazione} many {File per # collocazioni} other {File per # collocazioni}}",
+      "contents": "PNG e SVG di ogni layout, ciascuno con il link breve della sua collocazione.",
+      "action": "Scarica tutto in ZIP",
+      "building": "Preparazione dei file…",
+      "partial": {
+        "title": "{ready} collocazioni su {total} sono complete nello ZIP.",
+        "text": "I file di {names} non sono stati generati. Lo ZIP con gli altri è in download; i tuoi codici e link funzionano normalmente.",
+        "retryOne": "Riprova {name}",
+        "retry": "Riprova i file non riusciti"
+      },
+      "done": "Lo ZIP è in download: {files} file per {count, plural, one {# collocazione} many {# collocazioni} other {# collocazioni}}.",
+      "error": "Non siamo riusciti a preparare i file. I tuoi codici e link funzionano normalmente; riprova.",
+      "file": {
+        "ready": "Nello ZIP",
+        "failed": "Non riuscito · riprova",
+        "pending": "Non ancora preparato",
+        "building": "Preparazione…"
+      }
+    },
+    "report": {
+      "title": "Scansioni per collocazione",
+      "range": "Periodo",
+      "7d": "Ultimi 7 giorni",
+      "30d": "Ultimi 30 giorni",
+      "custom": "Periodo personalizzato",
+      "from": "Dal",
+      "to": "Al",
+      "apply": "Mostra",
+      "period": "{from} – {to} · giorni UTC",
+      "emptyTitle": "Ancora nessuna scansione in questo periodo",
+      "emptyText": "Ogni collocazione compare con 0 finché il suo codice stampato non viene scansionato.",
+      "share": "{pct}% delle scansioni",
+      "note": "I conteggi provengono da scansioni reali di ogni codice stampato. I test con il telefono e i controlli dei link non vengono contati, e le scansioni del codice originale sono separate."
+    },
+    "entry": {
+      "title": "Collocazioni",
+      "text": "Stampa questo design in più luoghi con un codice QR Dinamico separato per ciascuno, poi confronta le scansioni per luogo.",
+      "action": "Imposta le collocazioni",
+      "open": "{count, plural, one {Apri # collocazione} many {Apri # collocazioni} other {Apri # collocazioni}}"
+    }
   }
 }

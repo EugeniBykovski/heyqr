@@ -4800,5 +4800,130 @@
       "secondary": "Wenn das öfter passiert, frag deinen Webhoster nach der Verfügbarkeit."
     },
     "footer": "Du erhältst diese E-Mail, weil die Ziel-Überwachung Teil deines Tarifs für „{name}“ ist, einen dynamischen QR-Code. HeyQR"
+  },
+  "placements": {
+    "title": "Standorte",
+    "lead": "Gleiches Design ({design}) und gleiches Ziel ({dest}). Jeder Standort bekommt einen eigenen dynamischen QR-Code, so kannst du die Scans vergleichen.",
+    "leadGeneric": "Drucke ein Design an mehreren Orten, mit einem eigenen dynamischen QR-Code für jeden, und vergleiche die Scans nach Standort.",
+    "quick": "Tisch 01|Tisch 02|Schaufenster|Verpackung|Theke",
+    "unsupported": {
+      "not_found": {
+        "title": "Dieser Code ist nicht verfügbar",
+        "text": "Er wurde möglicherweise gelöscht."
+      },
+      "not_dynamic": {
+        "title": "Standorte gibt es für dynamische Codes",
+        "text": "Ein statischer Code trägt seinen Inhalt im Muster selbst und kann daher keine eigenen Links bekommen. Nutze einen dynamischen Code, um ein Design an mehreren Orten zu drucken."
+      },
+      "hosted": {
+        "title": "Gehostete Seiten können noch keine Standorte haben",
+        "text": "Standorte übernehmen die Webadresse eines Codes. Ein in HeyQR gehostetes Menü oder eine gehostete Seite wird noch nicht unterstützt: Nutze einen dynamischen Code, der die Webadresse deines Menüs öffnet."
+      },
+      "no_destination": {
+        "title": "Füge zuerst ein Ziel hinzu",
+        "text": "Standorte übernehmen, wohin dieser Code führt. Füge seine Webadresse hinzu und komm dann zurück."
+      },
+      "taken_down": {
+        "title": "Dieser Code ist nicht verfügbar",
+        "text": "Er wurde nach einer Meldung gesperrt und kann daher keine Standorte haben."
+      }
+    },
+    "noPlan": {
+      "title": "Standorte nutzen dynamische Plätze",
+      "text": "Jeder Standort ist ein dynamischer QR-Code mit eigenem Link. Starter hat {starter} Plätze, Studio {studio}.",
+      "action": "Tarife ansehen"
+    },
+    "wizard": {
+      "title": "Wo druckst du es?",
+      "count": "{count, plural, one {# Standort} other {# Standorte}}",
+      "emptyTitle": "Noch keine Standorte",
+      "emptyText": "Benenne jeden Ort, an dem dieses Design erscheint, etwa eine Tischnummer oder „Schaufenster“.",
+      "rowLabel": "Name von Standort {n}",
+      "remove": "{name} entfernen",
+      "problem": {
+        "empty": "Gib diesem Standort einen Namen.",
+        "duplicate": "Jeder Standort braucht einen eigenen Namen.",
+        "too_long": "Höchstens {max} Zeichen.",
+        "exists": "Es gibt schon einen Standort mit diesem Namen."
+      },
+      "quickAdd": "Hinzufügen:",
+      "add": "Standort hinzufügen",
+      "rules": "Bis zu {max} Standorte auf einmal, je {chars} Zeichen.",
+      "plan": {
+        "starter": "Starter",
+        "studio": "Studio"
+      },
+      "slots": {
+        "title": "Dynamische Plätze · {plan}",
+        "inUse": "Jetzt belegt",
+        "available": "Verfügbar",
+        "required": "Benötigt",
+        "over": "Benötigt: {required} · frei in {plan}: {available}. Jeder Standort hat einen eigenen dynamischen Link und belegt einen Platz.",
+        "ok": "Jeder Standort hat einen eigenen dynamischen Link und belegt einen Platz. Danach sind noch {left} frei.",
+        "fewer": "{count, plural, one {# Standort behalten} other {# Standorte behalten}}",
+        "free": "Plätze freigeben: Code pausieren oder löschen",
+        "upgrade": "Auf Studio upgraden · {limit} Plätze",
+        "largest": "Studio ist der größte Tarif. Zusätzliche Platzpakete gibt es nicht."
+      },
+      "gets": {
+        "title": "Jeder Code bekommt",
+        "design": "Das gleiche Design, jedes Layout",
+        "destination": "Das gleiche Ziel, jetzt übernommen (später für jeden Code einzeln änderbar)",
+        "link": "Einen eigenen Kurzlink und Scan-Zähler",
+        "files": "PNG- und SVG-Dateien"
+      },
+      "errors": {
+        "failed": "Die Standorte konnten nicht erstellt werden. Es wurde nichts erstellt; versuch es noch einmal.",
+        "changed": "Deine freien Plätze haben sich geändert. Die Zahlen sind aktualisiert: Passe die Liste an und versuch es erneut.",
+        "no_plan": "Standorte brauchen einen aktiven Starter- oder Studio-Tarif."
+      },
+      "create": "{count, plural, =0 {Standorte erstellen} one {# QR-Code erstellen} other {# QR-Codes erstellen}}"
+    },
+    "codes": {
+      "title": "{count, plural, one {# Standort} other {# Standorte}}",
+      "preview": "QR-Code für {name}",
+      "scans": "Scans"
+    },
+    "zip": {
+      "title": "{count, plural, one {Dateien für # Standort} other {Dateien für # Standorte}}",
+      "contents": "PNG und SVG jedes Layouts, jeweils mit dem eigenen Kurzlink des Standorts.",
+      "action": "Alle als ZIP herunterladen",
+      "building": "Dateien werden vorbereitet…",
+      "partial": {
+        "title": "{ready} von {total} Standorten sind im ZIP vollständig.",
+        "text": "Die Dateien für {names} wurden nicht erstellt. Das ZIP mit den übrigen wird heruntergeladen; deine Codes und Links sind in Ordnung.",
+        "retryOne": "{name} erneut versuchen",
+        "retry": "Fehlgeschlagene Dateien erneut versuchen"
+      },
+      "done": "Das ZIP wird heruntergeladen: {files} Dateien für {count, plural, one {# Standort} other {# Standorte}}.",
+      "error": "Die Dateien konnten nicht vorbereitet werden. Deine Codes und Links sind in Ordnung; versuch es noch einmal.",
+      "file": {
+        "ready": "Im ZIP",
+        "failed": "Fehlgeschlagen · erneut versuchen",
+        "pending": "Noch nicht vorbereitet",
+        "building": "Wird vorbereitet…"
+      }
+    },
+    "report": {
+      "title": "Scans nach Standort",
+      "range": "Zeitraum",
+      "7d": "Letzte 7 Tage",
+      "30d": "Letzte 30 Tage",
+      "custom": "Eigener Zeitraum",
+      "from": "Von",
+      "to": "Bis",
+      "apply": "Anzeigen",
+      "period": "{from} – {to} · Tage in UTC",
+      "emptyTitle": "Noch keine Scans in diesem Zeitraum",
+      "emptyText": "Jeder Standort steht auf 0, bis sein gedruckter Code gescannt wird.",
+      "share": "{pct} % der Scans",
+      "note": "Die Zahlen stammen aus echten Scans jedes gedruckten Codes. Handytests und Linkprüfungen zählen nicht, und die Scans des ursprünglichen Codes werden separat gezählt."
+    },
+    "entry": {
+      "title": "Standorte",
+      "text": "Drucke dieses Design an mehreren Orten, mit einem eigenen dynamischen QR-Code für jeden, und vergleiche die Scans nach Standort.",
+      "action": "Standorte einrichten",
+      "open": "{count, plural, one {# Standort öffnen} other {# Standorte öffnen}}"
+    }
   }
 }

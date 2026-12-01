@@ -4800,5 +4800,130 @@
       "secondary": "Bu sık oluyorsa, web barındırma sağlayıcınıza erişilebilirliği sorun."
     },
     "footer": "Bu e-postayı, bir Dinamik QR kodu olan “{name}” için hedef izleme planınıza dahil olduğu için alıyorsunuz. HeyQR"
+  },
+  "placements": {
+    "title": "Konumlar",
+    "lead": "Aynı tasarım ({design}) ve hedef ({dest}). Her konum kendi Dinamik QR kodunu alır, böylece taramaları karşılaştırabilirsiniz.",
+    "leadGeneric": "Tek bir tasarımı her biri için ayrı bir Dinamik QR koduyla birkaç konumda basın, ardından taramaları konuma göre karşılaştırın.",
+    "quick": "Masa 01|Masa 02|Vitrin|Ambalaj|Tezgâh",
+    "unsupported": {
+      "not_found": {
+        "title": "Bu kod kullanılamıyor",
+        "text": "Silinmiş olabilir."
+      },
+      "not_dynamic": {
+        "title": "Konumlar Dinamik kodlar içindir",
+        "text": "Statik bir kod içeriğini desenin kendisinde taşır, bu yüzden ayrı bağlantılar alamaz. Tek bir tasarımı birkaç konumda basmak için Dinamik bir kod kullanın."
+      },
+      "hosted": {
+        "title": "Barındırılan sayfalarda henüz konum olamaz",
+        "text": "Konumlar bir kodun web adresini kopyalar. HeyQR’da barındırılan bir menü veya sayfa henüz desteklenmiyor: menünüzün web adresini açan Dinamik bir kod kullanın."
+      },
+      "no_destination": {
+        "title": "Önce bir hedef ekleyin",
+        "text": "Konumlar bu kodun nereye yönlendirdiğini kopyalar. Web adresini ekleyin, sonra geri gelin."
+      },
+      "taken_down": {
+        "title": "Bu kod kullanılamıyor",
+        "text": "Bir şikâyet üzerine kaldırıldı, bu yüzden konumu olamaz."
+      }
+    },
+    "noPlan": {
+      "title": "Konumlar Dinamik yerleri kullanır",
+      "text": "Her konum, kendi bağlantısı olan bir Dinamik QR kodudur. Starter’da {starter} yer, Studio’da {studio} yer vardır.",
+      "action": "Planları görün"
+    },
+    "wizard": {
+      "title": "Nereye basacaksınız?",
+      "count": "{count, plural, one {# konum} other {# konum}}",
+      "emptyTitle": "Henüz konum yok",
+      "emptyText": "Bu tasarımın görüneceği her konuma bir ad verin, örneğin bir masa numarası veya “Vitrin”.",
+      "rowLabel": "{n}. konumun adı",
+      "remove": "Kaldır: {name}",
+      "problem": {
+        "empty": "Bu konuma bir ad verin.",
+        "duplicate": "Her konumun kendi adı olmalı.",
+        "too_long": "En fazla {max} karakter kullanın.",
+        "exists": "Bu ada sahip bir konum zaten var."
+      },
+      "quickAdd": "Ekle:",
+      "add": "Konum ekle",
+      "rules": "Tek seferde en fazla {max} konum, her biri {chars} karakter.",
+      "plan": {
+        "starter": "Starter",
+        "studio": "Studio"
+      },
+      "slots": {
+        "title": "Dinamik yerler · {plan}",
+        "inUse": "Şu an kullanımda",
+        "available": "Boş",
+        "required": "Gerekli",
+        "over": "Gerekli: {required} · {plan} planında boş: {available}. Her konumun kendi Dinamik bağlantısı vardır ve bir yer kullanır.",
+        "ok": "Her konumun kendi Dinamik bağlantısı vardır ve bir yer kullanır. Bundan sonra {left} yer kalır.",
+        "fewer": "{count, plural, one {# konumu tut} other {# konumu tut}}",
+        "free": "Yer açın: bir kodu duraklatın veya silin",
+        "upgrade": "Studio’ya yükselt · {limit} yer",
+        "largest": "Studio en büyük plandır. Ek yer paketleri sunulmuyor."
+      },
+      "gets": {
+        "title": "Her kod şunları alır",
+        "design": "Aynı tasarım, tüm düzenler",
+        "destination": "Aynı hedef, şimdi kopyalanır (sonra her kodu ayrı ayrı değiştirin)",
+        "link": "Kendi kısa bağlantısı ve tarama sayısı",
+        "files": "PNG ve SVG dosyaları"
+      },
+      "errors": {
+        "failed": "Konumları oluşturamadık. Hiçbir şey oluşturulmadı; tekrar deneyin.",
+        "changed": "Boş yerleriniz değişti. Sayılar güncellendi: listeyi düzenleyip tekrar deneyin.",
+        "no_plan": "Konumlar için etkin bir Starter veya Studio planı gerekir."
+      },
+      "create": "{count, plural, =0 {Konumları oluştur} one {# QR kodu oluştur} other {# QR kodu oluştur}}"
+    },
+    "codes": {
+      "title": "{count, plural, one {# konum} other {# konum}}",
+      "preview": "{name} için QR kodu",
+      "scans": "tarama"
+    },
+    "zip": {
+      "title": "{count, plural, one {# konumun dosyaları} other {# konumun dosyaları}}",
+      "contents": "Her düzenin PNG ve SVG dosyası, her biri konumun kendi kısa bağlantısıyla çizilir.",
+      "action": "Tümünü ZIP olarak indir",
+      "building": "Dosyalar hazırlanıyor…",
+      "partial": {
+        "title": "ZIP’te {total} konumdan {ready} tanesi eksiksiz.",
+        "text": "{names} için dosyalar oluşturulamadı. Diğerlerini içeren ZIP indiriliyor; kodlarınız ve bağlantılarınız sorunsuz.",
+        "retryOne": "Tekrar dene: {name}",
+        "retry": "Başarısız dosyaları tekrar dene"
+      },
+      "done": "ZIP indiriliyor: {count, plural, one {# konum} other {# konum}} için {files} dosya.",
+      "error": "Dosyaları hazırlayamadık. Kodlarınız ve bağlantılarınız sorunsuz; tekrar deneyin.",
+      "file": {
+        "ready": "ZIP’te",
+        "failed": "Başarısız · tekrar dene",
+        "pending": "Henüz hazırlanmadı",
+        "building": "Hazırlanıyor…"
+      }
+    },
+    "report": {
+      "title": "Konuma göre taramalar",
+      "range": "Tarih aralığı",
+      "7d": "Son 7 gün",
+      "30d": "Son 30 gün",
+      "custom": "Özel aralık",
+      "from": "Başlangıç",
+      "to": "Bitiş",
+      "apply": "Göster",
+      "period": "{from} – {to} · UTC günleri",
+      "emptyTitle": "Bu dönemde henüz tarama yok",
+      "emptyText": "Her konum, basılı kodu taranana kadar 0 ile listelenir.",
+      "share": "Tarama payı: %{pct}",
+      "note": "Sayılar her basılı kodun gerçek taramalarından gelir. Telefon testleri ve bağlantı kontrolleri sayılmaz; orijinal kodun taramaları ayrı tutulur."
+    },
+    "entry": {
+      "title": "Konumlar",
+      "text": "Bu tasarımı her biri için ayrı bir Dinamik QR koduyla birkaç konumda basın, ardından taramaları konuma göre karşılaştırın.",
+      "action": "Konumları ayarla",
+      "open": "{count, plural, one {# konumu aç} other {# konumu aç}}"
+    }
   }
 }

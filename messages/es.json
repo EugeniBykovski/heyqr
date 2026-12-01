@@ -4801,5 +4801,130 @@
       "secondary": "Si pasa a menudo, pregunta a tu proveedor de hosting por la disponibilidad."
     },
     "footer": "Recibes este correo porque la supervisión del destino forma parte de tu plan para “{name}”, un código QR Dinámico. HeyQR"
+  },
+  "placements": {
+    "title": "Ubicaciones",
+    "lead": "Mismo diseño ({design}) y destino ({dest}). Cada lugar recibe su propio código QR Dinámico, para que puedas comparar los escaneos.",
+    "leadGeneric": "Imprime un diseño en varios lugares con un código QR Dinámico distinto para cada uno y compara los escaneos por lugar.",
+    "quick": "Mesa 01|Mesa 02|Vitrina|Embalaje|Mostrador",
+    "unsupported": {
+      "not_found": {
+        "title": "Este código no está disponible",
+        "text": "Puede que se haya eliminado."
+      },
+      "not_dynamic": {
+        "title": "Las ubicaciones son para códigos Dinámicos",
+        "text": "Un código estático guarda su contenido en el propio patrón, así que no puede tener enlaces distintos. Usa un código Dinámico para imprimir un diseño en varios lugares."
+      },
+      "hosted": {
+        "title": "Las páginas alojadas aún no admiten ubicaciones",
+        "text": "Las ubicaciones copian la dirección web de un código. Un menú o una página alojados en HeyQR aún no son compatibles: usa un código Dinámico que abra la dirección web de tu menú."
+      },
+      "no_destination": {
+        "title": "Primero añade un destino",
+        "text": "Las ubicaciones copian adónde lleva este código. Añade su dirección web y vuelve aquí."
+      },
+      "taken_down": {
+        "title": "Este código no está disponible",
+        "text": "Se retiró tras una denuncia, así que no puede tener ubicaciones."
+      }
+    },
+    "noPlan": {
+      "title": "Las ubicaciones usan espacios Dinámicos",
+      "text": "Cada ubicación es un código QR Dinámico con su propio enlace. Starter tiene {starter} espacios y Studio {studio}.",
+      "action": "Ver planes"
+    },
+    "wizard": {
+      "title": "¿Dónde lo vas a imprimir?",
+      "count": "{count, plural, one {# ubicación} many {# ubicaciones} other {# ubicaciones}}",
+      "emptyTitle": "Aún no hay ubicaciones",
+      "emptyText": "Pon nombre a cada lugar donde aparecerá este diseño, como un número de mesa o “Vitrina”.",
+      "rowLabel": "Nombre de la ubicación {n}",
+      "remove": "Quitar {name}",
+      "problem": {
+        "empty": "Ponle nombre a esta ubicación.",
+        "duplicate": "Cada ubicación necesita su propio nombre.",
+        "too_long": "Usa como máximo {max} caracteres.",
+        "exists": "Ya hay una ubicación con este nombre."
+      },
+      "quickAdd": "Añadir:",
+      "add": "Añadir ubicación",
+      "rules": "Hasta {max} ubicaciones a la vez, de {chars} caracteres cada una.",
+      "plan": {
+        "starter": "Starter",
+        "studio": "Studio"
+      },
+      "slots": {
+        "title": "Espacios Dinámicos · {plan}",
+        "inUse": "En uso ahora",
+        "available": "Disponibles",
+        "required": "Necesarios",
+        "over": "Necesarios: {required} · libres en {plan}: {available}. Cada ubicación tiene su propio enlace Dinámico y usa un espacio.",
+        "ok": "Cada ubicación tiene su propio enlace Dinámico y usa un espacio. Después quedarán {left}.",
+        "fewer": "{count, plural, one {Conservar # ubicación} many {Conservar # ubicaciones} other {Conservar # ubicaciones}}",
+        "free": "Libera espacios: pausa o elimina un código",
+        "upgrade": "Pasar a Studio · {limit} espacios",
+        "largest": "Studio es el plan más grande. No hay paquetes de espacios disponibles."
+      },
+      "gets": {
+        "title": "Cada código recibe",
+        "design": "El mismo diseño, con todos sus formatos",
+        "destination": "El mismo destino, copiado ahora (luego puedes cambiar cada código por separado)",
+        "link": "Su propio enlace corto y conteo de escaneos",
+        "files": "Archivos PNG y SVG"
+      },
+      "errors": {
+        "failed": "No pudimos crear las ubicaciones. No se creó nada; inténtalo de nuevo.",
+        "changed": "Tus espacios libres cambiaron. Los números están actualizados: ajusta la lista e inténtalo de nuevo.",
+        "no_plan": "Las ubicaciones necesitan un plan Starter o Studio activo."
+      },
+      "create": "{count, plural, =0 {Crear ubicaciones} one {Crear # código QR} many {Crear # códigos QR} other {Crear # códigos QR}}"
+    },
+    "codes": {
+      "title": "{count, plural, one {# ubicación} many {# ubicaciones} other {# ubicaciones}}",
+      "preview": "Código QR de {name}",
+      "scans": "escaneos"
+    },
+    "zip": {
+      "title": "{count, plural, one {Archivos de # ubicación} many {Archivos de # ubicaciones} other {Archivos de # ubicaciones}}",
+      "contents": "PNG y SVG de cada diseño, cada uno con el enlace corto propio de su ubicación.",
+      "action": "Descargar todo en ZIP",
+      "building": "Preparando archivos…",
+      "partial": {
+        "title": "{ready} de {total} ubicaciones están completas en el ZIP.",
+        "text": "Los archivos de {names} no se generaron. El ZIP con los demás se está descargando; tus códigos y enlaces están bien.",
+        "retryOne": "Reintentar {name}",
+        "retry": "Reintentar archivos fallidos"
+      },
+      "done": "El ZIP se está descargando: {files} archivos de {count, plural, one {# ubicación} many {# ubicaciones} other {# ubicaciones}}.",
+      "error": "No pudimos preparar los archivos. Tus códigos y enlaces están bien; inténtalo de nuevo.",
+      "file": {
+        "ready": "En el ZIP",
+        "failed": "Error · reintentar",
+        "pending": "Aún sin preparar",
+        "building": "Preparando…"
+      }
+    },
+    "report": {
+      "title": "Escaneos por ubicación",
+      "range": "Período",
+      "7d": "Últimos 7 días",
+      "30d": "Últimos 30 días",
+      "custom": "Período personalizado",
+      "from": "Desde",
+      "to": "Hasta",
+      "apply": "Mostrar",
+      "period": "{from} – {to} · días UTC",
+      "emptyTitle": "Aún no hay escaneos en este período",
+      "emptyText": "Cada ubicación aparece con 0 hasta que se escanee su código impreso.",
+      "share": "{pct} % de los escaneos",
+      "note": "Los conteos provienen de escaneos reales de cada código impreso. Las pruebas con el teléfono y las comprobaciones de enlace no cuentan, y los escaneos del código original van aparte."
+    },
+    "entry": {
+      "title": "Ubicaciones",
+      "text": "Imprime este diseño en varios lugares con un código QR Dinámico distinto para cada uno y compara los escaneos por lugar.",
+      "action": "Configurar ubicaciones",
+      "open": "{count, plural, one {Abrir # ubicación} many {Abrir # ubicaciones} other {Abrir # ubicaciones}}"
+    }
   }
 }

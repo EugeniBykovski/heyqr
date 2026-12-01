@@ -4793,5 +4793,130 @@
       "secondary": "Nếu việc này xảy ra thường xuyên, hãy hỏi nhà cung cấp hosting về thời gian hoạt động."
     },
     "footer": "Bạn nhận được email này vì giám sát đích đến có trong gói của bạn cho “{name}”, một mã QR Động. HeyQR"
+  },
+  "placements": {
+    "title": "Vị trí đặt",
+    "lead": "Cùng thiết kế ({design}) và đích đến ({dest}). Mỗi nơi có mã QR Động riêng để bạn so sánh lượt quét.",
+    "leadGeneric": "In một thiết kế ở nhiều nơi, mỗi nơi một mã QR Động riêng, rồi so sánh lượt quét theo từng nơi.",
+    "quick": "Bàn 01|Bàn 02|Cửa sổ|Bao bì|Quầy",
+    "unsupported": {
+      "not_found": {
+        "title": "Mã này không còn khả dụng",
+        "text": "Có thể mã đã bị xóa."
+      },
+      "not_dynamic": {
+        "title": "Vị trí đặt dành cho mã Động",
+        "text": "Mã tĩnh chứa nội dung ngay trong họa tiết, nên không thể có liên kết riêng. Hãy dùng mã Động để in một thiết kế ở nhiều nơi."
+      },
+      "hosted": {
+        "title": "Trang lưu trữ chưa hỗ trợ vị trí đặt",
+        "text": "Vị trí đặt sao chép địa chỉ web của mã. Menu hoặc trang lưu trữ trên HeyQR chưa được hỗ trợ: hãy dùng mã Động mở địa chỉ web của menu."
+      },
+      "no_destination": {
+        "title": "Hãy thêm đích đến trước",
+        "text": "Vị trí đặt sao chép nơi mã này dẫn đến. Hãy thêm địa chỉ web rồi quay lại."
+      },
+      "taken_down": {
+        "title": "Mã này không còn khả dụng",
+        "text": "Mã đã bị gỡ sau một báo cáo, nên không thể có vị trí đặt."
+      }
+    },
+    "noPlan": {
+      "title": "Vị trí đặt dùng suất Động",
+      "text": "Mỗi vị trí đặt là một mã QR Động có liên kết riêng. Starter có {starter} suất và Studio có {studio} suất.",
+      "action": "Xem các gói"
+    },
+    "wizard": {
+      "title": "Bạn sẽ in mã ở đâu?",
+      "count": "{count, plural, other {# vị trí đặt}}",
+      "emptyTitle": "Chưa có vị trí đặt nào",
+      "emptyText": "Đặt tên cho từng nơi thiết kế này sẽ xuất hiện, như số bàn hoặc “Cửa sổ”.",
+      "rowLabel": "Tên vị trí đặt {n}",
+      "remove": "Xóa {name}",
+      "problem": {
+        "empty": "Hãy đặt tên cho vị trí này.",
+        "duplicate": "Mỗi vị trí đặt cần một tên riêng.",
+        "too_long": "Dùng tối đa {max} ký tự.",
+        "exists": "Đã có một vị trí đặt với tên này."
+      },
+      "quickAdd": "Thêm:",
+      "add": "Thêm vị trí đặt",
+      "rules": "Tối đa {max} vị trí đặt mỗi lần, mỗi tên {chars} ký tự.",
+      "plan": {
+        "starter": "Starter",
+        "studio": "Studio"
+      },
+      "slots": {
+        "title": "Suất Động · {plan}",
+        "inUse": "Đang dùng",
+        "available": "Còn trống",
+        "required": "Cần dùng",
+        "over": "Cần dùng: {required} · còn trống trên {plan}: {available}. Mỗi vị trí đặt có liên kết Động riêng và dùng một suất.",
+        "ok": "Mỗi vị trí đặt có liên kết Động riêng và dùng một suất. Còn lại {left} sau lần này.",
+        "fewer": "{count, plural, other {Giữ # vị trí đặt}}",
+        "free": "Giải phóng suất: tạm dừng hoặc xóa một mã",
+        "upgrade": "Nâng cấp lên Studio · {limit} suất",
+        "largest": "Studio là gói lớn nhất. Hiện chưa có gói suất bổ sung."
+      },
+      "gets": {
+        "title": "Mỗi mã nhận được",
+        "design": "Cùng thiết kế, mọi bố cục",
+        "destination": "Cùng đích đến, được sao chép ngay bây giờ (sau này có thể đổi riêng từng mã)",
+        "link": "Liên kết rút gọn và số lượt quét riêng",
+        "files": "Tệp PNG và SVG"
+      },
+      "errors": {
+        "failed": "Không thể tạo vị trí đặt. Chưa có gì được tạo; hãy thử lại.",
+        "changed": "Số suất trống của bạn đã thay đổi. Số liệu đã được cập nhật: hãy điều chỉnh danh sách rồi thử lại.",
+        "no_plan": "Vị trí đặt cần gói Starter hoặc Studio đang hoạt động."
+      },
+      "create": "{count, plural, =0 {Tạo vị trí đặt} other {Tạo # mã QR}}"
+    },
+    "codes": {
+      "title": "{count, plural, other {# vị trí đặt}}",
+      "preview": "Mã QR cho {name}",
+      "scans": "lượt quét"
+    },
+    "zip": {
+      "title": "{count, plural, other {Tệp cho # vị trí đặt}}",
+      "contents": "PNG và SVG của mọi bố cục, mỗi tệp dùng liên kết rút gọn riêng của vị trí đặt đó.",
+      "action": "Tải tất cả dưới dạng ZIP",
+      "building": "Đang chuẩn bị tệp…",
+      "partial": {
+        "title": "{ready}/{total} vị trí đặt đã có đủ tệp trong ZIP.",
+        "text": "Không thể tạo tệp cho {names}. ZIP với các tệp còn lại đang được tải xuống; mã và liên kết của bạn vẫn bình thường.",
+        "retryOne": "Thử lại {name}",
+        "retry": "Thử lại các tệp lỗi"
+      },
+      "done": "ZIP đang được tải xuống: {files} tệp cho {count, plural, other {# vị trí đặt}}.",
+      "error": "Không thể chuẩn bị tệp. Mã và liên kết của bạn vẫn bình thường; hãy thử lại.",
+      "file": {
+        "ready": "Đã có trong ZIP",
+        "failed": "Lỗi · thử lại",
+        "pending": "Chưa chuẩn bị",
+        "building": "Đang chuẩn bị…"
+      }
+    },
+    "report": {
+      "title": "Lượt quét theo vị trí đặt",
+      "range": "Khoảng thời gian",
+      "7d": "7 ngày qua",
+      "30d": "30 ngày qua",
+      "custom": "Tùy chỉnh",
+      "from": "Từ",
+      "to": "Đến",
+      "apply": "Hiển thị",
+      "period": "{from} – {to} · ngày theo UTC",
+      "emptyTitle": "Chưa có lượt quét nào trong khoảng này",
+      "emptyText": "Mỗi vị trí đặt hiển thị 0 cho đến khi mã đã in của nó được quét.",
+      "share": "{pct}% lượt quét",
+      "note": "Số liệu lấy từ lượt quét thật của từng mã đã in. Lượt thử bằng điện thoại và kiểm tra liên kết không được tính, và lượt quét của mã gốc được tính riêng."
+    },
+    "entry": {
+      "title": "Vị trí đặt",
+      "text": "In thiết kế này ở nhiều nơi, mỗi nơi một mã QR Động riêng, rồi so sánh lượt quét theo từng nơi.",
+      "action": "Thiết lập vị trí đặt",
+      "open": "{count, plural, other {Mở # vị trí đặt}}"
+    }
   }
 }

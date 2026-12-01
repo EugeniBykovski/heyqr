@@ -4807,5 +4807,130 @@
       "secondary": "Si cela arrive souvent, interrogez votre hébergeur web sur la disponibilité de son service."
     },
     "footer": "Vous recevez ce message parce que la surveillance de la destination fait partie de votre forfait pour « {name} », un QR code Dynamique. HeyQR"
+  },
+  "placements": {
+    "title": "Placements",
+    "lead": "Même design ({design}) et même destination ({dest}). Chaque lieu reçoit son propre QR code Dynamique, pour que vous puissiez comparer les scans.",
+    "leadGeneric": "Imprimez un même design à plusieurs endroits avec un QR code Dynamique distinct pour chacun, puis comparez les scans par lieu.",
+    "quick": "Table 01|Table 02|Vitrine|Emballage|Comptoir",
+    "unsupported": {
+      "not_found": {
+        "title": "Ce code n’est pas disponible",
+        "text": "Il a peut-être été supprimé."
+      },
+      "not_dynamic": {
+        "title": "Les placements sont réservés aux codes Dynamiques",
+        "text": "Un code statique contient son contenu dans son motif : il ne peut donc pas recevoir de liens distincts. Utilisez un code Dynamique pour imprimer un même design à plusieurs endroits."
+      },
+      "hosted": {
+        "title": "Les pages hébergées ne peuvent pas encore avoir de placements",
+        "text": "Les placements copient l’adresse web d’un code. Les menus ou pages hébergés dans HeyQR ne sont pas encore pris en charge : utilisez un code Dynamique qui ouvre l’adresse web de votre menu."
+      },
+      "no_destination": {
+        "title": "Ajoutez d’abord une destination",
+        "text": "Les placements copient la destination de ce code. Ajoutez son adresse web, puis revenez ici."
+      },
+      "taken_down": {
+        "title": "Ce code n’est pas disponible",
+        "text": "Il a été retiré à la suite d’un signalement : il ne peut donc pas avoir de placements."
+      }
+    },
+    "noPlan": {
+      "title": "Les placements utilisent des emplacements Dynamiques",
+      "text": "Chaque placement est un QR code Dynamique avec son propre lien. Starter compte {starter} emplacements et Studio {studio}.",
+      "action": "Voir les forfaits"
+    },
+    "wizard": {
+      "title": "Où allez-vous l’imprimer ?",
+      "count": "{count, plural, one {# placement} many {# placements} other {# placements}}",
+      "emptyTitle": "Aucun placement pour l’instant",
+      "emptyText": "Nommez chaque lieu où ce design apparaîtra, par exemple un numéro de table ou « Vitrine ».",
+      "rowLabel": "Nom du placement {n}",
+      "remove": "Retirer {name}",
+      "problem": {
+        "empty": "Nommez ce placement.",
+        "duplicate": "Chaque placement doit avoir son propre nom.",
+        "too_long": "Utilisez {max} caractères au maximum.",
+        "exists": "Un placement porte déjà ce nom."
+      },
+      "quickAdd": "Ajouter :",
+      "add": "Ajouter un placement",
+      "rules": "Jusqu’à {max} placements à la fois, {chars} caractères chacun.",
+      "plan": {
+        "starter": "Starter",
+        "studio": "Studio"
+      },
+      "slots": {
+        "title": "Emplacements Dynamiques · {plan}",
+        "inUse": "Utilisés actuellement",
+        "available": "Disponibles",
+        "required": "Nécessaires",
+        "over": "Nécessaires : {required} · libres sur {plan} : {available}. Chaque placement a son propre lien Dynamique et utilise un emplacement.",
+        "ok": "Chaque placement a son propre lien Dynamique et utilise un emplacement. Il en restera {left} ensuite.",
+        "fewer": "{count, plural, one {Garder # placement} many {Garder # placements} other {Garder # placements}}",
+        "free": "Libérer des emplacements : mettez en pause ou supprimez un code",
+        "upgrade": "Passer à Studio · {limit} emplacements",
+        "largest": "Studio est le forfait le plus complet. Aucun pack d’emplacements n’est disponible."
+      },
+      "gets": {
+        "title": "Chaque code reçoit",
+        "design": "Le même design, toutes les mises en page",
+        "destination": "La même destination, copiée maintenant (modifiable ensuite pour chaque code)",
+        "link": "Son propre lien court et son nombre de scans",
+        "files": "Des fichiers PNG et SVG"
+      },
+      "errors": {
+        "failed": "Nous n’avons pas pu créer les placements. Rien n’a été créé ; réessayez.",
+        "changed": "Vos emplacements libres ont changé. Les nombres sont à jour : ajustez la liste et réessayez.",
+        "no_plan": "Les placements nécessitent un forfait Starter ou Studio actif."
+      },
+      "create": "{count, plural, =0 {Créer les placements} one {Créer # QR code} many {Créer # QR codes} other {Créer # QR codes}}"
+    },
+    "codes": {
+      "title": "{count, plural, one {# placement} many {# placements} other {# placements}}",
+      "preview": "QR code pour {name}",
+      "scans": "scans"
+    },
+    "zip": {
+      "title": "{count, plural, one {Fichiers pour # placement} many {Fichiers pour # placements} other {Fichiers pour # placements}}",
+      "contents": "PNG et SVG de chaque mise en page, chacun avec le lien court de son placement.",
+      "action": "Tout télécharger en ZIP",
+      "building": "Préparation des fichiers…",
+      "partial": {
+        "title": "{ready} placements sur {total} sont complets dans le ZIP.",
+        "text": "Les fichiers de {names} n’ont pas pu être générés. Le ZIP avec les autres est en cours de téléchargement ; vos codes et vos liens ne sont pas affectés.",
+        "retryOne": "Réessayer {name}",
+        "retry": "Réessayer les fichiers en échec"
+      },
+      "done": "Le ZIP est en cours de téléchargement : {files} fichiers pour {count, plural, one {# placement} many {# placements} other {# placements}}.",
+      "error": "Nous n’avons pas pu préparer les fichiers. Vos codes et vos liens ne sont pas affectés ; réessayez.",
+      "file": {
+        "ready": "Dans le ZIP",
+        "failed": "Échec · réessayer",
+        "pending": "Pas encore préparé",
+        "building": "Préparation…"
+      }
+    },
+    "report": {
+      "title": "Scans par placement",
+      "range": "Période",
+      "7d": "7 derniers jours",
+      "30d": "30 derniers jours",
+      "custom": "Période personnalisée",
+      "from": "Du",
+      "to": "Au",
+      "apply": "Afficher",
+      "period": "{from} – {to} · jours UTC",
+      "emptyTitle": "Aucun scan sur cette période pour l’instant",
+      "emptyText": "Chaque placement apparaît avec 0 tant que son code imprimé n’a pas été scanné.",
+      "share": "{pct} % des scans",
+      "note": "Les nombres proviennent de vrais scans de chaque code imprimé. Les tests sur téléphone et les vérifications de lien ne sont pas comptés, et les scans du code d’origine sont comptés à part."
+    },
+    "entry": {
+      "title": "Placements",
+      "text": "Imprimez ce design à plusieurs endroits avec un QR code Dynamique distinct pour chacun, puis comparez les scans par lieu.",
+      "action": "Configurer les placements",
+      "open": "{count, plural, one {Ouvrir # placement} many {Ouvrir # placements} other {Ouvrir # placements}}"
+    }
   }
 }
