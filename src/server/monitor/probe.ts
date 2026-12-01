@@ -94,6 +94,8 @@ export type ProbeOptions = {
   allowLoopback?: boolean;
   /** A URL that must never be requested (HeyQR's counted scan links). */
   isCountedScanUrl?: (url: URL) => boolean;
+  /** HEY-211: the final answer's URL and headers (after redirects), for callers that need more than the outcome. */
+  onFinal?: (final: { url: URL; status: number; headers: http.IncomingHttpHeaders }) => void;
 };
 
 type Refusal = { outcome: ProbeOutcome; reason: string };
@@ -251,6 +253,7 @@ export async function probeUrl(raw: string, options: ProbeOptions = {}): Promise
         }
         continue;
       }
+      options.onFinal?.({ url, status: res.status, headers: res.headers });
       return finish(classifyStatus(res.status, res.headers), res.status);
     }
   } finally {

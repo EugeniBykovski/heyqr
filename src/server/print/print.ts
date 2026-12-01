@@ -414,78 +414,93 @@ export type SpecLabels = Record<
 > &
   Record<string, string>;
 
+export type SpecMeta = {
+  name: string;
+  layoutName: string;
+  settings: PrintSettings;
+  fontFile: string;
+  boldFile: string;
+  /** HEY-196: the saved layout revision the files were made from (the same one as the render key). */
+  revision?: string;
+  /** HEY-196: the print page's warnings, already worded (low-resolution logo, small code). */
+  warnings?: string[];
+};
+
 /** The specifications sheet (design "Color and size sheet"): A4, the sizes and colour values of this print. */
-export async function printSpecPdf(
-  page: PrintPage,
-  meta: {
-    name: string;
-    layoutName: string;
-    settings: PrintSettings;
-    fontFile: string;
-    boldFile: string;
-    /** HEY-196: the saved layout revision the files were made from (the same one as the render key). */
-    revision?: string;
-    /** HEY-196: the print page's warnings, already worded (low-resolution logo, small code). */
-    warnings?: string[];
-  },
-  labels: SpecLabels,
-): Promise<Buffer> {
+export async function printSpecPdf(page: PrintPage, meta: SpecMeta, labels: SpecLabels): Promise<Buffer> {
+  return printSpecSheets([{ page, meta }], labels);
+}
+
+/**
+ * HEY-211: several prints' sheets in one PDF, one A4 page each (the Café Kit's one specifications file for its three
+ * pieces). Each page is exactly the single sheet of that print.
+ */
+export async function printSpecSheets(sheets: { page: PrintPage; meta: SpecMeta }[], labels: SpecLabels): Promise<Buffer> {
+  const first = sheets[0];
+  if (!first) throw new Error("No specifications to draw");
   return pdfBuffer([595.28, 841.89], (doc) => {
-    doc.registerFont("body", meta.fontFile);
-    doc.registerFont("bold", meta.boldFile);
-    const x = 56;
-    let y = 64;
-    const row = (k: string, v: string) => {
-      doc.font("body").fontSize(10).fillColor("#5F5F68").text(k, x, y, { width: 170 });
-      doc
-        .font("bold")
-        .fontSize(10)
-        .fillColor("#0D0D12")
-        .text(v, x + 180, y, { width: 300 });
-      y += 22;
-    };
-    doc.font("bold").fontSize(20).fillColor("#0D0D12").text(labels.title, x, y);
-    y += 30;
-    doc.font("body").fontSize(11).fillColor("#5F5F68").text(`${meta.name} · ${meta.layoutName}`, x, y);
-    y += 34;
-    const s = page.sizes;
-    row(labels.finished, `${s.finished.width} × ${s.finished.height} mm`);
-    row(labels.page, `${s.page.width} × ${s.page.height} mm`);
-    row(labels.bleed, `${meta.settings.bleed} mm`);
-    row(labels.marks, meta.settings.cropMarks ? labels.yes : labels.no);
-    if (labels.safe) row(labels.safe, `${Math.round(s.safe * 10) / 10} mm`);
-    row(labels.qr, `${s.qr} mm`);
-    row(labels.profile, labels.srgb);
-    if (labels.standard && labels.standardValue) row(labels.standard, labels.standardValue);
-    if (page.logo) row(labels.logo, page.logo.ppi ? `${page.logo.ppi} ppi · ${page.logo.mm} mm` : labels.vector);
-    if (labels.warnings) {
-      const list = meta.warnings ?? [];
-      if (list.length === 0) row(labels.warnings, labels.none ?? "—");
-      for (const [i, w] of list.entries()) row(i === 0 ? labels.warnings : "", w);
+    doc.registerFont("body", first.meta.fontFile);
+    doc.registerFont("bold", first.meta.boldFile);
+    for (const [i, s] of sheets.entries()) {
+      if (i > 0) doc.addPage({ size: [595.28, 841.89], margin: 0 });
+      drawSpec(doc, s.page, s.meta, labels);
     }
-    if (labels.revision && meta.revision) row(labels.revision, meta.revision);
-    y += 12;
-    doc.font("bold").fontSize(12).fillColor("#0D0D12").text(labels.colors, x, y);
-    y += 22;
-    for (const c of page.colors) {
-      doc.rect(x, y - 2, 16, 16).fillAndStroke(c.hex, "#C9C9D1");
-      doc
-        .font("body")
-        .fontSize(10)
-        .fillColor("#0D0D12")
-        .text(
-          `${c.roles.map((r) => labels[`role_${r}`] ?? r).join(", ")}   ${c.hex}   sRGB ${c.srgb}${c.cmyk ? `   CMYK ${c.cmyk}` : ""}`,
-          x + 26,
-          y,
-          {
-            width: 460,
-          },
-        );
-      y += 24;
-    }
-    y += 16;
-    doc.font("body").fontSize(9).fillColor("#5F5F68").text(`${labels.key} ${page.renderKey}`, x, y);
   });
+}
+
+function drawSpec(doc: PDFKit.PDFDocument, page: PrintPage, meta: SpecMeta, labels: SpecLabels) {
+  const x = 56;
+  let y = 64;
+  const row = (k: string, v: string) => {
+    doc.font("body").fontSize(10).fillColor("#5F5F68").text(k, x, y, { width: 170 });
+    doc
+      .font("bold")
+      .fontSize(10)
+      .fillColor("#0D0D12")
+      .text(v, x + 180, y, { width: 300 });
+    y += 22;
+  };
+  doc.font("bold").fontSize(20).fillColor("#0D0D12").text(labels.title, x, y);
+  y += 30;
+  doc.font("body").fontSize(11).fillColor("#5F5F68").text(`${meta.name} · ${meta.layoutName}`, x, y);
+  y += 34;
+  const s = page.sizes;
+  row(labels.finished, `${s.finished.width} × ${s.finished.height} mm`);
+  row(labels.page, `${s.page.width} × ${s.page.height} mm`);
+  row(labels.bleed, `${meta.settings.bleed} mm`);
+  row(labels.marks, meta.settings.cropMarks ? labels.yes : labels.no);
+  if (labels.safe) row(labels.safe, `${Math.round(s.safe * 10) / 10} mm`);
+  row(labels.qr, `${s.qr} mm`);
+  row(labels.profile, labels.srgb);
+  if (labels.standard && labels.standardValue) row(labels.standard, labels.standardValue);
+  if (page.logo) row(labels.logo, page.logo.ppi ? `${page.logo.ppi} ppi · ${page.logo.mm} mm` : labels.vector);
+  if (labels.warnings) {
+    const list = meta.warnings ?? [];
+    if (list.length === 0) row(labels.warnings, labels.none ?? "—");
+    for (const [i, w] of list.entries()) row(i === 0 ? labels.warnings : "", w);
+  }
+  if (labels.revision && meta.revision) row(labels.revision, meta.revision);
+  y += 12;
+  doc.font("bold").fontSize(12).fillColor("#0D0D12").text(labels.colors, x, y);
+  y += 22;
+  for (const c of page.colors) {
+    doc.rect(x, y - 2, 16, 16).fillAndStroke(c.hex, "#C9C9D1");
+    doc
+      .font("body")
+      .fontSize(10)
+      .fillColor("#0D0D12")
+      .text(
+        `${c.roles.map((r) => labels[`role_${r}`] ?? r).join(", ")}   ${c.hex}   sRGB ${c.srgb}${c.cmyk ? `   CMYK ${c.cmyk}` : ""}`,
+        x + 26,
+        y,
+        {
+          width: 460,
+        },
+      );
+    y += 24;
+  }
+  y += 16;
+  doc.font("body").fontSize(9).fillColor("#5F5F68").text(`${labels.key} ${page.renderKey}`, x, y);
 }
 
 /**

@@ -4,7 +4,7 @@ import { DRAFT_LIMIT } from "@/shared/config/catalog-core";
 import { encodePayload, layoutCapacity, QR_CONTENT_TYPES } from "@heyqr/qr-core";
 import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react";
 import { useSearchParams } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Tabs as TabsPrimitive } from "radix-ui";
 import { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState, useTransition } from "react";
 import { useAutoResume } from "./use-auto-resume";
@@ -32,6 +32,8 @@ import type { PdfState } from "./hosted-files";
 import { AfterScanPreview } from "./after-scan-preview";
 import { Link, useRouter } from "@/i18n/navigation";
 import { saveDraft } from "@/server/actions/qr";
+import { publishKitMenuAction } from "@/server/actions/cafe-kit";
+import { KitMenuBanner } from "./kit-menu-banner";
 import { formatMoney } from "@/shared/config/catalog";
 import { usePrices } from "@/shared/lib/currency";
 import { Button } from "@/shared/ui/button";
@@ -63,15 +65,30 @@ const isStep = (v: string | null): v is EditorStep => EDITOR_STEPS.includes(v as
  * Design "editor": Type → Content → Design, then Export. The step lives in the URL (?step=), so refresh, browser
  * Back/Forward and reopening land on the same step; the draft itself is the versioned guest draft (use-draft).
  */
-export function QrEditor({ signedIn, resume }: { signedIn: boolean; resume: boolean }) {
+export function QrEditor({
+  signedIn,
+  resume,
+  kit,
+}: {
+  signedIn: boolean;
+  resume: boolean;
+  /**
+   * HEY-211: building the menu of a Café Kit (/create?step=content&type=menu&kit=…). The editor stays on Content with the
+   * Hosted Menu form; "Publish menu and return" saves the menu as the kit's code, publishes it the usual way and goes
+   * back to the kit. The kit id rides in the URL, so a reload, a sign-in or a later visit resumes the same kit.
+   */
+  kit?: { id: string };
+}) {
   const t = useTranslations("editor");
+  const tKit = useTranslations("cafeKit.menu");
+  const locale = useLocale();
   const tErrors = useTranslations("errors");
   const tTypes = useTranslations("contentTypes");
   const router = useRouter();
   const params = useSearchParams();
   const { design, setDesign, restored, handedOff, unreadable, modeAdjusted } = useDraft();
   const urlStep = params.get("step");
-  const step: EditorStep = resume ? "design" : isStep(urlStep) ? urlStep : "type";
+  const step: EditorStep = kit ? "content" : resume ? "design" : isStep(urlStep) ? urlStep : "type";
   const [showErrors, setShowErrors] = useState(false);
   const [saving, startSaving] = useTransition();
   const patch = (p: Partial<EditorDesign>) => setDesign((d) => patchDesign(d, p));
@@ -253,6 +270,38 @@ export function QrEditor({ signedIn, resume }: { signedIn: boolean; resume: bool
     });
   };
 
+  const [publishing, startPublishing] = useTransition();
+  /** HEY-211 "Publish menu and return": the hosted rules first (same messages as Publish), then the server. */
+  const publishKit = () => {
+    if (!kit) return;
+    const keys = Object.keys(errors);
+    if (keys.length) {
+      setShowErrors(true);
+      toast.error(tKit("fix", { count: keys.length }), { id: "kit-menu-fix" });
+      window.setTimeout(
+        () => (document.getElementById(`content-${keys[0]}`) ?? document.querySelector<HTMLElement>("form [aria-invalid=true]"))?.focus(),
+        50,
+      );
+      return;
+    }
+    startPublishing(async () => {
+      const r = await publishKitMenuAction({ kitId: kit.id, name: design.name, content: design.content, locale }).catch(() => null);
+      if (!r?.ok) {
+        if (r?.error === "unauthorized") {
+          // The session ended while building: sign in again and come back to this same builder (the draft is kept here).
+          router.push(`/sign-in?next=${encodeURIComponent(`/create?step=content&type=menu&kit=${kit.id}`)}`);
+          return;
+        }
+        toast.error(r?.error === "draft_limit" ? tErrors("draft_limit", { limit: DRAFT_LIMIT }) : tKit("failed"), {
+          id: "kit-menu-failed",
+        });
+        return;
+      }
+      clearDraft();
+      router.push(`/cafe-kit/${kit.id}/brand?menu=${r.data.state}`);
+    });
+  };
+
   // Coming back from Google sign-in: continue to the export step automatically, once the scan check has passed.
   useAutoResume({ resume, signedIn, restored, ready: complete && Boolean(scan?.ok) }, () => download());
 
@@ -273,20 +322,26 @@ export function QrEditor({ signedIn, resume }: { signedIn: boolean; resume: bool
     </Button>
   );
 
-  const back =
-    step === "type" ? (
-      <Button asChild variant="ghost" size="sm">
-        <Link href="/">
-          <ArrowLeftIcon aria-hidden />
-          <span className="max-sm:sr-only">{t("backTo.home")}</span>
-        </Link>
-      </Button>
-    ) : (
-      <Button variant="ghost" size="sm" onClick={() => goTo(step === "content" ? "type" : "content")}>
+  const back = kit ? (
+    <Button asChild variant="ghost" size="sm">
+      <Link href={`/cafe-kit/menu?kit=${encodeURIComponent(kit.id)}`}>
+        <ArrowLeftIcon aria-hidden className="rtl:-scale-x-100" />
+        <span className="max-sm:sr-only">{tKit("backToKit")}</span>
+      </Link>
+    </Button>
+  ) : step === "type" ? (
+    <Button asChild variant="ghost" size="sm">
+      <Link href="/">
         <ArrowLeftIcon aria-hidden />
-        <span className="max-sm:sr-only">{t(step === "content" ? "backTo.type" : "backTo.content")}</span>
-      </Button>
-    );
+        <span className="max-sm:sr-only">{t("backTo.home")}</span>
+      </Link>
+    </Button>
+  ) : (
+    <Button variant="ghost" size="sm" onClick={() => goTo(step === "content" ? "type" : "content")}>
+      <ArrowLeftIcon aria-hidden />
+      <span className="max-sm:sr-only">{t(step === "content" ? "backTo.type" : "backTo.content")}</span>
+    </Button>
+  );
 
   return (
     <TabsPrimitive.Root value={step} onValueChange={(v) => requestStep(v as EditorStep)} className="flex flex-col">
@@ -294,7 +349,9 @@ export function QrEditor({ signedIn, resume }: { signedIn: boolean; resume: bool
         <div className={editorTopBarInner}>
           {/* min-w-fit: the icon-only Back keeps its 44 px target next to the steps on a 320 px phone. */}
           <div className="flex min-w-fit flex-1">{back}</div>
-          <EditorSteps label={t("stepsLabel")} current={step} steps={EDITOR_STEPS.map((s) => ({ value: s, label: t(`steps.${s}`) }))} />
+          {kit ? null : (
+            <EditorSteps label={t("stepsLabel")} current={step} steps={EDITOR_STEPS.map((s) => ({ value: s, label: t(`steps.${s}`) }))} />
+          )}
           <div className="flex min-w-0 flex-1 items-center justify-end">
             {step === "design" ? (
               exportButton("sm", "max-sm:hidden")
@@ -327,8 +384,12 @@ export function QrEditor({ signedIn, resume }: { signedIn: boolean; resume: bool
           tooLong={tooLong}
           onContentChange={(content) => patch({ content })}
           onNameChange={(name) => patch({ name })}
-          onBack={() => goTo("type")}
-          onContinue={toDesign}
+          onBack={() => (kit ? router.push(`/cafe-kit/menu?kit=${encodeURIComponent(kit.id)}`) : goTo("type"))}
+          onContinue={kit ? publishKit : toDesign}
+          banner={kit ? <KitMenuBanner /> : undefined}
+          continueLabel={kit ? tKit("publish") : undefined}
+          continuePending={publishing}
+          backLabel={kit ? tKit("backToKit") : undefined}
           signedIn={signedIn}
           shortLabel={shortLabel}
           pdfState={pdfState}

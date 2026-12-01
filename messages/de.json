@@ -2361,7 +2361,8 @@
     "unlocked": "Print Pack freigeschaltet",
     "back": {
       "details": "Zurück zu den QR-Details",
-      "export": "Zurück zum Export"
+      "export": "Zurück zum Export",
+      "cafeKit": "Zurück zum Café Kit"
     },
     "toDesign": "Zurück zum Design",
     "canvas": "Vorschau der PDF-Seite",
@@ -2526,7 +2527,8 @@
       "text": "Ein Demo-QR-Code zeigt genau, was ein Print Pack enthält. Erstelle deinen eigenen Code und prüfe hier seine Druckdateien, bevor du kaufst.",
       "create": "QR-Code erstellen",
       "pricing": "Details zum Print Pack ansehen"
-    }
+    },
+    "kitPieces": "Teile des Café Kit"
   },
   "plans": {
     "title": "Zahl einmal für ein paar Codes oder wähle einen Tarif für viele.",
@@ -4924,6 +4926,295 @@
       "text": "Drucke dieses Design an mehreren Orten, mit einem eigenen dynamischen QR-Code für jeden, und vergleiche die Scans nach Standort.",
       "action": "Standorte einrichten",
       "open": "{count, plural, one {# Standort öffnen} other {# Standorte öffnen}}"
+    }
+  },
+  "cafeKit": {
+    "meta": {
+      "title": "Café Kit",
+      "description": "Ein Speisekarten-Link und drei druckfertige Teile: ein Tischaufsteller, ein Fensteraufkleber und eine Thekenkarte."
+    },
+    "kicker": "Café Kit",
+    "example": "Beispiel: Little Fern Café",
+    "title": "Deine Speisekarte auf jedem Tisch, in einem Kit",
+    "lead": "Ein Speisekarten-Link und drei druckfertige Teile: ein Tischaufsteller, ein Fensteraufkleber und eine Thekenkarte. Gäste scannen, und die Speisekarte öffnet sich auf ihrem Handy.",
+    "paths": {
+      "label": "Wie möchtest du starten?",
+      "link": "Ich habe schon einen Speisekarten-Link",
+      "linkSub": "Füge ihn ein und ergänze Logo und Markenfarben.",
+      "menu": "Ich möchte eine Speisekarte in HeyQR erstellen",
+      "menuSub": "Erstelle eine gehostete Speisekarte und komm dann zum Kit zurück."
+    },
+    "points": {
+      "sizes": "Exakte Größen, Beschnitt und Schnittmarken für jede Druckerei",
+      "oneLink": "Ein Speisekarten-Link hinter allen drei Teilen",
+      "after": "Handytest, Link-Überwachung und Standorte nach dem Druck"
+    },
+    "resume": {
+      "title": "Mit deinem Café Kit weitermachen",
+      "text": "{name} · {step}",
+      "action": "Weiter"
+    },
+    "stage": {
+      "pieces": "Druckteile des Café Kit",
+      "scannedFrom": "Gescannt von: {piece}",
+      "demo": "Demodaten",
+      "phone": "Was Gäste nach dem Scannen sehen",
+      "qr": "{piece} mit dem QR-Code der Speisekarte"
+    },
+    "pieces": {
+      "title": "Was im Kit steckt",
+      "lead": "Drei Teile, passend für echte Tische und Fenster",
+      "bleed": "{w} × {h} mm · 3 mm Beschnitt",
+      "tableTent": {
+        "name": "Tischaufsteller",
+        "use": "Jeder Tisch · wird zum Zelt gefaltet, beidseitig bedruckt"
+      },
+      "windowSticker": {
+        "name": "Fensteraufkleber",
+        "use": "Schaufenster · nach außen gerichtet, wetterfestes Vinyl"
+      },
+      "counterCard": {
+        "name": "Thekenkarte",
+        "use": "Kasse und Theke · steht auf einer kleinen Staffelei"
+      }
+    },
+    "captions": {
+      "tableTent": "Scannen für die Speisekarte\n{venue}",
+      "windowSticker": "Zur Speisekarte",
+      "counterCard": "{venue}\nTageskarte, ein Scan entfernt"
+    },
+    "after": {
+      "title": "Nach dem Druck arbeitet das Kit weiter",
+      "test": {
+        "title": "Vor dem Druck mit einem echten Handy testen",
+        "text": "Scanne einen Testcode und bestätige, dass er die Speisekarte öffnet, für genau das Layout und die Größe, die du druckst.",
+        "avail": "Kostenlos in der Druckvorschau, schon vor dem Kauf"
+      },
+      "monitor": {
+        "title": "Eine Warnung, wenn der Speisekarten-Link nicht mehr funktioniert",
+        "text": "Wir prüfen das Ziel alle 10 Minuten und schicken dir eine E-Mail, wenn Gäste einen Fehler sehen würden.",
+        "avail": "Einfache Prüfungen und E-Mail-Warnungen in Starter und Studio"
+      },
+      "placements": {
+        "title": "Scans von Tisch, Fenster und Verpackung vergleichen",
+        "text": "Ein Design und eine Speisekarte, ein eigener dynamischer QR-Code für jeden Ort.",
+        "avail": "Jeder Standort belegt einen dynamischen Platz"
+      },
+      "pricingLink": "Preise und Details zum Print Pack"
+    },
+    "pricing": {
+      "title": "Du zahlst für den Code, nicht für das Kit",
+      "lead": "Die drei Layouts sind im Code enthalten. Es gelten die üblichen HeyQR-Preise.",
+      "dynamic": {
+        "title": "Dynamisch",
+        "badge": "Empfohlen",
+        "price": "{price}/Monat",
+        "sub": "Starter · 5 dynamische Codes · 7 Tage kostenlos testen · plus Print Pack {pack}",
+        "items": "Speisekarten-Link nach dem Druck ändern|Link-Überwachung mit E-Mail-Warnungen|Standorte: Tisch, Fenster und Verpackung vergleichen|Tägliche Scan-Zahlen"
+      },
+      "static": {
+        "title": "Statisch",
+        "price": "{price}",
+        "sub": "Einmalig · Single QR {single} + Print Pack {pack}",
+        "items": "Alle drei Layouts und Druckdateien|Funktioniert ohne Abo|Link fest im Code|Keine Überwachung und keine Standorte"
+      }
+    },
+    "steps": {
+      "label": "Schritte des Café Kit",
+      "link": "Speisekarten-Link",
+      "menu": "Speisekarte",
+      "brand": "Logo und Farben",
+      "preview": "Vorschau",
+      "review": "Überblick",
+      "done": "Fertig",
+      "doneMark": "Fertig:",
+      "back": "Zurück",
+      "home": "Café Kit"
+    },
+    "link": {
+      "kicker": "Schritt 1 · Deine Speisekarte",
+      "title": "Welche Speisekarte soll das Kit öffnen?",
+      "lead": "Füge den Link ein, den Gäste heute nutzen: deine Website, eine Seite für Online-Bestellungen oder eine PDF-Speisekarte.",
+      "venue": "Name des Cafés",
+      "venueHint": "Wird auf den Tischaufsteller und die Thekenkarte gedruckt.",
+      "venueRequired": "Gib den Namen deines Cafés ein.",
+      "url": "Speisekarten-Link",
+      "dynamicNote": "Das Kit nutzt einen dynamischen Code. Du kannst diesen Link also nach dem Druck ändern, und wir können ihn für dich überwachen.",
+      "continue": "Weiter zu Logo und Farben",
+      "noLink": "Ich habe keinen Speisekarten-Link",
+      "check": "Link prüfen",
+      "checking": "Link wird geprüft…",
+      "opens": "Link öffnet sich",
+      "opensIn": "Antwort {status} in {ms} ms · gerade geprüft",
+      "warn": "Wir konnten den Link nicht bestätigen",
+      "warnText": "Die Website hat auf unsere Prüfung nicht geantwortet ({reason}). Gäste können sie vielleicht trotzdem öffnen; prüfe sie auf deinem Handy.",
+      "fail": "Gäste würden einen Fehler sehen",
+      "failText": "Der Link hat mit {reason} geantwortet. Du kannst weitermachen, aber korrigiere den Link vor dem Druck.",
+      "preview": "Was Gäste sehen",
+      "previewLive": "Live-Vorschau von {host}",
+      "noEmbed": "{host} erlaubt keine Vorschau innerhalb anderer Websites",
+      "noEmbedText": "Das ist eine Einstellung der Website, kein Problem mit deinem Link. Gäste öffnen sie direkt in ihrem Browser.",
+      "openSite": "{host} in neuem Tab öffnen",
+      "previewEmpty": "Gib einen Link ein, um zu sehen, was Gäste öffnen."
+    },
+    "menu": {
+      "kicker": "Schritt 1 · Deine Speisekarte",
+      "title": "Speisekarte in HeyQR erstellen",
+      "lead": "Wir öffnen den Speisekarten-Editor, den du schon kennst. Wenn du veröffentlichst, kommst du direkt hierher zurück.",
+      "s1": "Speisekarte erstellen",
+      "s1Text": "Bereiche, Gerichte und Preise, oder starte mit dem Beispiel Little Fern Café.",
+      "s2": "Veröffentlichen",
+      "s2Text": "Die Speisekarte geht unter ihrem eigenen dynamischen Kurzlink live.",
+      "s3": "Zurück zum Café Kit",
+      "s3Text": "Die Speisekarte wird mit Tischaufsteller, Fensteraufkleber und Thekenkarte verknüpft.",
+      "open": "Speisekarten-Editor öffnen",
+      "resume": "Speisekarte fortsetzen",
+      "useLink": "Ich habe schon einen Speisekarten-Link",
+      "planNote": "Erstellen und Vorschau sind kostenlos. Zum Veröffentlichen brauchst du einen aktiven dynamischen Tarif: die Starter-Testphase, Starter oder Studio.",
+      "banner": "Speisekarte für dein Café Kit erstellen",
+      "bannerText": "Wenn du veröffentlichst, wird die Speisekarte mit allen drei Teilen verknüpft und du kommst zum Kit zurück.",
+      "backToKit": "Zurück zum Café Kit",
+      "publish": "Speisekarte veröffentlichen und zurück",
+      "publishing": "Wird veröffentlicht…",
+      "fix": "Stell zuerst die Speisekarte fertig: {count, plural, one {# Feld braucht} other {# Felder brauchen}} Aufmerksamkeit.",
+      "published": "Speisekarte unter {link} veröffentlicht. Sie ist mit allen drei Teilen verknüpft. Du kannst sie jederzeit unter „Meine QR-Codes“ bearbeiten.",
+      "saved": "Speisekarte gespeichert und mit allen drei Teilen verknüpft. Sie geht live, wenn du beim Checkout einen dynamischen Tarif hinzufügst: Zum Veröffentlichen brauchst du eine aktive Starter-Testphase, Starter oder Studio.",
+      "failed": "Die Speisekarte konnte nicht veröffentlicht werden. Deine Speisekarte ist noch da; versuch es noch einmal."
+    },
+    "brand": {
+      "kicker": "Schritt 2 · Logo und Farben",
+      "title": "Im Look von {venue}",
+      "lead": "Lade dein Logo hoch. Wir schlagen Farben daraus vor und halten jedes Teil gut lesbar.",
+      "logo": "Logo",
+      "sample": "Logo von Little Fern verwenden",
+      "ink": "Farbe für Code und Text",
+      "paper": "Hintergrund",
+      "fromLogo": "Aus deinem Logo",
+      "swatch": "Farbe {hex}",
+      "contrastOk": "Zuverlässig scannbar",
+      "contrastLow": "Zu wenig Kontrast",
+      "contrastSub": "Kontrast {ratio}:1 · der Code braucht mindestens 3:1",
+      "continue": "Kit ansehen",
+      "saving": "Wird gespeichert…",
+      "failed": "Die Farben konnten nicht gespeichert werden. Versuch es noch einmal.",
+      "remove": "Logo entfernen"
+    },
+    "preview": {
+      "kicker": "Schritt 3 · Vorschau",
+      "title": "Deine drei Druckteile",
+      "lead": "Jedes öffnet {dest}. Öffne die Druckvorschau, um den Beschnitt zu prüfen und den Code mit deinem Handy zu testen.",
+      "printPreview": "Druckvorschau",
+      "test": "Auf dem Handy testen",
+      "continue": "Prüfen und bezahlen",
+      "editBrand": "Logo und Farben ändern"
+    },
+    "test": {
+      "none": "Noch nicht getestet",
+      "passed": "Handytest bestanden",
+      "problem": "Handytest hat ein Problem gefunden",
+      "outdated": "Vor einer Änderung getestet · erneut testen",
+      "unavailable": "Handytest nach dem Veröffentlichen der Speisekarte"
+    },
+    "review": {
+      "kicker": "Schritt 4 · Vor dem Checkout",
+      "title": "Vor dem Checkout",
+      "lead": "Alles, was du bekommst, in den Größen, die du druckst.",
+      "piece": "Teil",
+      "finished": "Endformat",
+      "withBleed": "Mit Beschnitt",
+      "test": "Handytest",
+      "dest": "Gäste öffnen",
+      "files": "Enthaltene Dateien · {count} Dateien in einer ZIP",
+      "file": {
+        "pdf": "Druck-PDF × 3",
+        "pdfText": "3 mm Beschnitt und Schnittmarken, eines pro Teil",
+        "svg": "Bearbeitbares SVG × 3",
+        "svgText": "sRGB im Endformat, für Designer oder Druckerei",
+        "png": "PNG 300 dpi × 3",
+        "pngText": "Für Speisekarten, Social-Media-Posts und Online-Bestellungen",
+        "spec": "Druckspezifikationen",
+        "specText": "Größen, Farben und Papierhinweise für alle drei Teile"
+      },
+      "code": "Code",
+      "dynamic": "Dynamisch · empfohlen",
+      "static": "Statisch",
+      "ongoing": "Laufend · dynamischer Tarif",
+      "once": "Einmalig · Druckexport",
+      "line": {
+        "plan": "Dein Tarif {plan}",
+        "planUses": "Belegt 1 von {limit} aktiven dynamischen Plätzen ({used} belegt)",
+        "planHas": "1 von {limit} aktiven dynamischen Plätzen ({used} belegt)",
+        "starter": "Starter · dynamischer QR-Code",
+        "starterValue": "{price}/Monat",
+        "trial": "Starter-Testphase · 7 Tage",
+        "trialValue": "Keine Karte · danach Starter für {price}/Monat, damit der Link live bleibt",
+        "none": "Kein Abo",
+        "noneValue": "Statischer Code, Link fest im Muster",
+        "pack": "Print Pack · Tischaufsteller, Fensteraufkleber, Thekenkarte · 1 QR",
+        "packIncluded": "Inklusive · noch {left} von {limit} in diesem Monat",
+        "packOwned": "Bereits gekauft",
+        "single": "Single QR · 3 Layouts",
+        "unlockIncluded": "Freischaltung inklusive · noch {left} von {limit} in diesem Monat",
+        "credit": "1 statisches Guthaben ({credits} übrig)"
+      },
+      "ongoingNote": "Hält den Kurzlink weiterleitend, überwacht und bearbeitbar. Endet der Tarif, leitet der gedruckte QR-Code nicht mehr weiter.",
+      "ongoingStatic": "Nichts Wiederkehrendes.",
+      "onceNote": "Ein Print Pack deckt alle drei Teile ab, weil sie einen QR-Code teilen. Erneutes Herunterladen ist kostenlos.",
+      "due": "Heute fällig",
+      "dueMonthly": "Heute fällig · danach {price}/Monat",
+      "dynReq": "Dynamischer Tarif erforderlich",
+      "dynReqText": "Überwachung, Link-Änderungen nach dem Druck und Standorte brauchen einen dynamischen Code. Starter kostet {starter}/Monat für 5 dynamische Codes, Studio {studio}/Monat für 25.",
+      "trialChoice": "Oder starte mit der 7-tägigen Testphase",
+      "trialChoiceText": "Keine Karte. Die Speisekarte ist 7 Tage live; kauf Starter, damit sie live bleibt. Das Print Pack wird einmalig berechnet.",
+      "trialAction": "Testphase starten und Print Pack bezahlen",
+      "staticNote": "Ein statischer Code kann nicht überwacht, nach dem Druck geändert oder in Standorte aufgeteilt werden.",
+      "hostedDynamic": "Eine von HeyQR gehostete Speisekarte ist immer ein dynamischer Code.",
+      "limit": "Alle {limit} dynamischen Plätze deines Tarifs {plan} sind belegt",
+      "limitText": "Pausiere oder lösche einen Code unter „Meine QR-Codes“ oder wechsle zu Studio mit 25 Plätzen. Es wird nichts berechnet, bis ein Platz frei ist.",
+      "freeSlots": "Platz freigeben",
+      "upgrade": "Studio ansehen",
+      "checkout": "Weiter zum Checkout",
+      "confirm": "Bestätigen und exportieren",
+      "owned": "Bereits gekauft",
+      "ownedText": "Nichts zu bezahlen. Lade das Kit kostenlos erneut herunter.",
+      "downloadAgain": "Erneut herunterladen",
+      "stripe": "Sicherer Checkout über Stripe. Du kannst vor oder nach dem Bezahlen auf dem Handy testen.",
+      "pricing": "Preise und Details zum Print Pack",
+      "cancelled": "Checkout abgebrochen. Dir wurde nichts berechnet, und dein Kit ist gespeichert.",
+      "error": {
+        "limit": "Kein dynamischer Platz ist frei. Gib einen frei oder wechsle zu Studio und versuch es dann noch einmal.",
+        "processing": "Eine Zahlung für diesen Code wird bereits bestätigt. Warte einen Moment und lade die Seite neu.",
+        "has_plan": "Dein Konto hat bereits einen Tarif; der Code geht darüber live.",
+        "not_offered": "Dieser Kauf ist in deiner Währung gerade nicht verfügbar.",
+        "failed": "Etwas ist schiefgelaufen. Dir wurde nichts berechnet; versuch es noch einmal."
+      },
+      "hostedAt": "deine HeyQR-Speisekarte unter {link}",
+      "hostedDraft": "deine HeyQR-Speisekarte (ihr Kurzlink wird vergeben, sobald sie live geht)"
+    },
+    "done": {
+      "title": "Dein Café Kit ist fertig",
+      "lead": "{dest} steckt hinter allen drei Teilen. Lade die Dateien herunter oder schick sie an deine Druckerei.",
+      "confirming": "Deine Zahlung wird bestätigt…",
+      "confirmingText": "Stripe hat deine Zahlung. Deine Dateien werden freigeschaltet, sobald sie bestätigt ist; diese Seite aktualisiert sich von selbst.",
+      "zip": "Alles herunterladen · ZIP",
+      "zipText": "10 Dateien: Druck-PDFs, bearbeitbare SVGs, PNGs mit 300 dpi und die Druckspezifikationen.",
+      "again": "Erneutes Herunterladen ist kostenlos: kein neuer Checkout und kein Kontingent verbraucht.",
+      "files": "Dateien nach Teil",
+      "pdf": "Druck-PDF",
+      "svg": "SVG",
+      "png": "PNG 300 dpi",
+      "spec": "Spezifikationen",
+      "monitor": "Link-Überwachung",
+      "monitorHosted": "Von HeyQR gehostet",
+      "monitorHostedText": "Deine Speisekarte ist eine HeyQR-Seite, es gibt also keinen externen Link zu überwachen. Die Link-Überwachung prüft nur externe Websites.",
+      "monitorStatic": "Nicht überwacht",
+      "monitorStaticText": "Ein statischer Code enthält den Link selbst; die Link-Überwachung ist für dynamische Codes.",
+      "monitorTrial": "Startet mit Starter oder Studio",
+      "monitorTrialText": "Codes, die nur über die Testphase live sind, werden nicht überwacht. Starter und Studio enthalten einfache Prüfungen und E-Mail-Warnungen.",
+      "details": "QR-Details öffnen",
+      "library": "Meine QR-Codes",
+      "placements": "Standorte hinzufügen",
+      "test": "Auf dem Handy testen"
     }
   }
 }

@@ -4,7 +4,7 @@
  * API routes, unknown pages) falls back to the dashboard. Shared by the sign-in page's own redirect and the
  * callbackURL / errorCallbackURL it gives Better Auth (which validates those against trustedOrigins as well).
  */
-const RETURN_ROUTES = ["/create", "/dashboard", "/edit", "/print", "/pricing"] as const;
+const RETURN_ROUTES = ["/create", "/dashboard", "/edit", "/print", "/pricing", "/cafe-kit"] as const;
 const FALLBACK = "/dashboard";
 const BASE = "http://app.invalid";
 

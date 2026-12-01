@@ -2361,7 +2361,8 @@
     "unlocked": "Print Pack đã mở khóa",
     "back": {
       "details": "Quay lại chi tiết QR",
-      "export": "Quay lại xuất tệp"
+      "export": "Quay lại xuất tệp",
+      "cafeKit": "Quay lại Café Kit"
     },
     "toDesign": "Quay lại thiết kế",
     "canvas": "Xem trước trang PDF",
@@ -2526,7 +2527,8 @@
       "text": "Một QR mẫu cho thấy chính xác Print Pack gồm những gì. Hãy tạo mã của riêng bạn, rồi kiểm tra tệp in ở đây trước khi mua.",
       "create": "Tạo mã QR của bạn",
       "pricing": "Xem chi tiết Print Pack"
-    }
+    },
+    "kitPieces": "Các ấn phẩm Café Kit"
   },
   "plans": {
     "title": "Trả một lần cho vài mã, hoặc chọn gói cho nhiều mã.",
@@ -4917,6 +4919,295 @@
       "text": "In thiết kế này ở nhiều nơi, mỗi nơi một mã QR Động riêng, rồi so sánh lượt quét theo từng nơi.",
       "action": "Thiết lập vị trí đặt",
       "open": "{count, plural, other {Mở # vị trí đặt}}"
+    }
+  },
+  "cafeKit": {
+    "meta": {
+      "title": "Café Kit",
+      "description": "Một liên kết thực đơn và ba ấn phẩm sẵn sàng để in: bảng để bàn, nhãn dán cửa kính và thẻ để quầy."
+    },
+    "kicker": "Café Kit",
+    "example": "Ví dụ Little Fern Café",
+    "title": "Thực đơn của bạn trên mọi bàn, trong một bộ",
+    "lead": "Một liên kết thực đơn và ba ấn phẩm sẵn sàng để in: bảng để bàn, nhãn dán cửa kính và thẻ để quầy. Khách quét mã và thực đơn mở trên điện thoại của họ.",
+    "paths": {
+      "label": "Bạn muốn bắt đầu thế nào?",
+      "link": "Tôi đã có liên kết thực đơn",
+      "linkSub": "Dán liên kết, thêm logo và màu thương hiệu.",
+      "menu": "Tôi muốn tạo thực đơn trong HeyQR",
+      "menuSub": "Tạo thực đơn lưu trữ, rồi quay lại bộ ấn phẩm."
+    },
+    "points": {
+      "sizes": "Kích thước chính xác, tràn lề và dấu cắt cho mọi nhà in",
+      "oneLink": "Một liên kết thực đơn cho cả ba ấn phẩm",
+      "after": "Thử trên điện thoại, giám sát liên kết và vị trí đặt sau khi in"
+    },
+    "resume": {
+      "title": "Tiếp tục Café Kit của bạn",
+      "text": "{name} · {step}",
+      "action": "Tiếp tục"
+    },
+    "stage": {
+      "pieces": "Các ấn phẩm in của Café Kit",
+      "scannedFrom": "Quét từ: {piece}",
+      "demo": "Dữ liệu mẫu",
+      "phone": "Khách thấy gì sau khi quét",
+      "qr": "{piece} với mã QR thực đơn"
+    },
+    "pieces": {
+      "title": "Bộ ấn phẩm gồm những gì",
+      "lead": "Ba ấn phẩm, đúng kích thước cho bàn và cửa kính thật",
+      "bleed": "{w} × {h} mm · tràn lề 3 mm",
+      "tableTent": {
+        "name": "Bảng để bàn",
+        "use": "Mọi bàn · gấp thành hình chữ A, in cả hai mặt"
+      },
+      "windowSticker": {
+        "name": "Nhãn dán cửa kính",
+        "use": "Cửa kính · hướng ra ngoài, vinyl chịu thời tiết"
+      },
+      "counterCard": {
+        "name": "Thẻ để quầy",
+        "use": "Quầy thu ngân · đặt trên giá đỡ nhỏ"
+      }
+    },
+    "captions": {
+      "tableTent": "Quét để xem thực đơn\n{venue}",
+      "windowSticker": "Xem thực đơn",
+      "counterCard": "{venue}\nThực đơn hôm nay, chỉ một lần quét"
+    },
+    "after": {
+      "title": "Sau khi in, bộ ấn phẩm vẫn tiếp tục hoạt động",
+      "test": {
+        "title": "Thử bằng điện thoại thật trước khi in",
+        "text": "Quét một mã thử và xác nhận mã mở đúng thực đơn, với đúng bố cục và kích thước bạn sẽ in.",
+        "avail": "Miễn phí trong Xem trước bản in, trước khi mua"
+      },
+      "monitor": {
+        "title": "Nhận cảnh báo nếu liên kết thực đơn ngừng hoạt động",
+        "text": "Chúng tôi kiểm tra đích đến mỗi 10 phút và gửi email cho bạn nếu khách sẽ gặp lỗi.",
+        "avail": "Kiểm tra cơ bản và cảnh báo qua email trong Starter và Studio"
+      },
+      "placements": {
+        "title": "So sánh lượt quét từ bàn, cửa kính và bao bì",
+        "text": "Một thiết kế và một thực đơn, mỗi nơi một mã QR Động riêng.",
+        "avail": "Mỗi vị trí đặt dùng một suất Động"
+      },
+      "pricingLink": "Bảng giá và chi tiết Print Pack"
+    },
+    "pricing": {
+      "title": "Trả tiền cho mã, không phải cho bộ ấn phẩm",
+      "lead": "Ba bố cục đã đi kèm với mã. Giá là giá thông thường của HeyQR.",
+      "dynamic": {
+        "title": "Động",
+        "badge": "Khuyên dùng",
+        "price": "{price}/tháng",
+        "sub": "Starter · 5 mã Động · dùng thử 7 ngày · cộng Print Pack {pack}",
+        "items": "Đổi liên kết thực đơn sau khi in|Giám sát liên kết với cảnh báo qua email|Vị trí đặt: so sánh bàn, cửa kính và bao bì|Số lượt quét hằng ngày"
+      },
+      "static": {
+        "title": "Tĩnh",
+        "price": "{price}",
+        "sub": "Một lần · QR đơn lẻ {single} + Print Pack {pack}",
+        "items": "Cả ba bố cục và tệp in|Dùng được mà không cần đăng ký|Liên kết cố định trong mã|Không có giám sát hay vị trí đặt"
+      }
+    },
+    "steps": {
+      "label": "Các bước Café Kit",
+      "link": "Liên kết thực đơn",
+      "menu": "Thực đơn",
+      "brand": "Logo và màu sắc",
+      "preview": "Xem trước",
+      "review": "Xem lại",
+      "done": "Hoàn tất",
+      "doneMark": "Đã xong:",
+      "back": "Quay lại",
+      "home": "Café Kit"
+    },
+    "link": {
+      "kicker": "Bước 1 · Thực đơn của bạn",
+      "title": "Bộ ấn phẩm nên mở thực đơn nào?",
+      "lead": "Dán liên kết khách đang dùng hiện nay: trang web của bạn, trang đặt món trực tuyến hoặc thực đơn PDF.",
+      "venue": "Tên quán",
+      "venueHint": "In trên bảng để bàn và thẻ để quầy.",
+      "venueRequired": "Hãy nhập tên quán của bạn.",
+      "url": "Liên kết thực đơn",
+      "dynamicNote": "Bộ ấn phẩm dùng mã Động, nên bạn có thể đổi liên kết này sau khi in, và chúng tôi có thể giám sát nó cho bạn.",
+      "continue": "Tiếp tục đến logo và màu sắc",
+      "noLink": "Tôi chưa có liên kết thực đơn",
+      "check": "Kiểm tra liên kết",
+      "checking": "Đang kiểm tra liên kết…",
+      "opens": "Liên kết mở được",
+      "opensIn": "Phản hồi {status} trong {ms} ms · vừa kiểm tra",
+      "warn": "Chúng tôi chưa xác nhận được liên kết",
+      "warnText": "Trang web không phản hồi lần kiểm tra của chúng tôi ({reason}). Khách có thể vẫn mở được; hãy kiểm tra trên điện thoại của bạn.",
+      "fail": "Khách sẽ gặp lỗi",
+      "failText": "Liên kết phản hồi {reason}. Bạn có thể tiếp tục, nhưng hãy sửa liên kết trước khi in.",
+      "preview": "Khách sẽ thấy gì",
+      "previewLive": "Xem trước trực tiếp {host}",
+      "noEmbed": "{host} không cho phép xem trước bên trong trang khác",
+      "noEmbedText": "Đó là cài đặt của trang web, không phải lỗi của liên kết. Khách mở trực tiếp trong trình duyệt.",
+      "openSite": "Mở {host} trong thẻ mới",
+      "previewEmpty": "Nhập liên kết để xem khách sẽ mở trang nào."
+    },
+    "menu": {
+      "kicker": "Bước 1 · Thực đơn của bạn",
+      "title": "Tạo thực đơn trong HeyQR",
+      "lead": "Chúng tôi mở trình tạo Thực đơn lưu trữ quen thuộc. Khi bạn xuất bản, bạn sẽ quay lại ngay đây.",
+      "s1": "Tạo thực đơn",
+      "s1Text": "Mục, món và giá, hoặc bắt đầu từ ví dụ Little Fern Café.",
+      "s2": "Xuất bản",
+      "s2Text": "Thực đơn hoạt động tại liên kết rút gọn Động của riêng nó.",
+      "s3": "Quay lại Café Kit",
+      "s3Text": "Thực đơn được liên kết với bảng để bàn, nhãn dán cửa kính và thẻ để quầy.",
+      "open": "Mở trình tạo thực đơn",
+      "resume": "Tiếp tục thực đơn",
+      "useLink": "Tôi đã có liên kết thực đơn",
+      "planNote": "Tạo và xem trước miễn phí. Để xuất bản cần gói Động đang hoạt động: dùng thử Starter, Starter hoặc Studio.",
+      "banner": "Đang tạo thực đơn cho Café Kit của bạn",
+      "bannerText": "Khi bạn xuất bản, thực đơn được liên kết với cả ba ấn phẩm và bạn quay lại bộ ấn phẩm.",
+      "backToKit": "Quay lại Café Kit",
+      "publish": "Xuất bản thực đơn và quay lại",
+      "publishing": "Đang xuất bản…",
+      "fix": "Hãy hoàn tất thực đơn trước: {count, plural, other {# trường}} cần được xem lại.",
+      "published": "Thực đơn đã xuất bản tại {link}. Thực đơn đã được liên kết với cả ba ấn phẩm. Bạn có thể chỉnh sửa bất cứ lúc nào trong Mã QR của tôi.",
+      "saved": "Thực đơn đã được lưu và liên kết với cả ba ấn phẩm. Thực đơn sẽ hoạt động khi bạn thêm gói Động lúc thanh toán: để xuất bản cần dùng thử Starter, Starter hoặc Studio đang hoạt động.",
+      "failed": "Không thể xuất bản thực đơn. Thực đơn của bạn vẫn còn ở đây; hãy thử lại."
+    },
+    "brand": {
+      "kicker": "Bước 2 · Logo và màu sắc",
+      "title": "Mang phong cách của {venue}",
+      "lead": "Tải logo lên. Chúng tôi gợi ý màu từ logo và giữ mọi ấn phẩm dễ đọc.",
+      "logo": "Logo",
+      "sample": "Dùng logo Little Fern",
+      "ink": "Màu mã và chữ",
+      "paper": "Nền",
+      "fromLogo": "Từ logo của bạn",
+      "swatch": "Màu {hex}",
+      "contrastOk": "Quét ổn định",
+      "contrastLow": "Độ tương phản quá thấp",
+      "contrastSub": "Độ tương phản {ratio}:1 · mã cần ít nhất 3:1",
+      "continue": "Xem trước bộ ấn phẩm",
+      "saving": "Đang lưu…",
+      "failed": "Không thể lưu màu sắc. Hãy thử lại.",
+      "remove": "Xóa logo"
+    },
+    "preview": {
+      "kicker": "Bước 3 · Xem trước",
+      "title": "Ba ấn phẩm in của bạn",
+      "lead": "Mỗi ấn phẩm mở {dest}. Mở Xem trước bản in để kiểm tra tràn lề và thử mã bằng điện thoại.",
+      "printPreview": "Xem trước bản in",
+      "test": "Thử trên điện thoại",
+      "continue": "Xem lại và thanh toán",
+      "editBrand": "Đổi logo và màu sắc"
+    },
+    "test": {
+      "none": "Chưa thử",
+      "passed": "Đã đạt khi thử trên điện thoại",
+      "problem": "Thử trên điện thoại phát hiện vấn đề",
+      "outdated": "Đã thử trước khi thay đổi · hãy thử lại",
+      "unavailable": "Thử trên điện thoại sau khi thực đơn được xuất bản"
+    },
+    "review": {
+      "kicker": "Bước 4 · Trước khi thanh toán",
+      "title": "Trước khi thanh toán",
+      "lead": "Mọi thứ bạn sẽ nhận, theo đúng kích thước bạn sẽ in.",
+      "piece": "Ấn phẩm",
+      "finished": "Kích thước thành phẩm",
+      "withBleed": "Có tràn lề",
+      "test": "Thử trên điện thoại",
+      "dest": "Khách mở",
+      "files": "Tệp đi kèm · {count} tệp trong một ZIP",
+      "file": {
+        "pdf": "PDF in × 3",
+        "pdfText": "Tràn lề 3 mm và dấu cắt, mỗi ấn phẩm một tệp",
+        "svg": "SVG chỉnh sửa được × 3",
+        "svgText": "sRGB ở kích thước thành phẩm, cho nhà thiết kế hoặc nhà in",
+        "png": "PNG 300 dpi × 3",
+        "pngText": "Cho thực đơn, bài đăng mạng xã hội và đặt món trực tuyến",
+        "spec": "Thông số in",
+        "specText": "Kích thước, màu sắc và lưu ý về giấy cho cả ba ấn phẩm"
+      },
+      "code": "Mã",
+      "dynamic": "Động · khuyên dùng",
+      "static": "Tĩnh",
+      "ongoing": "Định kỳ · Gói Động",
+      "once": "Một lần · Xuất tệp in",
+      "line": {
+        "plan": "Gói {plan} của bạn",
+        "planUses": "Dùng 1 trong {limit} suất Động đang hoạt động ({used} đang dùng)",
+        "planHas": "1 trong {limit} suất Động đang hoạt động ({used} đang dùng)",
+        "starter": "Starter · QR Động",
+        "starterValue": "{price}/tháng",
+        "trial": "Dùng thử Starter · 7 ngày",
+        "trialValue": "Không cần thẻ · sau đó Starter {price}/tháng để giữ liên kết hoạt động",
+        "none": "Không đăng ký",
+        "noneValue": "Mã Tĩnh, liên kết cố định trong mẫu mã",
+        "pack": "Print Pack · bảng để bàn, nhãn dán cửa kính, thẻ để quầy · 1 QR",
+        "packIncluded": "Đã bao gồm · còn {left}/{limit} trong tháng này",
+        "packOwned": "Đã mua",
+        "single": "QR đơn lẻ · 3 bố cục",
+        "unlockIncluded": "Lượt mở khóa đi kèm · còn {left}/{limit} trong tháng này",
+        "credit": "1 tín dụng Tĩnh (còn {credits})"
+      },
+      "ongoingNote": "Giữ liên kết rút gọn chuyển hướng, được giám sát và chỉnh sửa được. Nếu gói kết thúc, mã QR đã in sẽ ngừng chuyển hướng.",
+      "ongoingStatic": "Không có khoản định kỳ.",
+      "onceNote": "Một Print Pack bao gồm cả ba ấn phẩm vì chúng dùng chung một mã QR. Tải lại miễn phí.",
+      "due": "Thanh toán hôm nay",
+      "dueMonthly": "Thanh toán hôm nay · sau đó {price}/tháng",
+      "dynReq": "Cần gói Động",
+      "dynReqText": "Giám sát, đổi liên kết sau khi in và vị trí đặt cần mã Động. Starter có giá {starter}/tháng cho 5 mã Động; Studio có giá {studio}/tháng cho 25 mã.",
+      "trialChoice": "Hoặc bắt đầu với bản dùng thử 7 ngày",
+      "trialChoiceText": "Không cần thẻ. Thực đơn hoạt động trong 7 ngày; mua Starter để giữ thực đơn hoạt động. Print Pack được tính phí một lần.",
+      "trialAction": "Bắt đầu dùng thử và trả Print Pack",
+      "staticNote": "Mã Tĩnh không thể được giám sát, đổi sau khi in hay chia thành các vị trí đặt.",
+      "hostedDynamic": "Thực đơn do HeyQR lưu trữ luôn là mã Động.",
+      "limit": "Cả {limit} suất Động của gói {plan} đều đang được dùng",
+      "limitText": "Tạm dừng hoặc xóa một mã trong Mã QR của tôi, hoặc chuyển sang Studio để có 25 suất. Không tính phí cho đến khi có suất trống.",
+      "freeSlots": "Giải phóng suất",
+      "upgrade": "Xem Studio",
+      "checkout": "Tiếp tục thanh toán",
+      "confirm": "Xác nhận và xuất tệp",
+      "owned": "Đã mua",
+      "ownedText": "Không cần thanh toán. Tải lại bộ ấn phẩm miễn phí.",
+      "downloadAgain": "Tải lại",
+      "stripe": "Thanh toán an toàn qua Stripe. Bạn có thể thử trên điện thoại trước hoặc sau khi thanh toán.",
+      "pricing": "Bảng giá và chi tiết Print Pack",
+      "cancelled": "Đã hủy thanh toán. Không có khoản phí nào và bộ ấn phẩm của bạn đã được lưu.",
+      "error": {
+        "limit": "Không còn suất Động trống. Hãy giải phóng một suất hoặc chuyển sang Studio, rồi thử lại.",
+        "processing": "Một khoản thanh toán cho mã này đang được xác nhận. Hãy đợi một chút rồi tải lại trang.",
+        "has_plan": "Tài khoản của bạn đã có gói; mã sẽ hoạt động theo gói đó.",
+        "not_offered": "Giao dịch này hiện chưa khả dụng với đơn vị tiền tệ của bạn.",
+        "failed": "Đã xảy ra lỗi. Không có khoản phí nào; hãy thử lại."
+      },
+      "hostedAt": "thực đơn HeyQR của bạn tại {link}",
+      "hostedDraft": "thực đơn HeyQR của bạn (liên kết rút gọn được cấp khi thực đơn hoạt động)"
+    },
+    "done": {
+      "title": "Café Kit của bạn đã sẵn sàng",
+      "lead": "{dest} được dùng cho cả ba ấn phẩm. Tải tệp xuống hoặc gửi cho nhà in.",
+      "confirming": "Đang xác nhận thanh toán…",
+      "confirmingText": "Stripe đã nhận thanh toán của bạn. Tệp sẽ được mở khóa ngay khi thanh toán được xác nhận; trang này tự cập nhật.",
+      "zip": "Tải tất cả · ZIP",
+      "zipText": "10 tệp: PDF in, SVG chỉnh sửa được, PNG 300 dpi và thông số in.",
+      "again": "Tải lại miễn phí: không cần thanh toán mới và không dùng hạn mức.",
+      "files": "Tệp theo ấn phẩm",
+      "pdf": "PDF in",
+      "svg": "SVG",
+      "png": "PNG 300 dpi",
+      "spec": "Thông số",
+      "monitor": "Giám sát liên kết",
+      "monitorHosted": "Được lưu trữ bởi HeyQR",
+      "monitorHostedText": "Thực đơn của bạn là trang HeyQR, nên không có liên kết bên ngoài nào cần giám sát. Giám sát liên kết chỉ kiểm tra trang web bên ngoài.",
+      "monitorStatic": "Không được giám sát",
+      "monitorStaticText": "Mã Tĩnh tự chứa liên kết; giám sát liên kết dành cho mã Động.",
+      "monitorTrial": "Bắt đầu với Starter hoặc Studio",
+      "monitorTrialText": "Mã chỉ hoạt động nhờ bản dùng thử không được giám sát. Starter và Studio có kiểm tra cơ bản và cảnh báo qua email.",
+      "details": "Mở chi tiết QR",
+      "library": "Mã QR của tôi",
+      "placements": "Thêm vị trí đặt",
+      "test": "Thử trên điện thoại"
     }
   }
 }

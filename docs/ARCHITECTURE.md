@@ -84,6 +84,18 @@ short link, a copy of the source's layouts and destination. `POST …/files` ren
 `renderExport` under `canDownload` and keeps them (`placement_file`), so a retry renders only what failed; `GET …/zip`
 serves the ready ones. Scans by placement read `scan_daily` by UTC day. Hosted pages aren't supported as sources.
 
+**Café Kit (HEY-211).** `/cafe-kit` shows the Little Fern Café example (demo data, never saved) and two ways in. An
+existing menu link (`/cafe-kit/link`) makes one Dynamic website code with the three piece layouts (table tent
+100 × 140 mm, window sticker from a 90 mm code in the circle frame, counter card 148 × 105 mm; `entities/cafe-kit`); a
+menu built in HeyQR (`/cafe-kit/menu`) opens the existing Hosted Menu editor in kit mode (`/create?…&kit=`), whose
+"Publish menu and return" saves the menu as the kit's code and publishes it the usual way (live, plan slot or trial;
+otherwise saved until checkout). `cafe_kit` remembers the path, the step and the start request's key, so a reload,
+sign-in or retry continues the same kit. Logo and colours are ordinary layout saves; Print Preview and the phone test
+are the existing ones per layout (`from=cafe-kit`). Review and checkout come from one pure plan
+(`server/cafe-kit/checkout-plan.ts`) that orders the existing steps (activate, trial, unlock, included Print Pack,
+Stripe) the way Export does; Stripe returns to `/cafe-kit/<kit>/checkout`. One Print Pack covers the three pieces
+because they share one code. `GET /api/cafe-kit/<kit>/zip` serves the ten files under the Print Pack entitlement.
+
 **Dynamic redirect.** `/r/[code]` looks up the code, redirects with 302 + `no-store`, and increments
 `scan_daily` after the response is sent.
 

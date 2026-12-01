@@ -44,6 +44,10 @@ export function ContentStep({
   pdfState = { status: "idle" },
   onPdfState = () => undefined,
   hostedNeeds,
+  banner,
+  continueLabel,
+  continuePending = false,
+  backLabel,
 }: {
   content: AnyQrContent;
   mode: QrMode;
@@ -65,6 +69,13 @@ export function ContentStep({
   onPdfState?: (s: PdfState) => void;
   /** Hosted pages: what publishing needs (plan / slot), from the account. */
   hostedNeeds?: string;
+  /** HEY-211: a note above the form (the Café Kit's "Building the menu for your Café Kit"). */
+  banner?: ReactNode;
+  /** HEY-211: the primary action's label and busy state when it isn't "Continue" (Café Kit: "Publish menu and return"). */
+  continueLabel?: string;
+  continuePending?: boolean;
+  /** HEY-211: the secondary action's label when it isn't "Back". */
+  backLabel?: string;
 }) {
   const t = useTranslations("editor");
   const tTypes = useTranslations("home.types");
@@ -124,6 +135,8 @@ export function ContentStep({
           </h1>
           <p className="text-secondary-foreground">{t(`contentStep.subs.${content.type}`)}</p>
         </header>
+
+        {banner}
 
         {hosted ? (
           <div className="flex flex-col gap-2.5 rounded-lg border border-border bg-subtle p-3.5">
@@ -237,12 +250,12 @@ export function ContentStep({
 
         <BottomBar>
           <Button type="button" variant="ghost" className="max-sm:hidden" onClick={onBack}>
-            {t("contentStep.back")}
+            {backLabel ?? t("contentStep.back")}
           </Button>
           <BottomBarInfo className="sm:hidden" title={t("contentStep.stepOf")} hint={t("contentStep.kept")} />
           <span className="grow max-sm:hidden" />
-          <Button type="submit" variant="primary" size="lg">
-            {t("contentStep.continue")}
+          <Button type="submit" variant="primary" size="lg" loading={continuePending} loadingText={continueLabel}>
+            {continueLabel ?? t("contentStep.continue")}
           </Button>
         </BottomBar>
       </form>

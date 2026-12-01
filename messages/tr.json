@@ -2365,7 +2365,8 @@
     "unlocked": "Print Pack kilidi açık",
     "back": {
       "details": "QR ayrıntılarına dön",
-      "export": "Dışa aktarmaya dön"
+      "export": "Dışa aktarmaya dön",
+      "cafeKit": "Café Kit’e dön"
     },
     "toDesign": "Tasarıma dön",
     "canvas": "PDF sayfası önizlemesi",
@@ -2530,7 +2531,8 @@
       "text": "Demo bir QR, bir Print Pack’in tam olarak neler içerdiğini gösterir. Kendi kodunuzu oluşturun, ardından satın almadan önce baskı dosyalarını burada kontrol edin.",
       "create": "QR kodunuzu oluşturun",
       "pricing": "Print Pack ayrıntılarını görün"
-    }
+    },
+    "kitPieces": "Café Kit parçaları"
   },
   "plans": {
     "title": "Birkaç kod için bir kez ödeyin ya da çok sayıda kod için bir plan seçin.",
@@ -4924,6 +4926,295 @@
       "text": "Bu tasarımı her biri için ayrı bir Dinamik QR koduyla birkaç konumda basın, ardından taramaları konuma göre karşılaştırın.",
       "action": "Konumları ayarla",
       "open": "{count, plural, one {# konumu aç} other {# konumu aç}}"
+    }
+  },
+  "cafeKit": {
+    "meta": {
+      "title": "Café Kit",
+      "description": "Tek bir menü bağlantısı ve baskıya hazır üç parça: masa kartı, vitrin etiketi ve tezgâh kartı."
+    },
+    "kicker": "Café Kit",
+    "example": "Little Fern Café örneği",
+    "title": "Menünüz her masada, tek bir kitte",
+    "lead": "Tek bir menü bağlantısı ve baskıya hazır üç parça: masa kartı, vitrin etiketi ve tezgâh kartı. Misafirler tarar ve menü telefonlarında açılır.",
+    "paths": {
+      "label": "Nasıl başlamak istersiniz?",
+      "link": "Zaten bir menü bağlantım var",
+      "linkSub": "Yapıştırın, logonuzu ve marka renklerinizi ekleyin.",
+      "menu": "HeyQR’da bir menü oluşturmak istiyorum",
+      "menuSub": "Barındırılan bir menü oluşturun, sonra kite geri dönün."
+    },
+    "points": {
+      "sizes": "Her matbaa için tam boyutlar, taşma payı ve kesim işaretleri",
+      "oneLink": "Üç parçanın arkasında tek bir menü bağlantısı",
+      "after": "Baskıdan sonra telefon testi, bağlantı izleme ve konumlar"
+    },
+    "resume": {
+      "title": "Café Kit’inize devam edin",
+      "text": "{name} · {step}",
+      "action": "Devam et"
+    },
+    "stage": {
+      "pieces": "Café Kit baskı parçaları",
+      "scannedFrom": "Tarandığı yer: {piece}",
+      "demo": "Demo verisi",
+      "phone": "Misafirlerin taradıktan sonra gördüğü",
+      "qr": "Menü QR kodlu {piece}"
+    },
+    "pieces": {
+      "title": "Kitte neler var",
+      "lead": "Gerçek masalar ve vitrinler için boyutlandırılmış üç parça",
+      "bleed": "{w} × {h} mm · 3 mm taşma payı",
+      "tableTent": {
+        "name": "Masa kartı",
+        "use": "Her masa · katlanarak ayakta durur, iki yüzü de basılı"
+      },
+      "windowSticker": {
+        "name": "Vitrin etiketi",
+        "use": "Vitrin · dışa dönük, hava koşullarına dayanıklı vinil"
+      },
+      "counterCard": {
+        "name": "Tezgâh kartı",
+        "use": "Kasa ve tezgâh · küçük bir sehpada durur"
+      }
+    },
+    "captions": {
+      "tableTent": "Menü için tarayın\n{venue}",
+      "windowSticker": "Menü içeride",
+      "counterCard": "{venue}\nGünün menüsü bir tarama uzakta"
+    },
+    "after": {
+      "title": "Baskıdan sonra kit çalışmaya devam eder",
+      "test": {
+        "title": "Baskıdan önce gerçek bir telefonla test edin",
+        "text": "Bir test kodunu tarayın ve menüyü açtığını, basacağınız düzen ve boyutun aynısı için doğrulayın.",
+        "avail": "Baskı Önizlemesinde ücretsiz, satın almadan önce"
+      },
+      "monitor": {
+        "title": "Menü bağlantısı çalışmayı bırakırsa uyarı alın",
+        "text": "Hedefi 10 dakikada bir kontrol eder, misafirler bir hatayla karşılaşacaksa size e-posta göndeririz.",
+        "avail": "Starter ve Studio’da temel kontroller ve e-posta uyarıları"
+      },
+      "placements": {
+        "title": "Masa, vitrin ve ambalajdan gelen taramaları karşılaştırın",
+        "text": "Tek tasarım ve tek menü, her konum için ayrı bir Dinamik QR.",
+        "avail": "Her konum bir Dinamik yer kullanır"
+      },
+      "pricingLink": "Fiyatlar ve Print Pack ayrıntıları"
+    },
+    "pricing": {
+      "title": "Kit için değil, kod için ödeyin",
+      "lead": "Üç düzen koda dahildir. Fiyatlar, HeyQR’ın her zamanki fiyatlarıdır.",
+      "dynamic": {
+        "title": "Dinamik",
+        "badge": "Önerilen",
+        "price": "Aylık {price}",
+        "sub": "Starter · 5 Dinamik kod · 7 günlük deneme · artı Print Pack {pack}",
+        "items": "Baskıdan sonra menü bağlantısını değiştirin|E-posta uyarılı bağlantı izleme|Konumlar: masa, vitrin ve ambalajı karşılaştırın|Günlük tarama sayıları"
+      },
+      "static": {
+        "title": "Statik",
+        "price": "{price}",
+        "sub": "Tek seferlik · Single QR {single} + Print Pack {pack}",
+        "items": "Üç düzen ve tüm baskı dosyaları|Abonelik olmadan çalışır|Bağlantı koda sabitlenir|İzleme veya konum yok"
+      }
+    },
+    "steps": {
+      "label": "Café Kit adımları",
+      "link": "Menü bağlantısı",
+      "menu": "Menü",
+      "brand": "Logo ve renkler",
+      "preview": "Önizleme",
+      "review": "Gözden geçir",
+      "done": "Tamam",
+      "doneMark": "Tamamlandı:",
+      "back": "Geri",
+      "home": "Café Kit"
+    },
+    "link": {
+      "kicker": "Adım 1 · Menünüz",
+      "title": "Kit hangi menüyü açsın?",
+      "lead": "Misafirlerin bugün kullandığı bağlantıyı yapıştırın: web siteniz, bir online sipariş sayfası veya bir PDF menü.",
+      "venue": "Kafe adı",
+      "venueHint": "Masa kartına ve tezgâh kartına basılır.",
+      "venueRequired": "Kafenizin adını girin.",
+      "url": "Menü bağlantısı",
+      "dynamicNote": "Kit Dinamik bir kod kullanır; böylece bu bağlantıyı baskıdan sonra değiştirebilirsiniz ve biz de sizin için izleyebiliriz.",
+      "continue": "Logo ve renklere geç",
+      "noLink": "Menü bağlantım yok",
+      "check": "Bağlantıyı kontrol et",
+      "checking": "Bağlantı kontrol ediliyor…",
+      "opens": "Bağlantı açılıyor",
+      "opensIn": "{ms} ms içinde {status} yanıtı verdi · az önce kontrol edildi",
+      "warn": "Bağlantıyı doğrulayamadık",
+      "warnText": "Site kontrolümüze yanıt vermedi ({reason}). Misafirler yine de açabilir; telefonunuzda kontrol edin.",
+      "fail": "Misafirler bir hatayla karşılaşır",
+      "failText": "Bağlantı {reason} yanıtı verdi. Devam edebilirsiniz, ancak baskıdan önce bağlantıyı düzeltin.",
+      "preview": "Misafirlerin gördüğü",
+      "previewLive": "{host} canlı önizlemesi",
+      "noEmbed": "{host} başka sitelerin içinde önizlemeye izin vermiyor",
+      "noEmbedText": "Bu, sitenin bir ayarıdır, bağlantınızla ilgili bir sorun değildir. Misafirler onu doğrudan tarayıcılarında açar.",
+      "openSite": "{host} sitesini yeni sekmede aç",
+      "previewEmpty": "Misafirlerin ne açacağını görmek için bir bağlantı girin."
+    },
+    "menu": {
+      "kicker": "Adım 1 · Menünüz",
+      "title": "Menüyü HeyQR’da oluşturun",
+      "lead": "Zaten bildiğiniz Barındırılan Menü oluşturucuyu açarız. Yayınladığınızda doğrudan buraya dönersiniz.",
+      "s1": "Menüyü oluşturun",
+      "s1Text": "Bölümler, yemekler ve fiyatlar; ya da Little Fern Café örneğiyle başlayın.",
+      "s2": "Yayınlayın",
+      "s2Text": "Menü kendi Dinamik kısa bağlantısında yayına girer.",
+      "s3": "Café Kit’e dönün",
+      "s3Text": "Menü masa kartına, vitrin etiketine ve tezgâh kartına bağlanır.",
+      "open": "Menü oluşturucuyu aç",
+      "resume": "Menüye devam et",
+      "useLink": "Zaten bir menü bağlantım var",
+      "planNote": "Oluşturmak ve önizlemek ücretsizdir. Yayınlamak için etkin bir Dinamik plan gerekir: Starter denemesi, Starter veya Studio.",
+      "banner": "Café Kit’iniz için menü oluşturuluyor",
+      "bannerText": "Yayınladığınızda menü üç parçanın tümüne bağlanır ve kite geri dönersiniz.",
+      "backToKit": "Café Kit’e dön",
+      "publish": "Menüyü yayınla ve dön",
+      "publishing": "Yayınlanıyor…",
+      "fix": "Önce menüyü tamamlayın: {count, plural, one {# alanın} other {# alanın}} düzeltilmesi gerekiyor.",
+      "published": "Menü {link} adresinde yayınlandı. Üç parçanın tümüne bağlı. İstediğiniz zaman QR kodlarım’dan düzenleyebilirsiniz.",
+      "saved": "Menü kaydedildi ve üç parçanın tümüne bağlandı. Ödeme sırasında bir Dinamik plan eklediğinizde yayına girer: yayınlamak için etkin bir Starter denemesi, Starter veya Studio gerekir.",
+      "failed": "Menü yayınlanamadı. Menünüz hâlâ burada; tekrar deneyin."
+    },
+    "brand": {
+      "kicker": "Adım 2 · Logo ve renkler",
+      "title": "{venue} tarzına uyarlayın",
+      "lead": "Logonuzu yükleyin. Ondan renkler öneririz ve her parçanın okunaklı kalmasını sağlarız.",
+      "logo": "Logo",
+      "sample": "Little Fern logosunu kullan",
+      "ink": "Kod ve metin rengi",
+      "paper": "Arka plan",
+      "fromLogo": "Logonuzdan",
+      "swatch": "Renk {hex}",
+      "contrastOk": "Güvenilir şekilde taranır",
+      "contrastLow": "Kontrast çok düşük",
+      "contrastSub": "Kontrast {ratio}:1 · kod için en az 3:1 gerekir",
+      "continue": "Kiti önizle",
+      "saving": "Kaydediliyor…",
+      "failed": "Renkler kaydedilemedi. Tekrar deneyin.",
+      "remove": "Logoyu kaldır"
+    },
+    "preview": {
+      "kicker": "Adım 3 · Önizleme",
+      "title": "Üç baskı parçanız",
+      "lead": "Her biri şunu açar: {dest}. Taşma payını kontrol etmek ve kodu telefonunuzla test etmek için Baskı Önizlemesini açın.",
+      "printPreview": "Baskı Önizlemesi",
+      "test": "Telefonunuzda test edin",
+      "continue": "Gözden geçir ve öde",
+      "editBrand": "Logoyu ve renkleri değiştir"
+    },
+    "test": {
+      "none": "Henüz test edilmedi",
+      "passed": "Telefon testi başarılı",
+      "problem": "Telefon testi bir sorun buldu",
+      "outdated": "Bir değişiklikten önce test edildi · yeniden test edin",
+      "unavailable": "Telefon testi menü yayınlandıktan sonra"
+    },
+    "review": {
+      "kicker": "Adım 4 · Ödemeden önce",
+      "title": "Ödemeden önce",
+      "lead": "Alacağınız her şey, basacağınız boyutlarda.",
+      "piece": "Parça",
+      "finished": "Son boyut",
+      "withBleed": "Taşma payıyla",
+      "test": "Telefon testi",
+      "dest": "Misafirlerin açtığı",
+      "files": "Dahil dosyalar · tek ZIP’te {count} dosya",
+      "file": {
+        "pdf": "Baskı PDF’i × 3",
+        "pdfText": "3 mm taşma payı ve kesim işaretleri, her parça için bir tane",
+        "svg": "Düzenlenebilir SVG × 3",
+        "svgText": "Son boyutta sRGB, tasarımcınız veya matbaanız için",
+        "png": "PNG 300 dpi × 3",
+        "pngText": "Menüler, sosyal medya gönderileri ve online sipariş için",
+        "spec": "Baskı özellikleri",
+        "specText": "Üç parçanın tümü için boyutlar, renkler ve kâğıt notları"
+      },
+      "code": "Kod",
+      "dynamic": "Dinamik · önerilen",
+      "static": "Statik",
+      "ongoing": "Sürekli · Dinamik plan",
+      "once": "Tek seferlik · Baskı dışa aktarımı",
+      "line": {
+        "plan": "{plan} planınız",
+        "planUses": "{limit} etkin Dinamik yerden 1’ini kullanır ({used} kullanımda)",
+        "planHas": "{limit} etkin Dinamik yerden 1’i ({used} kullanımda)",
+        "starter": "Starter · Dinamik QR",
+        "starterValue": "Aylık {price}",
+        "trial": "Starter denemesi · 7 gün",
+        "trialValue": "Kart yok · bağlantıyı yayında tutmak için ardından aylık {price} ile Starter",
+        "none": "Abonelik yok",
+        "noneValue": "Statik kod, bağlantı desene sabitlenir",
+        "pack": "Print Pack · masa kartı, vitrin etiketi, tezgâh kartı · 1 QR",
+        "packIncluded": "Dahil · bu ay {limit} haktan {left} kaldı",
+        "packOwned": "Zaten satın alındı",
+        "single": "Single QR · 3 düzen",
+        "unlockIncluded": "Dahil kilit açma · bu ay {limit} haktan {left} kaldı",
+        "credit": "1 statik kredi ({credits} kaldı)"
+      },
+      "ongoingNote": "Kısa bağlantının yönlendirmesini, izlenmesini ve düzenlenebilir olmasını sürdürür. Plan sona ererse basılı QR yönlendirmeyi durdurur.",
+      "ongoingStatic": "Tekrarlayan ödeme yok.",
+      "onceNote": "Üç parça tek bir QR’ı paylaştığı için tek bir Print Pack hepsini kapsar. Ücretsiz olarak yeniden indirin.",
+      "due": "Bugün ödenecek",
+      "dueMonthly": "Bugün ödenecek · ardından aylık {price}",
+      "dynReq": "Dinamik plan gerekli",
+      "dynReqText": "İzleme, baskıdan sonra bağlantıyı değiştirme ve konumlar için Dinamik bir kod gerekir. Starter, 5 Dinamik kod için aylık {starter}; Studio, 25 kod için aylık {studio}.",
+      "trialChoice": "Ya da 7 günlük denemeyle başlayın",
+      "trialChoiceText": "Kart yok. Menü 7 gün boyunca yayında olur; yayında tutmak için Starter satın alın. Print Pack tek seferlik ücretlendirilir.",
+      "trialAction": "Denemeyi başlat ve Print Pack’i öde",
+      "staticNote": "Statik bir kod izlenemez, baskıdan sonra değiştirilemez ve konumlara bölünemez.",
+      "hostedDynamic": "HeyQR tarafından barındırılan bir menü her zaman Dinamik bir koddur.",
+      "limit": "{plan} planınızdaki {limit} Dinamik yerin tümü kullanımda",
+      "limitText": "QR kodlarım’da bir kodu duraklatın veya silin ya da 25 yer için Studio’ya geçin. Bir yer boşalana kadar ücret alınmaz.",
+      "freeSlots": "Bir yer boşalt",
+      "upgrade": "Studio’yu gör",
+      "checkout": "Ödemeye geç",
+      "confirm": "Onayla ve dışa aktar",
+      "owned": "Zaten satın alındı",
+      "ownedText": "Ödenecek bir şey yok. Kiti ücretsiz olarak yeniden indirin.",
+      "downloadAgain": "Yeniden indir",
+      "stripe": "Stripe ile güvenli ödeme. Ödemeden önce veya sonra telefonunuzda test edebilirsiniz.",
+      "pricing": "Fiyatlar ve Print Pack ayrıntıları",
+      "cancelled": "Ödeme iptal edildi. Ücret alınmadı ve kitiniz kaydedildi.",
+      "error": {
+        "limit": "Boş Dinamik yer yok. Bir yer boşaltın veya Studio’ya geçin, ardından tekrar deneyin.",
+        "processing": "Bu kod için bir ödeme zaten onaylanıyor. Biraz bekleyin ve sayfayı yenileyin.",
+        "has_plan": "Hesabınızın zaten bir planı var; kod bu plan altında yayına girer.",
+        "not_offered": "Bu satın alma şu anda para biriminizde kullanılamıyor.",
+        "failed": "Bir sorun oluştu. Ücret alınmadı; tekrar deneyin."
+      },
+      "hostedAt": "{link} adresindeki HeyQR menünüz",
+      "hostedDraft": "HeyQR menünüz (kısa bağlantısı yayına girdiğinde oluşturulur)"
+    },
+    "done": {
+      "title": "Café Kit’iniz hazır",
+      "lead": "{dest} üç parçanın da arkasında. Dosyaları indirin veya matbaanıza gönderin.",
+      "confirming": "Ödemeniz onaylanıyor…",
+      "confirmingText": "Ödemeniz Stripe’a ulaştı. Onaylanır onaylanmaz dosyalarınızın kilidi açılır; bu sayfa kendiliğinden güncellenir.",
+      "zip": "Tümünü indir · ZIP",
+      "zipText": "10 dosya: baskı PDF’leri, düzenlenebilir SVG’ler, 300 dpi PNG’ler ve baskı özellikleri.",
+      "again": "Yeniden indirmek ücretsizdir: yeni ödeme yok, hak kullanılmaz.",
+      "files": "Parçaya göre dosyalar",
+      "pdf": "Baskı PDF’i",
+      "svg": "SVG",
+      "png": "PNG 300 dpi",
+      "spec": "Özellikler",
+      "monitor": "Bağlantı izleme",
+      "monitorHosted": "HeyQR tarafından barındırılıyor",
+      "monitorHostedText": "Menünüz bir HeyQR sayfası, bu yüzden izlenecek harici bir bağlantı yok. Bağlantı izleme yalnızca harici web sitelerini kontrol eder.",
+      "monitorStatic": "İzlenmiyor",
+      "monitorStaticText": "Statik bir kod bağlantının kendisini taşır; bağlantı izleme Dinamik kodlar içindir.",
+      "monitorTrial": "Starter veya Studio ile başlar",
+      "monitorTrialText": "Yalnızca deneme ile yayında olan kodlar izlenmez. Starter ve Studio temel kontroller ve e-posta uyarıları içerir.",
+      "details": "QR ayrıntılarını aç",
+      "library": "QR kodlarım",
+      "placements": "Konum ekle",
+      "test": "Telefonunuzda test edin"
     }
   }
 }

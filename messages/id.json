@@ -2365,7 +2365,8 @@
     "unlocked": "Print Pack terbuka",
     "back": {
       "details": "Kembali ke detail QR",
-      "export": "Kembali ke ekspor"
+      "export": "Kembali ke ekspor",
+      "cafeKit": "Kembali ke Café Kit"
     },
     "toDesign": "Kembali ke desain",
     "canvas": "Pratinjau halaman PDF",
@@ -2530,7 +2531,8 @@
       "text": "QR demo menunjukkan persis apa isi Print Pack. Buat kode Anda sendiri, lalu periksa file cetaknya di sini sebelum Anda membeli.",
       "create": "Buat kode QR Anda",
       "pricing": "Lihat detail Print Pack"
-    }
+    },
+    "kitPieces": "Materi Café Kit"
   },
   "plans": {
     "title": "Bayar sekali untuk beberapa kode, atau berlangganan untuk banyak kode.",
@@ -4921,6 +4923,295 @@
       "text": "Cetak desain ini di beberapa tempat dengan kode QR Dinamis terpisah untuk masing-masing, lalu bandingkan pindaian per tempat.",
       "action": "Atur penempatan",
       "open": "{count, plural, other {Buka # penempatan}}"
+    }
+  },
+  "cafeKit": {
+    "meta": {
+      "title": "Café Kit",
+      "description": "Satu tautan menu dan tiga materi siap cetak: papan meja, stiker jendela, dan kartu kasir."
+    },
+    "kicker": "Café Kit",
+    "example": "Contoh Little Fern Café",
+    "title": "Menu Anda di setiap meja, dalam satu kit",
+    "lead": "Satu tautan menu dan tiga materi siap cetak: papan meja, stiker jendela, dan kartu kasir. Tamu memindai dan menu terbuka di ponsel mereka.",
+    "paths": {
+      "label": "Bagaimana Anda ingin memulai?",
+      "link": "Saya sudah punya tautan menu",
+      "linkSub": "Tempelkan, lalu tambahkan logo dan warna merek Anda.",
+      "menu": "Saya ingin membuat menu di HeyQR",
+      "menuSub": "Buat menu yang di-hosting, lalu kembali ke kit."
+    },
+    "points": {
+      "sizes": "Ukuran tepat, bleed, dan tanda potong untuk percetakan mana pun",
+      "oneLink": "Satu tautan menu di balik ketiga materi",
+      "after": "Uji ponsel, pemantauan tautan, dan penempatan setelah dicetak"
+    },
+    "resume": {
+      "title": "Lanjutkan Café Kit Anda",
+      "text": "{name} · {step}",
+      "action": "Lanjutkan"
+    },
+    "stage": {
+      "pieces": "Materi cetak Café Kit",
+      "scannedFrom": "Dipindai dari: {piece}",
+      "demo": "Data demo",
+      "phone": "Yang dilihat tamu setelah memindai",
+      "qr": "{piece} dengan kode QR menu"
+    },
+    "pieces": {
+      "title": "Isi kit",
+      "lead": "Tiga materi, dengan ukuran untuk meja dan jendela sungguhan",
+      "bleed": "{w} × {h} mm · bleed 3 mm",
+      "tableTent": {
+        "name": "Papan meja",
+        "use": "Setiap meja · dilipat menjadi papan berdiri, dicetak di kedua sisi"
+      },
+      "windowSticker": {
+        "name": "Stiker jendela",
+        "use": "Jendela toko · menghadap ke luar, vinil tahan cuaca"
+      },
+      "counterCard": {
+        "name": "Kartu kasir",
+        "use": "Kasir dan konter · berdiri di atas penyangga kecil"
+      }
+    },
+    "captions": {
+      "tableTent": "Pindai untuk melihat menu\n{venue}",
+      "windowSticker": "Menu di dalam",
+      "counterCard": "{venue}\nMenu hari ini, cukup sekali pindai"
+    },
+    "after": {
+      "title": "Setelah dicetak, kit tetap bekerja",
+      "test": {
+        "title": "Uji dengan ponsel sungguhan sebelum mencetak",
+        "text": "Pindai kode uji dan pastikan kode itu membuka menu, untuk tata letak dan ukuran yang persis akan Anda cetak.",
+        "avail": "Gratis di Pratinjau Cetak, sebelum Anda membeli"
+      },
+      "monitor": {
+        "title": "Dapatkan peringatan jika tautan menu berhenti berfungsi",
+        "text": "Kami memeriksa tujuan setiap 10 menit dan mengirim email kepada Anda jika tamu akan melihat error.",
+        "avail": "Pemeriksaan dasar dan peringatan email di Starter dan Studio"
+      },
+      "placements": {
+        "title": "Bandingkan pindaian dari meja, jendela, dan kemasan",
+        "text": "Satu desain dan satu menu, QR Dinamis terpisah untuk setiap tempat.",
+        "avail": "Setiap penempatan menggunakan satu slot Dinamis"
+      },
+      "pricingLink": "Harga dan detail Print Pack"
+    },
+    "pricing": {
+      "title": "Bayar untuk kodenya, bukan kitnya",
+      "lead": "Ketiga tata letak sudah termasuk dengan kode. Harganya adalah harga HeyQR yang biasa.",
+      "dynamic": {
+        "title": "Dinamis",
+        "badge": "Disarankan",
+        "price": "{price}/bulan",
+        "sub": "Starter · 5 kode Dinamis · uji coba 7 hari · ditambah Print Pack {pack}",
+        "items": "Ubah tautan menu setelah dicetak|Pemantauan tautan dengan peringatan email|Penempatan: bandingkan meja, jendela, dan kemasan|Jumlah pindaian harian"
+      },
+      "static": {
+        "title": "Statis",
+        "price": "{price}",
+        "sub": "Sekali bayar · Single QR {single} + Print Pack {pack}",
+        "items": "Ketiga tata letak dan file cetak|Berfungsi tanpa langganan|Tautan tetap di dalam kode|Tanpa pemantauan atau penempatan"
+      }
+    },
+    "steps": {
+      "label": "Langkah Café Kit",
+      "link": "Tautan menu",
+      "menu": "Menu",
+      "brand": "Logo dan warna",
+      "preview": "Pratinjau",
+      "review": "Tinjau",
+      "done": "Selesai",
+      "doneMark": "Selesai:",
+      "back": "Kembali",
+      "home": "Café Kit"
+    },
+    "link": {
+      "kicker": "Langkah 1 · Menu Anda",
+      "title": "Menu mana yang harus dibuka kit?",
+      "lead": "Tempelkan tautan yang digunakan tamu saat ini: situs web Anda, halaman pemesanan online, atau menu PDF.",
+      "venue": "Nama kafe",
+      "venueHint": "Dicetak di papan meja dan kartu kasir.",
+      "venueRequired": "Masukkan nama kafe Anda.",
+      "url": "Tautan menu",
+      "dynamicNote": "Kit menggunakan kode Dinamis, jadi Anda bisa mengubah tautan ini setelah dicetak, dan kami dapat memantaunya untuk Anda.",
+      "continue": "Lanjut ke logo dan warna",
+      "noLink": "Saya tidak punya tautan menu",
+      "check": "Periksa tautan",
+      "checking": "Memeriksa tautan…",
+      "opens": "Tautan terbuka",
+      "opensIn": "Menjawab {status} dalam {ms} ms · baru saja diperiksa",
+      "warn": "Kami tidak dapat memastikan tautan",
+      "warnText": "Situs tidak menjawab pemeriksaan kami ({reason}). Tamu mungkin tetap bisa membukanya; periksa di ponsel Anda.",
+      "fail": "Tamu akan melihat error",
+      "failText": "Tautan menjawab {reason}. Anda bisa melanjutkan, tetapi perbaiki tautan sebelum mencetak.",
+      "preview": "Yang dilihat tamu",
+      "previewLive": "Pratinjau langsung {host}",
+      "noEmbed": "{host} tidak mengizinkan pratinjau di dalam situs lain",
+      "noEmbedText": "Itu pengaturan dari situsnya, bukan masalah pada tautan Anda. Tamu membukanya langsung di browser mereka.",
+      "openSite": "Buka {host} di tab baru",
+      "previewEmpty": "Masukkan tautan untuk melihat apa yang akan dibuka tamu."
+    },
+    "menu": {
+      "kicker": "Langkah 1 · Menu Anda",
+      "title": "Buat menu di HeyQR",
+      "lead": "Kami membuka pembuat Menu Hosting yang sudah Anda kenal. Saat Anda memublikasikan, Anda langsung kembali ke sini.",
+      "s1": "Buat menu",
+      "s1Text": "Bagian, hidangan, dan harga, atau mulai dari contoh Little Fern Café.",
+      "s2": "Publikasikan",
+      "s2Text": "Menu aktif di tautan pendek Dinamisnya sendiri.",
+      "s3": "Kembali ke Café Kit",
+      "s3Text": "Menu ditautkan ke papan meja, stiker jendela, dan kartu kasir.",
+      "open": "Buka pembuat menu",
+      "resume": "Lanjutkan menu",
+      "useLink": "Saya sudah punya tautan menu",
+      "planNote": "Membuat dan melihat pratinjau gratis. Memublikasikan memerlukan paket Dinamis yang aktif: uji coba Starter, Starter, atau Studio.",
+      "banner": "Membuat menu untuk Café Kit Anda",
+      "bannerText": "Saat Anda memublikasikan, menu ditautkan ke ketiga materi dan Anda kembali ke kit.",
+      "backToKit": "Kembali ke Café Kit",
+      "publish": "Publikasikan menu dan kembali",
+      "publishing": "Memublikasikan…",
+      "fix": "Selesaikan menu terlebih dahulu: {count, plural, other {# kolom perlu}} diperhatikan.",
+      "published": "Menu dipublikasikan di {link}. Menu sudah ditautkan ke ketiga materi. Anda dapat mengeditnya kapan saja dari Kode QR saya.",
+      "saved": "Menu disimpan dan ditautkan ke ketiga materi. Menu aktif saat Anda menambahkan paket Dinamis di checkout: memublikasikan memerlukan uji coba Starter, Starter, atau Studio yang aktif.",
+      "failed": "Menu tidak dapat dipublikasikan. Menu Anda masih ada di sini; coba lagi."
+    },
+    "brand": {
+      "kicker": "Langkah 2 · Logo dan warna",
+      "title": "Sesuaikan dengan gaya {venue}",
+      "lead": "Unggah logo Anda. Kami menyarankan warna dari logo itu dan menjaga setiap materi tetap mudah dibaca.",
+      "logo": "Logo",
+      "sample": "Gunakan logo Little Fern",
+      "ink": "Warna kode dan teks",
+      "paper": "Latar belakang",
+      "fromLogo": "Dari logo Anda",
+      "swatch": "Warna {hex}",
+      "contrastOk": "Terpindai dengan andal",
+      "contrastLow": "Kontras terlalu rendah",
+      "contrastSub": "Kontras {ratio}:1 · kode memerlukan minimal 3:1",
+      "continue": "Pratinjau kit",
+      "saving": "Menyimpan…",
+      "failed": "Warna tidak dapat disimpan. Coba lagi.",
+      "remove": "Hapus logo"
+    },
+    "preview": {
+      "kicker": "Langkah 3 · Pratinjau",
+      "title": "Tiga materi cetak Anda",
+      "lead": "Masing-masing membuka {dest}. Buka Pratinjau Cetak untuk memeriksa bleed dan menguji kode dengan ponsel Anda.",
+      "printPreview": "Pratinjau Cetak",
+      "test": "Uji di ponsel Anda",
+      "continue": "Tinjau dan checkout",
+      "editBrand": "Ubah logo dan warna"
+    },
+    "test": {
+      "none": "Belum diuji",
+      "passed": "Uji ponsel berhasil",
+      "problem": "Uji ponsel menemukan masalah",
+      "outdated": "Diuji sebelum ada perubahan · uji lagi",
+      "unavailable": "Uji ponsel setelah menu dipublikasikan"
+    },
+    "review": {
+      "kicker": "Langkah 4 · Sebelum checkout",
+      "title": "Sebelum checkout",
+      "lead": "Semua yang akan Anda dapatkan, dalam ukuran yang akan Anda cetak.",
+      "piece": "Materi",
+      "finished": "Ukuran jadi",
+      "withBleed": "Dengan bleed",
+      "test": "Uji ponsel",
+      "dest": "Yang dibuka tamu",
+      "files": "File yang termasuk · {count} file dalam satu ZIP",
+      "file": {
+        "pdf": "PDF cetak × 3",
+        "pdfText": "Bleed 3 mm dan tanda potong, satu per materi",
+        "svg": "SVG yang dapat diedit × 3",
+        "svgText": "sRGB pada ukuran jadi, untuk desainer atau percetakan Anda",
+        "png": "PNG 300 dpi × 3",
+        "pngText": "Untuk menu, postingan media sosial, dan pemesanan online",
+        "spec": "Spesifikasi cetak",
+        "specText": "Ukuran, warna, dan catatan kertas untuk ketiga materi"
+      },
+      "code": "Kode",
+      "dynamic": "Dinamis · disarankan",
+      "static": "Statis",
+      "ongoing": "Berkelanjutan · paket Dinamis",
+      "once": "Sekali bayar · Ekspor cetak",
+      "line": {
+        "plan": "Paket {plan} Anda",
+        "planUses": "Menggunakan 1 dari {limit} slot Dinamis aktif ({used} terpakai)",
+        "planHas": "1 dari {limit} slot Dinamis aktif ({used} terpakai)",
+        "starter": "Starter · QR Dinamis",
+        "starterValue": "{price}/bulan",
+        "trial": "Uji coba Starter · 7 hari",
+        "trialValue": "Tanpa kartu · lalu Starter {price}/bulan agar tautan tetap aktif",
+        "none": "Tanpa langganan",
+        "noneValue": "Kode statis, tautan tetap di dalam pola",
+        "pack": "Print Pack · papan meja, stiker jendela, kartu kasir · 1 QR",
+        "packIncluded": "Termasuk · sisa {left} dari {limit} bulan ini",
+        "packOwned": "Sudah dibeli",
+        "single": "Single QR · 3 tata letak",
+        "unlockIncluded": "Buka kunci termasuk · sisa {left} dari {limit} bulan ini",
+        "credit": "1 kredit statis (sisa {credits})"
+      },
+      "ongoingNote": "Menjaga tautan pendek tetap mengalihkan, dipantau, dan dapat diedit. Jika paket berakhir, QR yang dicetak berhenti mengalihkan.",
+      "ongoingStatic": "Tidak ada tagihan berulang.",
+      "onceNote": "Satu Print Pack mencakup ketiga materi karena semuanya memakai satu QR. Unduh lagi tanpa biaya.",
+      "due": "Dibayar hari ini",
+      "dueMonthly": "Dibayar hari ini · lalu {price}/bulan",
+      "dynReq": "Memerlukan paket Dinamis",
+      "dynReqText": "Pemantauan, mengubah tautan setelah dicetak, dan penempatan memerlukan kode Dinamis. Starter {starter}/bulan untuk 5 kode Dinamis; Studio {studio}/bulan untuk 25.",
+      "trialChoice": "Atau mulai dengan uji coba 7 hari",
+      "trialChoiceText": "Tanpa kartu. Menu aktif selama 7 hari; beli Starter agar tetap aktif. Print Pack ditagih sekali.",
+      "trialAction": "Mulai uji coba dan bayar Print Pack",
+      "staticNote": "Kode statis tidak dapat dipantau, diubah setelah dicetak, atau dibagi menjadi beberapa penempatan.",
+      "hostedDynamic": "Menu yang di-hosting oleh HeyQR selalu berupa kode Dinamis.",
+      "limit": "Semua {limit} slot Dinamis di paket {plan} Anda sedang terpakai",
+      "limitText": "Jeda atau hapus kode di Kode QR saya, atau beralih ke Studio untuk 25 slot. Tidak ada tagihan sampai ada slot yang kosong.",
+      "freeSlots": "Kosongkan slot",
+      "upgrade": "Lihat Studio",
+      "checkout": "Lanjut ke checkout",
+      "confirm": "Konfirmasi dan ekspor",
+      "owned": "Sudah dibeli",
+      "ownedText": "Tidak ada yang perlu dibayar. Unduh kit lagi tanpa biaya.",
+      "downloadAgain": "Unduh lagi",
+      "stripe": "Checkout aman oleh Stripe. Anda dapat menguji di ponsel sebelum atau sesudah membayar.",
+      "pricing": "Harga dan detail Print Pack",
+      "cancelled": "Checkout dibatalkan. Tidak ada biaya yang ditagih dan kit Anda tersimpan.",
+      "error": {
+        "limit": "Tidak ada slot Dinamis yang kosong. Kosongkan satu atau beralih ke Studio, lalu coba lagi.",
+        "processing": "Pembayaran untuk kode ini sedang dikonfirmasi. Tunggu sebentar, lalu muat ulang halaman.",
+        "has_plan": "Akun Anda sudah memiliki paket; kode akan aktif dengan paket tersebut.",
+        "not_offered": "Pembelian ini belum tersedia dalam mata uang Anda saat ini.",
+        "failed": "Terjadi kesalahan. Tidak ada biaya yang ditagih; coba lagi."
+      },
+      "hostedAt": "menu HeyQR Anda di {link}",
+      "hostedDraft": "menu HeyQR Anda (tautan pendeknya dibuat saat menu aktif)"
+    },
+    "done": {
+      "title": "Café Kit Anda sudah siap",
+      "lead": "{dest} ada di balik ketiga materi. Unduh file-nya atau kirimkan ke percetakan Anda.",
+      "confirming": "Mengonfirmasi pembayaran Anda…",
+      "confirmingText": "Stripe sudah menerima pembayaran Anda. File Anda terbuka begitu pembayaran dikonfirmasi; halaman ini diperbarui otomatis.",
+      "zip": "Unduh semua · ZIP",
+      "zipText": "10 file: PDF cetak, SVG yang dapat diedit, PNG 300 dpi, dan spesifikasi cetak.",
+      "again": "Mengunduh lagi gratis: tanpa checkout baru dan tanpa memakai kuota.",
+      "files": "File per materi",
+      "pdf": "PDF cetak",
+      "svg": "SVG",
+      "png": "PNG 300 dpi",
+      "spec": "Spesifikasi",
+      "monitor": "Pemantauan tautan",
+      "monitorHosted": "Di-hosting oleh HeyQR",
+      "monitorHostedText": "Menu Anda adalah halaman HeyQR, jadi tidak ada tautan luar yang perlu dipantau. Pemantauan tautan hanya memeriksa situs web eksternal.",
+      "monitorStatic": "Tidak dipantau",
+      "monitorStaticText": "Kode statis menyimpan tautannya sendiri; pemantauan tautan untuk kode Dinamis.",
+      "monitorTrial": "Dimulai dengan Starter atau Studio",
+      "monitorTrialText": "Kode yang aktif hanya dengan uji coba tidak dipantau. Starter dan Studio menyertakan pemeriksaan dasar dan peringatan email.",
+      "details": "Buka detail QR",
+      "library": "Kode QR saya",
+      "placements": "Tambahkan penempatan",
+      "test": "Uji di ponsel Anda"
     }
   }
 }

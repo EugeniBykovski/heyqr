@@ -15,7 +15,9 @@ export const STATIC_SEGMENTS = new Set(
     // HEY-209: the destination monitor's scheduled job.
     "cron link-monitor " +
     // HEY-210: placements and their ZIP.
-    "placements zip"
+    "placements zip " +
+    // HEY-211: the Café Kit and its steps.
+    "cafe-kit link menu brand review checkout done"
   ).split(" "),
 );
 

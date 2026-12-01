@@ -2361,7 +2361,8 @@
     "unlocked": "Print Pack upplåst",
     "back": {
       "details": "Tillbaka till QR-detaljer",
-      "export": "Tillbaka till export"
+      "export": "Tillbaka till export",
+      "cafeKit": "Tillbaka till Café Kit"
     },
     "toDesign": "Tillbaka till design",
     "canvas": "Förhandsvisning av PDF-sida",
@@ -2526,7 +2527,8 @@
       "text": "En demo-QR visar exakt vad ett Print Pack innehåller. Skapa din egen kod och kontrollera sedan dess tryckfiler här innan du köper.",
       "create": "Skapa din QR-kod",
       "pricing": "Se detaljer om Print Pack"
-    }
+    },
+    "kitPieces": "Delar i Café Kit"
   },
   "plans": {
     "title": "Betala en gång för några koder, eller välj en plan för många.",
@@ -4913,6 +4915,295 @@
       "text": "Skriv ut den här designen på flera ställen med en separat dynamisk QR-kod för vart och ett, och jämför sedan skanningar per ställe.",
       "action": "Konfigurera placeringar",
       "open": "{count, plural, one {Öppna # placering} other {Öppna # placeringar}}"
+    }
+  },
+  "cafeKit": {
+    "meta": {
+      "title": "Café Kit",
+      "description": "En menylänk och tre tryckfärdiga delar: ett bordsställ, en fönsterdekal och ett diskkort."
+    },
+    "kicker": "Café Kit",
+    "example": "Exempel: Little Fern Café",
+    "title": "Din meny på varje bord, i ett kit",
+    "lead": "En menylänk och tre tryckfärdiga delar: ett bordsställ, en fönsterdekal och ett diskkort. Gästerna skannar och menyn öppnas i mobilen.",
+    "paths": {
+      "label": "Hur vill du börja?",
+      "link": "Jag har redan en menylänk",
+      "linkSub": "Klistra in den och lägg till din logotyp och dina varumärkesfärger.",
+      "menu": "Jag vill skapa en meny i HeyQR",
+      "menuSub": "Bygg en hostad meny och kom sedan tillbaka till kitet."
+    },
+    "points": {
+      "sizes": "Exakta storlekar, utfall och skärmärken för alla tryckerier",
+      "oneLink": "En menylänk bakom alla tre delar",
+      "after": "Mobiltest, länkövervakning och placeringar efter tryck"
+    },
+    "resume": {
+      "title": "Fortsätt med ditt Café Kit",
+      "text": "{name} · {step}",
+      "action": "Fortsätt"
+    },
+    "stage": {
+      "pieces": "Tryckdelar i Café Kit",
+      "scannedFrom": "Skannad från: {piece}",
+      "demo": "Demodata",
+      "phone": "Det här ser gästerna efter skanningen",
+      "qr": "{piece} med menyns QR-kod"
+    },
+    "pieces": {
+      "title": "Det här ingår i kitet",
+      "lead": "Tre delar, anpassade för riktiga bord och fönster",
+      "bleed": "{w} × {h} mm · 3 mm utfall",
+      "tableTent": {
+        "name": "Bordsställ",
+        "use": "Varje bord · viks till ett ställ, tryckt på båda sidor"
+      },
+      "windowSticker": {
+        "name": "Fönsterdekal",
+        "use": "Skyltfönster · vänd utåt, väderbeständig vinyl"
+      },
+      "counterCard": {
+        "name": "Diskkort",
+        "use": "Kassa och disk · står på ett litet staffli"
+      }
+    },
+    "captions": {
+      "tableTent": "Skanna för menyn\n{venue}",
+      "windowSticker": "Menyn finns inne",
+      "counterCard": "{venue}\nDagens meny med en skanning"
+    },
+    "after": {
+      "title": "Efter tryck fortsätter kitet att jobba",
+      "test": {
+        "title": "Testa med en riktig mobil innan du trycker",
+        "text": "Skanna en testkod och bekräfta att den öppnar menyn, för exakt den layout och storlek du ska trycka.",
+        "avail": "Gratis i tryckförhandsvisningen, innan du köper"
+      },
+      "monitor": {
+        "title": "Få en varning om menylänken slutar fungera",
+        "text": "Vi kontrollerar destinationen var tionde minut och mejlar dig om gästerna skulle få ett fel.",
+        "avail": "Grundläggande kontroller och varningar via e-post i Starter och Studio"
+      },
+      "placements": {
+        "title": "Jämför skanningar från bordet, fönstret och förpackningen",
+        "text": "En design och en meny, en separat dynamisk QR för varje ställe.",
+        "avail": "Varje placering använder en dynamisk plats"
+      },
+      "pricingLink": "Priser och detaljer om Print Pack"
+    },
+    "pricing": {
+      "title": "Betala för koden, inte för kitet",
+      "lead": "De tre layouterna ingår med koden. Priserna är HeyQR:s vanliga priser.",
+      "dynamic": {
+        "title": "Dynamisk",
+        "badge": "Rekommenderas",
+        "price": "{price}/månad",
+        "sub": "Starter · 5 dynamiska koder · 7 dagars provperiod · plus Print Pack {pack}",
+        "items": "Ändra menylänken efter tryck|Länkövervakning med varningar via e-post|Placeringar: jämför bord, fönster och förpackning|Dagliga skanningar"
+      },
+      "static": {
+        "title": "Statisk",
+        "price": "{price}",
+        "sub": "En gång · Single QR {single} + Print Pack {pack}",
+        "items": "Alla tre layouter och tryckfiler|Fungerar utan prenumeration|Länken är fast i koden|Ingen övervakning eller placeringar"
+      }
+    },
+    "steps": {
+      "label": "Steg i Café Kit",
+      "link": "Menylänk",
+      "menu": "Meny",
+      "brand": "Logotyp och färger",
+      "preview": "Förhandsvisning",
+      "review": "Granska",
+      "done": "Klart",
+      "doneMark": "Klart:",
+      "back": "Tillbaka",
+      "home": "Café Kit"
+    },
+    "link": {
+      "kicker": "Steg 1 · Din meny",
+      "title": "Vilken meny ska kitet öppna?",
+      "lead": "Klistra in länken som gästerna använder i dag: din webbplats, en sida för onlinebeställning eller en PDF-meny.",
+      "venue": "Kaféets namn",
+      "venueHint": "Trycks på bordsstället och diskkortet.",
+      "venueRequired": "Ange kaféets namn.",
+      "url": "Menylänk",
+      "dynamicNote": "Kitet använder en dynamisk kod, så du kan ändra länken efter tryck och vi kan bevaka den åt dig.",
+      "continue": "Fortsätt till logotyp och färger",
+      "noLink": "Jag har ingen menylänk",
+      "check": "Kontrollera länken",
+      "checking": "Kontrollerar länken…",
+      "opens": "Länken öppnas",
+      "opensIn": "Svarade {status} på {ms} ms · kontrollerad nyss",
+      "warn": "Vi kunde inte bekräfta länken",
+      "warnText": "Webbplatsen svarade inte på vår kontroll ({reason}). Gästerna kan kanske ändå öppna den; kontrollera den i mobilen.",
+      "fail": "Gästerna skulle få ett fel",
+      "failText": "Länken svarade {reason}. Du kan fortsätta, men åtgärda länken innan du trycker.",
+      "preview": "Det här ser gästerna",
+      "previewLive": "Liveförhandsvisning av {host}",
+      "noEmbed": "{host} tillåter inte förhandsvisning på andra webbplatser",
+      "noEmbedText": "Det är en inställning på webbplatsen, inte ett problem med din länk. Gästerna öppnar den direkt i webbläsaren.",
+      "openSite": "Öppna {host} i en ny flik",
+      "previewEmpty": "Ange en länk för att se vad gästerna kommer att öppna."
+    },
+    "menu": {
+      "kicker": "Steg 1 · Din meny",
+      "title": "Skapa menyn i HeyQR",
+      "lead": "Vi öppnar menybyggaren som du redan känner till. När du publicerar kommer du direkt tillbaka hit.",
+      "s1": "Bygg menyn",
+      "s1Text": "Avsnitt, rätter och priser, eller börja från exemplet Little Fern Café.",
+      "s2": "Publicera",
+      "s2Text": "Menyn går live på en egen dynamisk kortlänk.",
+      "s3": "Tillbaka till Café Kit",
+      "s3Text": "Menyn kopplas till bordsstället, fönsterdekalen och diskkortet.",
+      "open": "Öppna menybyggaren",
+      "resume": "Fortsätt med menyn",
+      "useLink": "Jag har redan en menylänk",
+      "planNote": "Att bygga och förhandsvisa är gratis. För att publicera krävs en aktiv dynamisk plan: Starter-provperioden, Starter eller Studio.",
+      "banner": "Du bygger menyn till ditt Café Kit",
+      "bannerText": "När du publicerar kopplas menyn till alla tre delar och du kommer tillbaka till kitet.",
+      "backToKit": "Tillbaka till Café Kit",
+      "publish": "Publicera menyn och gå tillbaka",
+      "publishing": "Publicerar…",
+      "fix": "Gör klart menyn först: {count, plural, one {# fält behöver} other {# fält behöver}} åtgärdas.",
+      "published": "Menyn är publicerad på {link}. Den är kopplad till alla tre delar. Du kan redigera den när du vill från Mina QR-koder.",
+      "saved": "Menyn är sparad och kopplad till alla tre delar. Den går live när du lägger till en dynamisk plan i kassan: för att publicera krävs en aktiv Starter-provperiod, Starter eller Studio.",
+      "failed": "Menyn kunde inte publiceras. Din meny finns kvar här; försök igen."
+    },
+    "brand": {
+      "kicker": "Steg 2 · Logotyp och färger",
+      "title": "Ge kitet stilen från {venue}",
+      "lead": "Ladda upp din logotyp. Vi föreslår färger utifrån den och håller varje del läsbar.",
+      "logo": "Logotyp",
+      "sample": "Använd Little Ferns logotyp",
+      "ink": "Färg för kod och text",
+      "paper": "Bakgrund",
+      "fromLogo": "Från din logotyp",
+      "swatch": "Färg {hex}",
+      "contrastOk": "Går säkert att skanna",
+      "contrastLow": "För låg kontrast",
+      "contrastSub": "Kontrast {ratio}:1 · koden kräver minst 3:1",
+      "continue": "Förhandsvisa kitet",
+      "saving": "Sparar…",
+      "failed": "Färgerna kunde inte sparas. Försök igen.",
+      "remove": "Ta bort logotyp"
+    },
+    "preview": {
+      "kicker": "Steg 3 · Förhandsvisning",
+      "title": "Dina tre tryckdelar",
+      "lead": "Alla öppnar {dest}. Öppna tryckförhandsvisningen för att kontrollera utfallet och testa koden med mobilen.",
+      "printPreview": "Tryckförhandsvisning",
+      "test": "Testa i mobilen",
+      "continue": "Granska och gå till kassan",
+      "editBrand": "Ändra logotyp och färger"
+    },
+    "test": {
+      "none": "Inte testad än",
+      "passed": "Mobiltestet godkänt",
+      "problem": "Mobiltestet hittade ett problem",
+      "outdated": "Testad före en ändring · testa igen",
+      "unavailable": "Mobiltest när menyn är publicerad"
+    },
+    "review": {
+      "kicker": "Steg 4 · Före kassan",
+      "title": "Före kassan",
+      "lead": "Allt du får, i de storlekar du trycker.",
+      "piece": "Del",
+      "finished": "Slutformat",
+      "withBleed": "Med utfall",
+      "test": "Mobiltest",
+      "dest": "Gästerna öppnar",
+      "files": "Filer som ingår · {count} filer i en ZIP",
+      "file": {
+        "pdf": "Tryck-PDF × 3",
+        "pdfText": "3 mm utfall och skärmärken, en per del",
+        "svg": "Redigerbar SVG × 3",
+        "svgText": "sRGB i slutformat, för din designer eller ditt tryckeri",
+        "png": "PNG 300 dpi × 3",
+        "pngText": "För menyer, inlägg i sociala medier och onlinebeställning",
+        "spec": "Tryckspecifikationer",
+        "specText": "Storlekar, färger och papperstips för alla tre delar"
+      },
+      "code": "Kod",
+      "dynamic": "Dynamisk · rekommenderas",
+      "static": "Statisk",
+      "ongoing": "Löpande · dynamisk plan",
+      "once": "En gång · tryckexport",
+      "line": {
+        "plan": "Din plan {plan}",
+        "planUses": "Använder 1 av {limit} aktiva dynamiska platser ({used} används)",
+        "planHas": "1 av {limit} aktiva dynamiska platser ({used} används)",
+        "starter": "Starter · dynamisk QR",
+        "starterValue": "{price}/månad",
+        "trial": "Starter-provperiod · 7 dagar",
+        "trialValue": "Inget kort · sedan Starter {price}/månad för att hålla länken live",
+        "none": "Ingen prenumeration",
+        "noneValue": "Statisk kod, länken är fast i mönstret",
+        "pack": "Print Pack · bordsställ, fönsterdekal, diskkort · 1 QR",
+        "packIncluded": "Ingår · {left} av {limit} kvar den här månaden",
+        "packOwned": "Redan köpt",
+        "single": "Single QR · 3 layouter",
+        "unlockIncluded": "Inkluderad upplåsning · {left} av {limit} kvar den här månaden",
+        "credit": "1 statisk kredit ({credits} kvar)"
+      },
+      "ongoingNote": "Håller kortlänken aktiv, övervakad och redigerbar. Om planen upphör slutar den tryckta QR-koden att skicka vidare.",
+      "ongoingStatic": "Inget återkommande.",
+      "onceNote": "Ett Print Pack täcker alla tre delar eftersom de delar en QR. Ladda ner igen utan kostnad.",
+      "due": "Att betala i dag",
+      "dueMonthly": "Att betala i dag · sedan {price}/månad",
+      "dynReq": "Kräver en dynamisk plan",
+      "dynReqText": "Övervakning, ändring av länken efter tryck och placeringar kräver en dynamisk kod. Starter kostar {starter}/månad för 5 dynamiska koder; Studio kostar {studio}/månad för 25.",
+      "trialChoice": "Eller börja med 7 dagars provperiod",
+      "trialChoiceText": "Inget kort. Menyn är live i 7 dagar; köp Starter för att hålla den live. Print Pack debiteras en gång.",
+      "trialAction": "Starta provperioden och betala Print Pack",
+      "staticNote": "En statisk kod kan inte övervakas, ändras efter tryck eller delas upp i placeringar.",
+      "hostedDynamic": "En meny som hostas av HeyQR är alltid en dynamisk kod.",
+      "limit": "Alla {limit} dynamiska platser i din plan {plan} används",
+      "limitText": "Pausa eller radera en kod i Mina QR-koder, eller byt till Studio för 25 platser. Inget debiteras förrän en plats är ledig.",
+      "freeSlots": "Frigör en plats",
+      "upgrade": "Se Studio",
+      "checkout": "Fortsätt till kassan",
+      "confirm": "Bekräfta och exportera",
+      "owned": "Redan köpt",
+      "ownedText": "Inget att betala. Ladda ner kitet igen utan kostnad.",
+      "downloadAgain": "Ladda ner igen",
+      "stripe": "Säker betalning via Stripe. Du kan testa i mobilen före eller efter betalningen.",
+      "pricing": "Priser och detaljer om Print Pack",
+      "cancelled": "Betalningen avbröts. Inget har debiterats och ditt kit är sparat.",
+      "error": {
+        "limit": "Ingen dynamisk plats är ledig. Frigör en eller byt till Studio och försök sedan igen.",
+        "processing": "En betalning för den här koden bekräftas redan. Vänta en stund och ladda om sidan.",
+        "has_plan": "Ditt konto har redan en plan; koden går live med den.",
+        "not_offered": "Det här köpet är inte tillgängligt i din valuta just nu.",
+        "failed": "Något gick fel. Inget har debiterats; försök igen."
+      },
+      "hostedAt": "din HeyQR-meny på {link}",
+      "hostedDraft": "din HeyQR-meny (kortlänken skapas när den går live)"
+    },
+    "done": {
+      "title": "Ditt Café Kit är klart",
+      "lead": "{dest} finns bakom alla tre delar. Ladda ner filerna eller skicka dem till ditt tryckeri.",
+      "confirming": "Bekräftar din betalning…",
+      "confirmingText": "Stripe har tagit emot din betalning. Filerna låses upp så snart den är bekräftad; sidan uppdateras av sig själv.",
+      "zip": "Ladda ner allt · ZIP",
+      "zipText": "10 filer: tryck-PDF:er, redigerbara SVG:er, PNG:er i 300 dpi och tryckspecifikationerna.",
+      "again": "Att ladda ner igen är gratis: ingen ny betalning och ingen kvot förbrukas.",
+      "files": "Filer per del",
+      "pdf": "Tryck-PDF",
+      "svg": "SVG",
+      "png": "PNG 300 dpi",
+      "spec": "Specifikationer",
+      "monitor": "Länkövervakning",
+      "monitorHosted": "Hostas av HeyQR",
+      "monitorHostedText": "Din meny är en HeyQR-sida, så det finns ingen extern länk att bevaka. Länkövervakningen kontrollerar bara externa webbplatser.",
+      "monitorStatic": "Övervakas inte",
+      "monitorStaticText": "En statisk kod innehåller själva länken; länkövervakning är till för dynamiska koder.",
+      "monitorTrial": "Börjar med Starter eller Studio",
+      "monitorTrialText": "Koder som bara är live via provperioden övervakas inte. Starter och Studio har grundläggande kontroller och varningar via e-post.",
+      "details": "Öppna QR-detaljer",
+      "library": "Mina QR-koder",
+      "placements": "Lägg till placeringar",
+      "test": "Testa i mobilen"
     }
   }
 }

@@ -768,6 +768,39 @@ export const placementFile = pgTable(
   (t) => [uniqueIndex("placement_file_layout_format_uq").on(t.qrCodeId, t.layoutId, t.format)],
 );
 
+/*
+ * HEY-211 Café Kit: one QR code with three print layouts (table tent, window sticker, counter card) and the owner's way
+ * through the kit. The code and its layouts are ordinary rows (qr_code, qr_layout), so editing, Print Preview, the phone
+ * test, monitoring, checkout and downloads are the existing ones; this row only remembers the path (an existing menu
+ * link or a menu built in HeyQR), the step reached and the start request, so a reload or a second click never makes a
+ * second kit.
+ */
+export const cafeKitPath = pgEnum("cafe_kit_path", ["link", "menu"]);
+
+export const cafeKit = pgTable(
+  "cafe_kit",
+  {
+    id: text("id").primaryKey(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    path: cafeKitPath("path").notNull(),
+    /** The kit's code: set when the link is entered or the menu is first saved; one kit per code. */
+    qrCodeId: text("qr_code_id").references(() => qrCode.id, { onDelete: "set null" }),
+    /** The furthest step reached (menu, brand, preview, review, done). */
+    step: text("step").notNull(),
+    /** The client's key for the request that started the kit: the same key returns the same kit. */
+    startKey: text("start_key").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    uniqueIndex("cafe_kit_start_key_uq").on(t.userId, t.startKey),
+    uniqueIndex("cafe_kit_qr_code_uq").on(t.qrCodeId),
+    index("cafe_kit_user_idx").on(t.userId, t.updatedAt),
+  ],
+);
+
 /* ───────────── Relations ───────────── */
 
 export const userRelations = relations(user, ({ many }) => ({
