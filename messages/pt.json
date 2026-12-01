@@ -2359,7 +2359,7 @@
       "role_caption": "Legenda"
     },
     "title": "Prévia de impressão",
-    "leadLocked": "Confira a página exata do PDF e as especificações de impressão antes de comprar. Os arquivos vão corresponder ao que você vê aqui.",
+    "leadLocked": "Confira a página exata do PDF e as especificações de impressão, e teste o código no seu celular, antes de comprar. Os arquivos vão corresponder ao que você vê aqui.",
     "leadUnlocked": "Esta é a página do PDF a partir da qual seus arquivos são gerados. Ajuste uma configuração e baixe novamente sem custo extra.",
     "locked": "Print Pack bloqueado",
     "unlocked": "Print Pack liberado",
@@ -2563,7 +2563,8 @@
       "a": "Criação e pré-visualização ao vivo",
       "b": "Verificação de leitura a cada edição",
       "c": "Até {limit} rascunhos salvos ao entrar na conta",
-      "cta": "Começar a criar"
+      "cta": "Começar a criar",
+      "d": "Prévia de impressão e teste no seu celular, antes de comprar"
     },
     "single": {
       "title": "QR avulso",
@@ -2667,7 +2668,10 @@
       "ppThen": "Depois, +{price} por QR",
       "stay": "Códigos estáticos continuam disponíveis para download",
       "dynStop": "Links Dinâmicos param de redirecionar quando o período pago termina",
-      "foot": "Os impostos são calculados no pagamento. Códigos de site podem ser estáticos ou dinâmicos; códigos de Texto, Wi-Fi e cartão de contato são estáticos."
+      "foot": "Os impostos são calculados no pagamento. Códigos de site podem ser estáticos ou dinâmicos; códigos de Texto, Wi-Fi e cartão de contato são estáticos.",
+      "phoneTest": "Prévia de impressão com teste no seu celular",
+      "phoneTestHint": "Grátis, antes de comprar. Os arquivos de impressão seguem as regras do Print Pack.",
+      "phoneTestFree": "Grátis"
     },
     "errors": {
       "not_offered": "Isto ainda não pode ser comprado na moeda selecionada. Nada foi cobrado.",
@@ -4546,6 +4550,123 @@
         }
       },
       "breadcrumb": "Trilha de navegação"
+    }
+  },
+  "phoneTest": {
+    "card": {
+      "title": "Teste no seu celular",
+      "free": "Grátis · disponível antes de comprar",
+      "intro": "Escaneie um código de teste com um celular de verdade antes de imprimir. O teste confere se o código abre <b>{dest}</b> e salva o resultado para este layout e tamanho.",
+      "action": "Testar no seu celular",
+      "subject": "{name} · {size} · salvo {saved}",
+      "subjectSample": "Cartão de exemplo · {size}",
+      "scope": "Testado: QR de {qr} mm, {modules} × {modules} módulos de {module} mm, igual à sua impressão.",
+      "scopeDenser": "Testado: QR de {qr} mm com {test} × {test} módulos, um pouco mais denso que a sua impressão ({modules} × {modules}), então passar é um sinal seguro.",
+      "waiting": {
+        "title": "Escaneie com a câmera do celular",
+        "qrLabel": "QR code de teste",
+        "expected": "Destino esperado:",
+        "testing": "Testando",
+        "expires": "Expira em {left}",
+        "status": "Aguardando seu celular…",
+        "screen": "Na tela, o tamanho é aproximado. Imprima a prova de teste para conferir no tamanho real.",
+        "proof": "Imprimir prova de teste",
+        "proofFailed": "Não foi possível preparar a prova de teste. Tente de novo.",
+        "cancel": "Cancelar"
+      },
+      "scanned": {
+        "title": "Celular conectado",
+        "text": "{device} abriu o código de teste. Confirme no celular que a página certa abriu."
+      },
+      "passed": {
+        "title": "Leitura verificada em um celular de verdade",
+        "phone": "Um celular",
+        "opened": "Confirmado no celular: abriu",
+        "action": "Testar de novo"
+      },
+      "problem": {
+        "title": "O celular informou um problema",
+        "hardScan": "“Precisou de várias tentativas para ler.” Tente um tamanho maior ou mais contraste e teste de novo.",
+        "wrongPage": "“Abriu outra página.” Confira para onde o código leva e teste de novo.",
+        "action": "Refazer o teste"
+      },
+      "expired": {
+        "title": "O código de teste expirou",
+        "text": "Códigos de teste funcionam por 10 minutos. Nada foi confirmado, então nada foi registrado.",
+        "action": "Gerar novo código de teste"
+      },
+      "superseded": {
+        "title": "Um teste mais recente foi iniciado",
+        "text": "Este código de teste não vale mais. Gere um novo para testar de novo."
+      },
+      "outdated": {
+        "title": "O teste está desatualizado",
+        "passed": "Aprovado para {subject}.",
+        "problem": "Testado para {subject}.",
+        "size": "Desde então, você mudou o tamanho para {size}.",
+        "revision": "O design mudou desde então.",
+        "destination": "O destino do código mudou desde então.",
+        "again": "Teste de novo antes de imprimir.",
+        "action": "Testar esta versão"
+      },
+      "badge": {
+        "waiting": "Aguardando",
+        "passed": "Aprovado",
+        "problem": "Problema",
+        "expired": "Expirado",
+        "outdated": "Desatualizado"
+      },
+      "errors": {
+        "failed": "Não foi possível iniciar o teste. Tente de novo.",
+        "limited": "Muitos testes deste layout na última hora. Tente mais tarde."
+      },
+      "footnote": "Leituras de teste usam um link de teste separado e nunca entram na contagem das suas leituras. O download dos arquivos de impressão continua seguindo as regras do Print Pack.",
+      "unavailable": {
+        "not_web": "O teste no celular confere códigos que abrem uma página web. Este código guarda outro conteúdo, como Wi-Fi ou um contato, então não há página para confirmar.",
+        "no_destination": "Informe para onde este código Dinâmico leva e depois teste no seu celular.",
+        "hosted_unpublished": "Publique esta página primeiro: o teste no celular abre a página publicada.",
+        "inactive": "A página deste código não está no ar agora, então um celular não consegue abri-la. Ative o código e depois teste."
+      }
+    },
+    "phone": {
+      "pageTitle": "Leitura de teste HeyQR",
+      "badge": "Link de teste HeyQR",
+      "kicker": "Leitura de teste HeyQR",
+      "title": "Seu celular leu o código",
+      "subject": "Testando {name} · {size}.",
+      "sampleName": "o cartão de exemplo HeyQR",
+      "unnamed": "seu layout",
+      "opens": "O código impresso abre",
+      "open": "Abrir a página",
+      "openAgain": "Abrir a página de novo",
+      "openHint": "Ela abre em uma nova aba. Volte para esta aba para responder.",
+      "question": "A página certa abriu?",
+      "yes": "Sim, a página certa abriu",
+      "no": "Não, algo deu errado",
+      "wrongPage": "Abriu outra página",
+      "hardScan": "Precisou de várias tentativas para ler",
+      "failed": "Não foi possível enviar sua resposta. Verifique sua conexão e tente de novo.",
+      "notCounted": "Leituras de teste não entram nas estatísticas de leitura do código.",
+      "passed": {
+        "title": "Leitura feita!",
+        "text": "Resultado enviado para a Prévia de impressão. Você pode fechar esta aba."
+      },
+      "problem": {
+        "title": "Obrigado, avisamos a Prévia de impressão",
+        "text": "Tente um tamanho maior ou mais contraste no computador e depois escaneie o novo código de teste."
+      },
+      "expired": {
+        "title": "Este código de teste expirou",
+        "text": "Códigos de teste funcionam por 10 minutos. Gere um novo na Prévia de impressão no seu computador."
+      },
+      "superseded": {
+        "title": "Um código de teste mais recente foi gerado",
+        "text": "Este não vale mais. Escaneie o código que a Prévia de impressão mostra agora."
+      },
+      "missing": {
+        "title": "Este link de teste não funciona",
+        "text": "Gere um novo código de teste na Prévia de impressão no seu computador."
+      }
     }
   }
 }

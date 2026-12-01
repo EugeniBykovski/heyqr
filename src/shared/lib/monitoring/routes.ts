@@ -9,7 +9,9 @@ export const STATIC_SEGMENTS = new Set(
   (
     "a all api api-keys assets auth billing content create dashboard destination developers edit export feedback files health hosted " +
     "layouts link-unavailable logo notify p pdf preview pricing print privacy qr qr-codes r reader-wasm receipt report sample " +
-    "scan sign-in stripe terms trial v1 webhook"
+    "scan sign-in stripe terms trial v1 webhook " +
+    // HEY-208: the phone test's routes; a test link reads as /r/t/[id], never with its token.
+    "phone-test proof t test-scan"
   ).split(" "),
 );
 

@@ -157,11 +157,25 @@ export class QrCapacityError extends Error {
   }
 }
 
-export function encodeQr(text: string, ecl: ErrorCorrectionLevel = "M"): QrMatrix {
+/** Payload bytes a version holds at `ecl` (byte mode): what pickVersion compares against. */
+export function versionCapacityBytes(version: number, ecl: ErrorCorrectionLevel): number {
+  const ei = ECL_INFO[ecl][0];
+  const v = Math.min(Math.max(1, Math.round(version)), MAX_VERSION);
+  const capacityBits = (Math.floor(rawDataModules(v) / 8) - ECC_CODEWORDS_PER_BLOCK[ei][v] * NUM_ERROR_CORRECTION_BLOCKS[ei][v]) * 8;
+  return Math.floor((capacityBits - 4 - (v < 10 ? 8 : 16)) / 8);
+}
+
+/**
+ * `minVersion` (HEY-208): encode at no smaller version than this, so a shorter value can be drawn with exactly the
+ * modules of another one (a phone-test code at the density of the printed code). A longer value still takes the
+ * version it needs.
+ */
+export function encodeQr(text: string, ecl: ErrorCorrectionLevel = "M", minVersion = 1): QrMatrix {
   const [ei, formatEcl] = ECL_INFO[ecl];
   const bytes = Array.from(new TextEncoder().encode(text));
-  const ver = pickVersion(bytes.length, ecl);
-  if (!ver) throw new QrCapacityError(bytes.length, maxPayloadBytes(ecl));
+  const needed = pickVersion(bytes.length, ecl);
+  if (!needed) throw new QrCapacityError(bytes.length, maxPayloadBytes(ecl));
+  const ver = Math.min(MAX_VERSION, Math.max(needed, Math.round(minVersion) || 1));
 
   const capacityBits = (Math.floor(rawDataModules(ver) / 8) - ECC_CODEWORDS_PER_BLOCK[ei][ver] * NUM_ERROR_CORRECTION_BLOCKS[ei][ver]) * 8;
   const bits: number[] = [];

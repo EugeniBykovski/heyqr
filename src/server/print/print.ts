@@ -131,10 +131,17 @@ export const renderKeyOf = (layoutId: string, revision: string, s: PrintSettings
     .slice(0, 20);
 
 /** The print page of a layout, its sizes, colours, logo resolution and warnings. `layout` has its images embedded. */
-export function printPage(layout: Layout, value: string, s: PrintSettings, key: { layoutId: string; revision: string }): PrintPage {
+/** `compose.minVersion` (HEY-208): the phone test's proof draws its test link at the printed code's QR version. */
+export function printPage(
+  layout: Layout,
+  value: string,
+  s: PrintSettings,
+  key: { layoutId: string; revision: string },
+  compose: { minVersion?: number } = {},
+): PrintPage {
   const sizes = printSizes(layout, s);
   const g = layoutGeometry(layout);
-  const composed = composeLayout(layout, value);
+  const composed = composeLayout(layout, value, { minVersion: compose.minVersion });
   // The layout as a nested SVG at the finished size; its own viewBox keeps every part in proportion.
   const nested = composed.svg.replace(
     /^<svg [^>]*?viewBox="([^"]+)"[^>]*>/,

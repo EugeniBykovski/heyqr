@@ -1,7 +1,15 @@
 import { CAPTION_FONTS, captionFontFamily, captionWeightFor } from "./caption-fonts";
 import { captionFaceFile, fitCaption, measureCaptionText, wrapCaptionLine, type CaptionLine } from "./caption-wrap";
 import { circle, escapeXml, round3 as f, roundedRect } from "./geometry";
-import { maxPayloadBytes, payloadBytes, type ErrorCorrectionLevel } from "./encode";
+import {
+  MAX_VERSION,
+  maxPayloadBytes,
+  payloadBytes,
+  pickVersion,
+  QrCapacityError,
+  versionCapacityBytes,
+  type ErrorCorrectionLevel,
+} from "./encode";
 import { eclForStyle, renderQr } from "./render";
 import type { FrameStyle, Layout, ScanReport } from "./types";
 
@@ -362,6 +370,8 @@ export interface ComposedLayout {
 
 export interface ComposeOptions {
   transparent?: boolean;
+  /** HEY-208: draw the code at no smaller QR version than this (layoutSymbol of another value). */
+  minVersion?: number;
 }
 
 /**
@@ -403,11 +413,28 @@ export function layoutCapacity(layout: Layout, value: string): QrCapacity {
   return { ok: bytes <= maxBytes, bytes, maxBytes, ecl, centerCovered: ecl === "H" };
 }
 
+/**
+ * HEY-208: the QR symbol this layout draws for `value`: its version, modules per side (without the quiet zone) and
+ * error correction level, and how many payload bytes that version holds at that level. With `minVersion`, as
+ * composeLayout draws it with the same option.
+ */
+export function layoutSymbol(
+  layout: Layout,
+  value: string,
+  minVersion = 1,
+): { version: number; modules: number; ecl: ErrorCorrectionLevel; capacityBytes: number } {
+  const ecl = eclForStyle(layoutQrStyle(layout));
+  const needed = pickVersion(payloadBytes(value), ecl);
+  if (!needed) throw new QrCapacityError(payloadBytes(value), maxPayloadBytes(ecl));
+  const version = Math.min(MAX_VERSION, Math.max(needed, Math.round(minVersion) || 1));
+  return { version, modules: version * 4 + 17, ecl, capacityBytes: versionCapacityBytes(version, ecl) };
+}
+
 export function composeLayout(layout: Layout, value: string, options: ComposeOptions = {}): ComposedLayout {
   const g = layoutGeometry(layout);
   const col = layout.colors;
   const cap = layout.caption;
-  const qr = renderQr(value, layoutQrStyle(layout));
+  const qr = renderQr(value, layoutQrStyle(layout), { minVersion: options.minVersion });
   // The scan check always uses the real background; a transparent export only drops the fill.
   const qrInner = options.transparent ? qr.inner.replace(`fill="${col.bg}"/>`, 'fill="none"/>') : qr.inner;
 

@@ -2355,7 +2355,7 @@
       "role_caption": "Bijschrift"
     },
     "title": "Printvoorbeeld",
-    "leadLocked": "Controleer de exacte PDF-pagina en printspecificaties voordat je koopt. De bestanden komen overeen met wat je hier ziet.",
+    "leadLocked": "Controleer de exacte PDF-pagina en printspecificaties, en test de code op je telefoon, voordat je koopt. De bestanden komen overeen met wat je hier ziet.",
     "leadUnlocked": "Dit is de PDF-pagina waarvan je bestanden worden gemaakt. Pas een instelling aan en download opnieuw zonder extra kosten.",
     "locked": "Print Pack vergrendeld",
     "unlocked": "Print Pack ontgrendeld",
@@ -2559,7 +2559,8 @@
       "a": "Live ontwerpen en bekijken",
       "b": "Scancheck bij elke bewerking",
       "c": "Tot {limit} opgeslagen concepten als je bent ingelogd",
-      "cta": "Begin met ontwerpen"
+      "cta": "Begin met ontwerpen",
+      "d": "Printvoorbeeld en Test op je telefoon, voordat je koopt"
     },
     "single": {
       "title": "Single QR",
@@ -2663,7 +2664,10 @@
       "ppThen": "Daarna +{price} per QR",
       "stay": "Statische codes blijven downloadbaar",
       "dynStop": "Dynamische links sturen niet meer door als de betaalde periode afloopt",
-      "foot": "Btw wordt berekend bij het afrekenen. Websitecodes kunnen statisch of dynamisch zijn; tekst-, Wi-Fi- en visitekaartcodes zijn statisch."
+      "foot": "Btw wordt berekend bij het afrekenen. Websitecodes kunnen statisch of dynamisch zijn; tekst-, Wi-Fi- en visitekaartcodes zijn statisch.",
+      "phoneTest": "Printvoorbeeld met Test op je telefoon",
+      "phoneTestHint": "Gratis, voordat je koopt. Voor printbestanden gelden de regels van het Print Pack.",
+      "phoneTestFree": "Gratis"
     },
     "errors": {
       "not_offered": "Dit kan nog niet in de gekozen valuta worden gekocht. Er is niets afgeschreven.",
@@ -4545,6 +4549,123 @@
         }
       },
       "breadcrumb": "Kruimelpad"
+    }
+  },
+  "phoneTest": {
+    "card": {
+      "title": "Test op je telefoon",
+      "free": "Gratis · beschikbaar voordat je koopt",
+      "intro": "Scan een testcode met een echte telefoon voordat je print. Zo controleer je dat de code <b>{dest}</b> opent, en het resultaat wordt bewaard voor deze lay-out en dit formaat.",
+      "action": "Test op je telefoon",
+      "subject": "{name} · {size} · opgeslagen {saved}",
+      "subjectSample": "Voorbeeldkaart · {size}",
+      "scope": "Getest: QR van {qr} mm, {modules} × {modules} modules van {module} mm, gelijk aan je print.",
+      "scopeDenser": "Getest: QR van {qr} mm met {test} × {test} modules, iets dichter dan je print ({modules} × {modules}), dus een geslaagde test is een veilig teken.",
+      "waiting": {
+        "title": "Scan dit met de camera van je telefoon",
+        "qrLabel": "Test-QR-code",
+        "expected": "Verwachte bestemming:",
+        "testing": "Test",
+        "expires": "Verloopt over {left}",
+        "status": "Wachten op je telefoon…",
+        "screen": "Op het scherm is het formaat bij benadering. Print de testproef om het op ware grootte te controleren.",
+        "proof": "Testproef printen",
+        "proofFailed": "We konden de testproef niet voorbereiden. Probeer het opnieuw.",
+        "cancel": "Annuleren"
+      },
+      "scanned": {
+        "title": "Telefoon verbonden",
+        "text": "{device} heeft de testcode geopend. Bevestig op de telefoon dat de juiste pagina openging."
+      },
+      "passed": {
+        "title": "Scan gecontroleerd op een echte telefoon",
+        "phone": "Een telefoon",
+        "opened": "Bevestigd op de telefoon: geopend",
+        "action": "Opnieuw testen"
+      },
+      "problem": {
+        "title": "De telefoon meldde een probleem",
+        "hardScan": "“Het scannen lukte pas na een paar pogingen.” Probeer een groter formaat of meer contrast en test opnieuw.",
+        "wrongPage": "“Er ging een andere pagina open.” Controleer waar de code naartoe leidt en test opnieuw.",
+        "action": "Test herhalen"
+      },
+      "expired": {
+        "title": "De testcode is verlopen",
+        "text": "Testcodes werken 10 minuten. Er is niets bevestigd, dus er is niets vastgelegd.",
+        "action": "Nieuwe testcode maken"
+      },
+      "superseded": {
+        "title": "Er is een nieuwere test gestart",
+        "text": "Deze testcode telt niet meer. Maak een nieuwe om opnieuw te testen."
+      },
+      "outdated": {
+        "title": "De test is verouderd",
+        "passed": "Geslaagd voor {subject}.",
+        "problem": "Getest voor {subject}.",
+        "size": "Je hebt het formaat sindsdien gewijzigd in {size}.",
+        "revision": "Het ontwerp is sindsdien gewijzigd.",
+        "destination": "Waar de code naartoe leidt, is sindsdien gewijzigd.",
+        "again": "Test opnieuw voordat je print.",
+        "action": "Deze versie testen"
+      },
+      "badge": {
+        "waiting": "Wachten",
+        "passed": "Geslaagd",
+        "problem": "Probleem",
+        "expired": "Verlopen",
+        "outdated": "Verouderd"
+      },
+      "errors": {
+        "failed": "We konden de test niet starten. Probeer het opnieuw.",
+        "limited": "Te veel tests van deze lay-out in het afgelopen uur. Probeer het later opnieuw."
+      },
+      "footnote": "Testscans gebruiken een aparte testlink en tellen nooit mee in je scans. Voor het downloaden van printbestanden gelden nog steeds de regels van het Print Pack.",
+      "unavailable": {
+        "not_web": "De telefoontest controleert codes die een webpagina openen. Deze code bevat andere inhoud, zoals Wi-Fi of een contact, dus er is geen pagina om te bevestigen.",
+        "no_destination": "Voeg toe waar deze Dynamische code naartoe leidt en test hem daarna op je telefoon.",
+        "hosted_unpublished": "Publiceer deze pagina eerst: de telefoontest opent de gepubliceerde pagina.",
+        "inactive": "De pagina van deze code is nu niet live, dus een telefoon kan hem niet openen. Activeer de code en test hem daarna."
+      }
+    },
+    "phone": {
+      "pageTitle": "HeyQR-testscan",
+      "badge": "HeyQR-testlink",
+      "kicker": "HeyQR-testscan",
+      "title": "Je telefoon heeft de code gelezen",
+      "subject": "Test van {name} · {size}.",
+      "sampleName": "de HeyQR-voorbeeldkaart",
+      "unnamed": "je lay-out",
+      "opens": "De geprinte code opent",
+      "open": "Pagina openen",
+      "openAgain": "Pagina opnieuw openen",
+      "openHint": "Hij opent in een nieuw tabblad. Kom terug naar dit tabblad om te antwoorden.",
+      "question": "Ging de juiste pagina open?",
+      "yes": "Ja, de juiste pagina ging open",
+      "no": "Nee, er ging iets mis",
+      "wrongPage": "Er ging een andere pagina open",
+      "hardScan": "Het scannen lukte pas na een paar pogingen",
+      "failed": "We konden je antwoord niet versturen. Controleer je verbinding en probeer het opnieuw.",
+      "notCounted": "Testscans tellen niet mee in de scanstatistieken van de code.",
+      "passed": {
+        "title": "Goede scan!",
+        "text": "Resultaat verstuurd naar Printvoorbeeld. Je kunt dit tabblad sluiten."
+      },
+      "problem": {
+        "title": "Bedankt, we hebben het doorgegeven aan Printvoorbeeld",
+        "text": "Probeer op je computer een groter formaat of meer contrast en scan daarna de nieuwe testcode."
+      },
+      "expired": {
+        "title": "Deze testcode is verlopen",
+        "text": "Testcodes werken 10 minuten. Maak een nieuwe in Printvoorbeeld op je computer."
+      },
+      "superseded": {
+        "title": "Er is een nieuwere testcode gemaakt",
+        "text": "Deze telt niet meer. Scan de code die Printvoorbeeld nu toont."
+      },
+      "missing": {
+        "title": "Deze testlink werkt niet",
+        "text": "Maak een nieuwe testcode in Printvoorbeeld op je computer."
+      }
     }
   }
 }

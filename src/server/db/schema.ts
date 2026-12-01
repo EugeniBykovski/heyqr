@@ -531,6 +531,58 @@ export const webhookEvent = pgTable("webhook_event", {
     .default(sql`now()`),
 });
 
+/*
+ * HEY-208: one "Test on your phone" attempt from Print Preview. The phone opens the test link (token) without signing
+ * in; the preview that started it polls with its own key. Both are stored as SHA-256 hashes only. The attempt is bound
+ * to what it tests: the layout and its saved revision, the print settings and finished size, the destination the code
+ * opens and the test symbol's density. Expiry is computed from expires_at; a later attempt for the same preview
+ * supersedes it. Test attempts never touch scan_daily.
+ */
+export const phoneTestStatus = pgEnum("phone_test_status", ["waiting", "scanned", "passed", "problem", "superseded"]);
+
+export const phoneTest = pgTable(
+  "phone_test",
+  {
+    id: text("id").primaryKey(),
+    tokenHash: text("token_hash").notNull(),
+    pollHash: text("poll_hash").notNull(),
+    /** The owner, for a test of a saved layout; null for the public sample (Print Preview's guest view). */
+    userId: text("user_id").references(() => user.id, { onDelete: "cascade" }),
+    qrCodeId: text("qr_code_id").references(() => qrCode.id, { onDelete: "cascade" }),
+    layoutId: text("layout_id").references(() => qrLayout.id, { onDelete: "cascade" }),
+    sample: boolean("sample").notNull().default(false),
+    /** A hash of the guest's address, only to cap sample attempts. */
+    clientHash: text("client_hash"),
+    /** The layout's saved revision (its saved time) and the print settings tested; sizes in micrometres. */
+    revision: text("revision").notNull(),
+    settings: jsonb("settings").$type<{ scale: number; bleed: number; cropMarks: boolean; profile: string }>().notNull(),
+    finishedWidthUm: integer("finished_width_um").notNull(),
+    finishedHeightUm: integer("finished_height_um").notNull(),
+    qrUm: integer("qr_um").notNull(),
+    /** Modules per side of the test symbol and of the printed one (same unless the test link needed a larger version). */
+    testModules: integer("test_modules").notNull(),
+    printModules: integer("print_modules").notNull(),
+    ecl: text("ecl").notNull(),
+    /** Where the printed code leads, resolved when the attempt starts ("website", "dynamic", "hosted", "sample"). */
+    destination: text("destination").notNull(),
+    destinationKind: text("destination_kind").notNull(),
+    status: phoneTestStatus("status").notNull().default("waiting"),
+    /** What the phone reported (problem only): "hard_scan" or "wrong_page". */
+    problem: text("problem"),
+    /** "iPhone · Safari": from the phone's user agent when it opened the test page. */
+    device: text("device"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    scannedAt: timestamp("scanned_at", { withTimezone: true }),
+    answeredAt: timestamp("answered_at", { withTimezone: true }),
+  },
+  (t) => [
+    uniqueIndex("phone_test_token_idx").on(t.tokenHash),
+    index("phone_test_layout_idx").on(t.layoutId, t.createdAt),
+    index("phone_test_client_idx").on(t.clientHash, t.createdAt),
+  ],
+);
+
 /* ───────────── Relations ───────────── */
 
 export const userRelations = relations(user, ({ many }) => ({

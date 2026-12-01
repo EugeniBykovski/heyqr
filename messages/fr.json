@@ -2359,7 +2359,7 @@
       "role_caption": "Légende"
     },
     "title": "Aperçu avant impression",
-    "leadLocked": "Vérifiez la page PDF exacte et les spécifications d’impression avant d’acheter. Les fichiers correspondront à ce que vous voyez ici.",
+    "leadLocked": "Vérifiez la page PDF exacte et les spécifications d’impression, et testez le code sur votre téléphone, avant d’acheter. Les fichiers correspondront à ce que vous voyez ici.",
     "leadUnlocked": "Voici la page PDF à partir de laquelle vos fichiers sont générés. Modifiez un réglage et téléchargez à nouveau sans frais supplémentaires.",
     "locked": "Print Pack verrouillé",
     "unlocked": "Print Pack débloqué",
@@ -2563,7 +2563,8 @@
       "a": "Création et aperçu en direct",
       "b": "Vérification du scan à chaque modification",
       "c": "Jusqu’à {limit} brouillons enregistrés une fois connecté",
-      "cta": "Commencer à créer"
+      "cta": "Commencer à créer",
+      "d": "Aperçu avant impression et test sur votre téléphone, avant d’acheter"
     },
     "single": {
       "title": "QR unique",
@@ -2667,7 +2668,10 @@
       "ppThen": "Puis +{price} par QR code",
       "stay": "Les codes statiques restent téléchargeables",
       "dynStop": "Les liens Dynamiques cessent de rediriger à la fin de la période payée",
-      "foot": "Les taxes sont calculées lors du paiement. Les codes Site web peuvent être statiques ou dynamiques ; les codes Texte, Wi-Fi et carte de contact sont statiques."
+      "foot": "Les taxes sont calculées lors du paiement. Les codes Site web peuvent être statiques ou dynamiques ; les codes Texte, Wi-Fi et carte de contact sont statiques.",
+      "phoneTest": "Aperçu avant impression avec test sur votre téléphone",
+      "phoneTestHint": "Gratuit, avant d’acheter. Les fichiers d’impression suivent les règles du Print Pack.",
+      "phoneTestFree": "Gratuit"
     },
     "errors": {
       "not_offered": "Cet article ne peut pas encore être acheté dans la devise sélectionnée. Aucun montant n’a été débité.",
@@ -4556,6 +4560,123 @@
         }
       },
       "breadcrumb": "Fil d’Ariane"
+    }
+  },
+  "phoneTest": {
+    "card": {
+      "title": "Tester sur votre téléphone",
+      "free": "Gratuit · disponible avant l’achat",
+      "intro": "Scannez un code de test avec un vrai téléphone avant d’imprimer. Le test vérifie que le code ouvre <b>{dest}</b> et enregistre le résultat pour cette mise en page et cette taille.",
+      "action": "Tester sur votre téléphone",
+      "subject": "{name} · {size} · enregistré {saved}",
+      "subjectSample": "Carte d’exemple · {size}",
+      "scope": "Testé : QR de {qr} mm, {modules} × {modules} modules de {module} mm, comme votre impression.",
+      "scopeDenser": "Testé : QR de {qr} mm avec {test} × {test} modules, un peu plus dense que votre impression ({modules} × {modules}) : une réussite est donc un signe sûr.",
+      "waiting": {
+        "title": "Scannez ce code avec l’appareil photo de votre téléphone",
+        "qrLabel": "QR code de test",
+        "expected": "Destination attendue :",
+        "testing": "Test en cours",
+        "expires": "Expire dans {left}",
+        "status": "En attente de votre téléphone…",
+        "screen": "À l’écran, la taille est approximative. Imprimez l’épreuve de test pour la vérifier en taille réelle.",
+        "proof": "Imprimer une épreuve de test",
+        "proofFailed": "Impossible de préparer l’épreuve de test. Réessayez.",
+        "cancel": "Annuler"
+      },
+      "scanned": {
+        "title": "Téléphone connecté",
+        "text": "{device} a ouvert le code de test. Confirmez sur le téléphone que la bonne page s’est ouverte."
+      },
+      "passed": {
+        "title": "Scan vérifié sur un vrai téléphone",
+        "phone": "Un téléphone",
+        "opened": "Confirmé sur le téléphone : le code a ouvert",
+        "action": "Tester à nouveau"
+      },
+      "problem": {
+        "title": "Le téléphone a signalé un problème",
+        "hardScan": "« Il a fallu plusieurs essais pour scanner. » Essayez une taille plus grande ou plus de contraste, puis testez à nouveau.",
+        "wrongPage": "« Une autre page s’est ouverte. » Vérifiez la destination du code, puis testez à nouveau.",
+        "action": "Relancer le test"
+      },
+      "expired": {
+        "title": "Le code de test a expiré",
+        "text": "Les codes de test fonctionnent pendant 10 minutes. Rien n’a été confirmé, donc rien n’a été enregistré.",
+        "action": "Obtenir un nouveau code de test"
+      },
+      "superseded": {
+        "title": "Un test plus récent a été lancé",
+        "text": "Ce code de test ne compte plus. Obtenez-en un nouveau pour tester à nouveau."
+      },
+      "outdated": {
+        "title": "Le test n’est plus à jour",
+        "passed": "Réussi pour {subject}.",
+        "problem": "Testé pour {subject}.",
+        "size": "Vous avez depuis changé la taille en {size}.",
+        "revision": "Le design a changé depuis.",
+        "destination": "La destination du code a changé depuis.",
+        "again": "Testez à nouveau avant d’imprimer.",
+        "action": "Tester cette version"
+      },
+      "badge": {
+        "waiting": "En attente",
+        "passed": "Réussi",
+        "problem": "Problème",
+        "expired": "Expiré",
+        "outdated": "Pas à jour"
+      },
+      "errors": {
+        "failed": "Impossible de lancer le test. Réessayez.",
+        "limited": "Trop de tests de cette mise en page au cours de la dernière heure. Réessayez plus tard."
+      },
+      "footnote": "Les scans de test utilisent un lien de test distinct et ne sont jamais comptés dans vos scans. Le téléchargement des fichiers d’impression suit toujours les règles du Print Pack.",
+      "unavailable": {
+        "not_web": "Le test sur téléphone vérifie les codes qui ouvrent une page web. Ce code contient un autre contenu, comme un Wi-Fi ou un contact : il n’y a donc aucune page à confirmer.",
+        "no_destination": "Ajoutez la destination de ce code Dynamique, puis testez-le sur votre téléphone.",
+        "hosted_unpublished": "Publiez d’abord cette page : le test sur téléphone ouvre la page publiée.",
+        "inactive": "La page de ce code n’est pas en ligne pour le moment : un téléphone ne peut donc pas l’ouvrir. Activez le code, puis testez-le."
+      }
+    },
+    "phone": {
+      "pageTitle": "Scan de test HeyQR",
+      "badge": "Lien de test HeyQR",
+      "kicker": "Scan de test HeyQR",
+      "title": "Votre téléphone a lu le code",
+      "subject": "Test de {name} · {size}.",
+      "sampleName": "la carte d’exemple HeyQR",
+      "unnamed": "votre mise en page",
+      "opens": "Le code imprimé ouvre",
+      "open": "Ouvrir la page",
+      "openAgain": "Rouvrir la page",
+      "openHint": "Elle s’ouvre dans un nouvel onglet. Revenez à cet onglet pour répondre.",
+      "question": "La bonne page s’est-elle ouverte ?",
+      "yes": "Oui, la bonne page s’est ouverte",
+      "no": "Non, quelque chose n’a pas marché",
+      "wrongPage": "Une autre page s’est ouverte",
+      "hardScan": "Il a fallu plusieurs essais pour scanner",
+      "failed": "Impossible d’envoyer votre réponse. Vérifiez votre connexion et réessayez.",
+      "notCounted": "Les scans de test ne sont pas comptés dans les statistiques de scan du code.",
+      "passed": {
+        "title": "Bon scan !",
+        "text": "Résultat envoyé à l’Aperçu avant impression. Vous pouvez fermer cet onglet."
+      },
+      "problem": {
+        "title": "Merci, l’Aperçu avant impression est prévenu",
+        "text": "Essayez une taille plus grande ou plus de contraste sur votre ordinateur, puis scannez le nouveau code de test."
+      },
+      "expired": {
+        "title": "Ce code de test a expiré",
+        "text": "Les codes de test fonctionnent pendant 10 minutes. Obtenez-en un nouveau dans l’Aperçu avant impression sur votre ordinateur."
+      },
+      "superseded": {
+        "title": "Un code de test plus récent a été créé",
+        "text": "Celui-ci ne compte plus. Scannez le code qu’affiche maintenant l’Aperçu avant impression."
+      },
+      "missing": {
+        "title": "Ce lien de test ne fonctionne pas",
+        "text": "Obtenez un nouveau code de test dans l’Aperçu avant impression sur votre ordinateur."
+      }
     }
   }
 }

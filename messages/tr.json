@@ -2359,7 +2359,7 @@
       "role_caption": "Alt yazı"
     },
     "title": "Baskı önizlemesi",
-    "leadLocked": "Satın almadan önce tam PDF sayfasını ve baskı özelliklerini kontrol edin. Dosyalar burada gördüğünüzle aynı olacak.",
+    "leadLocked": "Satın almadan önce tam PDF sayfasını ve baskı özelliklerini kontrol edin, kodu da telefonunuzda test edin. Dosyalar burada gördüğünüzle aynı olacak.",
     "leadUnlocked": "Dosyalarınızın oluşturulduğu PDF sayfası budur. Bir ayarı değiştirin ve ek ücret ödemeden yeniden indirin.",
     "locked": "Print Pack kilitli",
     "unlocked": "Print Pack kilidi açık",
@@ -2563,7 +2563,8 @@
       "a": "Canlı tasarım ve önizleme",
       "b": "Her düzenlemede tarama kontrolü",
       "c": "Giriş yaptığınızda en fazla {limit} kayıtlı taslak",
-      "cta": "Tasarlamaya başlayın"
+      "cta": "Tasarlamaya başlayın",
+      "d": "Satın almadan önce Baskı önizlemesi ve telefonda test"
     },
     "single": {
       "title": "Single QR",
@@ -2667,7 +2668,10 @@
       "ppThen": "Sonrasında QR başına +{price}",
       "stay": "Statik kodlar indirilebilir kalır",
       "dynStop": "Ücretli dönem sona erdiğinde Dinamik bağlantılar yönlendirmeyi durdurur",
-      "foot": "Vergiler ödeme sırasında hesaplanır. Web sitesi kodları statik veya dinamik olabilir; Metin, Wi-Fi ve kişi kartı kodları statiktir."
+      "foot": "Vergiler ödeme sırasında hesaplanır. Web sitesi kodları statik veya dinamik olabilir; Metin, Wi-Fi ve kişi kartı kodları statiktir.",
+      "phoneTest": "Telefonda test ile Baskı önizlemesi",
+      "phoneTestHint": "Satın almadan önce ücretsiz. Baskı dosyaları Print Pack kurallarına tabidir.",
+      "phoneTestFree": "Ücretsiz"
     },
     "errors": {
       "not_offered": "Bu, seçili para biriminde henüz satın alınamıyor. Ücret alınmadı.",
@@ -4549,6 +4553,123 @@
         }
       },
       "breadcrumb": "İçerik haritası"
+    }
+  },
+  "phoneTest": {
+    "card": {
+      "title": "Telefonunuzda test edin",
+      "free": "Ücretsiz · satın almadan önce kullanılabilir",
+      "intro": "Baskıdan önce gerçek bir telefonla test kodunu tarayın. Test, kodun <b>{dest}</b> adresini açtığını kontrol eder ve sonucu bu düzen ve boyut için kaydeder.",
+      "action": "Telefonda test et",
+      "subject": "{name} · {size} · {saved} kaydedildi",
+      "subjectSample": "Örnek kart · {size}",
+      "scope": "Test edilen: QR {qr} mm, {module} mm boyutunda {modules} × {modules} modül, baskınızla aynı.",
+      "scopeDenser": "Test edilen: {test} × {test} modüllü {qr} mm QR, baskınızdan ({modules} × {modules}) biraz daha yoğun, bu yüzden geçmesi güvenli bir işarettir.",
+      "waiting": {
+        "title": "Bunu telefon kameranızla tarayın",
+        "qrLabel": "Test QR kodu",
+        "expected": "Beklenen hedef:",
+        "testing": "Test ediliyor",
+        "expires": "{left} içinde süresi doluyor",
+        "status": "Telefonunuz bekleniyor…",
+        "screen": "Ekranda boyut yaklaşıktır. Gerçek boyutta kontrol etmek için test baskısı alın.",
+        "proof": "Test baskısı al",
+        "proofFailed": "Test baskısını hazırlayamadık. Tekrar deneyin.",
+        "cancel": "İptal"
+      },
+      "scanned": {
+        "title": "Telefon bağlandı",
+        "text": "{device} test kodunu açtı. Doğru sayfanın açıldığını telefonda onaylayın."
+      },
+      "passed": {
+        "title": "Gerçek bir telefonda tarama doğrulandı",
+        "phone": "Bir telefon",
+        "opened": "Telefonda onaylandı: açılan sayfa",
+        "action": "Tekrar test et"
+      },
+      "problem": {
+        "title": "Telefon bir sorun bildirdi",
+        "hardScan": "“Taramak için birkaç deneme gerekti.” Daha büyük bir boyut veya daha fazla kontrast deneyin, ardından tekrar test edin.",
+        "wrongPage": "“Farklı bir sayfa açıldı.” Kodun nereye yönlendirdiğini kontrol edin, ardından tekrar test edin.",
+        "action": "Testi yinele"
+      },
+      "expired": {
+        "title": "Test kodunun süresi doldu",
+        "text": "Test kodları 10 dakika geçerlidir. Hiçbir şey onaylanmadığı için hiçbir şey kaydedilmedi.",
+        "action": "Yeni test kodu al"
+      },
+      "superseded": {
+        "title": "Daha yeni bir test başlatıldı",
+        "text": "Bu test kodu artık geçerli değil. Tekrar test etmek için yeni bir kod alın."
+      },
+      "outdated": {
+        "title": "Test güncel değil",
+        "passed": "{subject} için geçti.",
+        "problem": "{subject} için test edildi.",
+        "size": "O zamandan beri boyutu {size} olarak değiştirdiniz.",
+        "revision": "O zamandan beri tasarım değişti.",
+        "destination": "O zamandan beri kodun yönlendirdiği yer değişti.",
+        "again": "Baskıdan önce tekrar test edin.",
+        "action": "Bu sürümü test et"
+      },
+      "badge": {
+        "waiting": "Bekleniyor",
+        "passed": "Geçti",
+        "problem": "Sorun",
+        "expired": "Süresi doldu",
+        "outdated": "Güncel değil"
+      },
+      "errors": {
+        "failed": "Testi başlatamadık. Tekrar deneyin.",
+        "limited": "Son bir saatte bu düzen için çok fazla test yapıldı. Daha sonra tekrar deneyin."
+      },
+      "footnote": "Test taramaları ayrı bir test bağlantısı kullanır ve taramalarınıza asla sayılmaz. Baskı dosyalarının indirilmesi yine Print Pack kurallarına tabidir.",
+      "unavailable": {
+        "not_web": "Telefon testleri, bir web sayfası açan kodları kontrol eder. Bu kod Wi-Fi veya kişi kartı gibi başka bir içerik barındırıyor, bu yüzden onaylanacak bir sayfa yok.",
+        "no_destination": "Bu Dinamik kodun nereye yönlendireceğini ekleyin, ardından telefonunuzda test edin.",
+        "hosted_unpublished": "Önce bu sayfayı yayınlayın: telefon testi yayınlanan sayfayı açar.",
+        "inactive": "Bu kodun sayfası şu anda yayında değil, bu yüzden telefon onu açamaz. Kodu etkinleştirin, ardından test edin."
+      }
+    },
+    "phone": {
+      "pageTitle": "HeyQR test taraması",
+      "badge": "HeyQR test bağlantısı",
+      "kicker": "HeyQR test taraması",
+      "title": "Telefonunuz kodu okudu",
+      "subject": "Test edilen: {name} · {size}.",
+      "sampleName": "HeyQR örnek kartı",
+      "unnamed": "düzeniniz",
+      "opens": "Basılı kodun açtığı adres",
+      "open": "Sayfayı aç",
+      "openAgain": "Sayfayı tekrar aç",
+      "openHint": "Yeni bir sekmede açılır. Yanıtlamak için bu sekmeye geri dönün.",
+      "question": "Doğru sayfa açıldı mı?",
+      "yes": "Evet, doğru sayfa açıldı",
+      "no": "Hayır, bir sorun oldu",
+      "wrongPage": "Farklı bir sayfa açıldı",
+      "hardScan": "Taramak için birkaç deneme gerekti",
+      "failed": "Yanıtınızı gönderemedik. Bağlantınızı kontrol edip tekrar deneyin.",
+      "notCounted": "Test taramaları kodun tarama istatistiklerine sayılmaz.",
+      "passed": {
+        "title": "Tarama başarılı!",
+        "text": "Sonuç Baskı önizlemesine gönderildi. Bu sekmeyi kapatabilirsiniz."
+      },
+      "problem": {
+        "title": "Teşekkürler, Baskı önizlemesine bildirdik",
+        "text": "Bilgisayarınızda daha büyük bir boyut veya daha fazla kontrast deneyin, ardından yeni test kodunu tarayın."
+      },
+      "expired": {
+        "title": "Bu test kodunun süresi doldu",
+        "text": "Test kodları 10 dakika geçerlidir. Bilgisayarınızdaki Baskı önizlemesinden yeni bir kod alın."
+      },
+      "superseded": {
+        "title": "Daha yeni bir test kodu oluşturuldu",
+        "text": "Bu kod artık geçerli değil. Baskı önizlemesinin şimdi gösterdiği kodu tarayın."
+      },
+      "missing": {
+        "title": "Bu test bağlantısı çalışmıyor",
+        "text": "Bilgisayarınızdaki Baskı önizlemesinden yeni bir test kodu alın."
+      }
     }
   }
 }

@@ -2355,7 +2355,7 @@
       "role_caption": "Bildtext"
     },
     "title": "Tryckförhandsvisning",
-    "leadLocked": "Kontrollera den exakta PDF-sidan och tryckspecifikationerna innan du köper. Filerna motsvarar det du ser här.",
+    "leadLocked": "Kontrollera den exakta PDF-sidan och tryckspecifikationerna, och testa koden i mobilen, innan du köper. Filerna motsvarar det du ser här.",
     "leadUnlocked": "Det här är PDF-sidan som dina filer skapas från. Ändra en inställning och ladda ner igen utan extra kostnad.",
     "locked": "Print Pack låst",
     "unlocked": "Print Pack upplåst",
@@ -2559,7 +2559,8 @@
       "a": "Design och förhandsvisning i realtid",
       "b": "Skanningskontroll vid varje ändring",
       "c": "Upp till {limit} sparade utkast när du är inloggad",
-      "cta": "Börja designa"
+      "cta": "Börja designa",
+      "d": "Tryckförhandsvisning och test i mobilen, innan du köper"
     },
     "single": {
       "title": "Single QR",
@@ -2663,7 +2664,10 @@
       "ppThen": "Sedan +{price} per QR",
       "stay": "Statiska koder går fortfarande att ladda ner",
       "dynStop": "Dynamiska länkar slutar skicka vidare när den betalda perioden slutar",
-      "foot": "Moms beräknas i kassan. Webbplatskoder kan vara statiska eller dynamiska; koder för text, Wi-Fi och kontaktkort är statiska."
+      "foot": "Moms beräknas i kassan. Webbplatskoder kan vara statiska eller dynamiska; koder för text, Wi-Fi och kontaktkort är statiska.",
+      "phoneTest": "Tryckförhandsvisning med test i mobilen",
+      "phoneTestHint": "Gratis, innan du köper. Tryckfiler följer reglerna för Print Pack.",
+      "phoneTestFree": "Gratis"
     },
     "errors": {
       "not_offered": "Det här kan inte köpas i den valda valutan än. Inget har debiterats.",
@@ -4538,6 +4542,123 @@
         }
       },
       "breadcrumb": "Brödsmulor"
+    }
+  },
+  "phoneTest": {
+    "card": {
+      "title": "Testa i mobilen",
+      "free": "Gratis · tillgängligt innan du köper",
+      "intro": "Skanna en testkod med en riktig mobil innan du trycker. Testet kontrollerar att koden öppnar <b>{dest}</b> och sparar resultatet för den här layouten och storleken.",
+      "action": "Testa i mobilen",
+      "subject": "{name} · {size} · sparad {saved}",
+      "subjectSample": "Exempelkort · {size}",
+      "scope": "Testat: QR {qr} mm, {modules} × {modules} moduler på {module} mm, samma som i ditt tryck.",
+      "scopeDenser": "Testat: QR {qr} mm med {test} × {test} moduler, lite tätare än ditt tryck ({modules} × {modules}), så ett godkänt test är ett säkert tecken.",
+      "waiting": {
+        "title": "Skanna det här med mobilkameran",
+        "qrLabel": "QR-kod för test",
+        "expected": "Förväntad destination:",
+        "testing": "Testar",
+        "expires": "Går ut om {left}",
+        "status": "Väntar på din mobil…",
+        "screen": "På skärmen är storleken ungefärlig. Skriv ut ett provtryck för att kontrollera den i verklig storlek.",
+        "proof": "Skriv ut ett provtryck",
+        "proofFailed": "Vi kunde inte förbereda provtrycket. Försök igen.",
+        "cancel": "Avbryt"
+      },
+      "scanned": {
+        "title": "Mobilen är ansluten",
+        "text": "{device} öppnade testkoden. Bekräfta i mobilen att rätt sida öppnades."
+      },
+      "passed": {
+        "title": "Skanning verifierad i en riktig mobil",
+        "phone": "En mobil",
+        "opened": "Bekräftat i mobilen: den öppnade",
+        "action": "Testa igen"
+      },
+      "problem": {
+        "title": "Mobilen rapporterade ett problem",
+        "hardScan": "”Det krävdes flera försök att skanna.” Prova en större storlek eller mer kontrast och testa sedan igen.",
+        "wrongPage": "”Den öppnade en annan sida.” Kontrollera vart koden leder och testa sedan igen.",
+        "action": "Gör om testet"
+      },
+      "expired": {
+        "title": "Testkoden har gått ut",
+        "text": "Testkoder fungerar i 10 minuter. Inget bekräftades, så inget sparades.",
+        "action": "Hämta en ny testkod"
+      },
+      "superseded": {
+        "title": "Ett nyare test har startats",
+        "text": "Den här testkoden gäller inte längre. Hämta en ny för att testa igen."
+      },
+      "outdated": {
+        "title": "Testet är inaktuellt",
+        "passed": "Godkänt för {subject}.",
+        "problem": "Testat för {subject}.",
+        "size": "Du har sedan dess ändrat storleken till {size}.",
+        "revision": "Designen har ändrats sedan dess.",
+        "destination": "Vart koden leder har ändrats sedan dess.",
+        "again": "Testa igen innan du trycker.",
+        "action": "Testa den här versionen"
+      },
+      "badge": {
+        "waiting": "Väntar",
+        "passed": "Godkänt",
+        "problem": "Problem",
+        "expired": "Utgånget",
+        "outdated": "Inaktuellt"
+      },
+      "errors": {
+        "failed": "Vi kunde inte starta testet. Försök igen.",
+        "limited": "För många tester av den här layouten den senaste timmen. Försök igen senare."
+      },
+      "footnote": "Testskanningar använder en separat testlänk och räknas aldrig bland dina skanningar. Nedladdning av tryckfiler följer fortfarande reglerna för Print Pack.",
+      "unavailable": {
+        "not_web": "Mobiltester kontrollerar koder som öppnar en webbsida. Den här koden innehåller annat, till exempel Wi-Fi eller en kontakt, så det finns ingen sida att bekräfta.",
+        "no_destination": "Ange vart den här dynamiska koden leder och testa den sedan i mobilen.",
+        "hosted_unpublished": "Publicera sidan först: mobiltestet öppnar den publicerade sidan.",
+        "inactive": "Den här kodens sida är inte live just nu, så en mobil kan inte öppna den. Aktivera koden och testa den sedan."
+      }
+    },
+    "phone": {
+      "pageTitle": "HeyQR-testskanning",
+      "badge": "HeyQR-testlänk",
+      "kicker": "HeyQR-testskanning",
+      "title": "Din mobil läste koden",
+      "subject": "Testar {name} · {size}.",
+      "sampleName": "HeyQR:s exempelkort",
+      "unnamed": "din layout",
+      "opens": "Den tryckta koden öppnar",
+      "open": "Öppna sidan",
+      "openAgain": "Öppna sidan igen",
+      "openHint": "Den öppnas i en ny flik. Kom tillbaka till den här fliken för att svara.",
+      "question": "Öppnades rätt sida?",
+      "yes": "Ja, rätt sida öppnades",
+      "no": "Nej, något gick fel",
+      "wrongPage": "Den öppnade en annan sida",
+      "hardScan": "Det krävdes flera försök att skanna",
+      "failed": "Vi kunde inte skicka ditt svar. Kontrollera anslutningen och försök igen.",
+      "notCounted": "Testskanningar räknas inte i kodens skanningsstatistik.",
+      "passed": {
+        "title": "Bra skanning!",
+        "text": "Resultatet har skickats till tryckförhandsvisningen. Du kan stänga den här fliken."
+      },
+      "problem": {
+        "title": "Tack, vi har meddelat tryckförhandsvisningen",
+        "text": "Prova en större storlek eller mer kontrast på datorn och skanna sedan den nya testkoden."
+      },
+      "expired": {
+        "title": "Den här testkoden har gått ut",
+        "text": "Testkoder fungerar i 10 minuter. Hämta en ny i tryckförhandsvisningen på datorn."
+      },
+      "superseded": {
+        "title": "En nyare testkod har skapats",
+        "text": "Den här gäller inte längre. Skanna koden som tryckförhandsvisningen visar nu."
+      },
+      "missing": {
+        "title": "Den här testlänken fungerar inte",
+        "text": "Hämta en ny testkod i tryckförhandsvisningen på datorn."
+      }
     }
   }
 }

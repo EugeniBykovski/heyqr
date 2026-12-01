@@ -2355,7 +2355,7 @@
       "role_caption": "Beschriftung"
     },
     "title": "Druckvorschau",
-    "leadLocked": "Prüfe die exakte PDF-Seite und die Druckspezifikationen, bevor du kaufst. Die Dateien entsprechen dem, was du hier siehst.",
+    "leadLocked": "Prüfe die exakte PDF-Seite und die Druckspezifikationen und teste den Code auf deinem Handy, bevor du kaufst. Die Dateien entsprechen dem, was du hier siehst.",
     "leadUnlocked": "Aus dieser PDF-Seite werden deine Dateien erstellt. Ändere eine Einstellung und lade ohne Zusatzkosten erneut herunter.",
     "locked": "Print Pack gesperrt",
     "unlocked": "Print Pack freigeschaltet",
@@ -2559,7 +2559,8 @@
       "a": "Live-Gestaltung und Vorschau",
       "b": "Scan-Check bei jeder Änderung",
       "c": "Bis zu {limit} gespeicherte Entwürfe, wenn du angemeldet bist",
-      "cta": "Jetzt gestalten"
+      "cta": "Jetzt gestalten",
+      "d": "Druckvorschau und Handytest, schon vor dem Kauf"
     },
     "single": {
       "title": "Single QR",
@@ -2663,7 +2664,10 @@
       "ppThen": "Danach +{price} pro QR-Code",
       "stay": "Statische Codes bleiben herunterladbar",
       "dynStop": "Dynamische Links leiten nach Ende des bezahlten Zeitraums nicht mehr weiter",
-      "foot": "Steuern werden beim Bezahlen berechnet. Website-Codes können statisch oder dynamisch sein; Text-, Wi-Fi- und Visitenkarten-Codes sind statisch."
+      "foot": "Steuern werden beim Bezahlen berechnet. Website-Codes können statisch oder dynamisch sein; Text-, Wi-Fi- und Visitenkarten-Codes sind statisch.",
+      "phoneTest": "Druckvorschau mit Handytest",
+      "phoneTestHint": "Kostenlos, schon vor dem Kauf. Für Druckdateien gelten die Print-Pack-Regeln.",
+      "phoneTestFree": "Kostenlos"
     },
     "errors": {
       "not_offered": "Das kann in der gewählten Währung noch nicht gekauft werden. Es wurde nichts berechnet.",
@@ -4549,6 +4553,123 @@
         }
       },
       "breadcrumb": "Brotkrumennavigation"
+    }
+  },
+  "phoneTest": {
+    "card": {
+      "title": "Auf dem Handy testen",
+      "free": "Kostenlos · schon vor dem Kauf",
+      "intro": "Scanne vor dem Druck einen Testcode mit einem echten Handy. So prüfst du, ob der Code <b>{dest}</b> öffnet, und das Ergebnis wird für dieses Layout und diese Größe gespeichert.",
+      "action": "Auf dem Handy testen",
+      "subject": "{name} · {size} · gespeichert {saved}",
+      "subjectSample": "Musterkarte · {size}",
+      "scope": "Getestet: QR {qr} mm, {modules} × {modules} Module à {module} mm, genau wie im Druck.",
+      "scopeDenser": "Getestet: QR {qr} mm mit {test} × {test} Modulen, etwas dichter als im Druck ({modules} × {modules}). Ein bestandener Test ist also ein sicheres Zeichen.",
+      "waiting": {
+        "title": "Scanne das mit deiner Handykamera",
+        "qrLabel": "Test-QR-Code",
+        "expected": "Erwartetes Ziel:",
+        "testing": "Test von",
+        "expires": "Läuft ab in {left}",
+        "status": "Warten auf dein Handy…",
+        "screen": "Auf dem Bildschirm ist die Größe nur ungefähr. Drucke einen Testausdruck, um den Code in Originalgröße zu prüfen.",
+        "proof": "Testausdruck drucken",
+        "proofFailed": "Wir konnten den Testausdruck nicht vorbereiten. Versuche es erneut.",
+        "cancel": "Abbrechen"
+      },
+      "scanned": {
+        "title": "Handy verbunden",
+        "text": "{device} hat den Testcode geöffnet. Bestätige auf dem Handy, dass die richtige Seite geöffnet wurde."
+      },
+      "passed": {
+        "title": "Scan auf einem echten Handy geprüft",
+        "phone": "Ein Handy",
+        "opened": "Auf dem Handy bestätigt: geöffnet wurde",
+        "action": "Erneut testen"
+      },
+      "problem": {
+        "title": "Das Handy hat ein Problem gemeldet",
+        "hardScan": "„Der Scan hat mehrere Versuche gebraucht.“ Wähle eine größere Größe oder mehr Kontrast und teste erneut.",
+        "wrongPage": "„Es wurde eine andere Seite geöffnet.“ Prüfe, wohin der Code führt, und teste erneut.",
+        "action": "Test wiederholen"
+      },
+      "expired": {
+        "title": "Der Testcode ist abgelaufen",
+        "text": "Testcodes gelten 10 Minuten. Nichts wurde bestätigt, also wurde nichts gespeichert.",
+        "action": "Neuen Testcode holen"
+      },
+      "superseded": {
+        "title": "Ein neuerer Test wurde gestartet",
+        "text": "Dieser Testcode zählt nicht mehr. Hol dir einen neuen, um erneut zu testen."
+      },
+      "outdated": {
+        "title": "Der Test ist veraltet",
+        "passed": "Bestanden für {subject}.",
+        "problem": "Getestet für {subject}.",
+        "size": "Du hast die Größe seitdem auf {size} geändert.",
+        "revision": "Das Design hat sich seitdem geändert.",
+        "destination": "Wohin der Code führt, hat sich seitdem geändert.",
+        "again": "Teste erneut, bevor du druckst.",
+        "action": "Diese Version testen"
+      },
+      "badge": {
+        "waiting": "Wartet",
+        "passed": "Bestanden",
+        "problem": "Problem",
+        "expired": "Abgelaufen",
+        "outdated": "Veraltet"
+      },
+      "errors": {
+        "failed": "Wir konnten den Test nicht starten. Versuche es erneut.",
+        "limited": "Zu viele Tests dieses Layouts in der letzten Stunde. Versuche es später erneut."
+      },
+      "footnote": "Testscans laufen über einen eigenen Testlink und werden nie zu deinen Scans gezählt. Für den Download der Druckdateien gelten weiterhin die Print-Pack-Regeln.",
+      "unavailable": {
+        "not_web": "Handytests prüfen Codes, die eine Webseite öffnen. Dieser Code enthält andere Inhalte, etwa Wi-Fi oder einen Kontakt, also gibt es keine Seite zu bestätigen.",
+        "no_destination": "Lege fest, wohin dieser dynamische Code führt, und teste ihn dann auf dem Handy.",
+        "hosted_unpublished": "Veröffentliche diese Seite zuerst: Der Handytest öffnet die veröffentlichte Seite.",
+        "inactive": "Die Seite dieses Codes ist gerade nicht online, daher kann ein Handy sie nicht öffnen. Aktiviere den Code und teste ihn dann."
+      }
+    },
+    "phone": {
+      "pageTitle": "HeyQR-Testscan",
+      "badge": "HeyQR-Testlink",
+      "kicker": "HeyQR-Testscan",
+      "title": "Dein Handy hat den Code gelesen",
+      "subject": "Test von {name} · {size}.",
+      "sampleName": "der HeyQR-Musterkarte",
+      "unnamed": "deinem Layout",
+      "opens": "Der gedruckte Code öffnet",
+      "open": "Seite öffnen",
+      "openAgain": "Seite erneut öffnen",
+      "openHint": "Sie öffnet sich in einem neuen Tab. Komm zum Antworten zu diesem Tab zurück.",
+      "question": "Wurde die richtige Seite geöffnet?",
+      "yes": "Ja, die richtige Seite wurde geöffnet",
+      "no": "Nein, etwas ist schiefgelaufen",
+      "wrongPage": "Es wurde eine andere Seite geöffnet",
+      "hardScan": "Der Scan hat mehrere Versuche gebraucht",
+      "failed": "Wir konnten deine Antwort nicht senden. Prüfe deine Verbindung und versuche es erneut.",
+      "notCounted": "Testscans werden nicht in der Scan-Statistik des Codes gezählt.",
+      "passed": {
+        "title": "Guter Scan!",
+        "text": "Ergebnis an die Druckvorschau gesendet. Du kannst diesen Tab schließen."
+      },
+      "problem": {
+        "title": "Danke, die Druckvorschau ist informiert",
+        "text": "Wähle am Computer eine größere Größe oder mehr Kontrast und scanne dann den neuen Testcode."
+      },
+      "expired": {
+        "title": "Dieser Testcode ist abgelaufen",
+        "text": "Testcodes gelten 10 Minuten. Hol dir einen neuen in der Druckvorschau am Computer."
+      },
+      "superseded": {
+        "title": "Ein neuerer Testcode wurde erstellt",
+        "text": "Dieser zählt nicht mehr. Scanne den Code, den die Druckvorschau jetzt zeigt."
+      },
+      "missing": {
+        "title": "Dieser Testlink funktioniert nicht",
+        "text": "Hol dir einen neuen Testcode in der Druckvorschau am Computer."
+      }
     }
   }
 }
