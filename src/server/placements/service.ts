@@ -1,4 +1,5 @@
 import "server-only";
+import { zipEntryNamer } from "../qr/zip";
 import { PNG_DEFAULTS } from "@heyqr/qr-core";
 import { canDownload } from "../billing/entitlements";
 import { db } from "../db";
@@ -56,11 +57,13 @@ export async function prepare(userId: string, sourceQrCodeId: string) {
 /** The ready files with unique names inside the ZIP (two labels can share a slug: "Table 1" and "table-1"). */
 export async function zipEntries(userId: string, sourceQrCodeId: string) {
   const files = await readyFiles(db, userId, sourceQrCodeId);
-  const used = new Set<string>();
+  // Plain ASCII and unique after normalization (zipEntryNamer), like every HeyQR ZIP.
+  const entryName = zipEntryNamer();
   return files.map((f) => {
-    let name = f.name;
-    for (let i = 2; used.has(name.toLowerCase()); i++) name = f.name.replace(/(\.[a-z]+)$/, `-${i}$1`);
-    used.add(name.toLowerCase());
-    return { name, data: new Uint8Array(f.data) };
+    const dot = f.name.lastIndexOf(".");
+    return {
+      name: entryName(dot > 0 ? f.name.slice(0, dot) : f.name, dot > 0 ? f.name.slice(dot + 1) : "bin"),
+      data: new Uint8Array(f.data),
+    };
   });
 }
