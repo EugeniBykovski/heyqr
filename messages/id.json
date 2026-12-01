@@ -1595,10 +1595,67 @@
         "productName": "Tambahkan nama produk.",
         "productLink": "Tambahkan halaman tempat orang bisa membeli atau melihat produk.",
         "productPrice": "Gunakan hanya angka, misalnya 38 atau 38.50. Pilih mata uang di menu.",
-        "productImages": "Hingga 5 foto."
+        "productImages": "Hingga 5 foto.",
+        "scheduleTimeZone": "Pilih zona waktu kafe.",
+        "scheduleMenuName": "Beri nama menu ini.",
+        "scheduleDefault": "Pilih menu default.",
+        "ruleDays": "Pilih setidaknya satu hari.",
+        "ruleTime": "Gunakan waktu Dari dan Sampai yang berbeda.",
+        "ruleMenu": "Pilih menu yang ditampilkan aturan ini."
       },
       "previewNote": "HeyQR meng-hosting halaman ini di {short}. Perubahan tayang saat Anda menerbitkan; kode yang sudah dicetak tetap berfungsi.",
-      "qrNote": "Kode berisi tautan pendek {short}, sehingga halaman bisa berubah setelah dicetak."
+      "qrNote": "Kode berisi tautan pendek {short}, sehingga halaman bisa berubah setelah dicetak.",
+      "schedule": {
+        "enableTitle": "Menu berbeda di waktu berbeda",
+        "enableText": "Sarapan di pagi hari, makan siang di siang hari: QR cetak yang sama menampilkan menu sesuai waktunya. Termasuk dalam Starter dan Studio.",
+        "enable": "Jadwalkan menu",
+        "mainDefault": "Menu utama",
+        "menus": "Menu",
+        "untitled": "Menu tanpa nama",
+        "defaultShort": "default",
+        "addMenu": "Tambahkan menu",
+        "newMenu": "Menu {n}",
+        "menuName": "Nama menu",
+        "removeMenu": "Hapus menu ini",
+        "title": "Jadwal menu",
+        "lead": "Satu QR cetak dan tautan pendek; menu berganti mengikuti jam kafe.",
+        "off": "Matikan penjadwalan",
+        "liveNow": "Tayang sekarang: {menu}",
+        "liveNext": "Berganti ke {menu} {when}",
+        "liveNone": "Jadwal belum dipublikasikan",
+        "zone": "Zona waktu kafe",
+        "zoneHint": "Aturan mengikuti waktu lokal kafe, apa pun pengaturan ponsel tamu.",
+        "zoneInvalid": "Pilih zona waktu dari daftar, misalnya Europe/Warsaw.",
+        "default": "Menu default",
+        "defaultHint": "Ditampilkan saat tidak ada aturan yang berlaku, misalnya sebelum buka.",
+        "rules": "Aturan · aturan yang lebih atas menang",
+        "rulesHint": "Jika aturan tumpang tindih, aturan yang lebih atas di daftar yang ditampilkan; gunakan panah untuk mengubah urutan. Aturan dimulai pada waktu Dari dan berakhir tepat sebelum waktu Sampai.",
+        "priority": "Prioritas {n}",
+        "enabled": "Aktif",
+        "moveUp": "Pindahkan aturan {n} ke atas",
+        "moveDown": "Pindahkan aturan {n} ke bawah",
+        "removeRule": "Hapus",
+        "ruleMenu": "Tampilkan",
+        "from": "Dari",
+        "to": "Sampai",
+        "days": "Hari",
+        "overnight": "Berlanjut melewati tengah malam hingga pagi berikutnya.",
+        "addRule": "Tambahkan aturan",
+        "ruleLabel": "Aturan {n} ({menu})",
+        "overlap": "{day} {from}–{to}: {rules} tumpang tindih.",
+        "overlapWinner": "{rule} ditampilkan karena posisinya lebih atas di daftar.",
+        "week": "Sekilas seminggu",
+        "previewTitle": "Pratinjau hari dan waktu",
+        "draft": "Draf",
+        "previewDay": "Hari yang dipratinjau",
+        "previewTime": "Waktu",
+        "previewNow": "{day} {time}: {menu}",
+        "previewNext": "Berikutnya: {menu} {when}",
+        "noNext": "Tidak ada perubahan dalam seminggu ke depan",
+        "today": "hari ini {time}",
+        "dayTime": "{day} {time}",
+        "publishNote": "Menyimpan akan menjaga ini sebagai draf. Memublikasikan akan menayangkan jadwal beserta menunya sekaligus di QR cetak dan tautan pendek yang sama. Penjadwalan memerlukan paket Dinamis yang aktif: Starter, Studio, atau uji coba Starter Anda."
+      }
     }
   },
   "scan": {
@@ -2047,7 +2104,8 @@
       "saveFailed": "Tidak dapat menyimpan draf. Periksa foto dan coba lagi.",
       "publish": "Simpan dan publikasikan",
       "unsaved": "Perubahan belum disimpan",
-      "loading": "Memuat editor halaman"
+      "loading": "Memuat editor halaman",
+      "planRequired": "Menu terjadwal memerlukan paket Dinamis yang aktif. Mulai Starter atau Studio, atau gunakan uji coba Starter Anda, lalu publikasikan lagi. Menu yang tayang tidak berubah."
     }
   },
   "billing": {
@@ -2719,7 +2777,9 @@
       "phoneTestHint": "Gratis, sebelum membeli. File cetak mengikuti aturan Print Pack.",
       "phoneTestFree": "Gratis",
       "monitor": "Pemantauan tujuan dan peringatan email",
-      "monitorHint": "Pemeriksaan dasar untuk kode QR Dinamis aktif yang didukung"
+      "monitorHint": "Pemeriksaan dasar untuk kode QR Dinamis aktif yang didukung",
+      "menuSchedule": "Menu di-hosting terjadwal",
+      "menuScheduleHint": "Menu berganti menurut hari dan jam pada QR yang sama"
     },
     "errors": {
       "not_offered": "Ini belum dapat dibeli dalam mata uang yang dipilih. Tidak ada biaya yang ditagih.",
@@ -2766,7 +2826,10 @@
     "loading": "Memuat halaman",
     "menu": {
       "kicker": "Menu",
-      "sections": "Bagian menu"
+      "sections": "Bagian menu",
+      "now": "Menu saat ini",
+      "nowDraft": "Draf · menu pada waktu ini",
+      "until": "sampai {time}"
     },
     "coupon": {
       "kicker": "Kupon",

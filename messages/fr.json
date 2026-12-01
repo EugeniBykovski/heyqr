@@ -1595,10 +1595,67 @@
         "productName": "Ajoutez le nom du produit.",
         "productLink": "Ajoutez la page où l’on peut acheter ou voir le produit.",
         "productPrice": "Utilisez uniquement des chiffres, comme 38 ou 38.50. Choisissez la devise dans le menu.",
-        "productImages": "Jusqu’à 5 photos."
+        "productImages": "Jusqu’à 5 photos.",
+        "scheduleTimeZone": "Choisissez le fuseau horaire du café.",
+        "scheduleMenuName": "Donnez un nom à ce menu.",
+        "scheduleDefault": "Choisissez un menu par défaut.",
+        "ruleDays": "Choisissez au moins un jour.",
+        "ruleTime": "Utilisez des heures « De » et « Jusqu’à » différentes.",
+        "ruleMenu": "Choisissez le menu affiché par cette règle."
       },
       "previewNote": "HeyQR héberge cette page à l’adresse {short}. Les modifications sont en ligne dès que vous publiez ; les codes imprimés continuent de fonctionner.",
-      "qrNote": "Le code contient le lien court {short} : la page peut donc changer après l’impression."
+      "qrNote": "Le code contient le lien court {short} : la page peut donc changer après l’impression.",
+      "schedule": {
+        "enableTitle": "Des menus différents selon l’heure",
+        "enableText": "Petit-déjeuner le matin, déjeuner à midi : le même QR imprimé affiche le menu de l’heure. Inclus dans Starter et Studio.",
+        "enable": "Programmer les menus",
+        "mainDefault": "Menu principal",
+        "menus": "Menus",
+        "untitled": "Menu sans nom",
+        "defaultShort": "par défaut",
+        "addMenu": "Ajouter un menu",
+        "newMenu": "Menu {n}",
+        "menuName": "Nom du menu",
+        "removeMenu": "Supprimer ce menu",
+        "title": "Programmation des menus",
+        "lead": "Un seul QR imprimé et un seul lien court ; le menu change selon l’horloge du café.",
+        "off": "Désactiver la programmation",
+        "liveNow": "En ligne : {menu}",
+        "liveNext": "Passe à {menu} {when}",
+        "liveNone": "Programmation pas encore publiée",
+        "zone": "Fuseau horaire du café",
+        "zoneHint": "Les règles suivent l’heure locale du café, quel que soit le réglage du téléphone du client.",
+        "zoneInvalid": "Choisissez un fuseau horaire dans la liste, par exemple Europe/Warsaw.",
+        "default": "Menu par défaut",
+        "defaultHint": "Affiché lorsqu’aucune règle ne s’applique, par exemple avant l’ouverture.",
+        "rules": "Règles · la règle la plus haute l’emporte",
+        "rulesHint": "Quand des règles se chevauchent, celle placée le plus haut dans la liste s’affiche ; utilisez les flèches pour changer l’ordre. Une règle commence à son heure « De » et se termine juste avant son heure « Jusqu’à ».",
+        "priority": "Priorité {n}",
+        "enabled": "Active",
+        "moveUp": "Monter la règle {n}",
+        "moveDown": "Descendre la règle {n}",
+        "removeRule": "Supprimer",
+        "ruleMenu": "Afficher",
+        "from": "De",
+        "to": "Jusqu’à",
+        "days": "Jours",
+        "overnight": "Se poursuit après minuit jusqu’au lendemain matin.",
+        "addRule": "Ajouter une règle",
+        "ruleLabel": "Règle {n} ({menu})",
+        "overlap": "{day} {from}–{to} : {rules} se chevauchent.",
+        "overlapWinner": "{rule} s’affiche, car elle est plus haut dans la liste.",
+        "week": "La semaine en un coup d’œil",
+        "previewTitle": "Prévisualiser un jour et une heure",
+        "draft": "Brouillon",
+        "previewDay": "Jour à prévisualiser",
+        "previewTime": "Heure",
+        "previewNow": "{day} {time} : {menu}",
+        "previewNext": "Ensuite : {menu} {when}",
+        "noNext": "Aucun changement dans la semaine à venir",
+        "today": "aujourd’hui à {time}",
+        "dayTime": "{day} à {time}",
+        "publishNote": "L’enregistrement conserve ceci en brouillon. La publication met en ligne la programmation et ses menus ensemble, sur le même QR imprimé et le même lien court. La programmation nécessite un forfait Dynamique actif : Starter, Studio ou votre essai Starter."
+      }
     }
   },
   "scan": {
@@ -2047,7 +2104,8 @@
       "saveFailed": "Impossible d’enregistrer le brouillon. Vérifiez les photos et réessayez.",
       "publish": "Enregistrer et publier",
       "unsaved": "Modifications non enregistrées",
-      "loading": "Chargement de l’éditeur de page"
+      "loading": "Chargement de l’éditeur de page",
+      "planRequired": "Les menus programmés nécessitent un forfait Dynamique actif. Souscrivez à Starter ou Studio, ou utilisez votre essai Starter, puis publiez à nouveau. Le menu en ligne n’a pas changé."
     }
   },
   "billing": {
@@ -2719,7 +2777,9 @@
       "phoneTestHint": "Gratuit, avant d’acheter. Les fichiers d’impression suivent les règles du Print Pack.",
       "phoneTestFree": "Gratuit",
       "monitor": "Surveillance de la destination et alertes par e-mail",
-      "monitorHint": "Vérifications de base pour les QR codes Dynamiques actifs pris en charge"
+      "monitorHint": "Vérifications de base pour les QR codes Dynamiques actifs pris en charge",
+      "menuSchedule": "Menus hébergés programmés",
+      "menuScheduleHint": "Le menu change selon le jour et l’heure sur le même QR"
     },
     "errors": {
       "not_offered": "Cet article ne peut pas encore être acheté dans la devise sélectionnée. Aucun montant n’a été débité.",
@@ -2766,7 +2826,10 @@
     "loading": "Chargement de la page",
     "menu": {
       "kicker": "Menu",
-      "sections": "Rubriques du menu"
+      "sections": "Rubriques du menu",
+      "now": "Menu actuel",
+      "nowDraft": "Brouillon · menu à cette heure",
+      "until": "jusqu’à {time}"
     },
     "coupon": {
       "kicker": "Coupon",

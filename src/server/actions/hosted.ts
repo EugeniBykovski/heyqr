@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import type { HostedContent, HostedErrors } from "@/entities/qr";
 import { requireUser } from "../auth";
+import { scheduleAccessFor } from "../billing/entitlements";
 import { db } from "../db";
 import { newId } from "../db/ids";
 import { publishHosted, saveHostedDraft } from "../qr/hosted";
@@ -44,9 +45,11 @@ export async function publishHostedPage(qrCodeId: string): Promise<PublishOutcom
       const user = await requireUser();
       const id = idSchema.safeParse(qrCodeId);
       if (!id.success) return { ok: false, error: "invalid" };
-      const result = await publishHosted(db, user.id, id.data);
+      const result = await publishHosted(db, user.id, id.data, new Date(), scheduleAccessFor(user.id));
       if (!result.ok) {
         if (result.error === "invalid") return { ok: false, error: "rules", errors: result.errors };
+        // HEY-214: a weekly schedule needs an active Dynamic plan (or the trial) on a live code.
+        if (result.error === "plan_required") return { ok: false, error: "plan_required" };
         return { ok: false, error: result.error === "not_found" ? "not_found" : "invalid" };
       }
       revalidate(id.data);

@@ -1591,10 +1591,67 @@
         "productName": "Voeg de productnaam toe.",
         "productLink": "Voeg de pagina toe waar mensen het product kunnen kopen of bekijken.",
         "productPrice": "Gebruik alleen cijfers, zoals 38 of 38.50. Kies de valuta in het menu.",
-        "productImages": "Tot 5 foto’s."
+        "productImages": "Tot 5 foto’s.",
+        "scheduleTimeZone": "Kies de tijdzone van het café.",
+        "scheduleMenuName": "Geef deze menukaart een naam.",
+        "scheduleDefault": "Kies een standaardmenukaart.",
+        "ruleDays": "Kies minstens één dag.",
+        "ruleTime": "Gebruik een Van- en Tot-tijd die verschillen.",
+        "ruleMenu": "Kies de menukaart die deze regel toont."
       },
       "previewNote": "HeyQR host deze pagina op {short}. Wijzigingen gaan live als je publiceert; geprinte codes blijven werken.",
-      "qrNote": "De code bevat de korte link {short}, dus de pagina kan na het printen veranderen."
+      "qrNote": "De code bevat de korte link {short}, dus de pagina kan na het printen veranderen.",
+      "schedule": {
+        "enableTitle": "Verschillende menukaarten op verschillende tijden",
+        "enableText": "’s Ochtends ontbijt, ’s middags lunch: dezelfde geprinte QR toont de menukaart die bij het tijdstip hoort. Inbegrepen bij Starter en Studio.",
+        "enable": "Menukaarten plannen",
+        "mainDefault": "Hoofdmenukaart",
+        "menus": "Menukaarten",
+        "untitled": "Naamloze menukaart",
+        "defaultShort": "standaard",
+        "addMenu": "Menukaart toevoegen",
+        "newMenu": "Menukaart {n}",
+        "menuName": "Naam van de menukaart",
+        "removeMenu": "Deze menukaart verwijderen",
+        "title": "Menuplanning",
+        "lead": "Eén geprinte QR en korte link; de menukaart wisselt volgens de klok van het café.",
+        "off": "Planning uitzetten",
+        "liveNow": "Nu live: {menu}",
+        "liveNext": "Wisselt {when} naar {menu}",
+        "liveNone": "Planning nog niet gepubliceerd",
+        "zone": "Tijdzone van het café",
+        "zoneHint": "Regels volgen de lokale tijd van het café, ongeacht de instelling van de telefoon van de gast.",
+        "zoneInvalid": "Kies een tijdzone uit de lijst, zoals Europe/Warsaw.",
+        "default": "Standaardmenukaart",
+        "defaultHint": "Wordt getoond als er geen regel geldt, bijvoorbeeld vóór opening.",
+        "rules": "Regels · de hoogste regel wint",
+        "rulesHint": "Als regels overlappen, wordt de regel die hoger in de lijst staat getoond; wijzig de volgorde met de pijlen. Een regel begint op de Van-tijd en eindigt net vóór de Tot-tijd.",
+        "priority": "Prioriteit {n}",
+        "enabled": "Aan",
+        "moveUp": "Regel {n} omhoog",
+        "moveDown": "Regel {n} omlaag",
+        "removeRule": "Verwijderen",
+        "ruleMenu": "Tonen",
+        "from": "Van",
+        "to": "Tot",
+        "days": "Dagen",
+        "overnight": "Loopt na middernacht door tot de volgende ochtend.",
+        "addRule": "Regel toevoegen",
+        "ruleLabel": "Regel {n} ({menu})",
+        "overlap": "{day} {from}–{to}: {rules} overlappen.",
+        "overlapWinner": "{rule} wordt getoond omdat die hoger in de lijst staat.",
+        "week": "De week in één oogopslag",
+        "previewTitle": "Een dag en tijd bekijken",
+        "draft": "Concept",
+        "previewDay": "Dag om te bekijken",
+        "previewTime": "Tijd",
+        "previewNow": "{day} {time}: {menu}",
+        "previewNext": "Daarna: {menu} {when}",
+        "noNext": "Geen wijziging in de komende week",
+        "today": "vandaag om {time}",
+        "dayTime": "{day} om {time}",
+        "publishNote": "Opslaan bewaart dit als concept. Publiceren zet de planning en de menukaarten samen live, op dezelfde geprinte QR en korte link. Plannen vereist een actief Dynamisch abonnement: Starter, Studio of je Starter-proefperiode."
+      }
     }
   },
   "scan": {
@@ -2043,7 +2100,8 @@
       "saveFailed": "Kon het concept niet opslaan. Controleer de foto’s en probeer het opnieuw.",
       "publish": "Opslaan en publiceren",
       "unsaved": "Niet-opgeslagen wijzigingen",
-      "loading": "Pagina-editor laden"
+      "loading": "Pagina-editor laden",
+      "planRequired": "Geplande menukaarten vereisen een actief Dynamisch abonnement. Start Starter of Studio, of gebruik je Starter-proefperiode, en publiceer daarna opnieuw. De live menukaart is niet gewijzigd."
     }
   },
   "billing": {
@@ -2715,7 +2773,9 @@
       "phoneTestHint": "Gratis, voordat je koopt. Voor printbestanden gelden de regels van het Print Pack.",
       "phoneTestFree": "Gratis",
       "monitor": "Bewaking van de bestemming en e-mailmeldingen",
-      "monitorHint": "Basiscontroles voor ondersteunde actieve Dynamische QR-codes"
+      "monitorHint": "Basiscontroles voor ondersteunde actieve Dynamische QR-codes",
+      "menuSchedule": "Geplande gehoste menukaarten",
+      "menuScheduleHint": "De menukaart wisselt per weekdag en tijdstip op dezelfde QR"
     },
     "errors": {
       "not_offered": "Dit kan nog niet in de gekozen valuta worden gekocht. Er is niets afgeschreven.",
@@ -2762,7 +2822,10 @@
     "loading": "Pagina laden",
     "menu": {
       "kicker": "Menukaart",
-      "sections": "Onderdelen van de menukaart"
+      "sections": "Onderdelen van de menukaart",
+      "now": "Menukaart nu",
+      "nowDraft": "Concept · menukaart op dit moment",
+      "until": "tot {time}"
     },
     "coupon": {
       "kicker": "Coupon",

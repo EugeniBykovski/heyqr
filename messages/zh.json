@@ -1583,10 +1583,67 @@
         "productName": "请添加产品名称。",
         "productLink": "请添加可以购买或查看该产品的页面。",
         "productPrice": "只能使用数字，例如 38 或 38.50。请在菜单中选择货币。",
-        "productImages": "最多 5 张照片。"
+        "productImages": "最多 5 张照片。",
+        "scheduleTimeZone": "请选择咖啡馆的时区。",
+        "scheduleMenuName": "请为此菜单命名。",
+        "scheduleDefault": "请选择默认菜单。",
+        "ruleDays": "请至少选择一天。",
+        "ruleTime": "“开始”和“结束”时间不能相同。",
+        "ruleMenu": "请选择此规则显示的菜单。"
       },
       "previewNote": "HeyQR 将此页面托管在 {short}。编辑内容在发布后生效；已印刷的二维码仍可正常使用。",
-      "qrNote": "二维码包含短链接 {short}，因此印刷后页面仍可更改。"
+      "qrNote": "二维码包含短链接 {short}，因此印刷后页面仍可更改。",
+      "schedule": {
+        "enableTitle": "不同时段显示不同菜单",
+        "enableText": "早上供应早餐，中午供应午餐：同一张印好的二维码会按时间显示对应菜单。Starter 和 Studio 均包含此功能。",
+        "enable": "设置菜单时间表",
+        "mainDefault": "主菜单",
+        "menus": "菜单",
+        "untitled": "未命名菜单",
+        "defaultShort": "默认",
+        "addMenu": "添加菜单",
+        "newMenu": "菜单 {n}",
+        "menuName": "菜单名称",
+        "removeMenu": "删除此菜单",
+        "title": "菜单时间表",
+        "lead": "只需一个印好的二维码和一个短链接；菜单按咖啡馆的时间切换。",
+        "off": "关闭时间表",
+        "liveNow": "当前上线：{menu}",
+        "liveNext": "{when} 切换为 {menu}",
+        "liveNone": "时间表尚未发布",
+        "zone": "咖啡馆时区",
+        "zoneHint": "规则按咖啡馆当地时间执行，与顾客手机的设置无关。",
+        "zoneInvalid": "请从列表中选择时区，例如 Europe/Warsaw。",
+        "default": "默认菜单",
+        "defaultHint": "没有规则适用时显示，例如开门前。",
+        "rules": "规则 · 靠上的规则优先",
+        "rulesHint": "规则重叠时，显示列表中靠上的规则；可用箭头调整顺序。规则从“开始”时间起生效，在“结束”时间之前结束。",
+        "priority": "优先级 {n}",
+        "enabled": "启用",
+        "moveUp": "上移规则 {n}",
+        "moveDown": "下移规则 {n}",
+        "removeRule": "删除",
+        "ruleMenu": "显示",
+        "from": "开始",
+        "to": "结束",
+        "days": "星期",
+        "overnight": "跨过午夜，持续到次日早上。",
+        "addRule": "添加规则",
+        "ruleLabel": "规则 {n}（{menu}）",
+        "overlap": "{day} {from}–{to}：{rules} 重叠。",
+        "overlapWinner": "显示 {rule}，因为它在列表中更靠上。",
+        "week": "一周概览",
+        "previewTitle": "预览某天某时",
+        "draft": "草稿",
+        "previewDay": "要预览的星期",
+        "previewTime": "时间",
+        "previewNow": "{day} {time}：{menu}",
+        "previewNext": "下一个：{when} {menu}",
+        "noNext": "未来一周没有变化",
+        "today": "今天 {time}",
+        "dayTime": "{day} {time}",
+        "publishNote": "保存后仍为草稿。发布后，时间表及其菜单会一起在同一个印好的二维码和短链接上生效。时间表功能需要有效的动态套餐：Starter、Studio 或你的 Starter 试用。"
+      }
     }
   },
   "scan": {
@@ -2035,7 +2092,8 @@
       "saveFailed": "无法保存草稿。请检查照片后重试。",
       "publish": "保存并发布",
       "unsaved": "有未保存的更改",
-      "loading": "正在加载页面编辑器"
+      "loading": "正在加载页面编辑器",
+      "planRequired": "定时菜单需要有效的动态套餐。请开通 Starter 或 Studio，或使用你的 Starter 试用，然后重新发布。线上菜单未改变。"
     }
   },
   "billing": {
@@ -2702,7 +2760,9 @@
       "phoneTestHint": "购买前免费。打印文件遵循 Print Pack 的规则。",
       "phoneTestFree": "免费",
       "monitor": "目标链接监控和邮件警报",
-      "monitorHint": "对支持的生效中动态二维码进行基础检查"
+      "monitorHint": "对支持的生效中动态二维码进行基础检查",
+      "menuSchedule": "定时切换的托管菜单",
+      "menuScheduleHint": "同一个二维码按星期和时间切换菜单"
     },
     "errors": {
       "not_offered": "暂不支持以所选币种购买。未收取任何费用。",
@@ -2749,7 +2809,10 @@
     "loading": "正在加载页面",
     "menu": {
       "kicker": "菜单",
-      "sections": "菜单分类"
+      "sections": "菜单分类",
+      "now": "当前菜单",
+      "nowDraft": "草稿 · 此时段的菜单",
+      "until": "至 {time}"
     },
     "coupon": {
       "kicker": "优惠券",

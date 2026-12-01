@@ -1591,10 +1591,67 @@
         "productName": "商品名を入力してください。",
         "productLink": "商品を購入または確認できるページを追加してください。",
         "productPrice": "38や38.50のように数字のみで入力してください。通貨はメニューで選んでください。",
-        "productImages": "写真は5枚までです。"
+        "productImages": "写真は5枚までです。",
+        "scheduleTimeZone": "カフェのタイムゾーンを選んでください。",
+        "scheduleMenuName": "このメニューに名前を付けてください。",
+        "scheduleDefault": "デフォルトのメニューを選んでください。",
+        "ruleDays": "曜日を1つ以上選んでください。",
+        "ruleTime": "「開始」と「終了」には異なる時刻を指定してください。",
+        "ruleMenu": "このルールで表示するメニューを選んでください。"
       },
       "previewNote": "HeyQRはこのページを{short}でホストしています。編集は公開した時点で反映され、印刷済みのコードはそのまま使えます。",
-      "qrNote": "コードには短縮リンク{short}が入っているため、印刷後もページを変更できます。"
+      "qrNote": "コードには短縮リンク{short}が入っているため、印刷後もページを変更できます。",
+      "schedule": {
+        "enableTitle": "時間帯ごとに異なるメニュー",
+        "enableText": "朝はモーニング、昼はランチ。印刷済みの同じQRコードで、時間に合ったメニューを表示します。StarterとStudioに含まれます。",
+        "enable": "メニューをスケジュール設定",
+        "mainDefault": "メインメニュー",
+        "menus": "メニュー",
+        "untitled": "名前のないメニュー",
+        "defaultShort": "デフォルト",
+        "addMenu": "メニューを追加",
+        "newMenu": "メニュー{n}",
+        "menuName": "メニュー名",
+        "removeMenu": "このメニューを削除",
+        "title": "メニューのスケジュール",
+        "lead": "印刷するQRコードと短縮リンクは1つだけ。メニューはカフェの時刻に合わせて切り替わります。",
+        "off": "スケジュールをオフにする",
+        "liveNow": "現在公開中：{menu}",
+        "liveNext": "{when}に{menu}に切り替わります",
+        "liveNone": "スケジュールはまだ公開されていません",
+        "zone": "カフェのタイムゾーン",
+        "zoneHint": "ルールは、お客様のスマートフォンの設定に関係なく、カフェの現地時刻に従います。",
+        "zoneInvalid": "Europe/Warsawのように、リストからタイムゾーンを選んでください。",
+        "default": "デフォルトのメニュー",
+        "defaultHint": "どのルールにも当てはまらないとき（開店前など）に表示されます。",
+        "rules": "ルール・上にあるルールが優先",
+        "rulesHint": "ルールが重なる場合は、リストの上にあるルールが表示されます。順番は矢印で変更できます。ルールは「開始」の時刻に始まり、「終了」の時刻の直前に終わります。",
+        "priority": "優先度{n}",
+        "enabled": "オン",
+        "moveUp": "ルール{n}を上へ移動",
+        "moveDown": "ルール{n}を下へ移動",
+        "removeRule": "削除",
+        "ruleMenu": "表示するメニュー",
+        "from": "開始",
+        "to": "終了",
+        "days": "曜日",
+        "overnight": "深夜0時を過ぎて翌朝まで続きます。",
+        "addRule": "ルールを追加",
+        "ruleLabel": "ルール{n}（{menu}）",
+        "overlap": "{day} {from}～{to}：{rules}が重なっています。",
+        "overlapWinner": "リストの上にあるため、{rule}が表示されます。",
+        "week": "1週間の概要",
+        "previewTitle": "曜日と時刻をプレビュー",
+        "draft": "下書き",
+        "previewDay": "プレビューする曜日",
+        "previewTime": "時刻",
+        "previewNow": "{day} {time}：{menu}",
+        "previewNext": "次：{when}に{menu}",
+        "noNext": "今後1週間は変更なし",
+        "today": "今日 {time}",
+        "dayTime": "{day} {time}",
+        "publishNote": "保存すると下書きのままになります。公開すると、スケジュールとそのメニューが、印刷済みの同じQRコードと短縮リンクで一緒に公開されます。スケジュール設定には有効な動的プラン（Starter、Studio、またはStarterトライアル）が必要です。"
+      }
     }
   },
   "scan": {
@@ -2043,7 +2100,8 @@
       "saveFailed": "下書きを保存できませんでした。写真を確認してもう一度お試しください。",
       "publish": "保存して公開",
       "unsaved": "未保存の変更",
-      "loading": "ページエディターを読み込み中"
+      "loading": "ページエディターを読み込み中",
+      "planRequired": "スケジュール設定したメニューには有効な動的プランが必要です。StarterまたはStudioを開始するか、Starterトライアルを利用してから、もう一度公開してください。公開中のメニューは変更されていません。"
     }
   },
   "billing": {
@@ -2715,7 +2773,9 @@
       "phoneTestHint": "購入前に無料。印刷用ファイルはPrint Packのルールに従います。",
       "phoneTestFree": "無料",
       "monitor": "リンク先の監視とメール通知",
-      "monitorHint": "対応している有効な動的QRコードの基本チェック"
+      "monitorHint": "対応している有効な動的QRコードの基本チェック",
+      "menuSchedule": "スケジュール設定できるホストメニュー",
+      "menuScheduleHint": "同じQRコードで、曜日と時刻に応じてメニューが切り替わります"
     },
     "errors": {
       "not_offered": "選択した通貨ではまだ購入できません。請求は発生していません。",
@@ -2762,7 +2822,10 @@
     "loading": "ページを読み込み中",
     "menu": {
       "kicker": "メニュー",
-      "sections": "メニューのセクション"
+      "sections": "メニューのセクション",
+      "now": "現在のメニュー",
+      "nowDraft": "下書き・この時間のメニュー",
+      "until": "{time}まで"
     },
     "coupon": {
       "kicker": "クーポン",

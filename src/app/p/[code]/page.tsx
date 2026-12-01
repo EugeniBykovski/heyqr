@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { getTranslations } from "next-intl/server";
-import { DEFAULT_DESIGN, designToLayout, QrPreview } from "@/entities/qr";
+import { DEFAULT_DESIGN, designToLayout, formatMinutes, localParts, QrPreview, scheduledMenuAt } from "@/entities/qr";
 import { HostedPage } from "@/entities/hosted-page";
 import { env } from "@/env";
 import { resolveShortLink } from "@/server/billing/access";
@@ -44,6 +44,16 @@ export default async function PublicHostedPage({ params }: PageProps<"/p/[code]"
   if (!answer) return <Unavailable />;
   const now = new Date();
   const content = publicHostedContent(answer.page.content, code, now);
+  // HEY-214: a scheduled menu says which menu is on and until when, on the café's clock (never the guest's).
+  const scheduled = answer.page.content.type === "menu" ? scheduledMenuAt(answer.page.content, now).current : null;
+  const tDays = await getTranslations("hosted.business.days");
+  const until = (() => {
+    if (!scheduled?.until) return null;
+    const at = localParts(scheduled.until, scheduled.timeZone);
+    const time = formatMinutes(at.minute);
+    if (at.date === localParts(now, scheduled.timeZone).date) return time;
+    return `${tDays((["mon", "tue", "wed", "thu", "fri", "sat", "sun"] as const)[at.weekday] ?? "mon")} ${time}`;
+  })();
   const device = deviceFromUserAgent((await headers()).get("user-agent"));
   const desktop = content.type === "apps" && device === "other";
   const t = await getTranslations("hosted.apps");
@@ -53,6 +63,7 @@ export default async function PublicHostedPage({ params }: PageProps<"/p/[code]"
         content={content}
         mode="public"
         now={now}
+        menuNow={scheduled ? { name: scheduled.name, until } : undefined}
         desktop={desktop}
         desktopQr={
           desktop ? (

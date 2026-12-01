@@ -1595,10 +1595,67 @@
         "productName": "Ürün adını ekleyin.",
         "productLink": "İnsanların ürünü satın alabileceği veya görebileceği sayfayı ekleyin.",
         "productPrice": "38 veya 38.50 gibi yalnızca rakam kullanın. Para birimini menüden seçin.",
-        "productImages": "En fazla 5 fotoğraf."
+        "productImages": "En fazla 5 fotoğraf.",
+        "scheduleTimeZone": "Kafenin saat dilimini seçin.",
+        "scheduleMenuName": "Bu menüye bir ad verin.",
+        "scheduleDefault": "Varsayılan bir menü seçin.",
+        "ruleDays": "En az bir gün seçin.",
+        "ruleTime": "Birbirinden farklı Başlangıç ve Bitiş saatleri kullanın.",
+        "ruleMenu": "Bu kuralın göstereceği menüyü seçin."
       },
       "previewNote": "HeyQR bu sayfayı {short} adresinde barındırır. Düzenlemeler yayınladığınızda canlıya alınır; basılı kodlar çalışmaya devam eder.",
-      "qrNote": "Kod {short} kısa bağlantısını taşır, böylece sayfa baskıdan sonra değişebilir."
+      "qrNote": "Kod {short} kısa bağlantısını taşır, böylece sayfa baskıdan sonra değişebilir.",
+      "schedule": {
+        "enableTitle": "Farklı saatlerde farklı menüler",
+        "enableText": "Sabah kahvaltı, öğlen öğle yemeği: aynı basılı QR, saate uygun menüyü gösterir. Starter ve Studio’ya dahildir.",
+        "enable": "Menüleri zamanla",
+        "mainDefault": "Ana menü",
+        "menus": "Menüler",
+        "untitled": "Adsız menü",
+        "defaultShort": "varsayılan",
+        "addMenu": "Menü ekle",
+        "newMenu": "Menü {n}",
+        "menuName": "Menü adı",
+        "removeMenu": "Bu menüyü kaldır",
+        "title": "Menü programı",
+        "lead": "Tek basılı QR ve kısa bağlantı; menü kafenin saatine göre değişir.",
+        "off": "Programı kapat",
+        "liveNow": "Şu an yayında: {menu}",
+        "liveNext": "{when} {menu} menüsüne geçer",
+        "liveNone": "Program henüz yayınlanmadı",
+        "zone": "Kafenin saat dilimi",
+        "zoneHint": "Kurallar, misafirin telefonu nasıl ayarlanmış olursa olsun kafenin yerel saatine göre işler.",
+        "zoneInvalid": "Listeden bir saat dilimi seçin, örneğin Europe/Warsaw.",
+        "default": "Varsayılan menü",
+        "defaultHint": "Hiçbir kural geçerli olmadığında gösterilir, örneğin açılıştan önce.",
+        "rules": "Kurallar · üstteki kural kazanır",
+        "rulesHint": "Kurallar çakıştığında listede daha üstte olan gösterilir; sırayı değiştirmek için okları kullanın. Bir kural Başlangıç saatinde başlar ve Bitiş saatinden hemen önce sona erer.",
+        "priority": "Öncelik {n}",
+        "enabled": "Açık",
+        "moveUp": "{n}. kuralı yukarı taşı",
+        "moveDown": "{n}. kuralı aşağı taşı",
+        "removeRule": "Kaldır",
+        "ruleMenu": "Gösterilecek menü",
+        "from": "Başlangıç",
+        "to": "Bitiş",
+        "days": "Günler",
+        "overnight": "Gece yarısını geçip ertesi sabaha kadar sürer.",
+        "addRule": "Kural ekle",
+        "ruleLabel": "Kural {n} ({menu})",
+        "overlap": "{day} {from}–{to}: {rules} çakışıyor.",
+        "overlapWinner": "{rule} listede daha üstte olduğu için gösterilir.",
+        "week": "Haftaya genel bakış",
+        "previewTitle": "Bir gün ve saati önizleyin",
+        "draft": "Taslak",
+        "previewDay": "Önizlenecek gün",
+        "previewTime": "Saat",
+        "previewNow": "{day} {time}: {menu}",
+        "previewNext": "Sonraki: {menu}, {when}",
+        "noNext": "Önümüzdeki hafta değişiklik yok",
+        "today": "bugün {time}",
+        "dayTime": "{day} {time}",
+        "publishNote": "Kaydetmek bunu taslak olarak tutar. Yayınlamak, programı ve menülerini aynı basılı QR ve kısa bağlantıda birlikte yayına alır. Zamanlama için etkin bir Dinamik plan gerekir: Starter, Studio veya Starter denemeniz."
+      }
     }
   },
   "scan": {
@@ -2047,7 +2104,8 @@
       "saveFailed": "Taslak kaydedilemedi. Fotoğrafları kontrol edip tekrar deneyin.",
       "publish": "Kaydet ve yayınla",
       "unsaved": "Kaydedilmemiş değişiklikler",
-      "loading": "Sayfa düzenleyicisi yükleniyor"
+      "loading": "Sayfa düzenleyicisi yükleniyor",
+      "planRequired": "Zamanlanmış menüler için etkin bir Dinamik plan gerekir. Starter veya Studio’yu başlatın ya da Starter denemenizi kullanın, ardından yeniden yayınlayın. Yayındaki menü değişmedi."
     }
   },
   "billing": {
@@ -2719,7 +2777,9 @@
       "phoneTestHint": "Satın almadan önce ücretsiz. Baskı dosyaları Print Pack kurallarına tabidir.",
       "phoneTestFree": "Ücretsiz",
       "monitor": "Hedef izleme ve e-posta uyarıları",
-      "monitorHint": "Desteklenen etkin Dinamik QR kodları için temel kontroller"
+      "monitorHint": "Desteklenen etkin Dinamik QR kodları için temel kontroller",
+      "menuSchedule": "Zamanlanmış barındırılan menüler",
+      "menuScheduleHint": "Menü, aynı QR’da haftanın gününe ve saate göre değişir"
     },
     "errors": {
       "not_offered": "Bu, seçili para biriminde henüz satın alınamıyor. Ücret alınmadı.",
@@ -2766,7 +2826,10 @@
     "loading": "Sayfa yükleniyor",
     "menu": {
       "kicker": "Menü",
-      "sections": "Menü bölümleri"
+      "sections": "Menü bölümleri",
+      "now": "Şu anki menü",
+      "nowDraft": "Taslak · bu saatteki menü",
+      "until": "{time} saatine kadar"
     },
     "coupon": {
       "kicker": "Kupon",

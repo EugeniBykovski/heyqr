@@ -1591,10 +1591,67 @@
         "productName": "Aggiungi il nome del prodotto.",
         "productLink": "Aggiungi la pagina dove le persone possono acquistare o vedere il prodotto.",
         "productPrice": "Usa solo cifre, ad esempio 38 o 38.50. Scegli la valuta nel menu.",
-        "productImages": "Fino a 5 foto."
+        "productImages": "Fino a 5 foto.",
+        "scheduleTimeZone": "Scegli il fuso orario del locale.",
+        "scheduleMenuName": "Dai un nome a questo menu.",
+        "scheduleDefault": "Scegli un menu predefinito.",
+        "ruleDays": "Scegli almeno un giorno.",
+        "ruleTime": "Usa orari «Dalle» e «Fino alle» diversi.",
+        "ruleMenu": "Scegli il menu mostrato da questa regola."
       },
       "previewNote": "HeyQR ospita questa pagina su {short}. Le modifiche vanno online quando pubblichi; i codici stampati continuano a funzionare.",
-      "qrNote": "Il codice contiene il link breve {short}, quindi la pagina può cambiare dopo la stampa."
+      "qrNote": "Il codice contiene il link breve {short}, quindi la pagina può cambiare dopo la stampa.",
+      "schedule": {
+        "enableTitle": "Menu diversi in orari diversi",
+        "enableText": "Colazione al mattino, pranzo a mezzogiorno: lo stesso QR stampato mostra il menu dell’orario. Incluso in Starter e Studio.",
+        "enable": "Programma i menu",
+        "mainDefault": "Menu principale",
+        "menus": "Menu",
+        "untitled": "Menu senza nome",
+        "defaultShort": "predefinito",
+        "addMenu": "Aggiungi un menu",
+        "newMenu": "Menu {n}",
+        "menuName": "Nome del menu",
+        "removeMenu": "Rimuovi questo menu",
+        "title": "Programmazione dei menu",
+        "lead": "Un solo QR stampato e un solo link breve; il menu cambia secondo l’orologio del locale.",
+        "off": "Disattiva la programmazione",
+        "liveNow": "Online ora: {menu}",
+        "liveNext": "Passa a {menu} {when}",
+        "liveNone": "Programmazione non ancora pubblicata",
+        "zone": "Fuso orario del locale",
+        "zoneHint": "Le regole seguono l’ora del locale, qualunque sia l’impostazione del telefono del cliente.",
+        "zoneInvalid": "Scegli un fuso orario dall’elenco, ad esempio Europe/Warsaw.",
+        "default": "Menu predefinito",
+        "defaultHint": "Mostrato quando nessuna regola è attiva, ad esempio prima dell’apertura.",
+        "rules": "Regole · vince la regola più in alto",
+        "rulesHint": "Quando le regole si sovrappongono, viene mostrata quella più in alto nell’elenco; usa le frecce per cambiare l’ordine. Una regola inizia all’ora «Dalle» e finisce subito prima dell’ora «Fino alle».",
+        "priority": "Priorità {n}",
+        "enabled": "Attiva",
+        "moveUp": "Sposta su la regola {n}",
+        "moveDown": "Sposta giù la regola {n}",
+        "removeRule": "Rimuovi",
+        "ruleMenu": "Mostra",
+        "from": "Dalle",
+        "to": "Fino alle",
+        "days": "Giorni",
+        "overnight": "Prosegue oltre la mezzanotte fino al mattino dopo.",
+        "addRule": "Aggiungi una regola",
+        "ruleLabel": "Regola {n} ({menu})",
+        "overlap": "{day} {from}–{to}: {rules} si sovrappongono.",
+        "overlapWinner": "Viene mostrata {rule} perché è più in alto nell’elenco.",
+        "week": "La settimana a colpo d’occhio",
+        "previewTitle": "Anteprima di un giorno e un’ora",
+        "draft": "Bozza",
+        "previewDay": "Giorno da visualizzare",
+        "previewTime": "Ora",
+        "previewNow": "{day} {time}: {menu}",
+        "previewNext": "Poi: {menu} {when}",
+        "noNext": "Nessun cambio nella prossima settimana",
+        "today": "oggi alle {time}",
+        "dayTime": "{day} alle {time}",
+        "publishNote": "Salvando, resta una bozza. Pubblicando, la programmazione e i suoi menu vanno online insieme sullo stesso QR stampato e link breve. La programmazione richiede un piano Dinamico attivo: Starter, Studio o la tua prova Starter."
+      }
     }
   },
   "scan": {
@@ -2043,7 +2100,8 @@
       "saveFailed": "Impossibile salvare la bozza. Controlla le foto e riprova.",
       "publish": "Salva e pubblica",
       "unsaved": "Modifiche non salvate",
-      "loading": "Caricamento dell’editor della pagina"
+      "loading": "Caricamento dell’editor della pagina",
+      "planRequired": "I menu programmati richiedono un piano Dinamico attivo. Attiva Starter o Studio, oppure usa la tua prova Starter, poi pubblica di nuovo. Il menu online non è cambiato."
     }
   },
   "billing": {
@@ -2715,7 +2773,9 @@
       "phoneTestHint": "Gratis, prima dell’acquisto. I file di stampa seguono le regole del Print Pack.",
       "phoneTestFree": "Gratis",
       "monitor": "Monitoraggio della destinazione e avvisi via email",
-      "monitorHint": "Controlli di base per i codici QR Dinamici attivi supportati"
+      "monitorHint": "Controlli di base per i codici QR Dinamici attivi supportati",
+      "menuSchedule": "Menu ospitati programmati",
+      "menuScheduleHint": "Il menu cambia in base al giorno e all’ora sullo stesso QR"
     },
     "errors": {
       "not_offered": "Non è ancora acquistabile nella valuta selezionata. Non è stato addebitato nulla.",
@@ -2762,7 +2822,10 @@
     "loading": "Caricamento della pagina",
     "menu": {
       "kicker": "Menu",
-      "sections": "Sezioni del menu"
+      "sections": "Sezioni del menu",
+      "now": "Menu ora",
+      "nowDraft": "Bozza · menu a quest’ora",
+      "until": "fino alle {time}"
     },
     "coupon": {
       "kicker": "Coupon",

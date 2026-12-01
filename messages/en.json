@@ -1587,10 +1587,67 @@
         "productName": "Add the product name.",
         "productLink": "Add the page where people can buy or see the product.",
         "productPrice": "Use digits only, like 38 or 38.50. Choose the currency in the menu.",
-        "productImages": "Up to 5 photos."
+        "productImages": "Up to 5 photos.",
+        "scheduleTimeZone": "Choose the café’s time zone.",
+        "scheduleMenuName": "Give this menu a name.",
+        "scheduleDefault": "Choose a default menu.",
+        "ruleDays": "Choose at least one day.",
+        "ruleTime": "Use a From and an Until time that differ.",
+        "ruleMenu": "Choose the menu this rule shows."
       },
       "previewNote": "HeyQR hosts this page at {short}. Edits go live when you publish; printed codes keep working.",
-      "qrNote": "The code holds the short link {short}, so the page can change after printing."
+      "qrNote": "The code holds the short link {short}, so the page can change after printing.",
+      "schedule": {
+        "enableTitle": "Different menus at different times",
+        "enableText": "Breakfast in the morning, lunch at noon: the same printed QR shows the menu for the time. Included in Starter and Studio.",
+        "enable": "Schedule menus",
+        "mainDefault": "Main menu",
+        "menus": "Menus",
+        "untitled": "Untitled menu",
+        "defaultShort": "default",
+        "addMenu": "Add a menu",
+        "newMenu": "Menu {n}",
+        "menuName": "Menu name",
+        "removeMenu": "Remove this menu",
+        "title": "Menu schedule",
+        "lead": "One printed QR and short link; the menu changes by the café’s clock.",
+        "off": "Turn off scheduling",
+        "liveNow": "Live now: {menu}",
+        "liveNext": "Changes to {menu} {when}",
+        "liveNone": "Schedule not published yet",
+        "zone": "Café time zone",
+        "zoneHint": "Rules follow the café’s local time, whatever the guest’s phone is set to.",
+        "zoneInvalid": "Choose a time zone from the list, like Europe/Warsaw.",
+        "default": "Default menu",
+        "defaultHint": "Shown whenever no rule applies, for example before opening.",
+        "rules": "Rules · the higher rule wins",
+        "rulesHint": "When rules overlap, the rule higher in the list is shown; use the arrows to change the order. A rule starts at its From time and ends just before its Until time.",
+        "priority": "Priority {n}",
+        "enabled": "On",
+        "moveUp": "Move rule {n} up",
+        "moveDown": "Move rule {n} down",
+        "removeRule": "Remove",
+        "ruleMenu": "Show",
+        "from": "From",
+        "to": "Until",
+        "days": "Days",
+        "overnight": "Runs past midnight into the next morning.",
+        "addRule": "Add a rule",
+        "ruleLabel": "Rule {n} ({menu})",
+        "overlap": "{day} {from}–{to}: {rules} overlap.",
+        "overlapWinner": "{rule} is shown because it’s higher in the list.",
+        "week": "Week at a glance",
+        "previewTitle": "Preview a day and time",
+        "draft": "Draft",
+        "previewDay": "Day to preview",
+        "previewTime": "Time",
+        "previewNow": "{day} {time}: {menu}",
+        "previewNext": "Next: {menu} {when}",
+        "noNext": "No change in the next week",
+        "today": "today {time}",
+        "dayTime": "{day} {time}",
+        "publishNote": "Saving keeps this as a draft. Publishing puts the schedule and its menus live together on the same printed QR and short link. Scheduling needs an active Dynamic plan: Starter, Studio or your Starter trial."
+      }
     }
   },
   "scan": {
@@ -2039,7 +2096,8 @@
       "saveFailed": "Couldn’t save the draft. Check the photos and try again.",
       "publish": "Save and publish",
       "unsaved": "Unsaved changes",
-      "loading": "Loading the page editor"
+      "loading": "Loading the page editor",
+      "planRequired": "Scheduled menus need an active Dynamic plan. Start Starter or Studio, or use your Starter trial, then publish again. The live menu hasn’t changed."
     }
   },
   "billing": {
@@ -2711,7 +2769,9 @@
       "phoneTestHint": "Free, before you buy. Print files follow the Print Pack rules.",
       "phoneTestFree": "Free",
       "monitor": "Destination monitoring and email alerts",
-      "monitorHint": "Basic checks for supported active Dynamic QR codes"
+      "monitorHint": "Basic checks for supported active Dynamic QR codes",
+      "menuSchedule": "Scheduled Hosted Menus",
+      "menuScheduleHint": "The menu changes by weekday and time on the same QR"
     },
     "errors": {
       "not_offered": "This can’t be bought in the selected currency yet. Nothing was charged.",
@@ -2758,7 +2818,10 @@
     "loading": "Loading the page",
     "menu": {
       "kicker": "Menu",
-      "sections": "Menu sections"
+      "sections": "Menu sections",
+      "now": "Menu now",
+      "nowDraft": "Draft · menu at this time",
+      "until": "until {time}"
     },
     "coupon": {
       "kicker": "Coupon",
