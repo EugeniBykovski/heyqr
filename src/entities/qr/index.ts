@@ -183,3 +183,4 @@ export {
   type SocialContent,
   type SocialLink,
 } from "./model/hosted";
+export { contentErrors, urlProblem } from "./model/content-validation";

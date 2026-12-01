@@ -2365,7 +2365,8 @@
     "unlocked": "Print Pack liberado",
     "back": {
       "details": "Voltar aos detalhes do QR",
-      "export": "Voltar à exportação"
+      "export": "Voltar à exportação",
+      "cafeKit": "Voltar ao Café Kit"
     },
     "toDesign": "Voltar ao design",
     "canvas": "Prévia da página do PDF",
@@ -2530,7 +2531,8 @@
       "text": "Um QR de demonstração mostra exatamente o que um Print Pack contém. Crie seu próprio código e confira os arquivos de impressão aqui antes de comprar.",
       "create": "Crie seu QR code",
       "pricing": "Ver detalhes do Print Pack"
-    }
+    },
+    "kitPieces": "Peças do Café Kit"
   },
   "plans": {
     "title": "Pague uma vez por alguns códigos ou assine um plano para muitos.",
@@ -4921,6 +4923,295 @@
       "text": "Imprima este design em vários lugares com um QR code Dinâmico separado para cada um e compare os escaneamentos por local.",
       "action": "Configurar locais",
       "open": "{count, plural, one {Abrir # local} many {Abrir # locais} other {Abrir # locais}}"
+    }
+  },
+  "cafeKit": {
+    "meta": {
+      "title": "Café Kit",
+      "description": "Um link para o cardápio e três peças prontas para impressão: um display de mesa, um adesivo de vitrine e um cartão de balcão."
+    },
+    "kicker": "Café Kit",
+    "example": "Exemplo do Little Fern Café",
+    "title": "Seu cardápio em todas as mesas, em um só kit",
+    "lead": "Um link para o cardápio e três peças prontas para impressão: um display de mesa, um adesivo de vitrine e um cartão de balcão. Os clientes escaneiam e o cardápio abre no celular.",
+    "paths": {
+      "label": "Como você quer começar?",
+      "link": "Já tenho um link para o cardápio",
+      "linkSub": "Cole o link e adicione seu logo e as cores da sua marca.",
+      "menu": "Quero criar um cardápio no HeyQR",
+      "menuSub": "Crie um cardápio hospedado e depois volte para o kit."
+    },
+    "points": {
+      "sizes": "Tamanhos exatos, sangria e marcas de corte para qualquer gráfica",
+      "oneLink": "Um único link de cardápio por trás das três peças",
+      "after": "Teste no celular, monitoramento do link e locais depois da impressão"
+    },
+    "resume": {
+      "title": "Continue seu Café Kit",
+      "text": "{name} · {step}",
+      "action": "Continuar"
+    },
+    "stage": {
+      "pieces": "Peças impressas do Café Kit",
+      "scannedFrom": "Escaneado em: {piece}",
+      "demo": "Dados de demonstração",
+      "phone": "O que os clientes veem depois de escanear",
+      "qr": "{piece} com o QR code do cardápio"
+    },
+    "pieces": {
+      "title": "O que vem no kit",
+      "lead": "Três peças, no tamanho certo para mesas e vitrines de verdade",
+      "bleed": "{w} × {h} mm · 3 mm de sangria",
+      "tableTent": {
+        "name": "Display de mesa",
+        "use": "Em todas as mesas · dobra em formato de tenda, impresso nos dois lados"
+      },
+      "windowSticker": {
+        "name": "Adesivo de vitrine",
+        "use": "Vitrine · voltado para fora, vinil resistente ao tempo"
+      },
+      "counterCard": {
+        "name": "Cartão de balcão",
+        "use": "Caixa e balcão · fica de pé em um pequeno cavalete"
+      }
+    },
+    "captions": {
+      "tableTent": "Escaneie para ver o cardápio\n{venue}",
+      "windowSticker": "Veja o cardápio",
+      "counterCard": "{venue}\nEscaneie e veja o cardápio"
+    },
+    "after": {
+      "title": "Depois da impressão, o kit continua trabalhando",
+      "test": {
+        "title": "Teste com um celular de verdade antes de imprimir",
+        "text": "Escaneie um código de teste e confirme que ele abre o cardápio, no layout e tamanho exatos que você vai imprimir.",
+        "avail": "Grátis na prévia de impressão, antes de comprar"
+      },
+      "monitor": {
+        "title": "Receba um alerta se o link do cardápio parar de funcionar",
+        "text": "Verificamos o destino a cada 10 minutos e enviamos um e-mail se os clientes forem ver um erro.",
+        "avail": "Verificações básicas e alertas por e-mail no Starter e no Studio"
+      },
+      "placements": {
+        "title": "Compare os escaneamentos da mesa, da vitrine e da embalagem",
+        "text": "Um design e um cardápio, com um QR Dinâmico separado para cada local.",
+        "avail": "Cada local usa uma vaga Dinâmica"
+      },
+      "pricingLink": "Preços e detalhes do Print Pack"
+    },
+    "pricing": {
+      "title": "Pague pelo código, não pelo kit",
+      "lead": "Os três layouts estão incluídos no código. Os preços são os preços normais do HeyQR.",
+      "dynamic": {
+        "title": "Dinâmico",
+        "badge": "Recomendado",
+        "price": "{price}/mês",
+        "sub": "Starter · 5 códigos Dinâmicos · teste grátis de 7 dias · mais Print Pack {pack}",
+        "items": "Mude o link do cardápio depois de imprimir|Monitoramento do link com alertas por e-mail|Locais: compare mesa, vitrine e embalagem|Contagem diária de escaneamentos"
+      },
+      "static": {
+        "title": "Estático",
+        "price": "{price}",
+        "sub": "Pagamento único · QR avulso {single} + Print Pack {pack}",
+        "items": "Os três layouts e os arquivos de impressão|Funciona sem assinatura|Link fixo no código|Sem monitoramento nem locais"
+      }
+    },
+    "steps": {
+      "label": "Etapas do Café Kit",
+      "link": "Link do cardápio",
+      "menu": "Cardápio",
+      "brand": "Logo e cores",
+      "preview": "Prévia",
+      "review": "Revisão",
+      "done": "Pronto",
+      "doneMark": "Pronto:",
+      "back": "Voltar",
+      "home": "Café Kit"
+    },
+    "link": {
+      "kicker": "Etapa 1 · Seu cardápio",
+      "title": "Qual cardápio o kit deve abrir?",
+      "lead": "Cole o link que os clientes usam hoje: seu site, uma página de pedidos on-line ou um cardápio em PDF.",
+      "venue": "Nome do café",
+      "venueHint": "Impresso no display de mesa e no cartão de balcão.",
+      "venueRequired": "Digite o nome do seu café.",
+      "url": "Link do cardápio",
+      "dynamicNote": "O kit usa um código Dinâmico, então você pode mudar este link depois de imprimir, e nós podemos monitorá-lo para você.",
+      "continue": "Continuar para logo e cores",
+      "noLink": "Não tenho um link de cardápio",
+      "check": "Verificar o link",
+      "checking": "Verificando o link…",
+      "opens": "O link abre",
+      "opensIn": "Respondeu {status} em {ms} ms · verificado agora",
+      "warn": "Não conseguimos confirmar o link",
+      "warnText": "O site não respondeu à nossa verificação ({reason}). Talvez os clientes ainda consigam abri-lo; confira no seu celular.",
+      "fail": "Os clientes veriam um erro",
+      "failText": "O link respondeu {reason}. Você pode continuar, mas corrija o link antes de imprimir.",
+      "preview": "O que os clientes veem",
+      "previewLive": "Prévia ao vivo de {host}",
+      "noEmbed": "{host} não permite prévias dentro de outros sites",
+      "noEmbedText": "Isso é uma configuração do site, não um problema do seu link. Os clientes abrem o link direto no navegador.",
+      "openSite": "Abrir {host} em uma nova aba",
+      "previewEmpty": "Digite um link para ver o que os clientes vão abrir."
+    },
+    "menu": {
+      "kicker": "Etapa 1 · Seu cardápio",
+      "title": "Crie o cardápio no HeyQR",
+      "lead": "Abrimos o editor de cardápio hospedado que você já conhece. Quando você publicar, volta direto para cá.",
+      "s1": "Monte o cardápio",
+      "s1Text": "Seções, pratos e preços, ou comece pelo exemplo do Little Fern Café.",
+      "s2": "Publique",
+      "s2Text": "O cardápio entra no ar com seu próprio link curto Dinâmico.",
+      "s3": "Volte ao Café Kit",
+      "s3Text": "O cardápio fica vinculado ao display de mesa, ao adesivo de vitrine e ao cartão de balcão.",
+      "open": "Abrir o editor de cardápio",
+      "resume": "Continuar o cardápio",
+      "useLink": "Já tenho um link para o cardápio",
+      "planNote": "Montar e visualizar é grátis. Para publicar, é preciso um plano Dinâmico ativo: o teste grátis do Starter, o Starter ou o Studio.",
+      "banner": "Criando o cardápio para seu Café Kit",
+      "bannerText": "Quando você publicar, o cardápio fica vinculado às três peças e você volta para o kit.",
+      "backToKit": "Voltar ao Café Kit",
+      "publish": "Publicar o cardápio e voltar",
+      "publishing": "Publicando…",
+      "fix": "Conclua o cardápio primeiro: {count, plural, one {# campo precisa} many {# campos precisam} other {# campos precisam}} de atenção.",
+      "published": "Cardápio publicado em {link}. Ele está vinculado às três peças. Você pode editá-lo quando quiser em Meus QR codes.",
+      "saved": "Cardápio salvo e vinculado às três peças. Ele entra no ar quando você adicionar um plano Dinâmico no checkout: para publicar, é preciso um teste grátis do Starter ativo, o Starter ou o Studio.",
+      "failed": "Não foi possível publicar o cardápio. Seu cardápio continua aqui; tente novamente."
+    },
+    "brand": {
+      "kicker": "Etapa 2 · Logo e cores",
+      "title": "Deixe com a cara do {venue}",
+      "lead": "Envie seu logo. Sugerimos cores a partir dele e mantemos todas as peças legíveis.",
+      "logo": "Logo",
+      "sample": "Usar o logo do Little Fern",
+      "ink": "Cor do código e do texto",
+      "paper": "Fundo",
+      "fromLogo": "Do seu logo",
+      "swatch": "Cor {hex}",
+      "contrastOk": "Leitura confiável",
+      "contrastLow": "Contraste insuficiente",
+      "contrastSub": "Contraste {ratio}:1 · o código precisa de pelo menos 3:1",
+      "continue": "Ver a prévia do kit",
+      "saving": "Salvando…",
+      "failed": "Não foi possível salvar as cores. Tente novamente.",
+      "remove": "Remover logo"
+    },
+    "preview": {
+      "kicker": "Etapa 3 · Prévia",
+      "title": "Suas três peças impressas",
+      "lead": "Cada uma abre {dest}. Abra a prévia de impressão para conferir a sangria e testar o código com seu celular.",
+      "printPreview": "Prévia de impressão",
+      "test": "Testar no seu celular",
+      "continue": "Revisar e ir ao checkout",
+      "editBrand": "Mudar logo e cores"
+    },
+    "test": {
+      "none": "Ainda não testado",
+      "passed": "Teste no celular aprovado",
+      "problem": "O teste no celular encontrou um problema",
+      "outdated": "Testado antes de uma alteração · teste de novo",
+      "unavailable": "Teste no celular depois que o cardápio for publicado"
+    },
+    "review": {
+      "kicker": "Etapa 4 · Antes do checkout",
+      "title": "Antes do checkout",
+      "lead": "Tudo o que você vai receber, nos tamanhos que vai imprimir.",
+      "piece": "Peça",
+      "finished": "Tamanho final",
+      "withBleed": "Com sangria",
+      "test": "Teste no celular",
+      "dest": "Os clientes abrem",
+      "files": "Arquivos incluídos · {count} arquivos em um ZIP",
+      "file": {
+        "pdf": "PDF para impressão × 3",
+        "pdfText": "3 mm de sangria e marcas de corte, um por peça",
+        "svg": "SVG editável × 3",
+        "svgText": "sRGB no tamanho final, para seu designer ou gráfica",
+        "png": "PNG 300 dpi × 3",
+        "pngText": "Para cardápios, posts em redes sociais e pedidos on-line",
+        "spec": "Especificações de impressão",
+        "specText": "Tamanhos, cores e observações sobre o papel das três peças"
+      },
+      "code": "Código",
+      "dynamic": "Dinâmico · recomendado",
+      "static": "Estático",
+      "ongoing": "Recorrente · plano Dinâmico",
+      "once": "Pagamento único · exportação para impressão",
+      "line": {
+        "plan": "Seu plano {plan}",
+        "planUses": "Usa 1 de {limit} vagas Dinâmicas ativas ({used} em uso)",
+        "planHas": "1 de {limit} vagas Dinâmicas ativas ({used} em uso)",
+        "starter": "Starter · QR Dinâmico",
+        "starterValue": "{price}/mês",
+        "trial": "Teste grátis do Starter · 7 dias",
+        "trialValue": "Sem cartão · depois Starter por {price}/mês para manter o link no ar",
+        "none": "Sem assinatura",
+        "noneValue": "Código Estático, link fixo no padrão",
+        "pack": "Print Pack · display de mesa, adesivo de vitrine, cartão de balcão · 1 QR",
+        "packIncluded": "Incluído · restam {left} de {limit} neste mês",
+        "packOwned": "Já comprado",
+        "single": "QR avulso · 3 layouts",
+        "unlockIncluded": "Liberação incluída · restam {left} de {limit} neste mês",
+        "credit": "1 crédito estático (restam {credits})"
+      },
+      "ongoingNote": "Mantém o link curto redirecionando, monitorado e editável. Se o plano terminar, o QR impresso para de redirecionar.",
+      "ongoingStatic": "Nada recorrente.",
+      "onceNote": "Um único Print Pack cobre as três peças, porque elas compartilham um QR. Baixe de novo sem custo.",
+      "due": "A pagar hoje",
+      "dueMonthly": "A pagar hoje · depois {price}/mês",
+      "dynReq": "É preciso um plano Dinâmico",
+      "dynReqText": "O monitoramento, a mudança do link depois da impressão e os locais exigem um código Dinâmico. O Starter custa {starter}/mês para 5 códigos Dinâmicos; o Studio, {studio}/mês para 25.",
+      "trialChoice": "Ou comece com o teste grátis de 7 dias",
+      "trialChoiceText": "Sem cartão. O cardápio fica no ar por 7 dias; assine o Starter para mantê-lo no ar. O Print Pack é cobrado uma única vez.",
+      "trialAction": "Começar o teste grátis e pagar o Print Pack",
+      "staticNote": "Um código Estático não pode ser monitorado, alterado depois da impressão nem dividido em locais.",
+      "hostedDynamic": "Um cardápio hospedado pelo HeyQR é sempre um código Dinâmico.",
+      "limit": "Todas as {limit} vagas Dinâmicas do seu plano {plan} estão em uso",
+      "limitText": "Pause ou exclua um código em Meus QR codes, ou mude para o Studio para ter 25 vagas. Nada é cobrado até uma vaga ficar livre.",
+      "freeSlots": "Liberar uma vaga",
+      "upgrade": "Ver o Studio",
+      "checkout": "Ir para o checkout",
+      "confirm": "Confirmar e exportar",
+      "owned": "Já comprado",
+      "ownedText": "Nada a pagar. Baixe o kit de novo sem custo.",
+      "downloadAgain": "Baixar de novo",
+      "stripe": "Checkout seguro pela Stripe. Você pode testar no celular antes ou depois de pagar.",
+      "pricing": "Preços e detalhes do Print Pack",
+      "cancelled": "Checkout cancelado. Nada foi cobrado e seu kit está salvo.",
+      "error": {
+        "limit": "Não há vaga Dinâmica livre. Libere uma ou mude para o Studio e tente novamente.",
+        "processing": "Um pagamento para este código já está sendo confirmado. Aguarde um momento e recarregue a página.",
+        "has_plan": "Sua conta já tem um plano; o código entra no ar com ele.",
+        "not_offered": "Esta compra não está disponível na sua moeda no momento.",
+        "failed": "Algo deu errado. Nada foi cobrado; tente novamente."
+      },
+      "hostedAt": "seu cardápio HeyQR em {link}",
+      "hostedDraft": "seu cardápio HeyQR (o link curto é gerado quando ele entra no ar)"
+    },
+    "done": {
+      "title": "Seu Café Kit está pronto",
+      "lead": "{dest} está por trás das três peças. Baixe os arquivos ou envie para sua gráfica.",
+      "confirming": "Confirmando seu pagamento…",
+      "confirmingText": "A Stripe recebeu seu pagamento. Seus arquivos são liberados assim que ele for confirmado; esta página se atualiza sozinha.",
+      "zip": "Baixar tudo · ZIP",
+      "zipText": "10 arquivos: PDFs para impressão, SVGs editáveis, PNGs em 300 dpi e as especificações de impressão.",
+      "again": "Baixar de novo é grátis: sem novo checkout e sem usar sua cota.",
+      "files": "Arquivos por peça",
+      "pdf": "PDF para impressão",
+      "svg": "SVG",
+      "png": "PNG 300 dpi",
+      "spec": "Especificações",
+      "monitor": "Monitoramento do link",
+      "monitorHosted": "Hospedado pelo HeyQR",
+      "monitorHostedText": "Seu cardápio é uma página do HeyQR, então não há link externo para monitorar. O monitoramento do link verifica apenas sites externos.",
+      "monitorStatic": "Não monitorado",
+      "monitorStaticText": "Um código Estático guarda o próprio link; o monitoramento do link é para códigos Dinâmicos.",
+      "monitorTrial": "Começa com o Starter ou o Studio",
+      "monitorTrialText": "Códigos ativos apenas pelo teste grátis não são monitorados. O Starter e o Studio incluem verificações básicas e alertas por e-mail.",
+      "details": "Abrir detalhes do QR",
+      "library": "Meus QR codes",
+      "placements": "Adicionar locais",
+      "test": "Testar no seu celular"
     }
   }
 }

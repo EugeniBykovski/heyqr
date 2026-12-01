@@ -2361,7 +2361,8 @@
     "unlocked": "Print Pack ontgrendeld",
     "back": {
       "details": "Terug naar QR-details",
-      "export": "Terug naar exporteren"
+      "export": "Terug naar exporteren",
+      "cafeKit": "Terug naar de Café Kit"
     },
     "toDesign": "Terug naar ontwerp",
     "canvas": "Voorbeeld van de PDF-pagina",
@@ -2526,7 +2527,8 @@
       "text": "Een demo-QR laat precies zien wat een Print Pack bevat. Maak je eigen code en controleer hier de printbestanden voordat je koopt.",
       "create": "Maak je QR-code",
       "pricing": "Bekijk de details van het Print Pack"
-    }
+    },
+    "kitPieces": "Stukken van de Café Kit"
   },
   "plans": {
     "title": "Betaal eenmalig voor een paar codes, of neem een abonnement voor veel.",
@@ -4920,6 +4922,295 @@
       "text": "Print dit ontwerp op meerdere locaties met voor elke locatie een eigen Dynamische QR-code, en vergelijk daarna de scans per locatie.",
       "action": "Plaatsingen instellen",
       "open": "{count, plural, one {# plaatsing openen} other {# plaatsingen openen}}"
+    }
+  },
+  "cafeKit": {
+    "meta": {
+      "title": "Café Kit",
+      "description": "Eén link naar je menukaart en drie printklare stukken: een tafelstandaard, een raamsticker en een toonbankkaart."
+    },
+    "kicker": "Café Kit",
+    "example": "Voorbeeld van Little Fern Café",
+    "title": "Je menukaart op elke tafel, in één kit",
+    "lead": "Eén link naar je menukaart en drie printklare stukken: een tafelstandaard, een raamsticker en een toonbankkaart. Gasten scannen en de menukaart opent op hun telefoon.",
+    "paths": {
+      "label": "Hoe wil je beginnen?",
+      "link": "Ik heb al een link naar mijn menukaart",
+      "linkSub": "Plak hem en voeg je logo en huisstijlkleuren toe.",
+      "menu": "Ik wil een menukaart maken in HeyQR",
+      "menuSub": "Maak een gehoste menukaart en kom daarna terug naar de kit."
+    },
+    "points": {
+      "sizes": "Exacte formaten, afloop en snijtekens voor elke drukkerij",
+      "oneLink": "Eén link naar de menukaart achter alle drie de stukken",
+      "after": "Telefoontest, linkbewaking en plaatsingen na het printen"
+    },
+    "resume": {
+      "title": "Ga verder met je Café Kit",
+      "text": "{name} · {step}",
+      "action": "Doorgaan"
+    },
+    "stage": {
+      "pieces": "Printstukken van de Café Kit",
+      "scannedFrom": "Gescand via: {piece}",
+      "demo": "Demogegevens",
+      "phone": "Wat gasten zien na het scannen",
+      "qr": "{piece} met de QR-code van de menukaart"
+    },
+    "pieces": {
+      "title": "Wat zit er in de kit",
+      "lead": "Drie stukken, op maat voor echte tafels en ramen",
+      "bleed": "{w} × {h} mm · 3 mm afloop",
+      "tableTent": {
+        "name": "Tafelstandaard",
+        "use": "Op elke tafel · vouw je tot een tentje, aan beide kanten bedrukt"
+      },
+      "windowSticker": {
+        "name": "Raamsticker",
+        "use": "Etalageruit · naar buiten gericht, weerbestendig vinyl"
+      },
+      "counterCard": {
+        "name": "Toonbankkaart",
+        "use": "Kassa en toonbank · staat op een kleine standaard"
+      }
+    },
+    "captions": {
+      "tableTent": "Scan voor de menukaart\n{venue}",
+      "windowSticker": "Onze menukaart",
+      "counterCard": "{venue}\nScan en bekijk de menukaart"
+    },
+    "after": {
+      "title": "Na het printen blijft de kit voor je werken",
+      "test": {
+        "title": "Test met een echte telefoon voordat je print",
+        "text": "Scan een testcode en controleer of hij de menukaart opent, voor de exacte lay-out en het formaat dat je print.",
+        "avail": "Gratis in het printvoorbeeld, voordat je koopt"
+      },
+      "monitor": {
+        "title": "Krijg een melding als de link naar je menukaart niet meer werkt",
+        "text": "We controleren de bestemming elke 10 minuten en mailen je als gasten een foutmelding zouden zien.",
+        "avail": "Basiscontroles en e-mailmeldingen in Starter en Studio"
+      },
+      "placements": {
+        "title": "Vergelijk scans van de tafel, het raam en de verpakking",
+        "text": "Eén ontwerp en één menukaart, met een aparte Dynamische QR voor elke plek.",
+        "avail": "Elke plaatsing gebruikt één Dynamische plek"
+      },
+      "pricingLink": "Prijzen en details van het Print Pack"
+    },
+    "pricing": {
+      "title": "Je betaalt voor de code, niet voor de kit",
+      "lead": "De drie lay-outs zijn inbegrepen bij de code. De prijzen zijn de gewone prijzen van HeyQR.",
+      "dynamic": {
+        "title": "Dynamisch",
+        "badge": "Aanbevolen",
+        "price": "{price}/maand",
+        "sub": "Starter · 5 Dynamische codes · proefperiode van 7 dagen · plus Print Pack {pack}",
+        "items": "Wijzig de link naar de menukaart na het printen|Linkbewaking met e-mailmeldingen|Plaatsingen: vergelijk tafel, raam en verpakking|Dagelijkse scantellingen"
+      },
+      "static": {
+        "title": "Statisch",
+        "price": "{price}",
+        "sub": "Eenmalig · Single QR {single} + Print Pack {pack}",
+        "items": "Alle drie de lay-outs en printbestanden|Werkt zonder abonnement|Link vast in de code|Geen bewaking of plaatsingen"
+      }
+    },
+    "steps": {
+      "label": "Stappen van de Café Kit",
+      "link": "Link naar menukaart",
+      "menu": "Menukaart",
+      "brand": "Logo en kleuren",
+      "preview": "Voorbeeld",
+      "review": "Controleren",
+      "done": "Klaar",
+      "doneMark": "Klaar:",
+      "back": "Terug",
+      "home": "Café Kit"
+    },
+    "link": {
+      "kicker": "Stap 1 · Je menukaart",
+      "title": "Welke menukaart moet de kit openen?",
+      "lead": "Plak de link die gasten nu gebruiken: je website, een pagina voor online bestellen of een menukaart als PDF.",
+      "venue": "Naam van het café",
+      "venueHint": "Wordt geprint op de tafelstandaard en de toonbankkaart.",
+      "venueRequired": "Vul de naam van je café in.",
+      "url": "Link naar menukaart",
+      "dynamicNote": "De kit gebruikt een Dynamische code, dus je kunt deze link na het printen wijzigen en wij kunnen hem voor je bewaken.",
+      "continue": "Verder naar logo en kleuren",
+      "noLink": "Ik heb geen link naar een menukaart",
+      "check": "Link controleren",
+      "checking": "Link wordt gecontroleerd…",
+      "opens": "Link opent",
+      "opensIn": "Antwoordde {status} in {ms} ms · zojuist gecontroleerd",
+      "warn": "We konden de link niet bevestigen",
+      "warnText": "De site reageerde niet op onze controle ({reason}). Gasten kunnen hem misschien toch openen; controleer het op je telefoon.",
+      "fail": "Gasten zouden een foutmelding zien",
+      "failText": "De link antwoordde {reason}. Je kunt doorgaan, maar herstel de link voordat je print.",
+      "preview": "Wat gasten zien",
+      "previewLive": "Live voorbeeld van {host}",
+      "noEmbed": "{host} staat geen voorbeelden binnen andere sites toe",
+      "noEmbedText": "Dat is een instelling van de site, geen probleem met je link. Gasten openen hem rechtstreeks in hun browser.",
+      "openSite": "{host} openen in een nieuw tabblad",
+      "previewEmpty": "Vul een link in om te zien wat gasten openen."
+    },
+    "menu": {
+      "kicker": "Stap 1 · Je menukaart",
+      "title": "Maak de menukaart in HeyQR",
+      "lead": "We openen de editor voor gehoste menukaarten die je al kent. Zodra je publiceert, kom je direct hier terug.",
+      "s1": "Stel de menukaart samen",
+      "s1Text": "Rubrieken, gerechten en prijzen, of begin met het voorbeeld van Little Fern Café.",
+      "s2": "Publiceer",
+      "s2Text": "De menukaart gaat live op een eigen Dynamische korte link.",
+      "s3": "Terug naar de Café Kit",
+      "s3Text": "De menukaart wordt gekoppeld aan de tafelstandaard, de raamsticker en de toonbankkaart.",
+      "open": "Menu-editor openen",
+      "resume": "Verder met de menukaart",
+      "useLink": "Ik heb al een link naar mijn menukaart",
+      "planNote": "Samenstellen en bekijken is gratis. Voor publiceren is een actief Dynamisch abonnement nodig: de Starter-proefperiode, Starter of Studio.",
+      "banner": "Je maakt de menukaart voor je Café Kit",
+      "bannerText": "Zodra je publiceert, wordt de menukaart aan alle drie de stukken gekoppeld en kom je terug naar de kit.",
+      "backToKit": "Terug naar de Café Kit",
+      "publish": "Menukaart publiceren en teruggaan",
+      "publishing": "Publiceren…",
+      "fix": "Maak eerst de menukaart af: {count, plural, one {# veld vraagt} other {# velden vragen}} aandacht.",
+      "published": "Menukaart gepubliceerd op {link}. Hij is gekoppeld aan alle drie de stukken. Je kunt hem altijd bewerken via Mijn QR-codes.",
+      "saved": "Menukaart opgeslagen en gekoppeld aan alle drie de stukken. Hij gaat live zodra je bij het afrekenen een Dynamisch abonnement toevoegt: voor publiceren is een actieve Starter-proefperiode, Starter of Studio nodig.",
+      "failed": "De menukaart kon niet worden gepubliceerd. Je menukaart staat er nog; probeer het opnieuw."
+    },
+    "brand": {
+      "kicker": "Stap 2 · Logo en kleuren",
+      "title": "Geef het de stijl van {venue}",
+      "lead": "Upload je logo. We stellen kleuren voor op basis van je logo en houden elk stuk goed leesbaar.",
+      "logo": "Logo",
+      "sample": "Logo van Little Fern gebruiken",
+      "ink": "Kleur van code en tekst",
+      "paper": "Achtergrond",
+      "fromLogo": "Uit je logo",
+      "swatch": "Kleur {hex}",
+      "contrastOk": "Scant betrouwbaar",
+      "contrastLow": "Te weinig contrast",
+      "contrastSub": "Contrast {ratio}:1 · de code heeft minstens 3:1 nodig",
+      "continue": "Bekijk de kit",
+      "saving": "Opslaan…",
+      "failed": "De kleuren konden niet worden opgeslagen. Probeer het opnieuw.",
+      "remove": "Logo verwijderen"
+    },
+    "preview": {
+      "kicker": "Stap 3 · Voorbeeld",
+      "title": "Je drie printstukken",
+      "lead": "Elk stuk opent {dest}. Open het printvoorbeeld om de afloop te controleren en de code met je telefoon te testen.",
+      "printPreview": "Printvoorbeeld",
+      "test": "Test op je telefoon",
+      "continue": "Controleren en afrekenen",
+      "editBrand": "Logo en kleuren wijzigen"
+    },
+    "test": {
+      "none": "Nog niet getest",
+      "passed": "Telefoontest geslaagd",
+      "problem": "Telefoontest vond een probleem",
+      "outdated": "Getest vóór een wijziging · test opnieuw",
+      "unavailable": "Telefoontest nadat de menukaart is gepubliceerd"
+    },
+    "review": {
+      "kicker": "Stap 4 · Voor het afrekenen",
+      "title": "Voor het afrekenen",
+      "lead": "Alles wat je krijgt, op de formaten die je print.",
+      "piece": "Stuk",
+      "finished": "Eindformaat",
+      "withBleed": "Met afloop",
+      "test": "Telefoontest",
+      "dest": "Gasten openen",
+      "files": "Inbegrepen bestanden · {count} bestanden in één ZIP",
+      "file": {
+        "pdf": "Print-PDF × 3",
+        "pdfText": "3 mm afloop en snijtekens, één per stuk",
+        "svg": "Bewerkbare SVG × 3",
+        "svgText": "sRGB op eindformaat, voor je ontwerper of drukkerij",
+        "png": "PNG 300 dpi × 3",
+        "pngText": "Voor menukaarten, socialmediaposts en online bestellen",
+        "spec": "Printspecificaties",
+        "specText": "Formaten, kleuren en papieradvies voor alle drie de stukken"
+      },
+      "code": "Code",
+      "dynamic": "Dynamisch · aanbevolen",
+      "static": "Statisch",
+      "ongoing": "Doorlopend · Dynamisch abonnement",
+      "once": "Eenmalig · printexport",
+      "line": {
+        "plan": "Je {plan}-abonnement",
+        "planUses": "Gebruikt 1 van {limit} actieve Dynamische plekken ({used} in gebruik)",
+        "planHas": "1 van {limit} actieve Dynamische plekken ({used} in gebruik)",
+        "starter": "Starter · Dynamische QR",
+        "starterValue": "{price}/maand",
+        "trial": "Starter-proefperiode · 7 dagen",
+        "trialValue": "Geen kaart · daarna Starter voor {price}/maand om de link live te houden",
+        "none": "Geen abonnement",
+        "noneValue": "Statische code, link vast in het patroon",
+        "pack": "Print Pack · tafelstandaard, raamsticker, toonbankkaart · 1 QR",
+        "packIncluded": "Inbegrepen · nog {left} van {limit} deze maand",
+        "packOwned": "Al gekocht",
+        "single": "Single QR · 3 lay-outs",
+        "unlockIncluded": "Inbegrepen ontgrendeling · nog {left} van {limit} deze maand",
+        "credit": "1 statisch tegoed (nog {credits})"
+      },
+      "ongoingNote": "Houdt de korte link doorverwijzend, bewaakt en bewerkbaar. Als het abonnement stopt, verwijst de geprinte QR niet meer door.",
+      "ongoingStatic": "Niets doorlopends.",
+      "onceNote": "Eén Print Pack dekt alle drie de stukken, omdat ze één QR delen. Opnieuw downloaden is kosteloos.",
+      "due": "Vandaag te betalen",
+      "dueMonthly": "Vandaag te betalen · daarna {price}/maand",
+      "dynReq": "Dynamisch abonnement nodig",
+      "dynReqText": "Voor bewaking, de link wijzigen na het printen en plaatsingen is een Dynamische code nodig. Starter kost {starter}/maand voor 5 Dynamische codes; Studio kost {studio}/maand voor 25.",
+      "trialChoice": "Of begin met de proefperiode van 7 dagen",
+      "trialChoiceText": "Geen kaart. De menukaart staat 7 dagen live; koop Starter om hem live te houden. Het Print Pack wordt eenmalig in rekening gebracht.",
+      "trialAction": "Start de proefperiode en betaal het Print Pack",
+      "staticNote": "Een Statische code kan niet worden bewaakt, na het printen worden gewijzigd of in plaatsingen worden opgesplitst.",
+      "hostedDynamic": "Een menukaart die door HeyQR wordt gehost, is altijd een Dynamische code.",
+      "limit": "Alle {limit} Dynamische plekken van je {plan}-abonnement zijn in gebruik",
+      "limitText": "Pauzeer of verwijder een code in Mijn QR-codes, of stap over op Studio voor 25 plekken. Er wordt niets afgeschreven tot er een plek vrij is.",
+      "freeSlots": "Plek vrijmaken",
+      "upgrade": "Bekijk Studio",
+      "checkout": "Doorgaan naar afrekenen",
+      "confirm": "Bevestigen en exporteren",
+      "owned": "Al gekocht",
+      "ownedText": "Niets te betalen. Download de kit kosteloos opnieuw.",
+      "downloadAgain": "Opnieuw downloaden",
+      "stripe": "Veilig afrekenen via Stripe. Je kunt op je telefoon testen voor of na het betalen.",
+      "pricing": "Prijzen en details van het Print Pack",
+      "cancelled": "Afrekenen geannuleerd. Er is niets afgeschreven en je kit is bewaard.",
+      "error": {
+        "limit": "Er is geen Dynamische plek vrij. Maak er een vrij of stap over op Studio en probeer het opnieuw.",
+        "processing": "Er wordt al een betaling voor deze code bevestigd. Wacht even en laad de pagina opnieuw.",
+        "has_plan": "Je account heeft al een abonnement; de code gaat daarmee live.",
+        "not_offered": "Deze aankoop is momenteel niet beschikbaar in je valuta.",
+        "failed": "Er ging iets mis. Er is niets afgeschreven; probeer het opnieuw."
+      },
+      "hostedAt": "je HeyQR-menukaart op {link}",
+      "hostedDraft": "je HeyQR-menukaart (de korte link wordt toegekend zodra hij live gaat)"
+    },
+    "done": {
+      "title": "Je Café Kit is klaar",
+      "lead": "{dest} zit achter alle drie de stukken. Download de bestanden of stuur ze naar je drukkerij.",
+      "confirming": "Je betaling wordt bevestigd…",
+      "confirmingText": "Stripe heeft je betaling ontvangen. Je bestanden worden ontgrendeld zodra die is bevestigd; deze pagina werkt zichzelf bij.",
+      "zip": "Alles downloaden · ZIP",
+      "zipText": "10 bestanden: print-PDF’s, bewerkbare SVG’s, PNG’s op 300 dpi en de printspecificaties.",
+      "again": "Opnieuw downloaden is gratis: geen nieuwe afrekening en geen tegoed gebruikt.",
+      "files": "Bestanden per stuk",
+      "pdf": "Print-PDF",
+      "svg": "SVG",
+      "png": "PNG 300 dpi",
+      "spec": "Specificaties",
+      "monitor": "Linkbewaking",
+      "monitorHosted": "Gehost door HeyQR",
+      "monitorHostedText": "Je menukaart is een HeyQR-pagina, dus er is geen externe link om te bewaken. Linkbewaking controleert alleen externe websites.",
+      "monitorStatic": "Niet bewaakt",
+      "monitorStaticText": "Een Statische code bevat de link zelf; linkbewaking is voor Dynamische codes.",
+      "monitorTrial": "Start met Starter of Studio",
+      "monitorTrialText": "Codes die alleen via de proefperiode live staan, worden niet bewaakt. Starter en Studio bevatten basiscontroles en e-mailmeldingen.",
+      "details": "QR-details openen",
+      "library": "Mijn QR-codes",
+      "placements": "Plaatsingen toevoegen",
+      "test": "Test op je telefoon"
     }
   }
 }

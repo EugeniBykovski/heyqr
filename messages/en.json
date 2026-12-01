@@ -2357,7 +2357,8 @@
     "unlocked": "Print Pack unlocked",
     "back": {
       "details": "Back to QR details",
-      "export": "Back to export"
+      "export": "Back to export",
+      "cafeKit": "Back to Café Kit"
     },
     "toDesign": "Back to design",
     "canvas": "PDF page preview",
@@ -2522,7 +2523,8 @@
       "text": "A demo QR shows exactly what a Print Pack contains. Make your own code, then check its print files here before you buy.",
       "create": "Create your QR code",
       "pricing": "See Print Pack details"
-    }
+    },
+    "kitPieces": "Café Kit pieces"
   },
   "plans": {
     "title": "Pay once for a few codes, or plan for many.",
@@ -4901,6 +4903,295 @@
       "text": "Print this design in several places with a separate Dynamic QR code for each, then compare scans by place.",
       "action": "Set up placements",
       "open": "{count, plural, one {Open # placement} other {Open # placements}}"
+    }
+  },
+  "cafeKit": {
+    "meta": {
+      "title": "Café Kit",
+      "description": "One menu link and three print-ready pieces: a table tent, a window sticker and a counter card."
+    },
+    "kicker": "Café Kit",
+    "example": "Little Fern Café example",
+    "title": "Your menu on every table, in one kit",
+    "lead": "One menu link and three print-ready pieces: a table tent, a window sticker and a counter card. Guests scan and the menu opens on their phone.",
+    "paths": {
+      "label": "How do you want to start?",
+      "link": "I already have a menu link",
+      "linkSub": "Paste it, add your logo and brand colors.",
+      "menu": "I want to create a menu in HeyQR",
+      "menuSub": "Build a hosted menu, then come back to the kit."
+    },
+    "points": {
+      "sizes": "Exact sizes, bleed and crop marks for any print shop",
+      "oneLink": "One menu link behind all three pieces",
+      "after": "Phone test, link monitoring and placements after printing"
+    },
+    "resume": {
+      "title": "Continue your Café Kit",
+      "text": "{name} · {step}",
+      "action": "Continue"
+    },
+    "stage": {
+      "pieces": "Café Kit print pieces",
+      "scannedFrom": "Scanned from: {piece}",
+      "demo": "Demo data",
+      "phone": "What guests see after scanning",
+      "qr": "{piece} with the menu QR code"
+    },
+    "pieces": {
+      "title": "What’s in the kit",
+      "lead": "Three pieces, sized for real tables and windows",
+      "bleed": "{w} × {h} mm · 3 mm bleed",
+      "tableTent": {
+        "name": "Table tent",
+        "use": "Every table · folds into a tent, printed on both faces"
+      },
+      "windowSticker": {
+        "name": "Window sticker",
+        "use": "Shop window · outward facing, weatherproof vinyl"
+      },
+      "counterCard": {
+        "name": "Counter card",
+        "use": "Till and counter · stands on a small easel"
+      }
+    },
+    "captions": {
+      "tableTent": "Scan for the menu\n{venue}",
+      "windowSticker": "Menu inside",
+      "counterCard": "{venue}\nToday’s menu, one scan away"
+    },
+    "after": {
+      "title": "After printing, the kit keeps working",
+      "test": {
+        "title": "Test with a real phone before printing",
+        "text": "Scan a test code and confirm it opens the menu, for the exact layout and size you’ll print.",
+        "avail": "Free in Print Preview, before you buy"
+      },
+      "monitor": {
+        "title": "Get an alert if the menu link stops working",
+        "text": "We check the destination every 10 minutes and email you if guests would see an error.",
+        "avail": "Basic checks and email alerts in Starter and Studio"
+      },
+      "placements": {
+        "title": "Compare scans from the table, window and packaging",
+        "text": "One design and one menu, a separate Dynamic QR for each place.",
+        "avail": "Each placement uses one Dynamic slot"
+      },
+      "pricingLink": "Pricing and Print Pack details"
+    },
+    "pricing": {
+      "title": "Pay for the code, not the kit",
+      "lead": "The three layouts are included with the code. The prices are the usual HeyQR prices.",
+      "dynamic": {
+        "title": "Dynamic",
+        "badge": "Recommended",
+        "price": "{price}/month",
+        "sub": "Starter · 5 Dynamic codes · 7-day trial · plus Print Pack {pack}",
+        "items": "Change the menu link after printing|Link monitoring with email alerts|Placements: compare table, window and packaging|Daily scan counts"
+      },
+      "static": {
+        "title": "Static",
+        "price": "{price}",
+        "sub": "Once · Single QR {single} + Print Pack {pack}",
+        "items": "All three layouts and print files|Works without a subscription|Link fixed in the code|No monitoring or placements"
+      }
+    },
+    "steps": {
+      "label": "Café Kit steps",
+      "link": "Menu link",
+      "menu": "Menu",
+      "brand": "Logo and colors",
+      "preview": "Preview",
+      "review": "Review",
+      "done": "Done",
+      "doneMark": "Done:",
+      "back": "Back",
+      "home": "Café Kit"
+    },
+    "link": {
+      "kicker": "Step 1 · Your menu",
+      "title": "Which menu should the kit open?",
+      "lead": "Paste the link guests use today: your website, an online ordering page or a PDF menu.",
+      "venue": "Café name",
+      "venueHint": "Printed on the table tent and counter card.",
+      "venueRequired": "Enter your café’s name.",
+      "url": "Menu link",
+      "dynamicNote": "The kit uses a Dynamic code, so you can change this link after printing, and we can watch it for you.",
+      "continue": "Continue to logo and colors",
+      "noLink": "I don’t have a menu link",
+      "check": "Check the link",
+      "checking": "Checking the link…",
+      "opens": "Link opens",
+      "opensIn": "Answered {status} in {ms} ms · checked just now",
+      "warn": "We couldn’t confirm the link",
+      "warnText": "The site didn’t answer our check ({reason}). Guests may still be able to open it; check it on your phone.",
+      "fail": "Guests would see an error",
+      "failText": "The link answered {reason}. You can continue, but fix the link before you print.",
+      "preview": "What guests see",
+      "previewLive": "Live preview of {host}",
+      "noEmbed": "{host} doesn’t allow previews inside other sites",
+      "noEmbedText": "That’s a setting of the site, not a problem with your link. Guests open it directly in their browser.",
+      "openSite": "Open {host} in a new tab",
+      "previewEmpty": "Enter a link to see what guests will open."
+    },
+    "menu": {
+      "kicker": "Step 1 · Your menu",
+      "title": "Create the menu in HeyQR",
+      "lead": "We open the Hosted Menu builder you already know. When you publish, you come straight back here.",
+      "s1": "Build the menu",
+      "s1Text": "Sections, dishes and prices, or start from the Little Fern Café example.",
+      "s2": "Publish",
+      "s2Text": "The menu goes live at its own Dynamic short link.",
+      "s3": "Back to Café Kit",
+      "s3Text": "The menu is linked to the table tent, window sticker and counter card.",
+      "open": "Open the menu builder",
+      "resume": "Continue the menu",
+      "useLink": "I already have a menu link",
+      "planNote": "Building and previewing is free. Publishing needs an active Dynamic plan: the Starter trial, Starter or Studio.",
+      "banner": "Building the menu for your Café Kit",
+      "bannerText": "When you publish, the menu is linked to all three pieces and you come back to the kit.",
+      "backToKit": "Back to Café Kit",
+      "publish": "Publish menu and return",
+      "publishing": "Publishing…",
+      "fix": "Finish the menu first: {count, plural, one {# field needs} other {# fields need}} attention.",
+      "published": "Menu published at {link}. It’s linked to all three pieces. You can edit it anytime from My QR codes.",
+      "saved": "Menu saved and linked to all three pieces. It goes live when you add a Dynamic plan at checkout: publishing needs an active Starter trial, Starter or Studio.",
+      "failed": "The menu couldn’t be published. Your menu is still here; try again."
+    },
+    "brand": {
+      "kicker": "Step 2 · Logo and colors",
+      "title": "Make it look like {venue}",
+      "lead": "Upload your logo. We suggest colors from it and keep every piece readable.",
+      "logo": "Logo",
+      "sample": "Use the Little Fern logo",
+      "ink": "Code and text color",
+      "paper": "Background",
+      "fromLogo": "From your logo",
+      "swatch": "Color {hex}",
+      "contrastOk": "Scans reliably",
+      "contrastLow": "Too little contrast",
+      "contrastSub": "Contrast {ratio}:1 · needs at least 3:1 for the code",
+      "continue": "Preview the kit",
+      "saving": "Saving…",
+      "failed": "The colors couldn’t be saved. Try again.",
+      "remove": "Remove logo"
+    },
+    "preview": {
+      "kicker": "Step 3 · Preview",
+      "title": "Your three print pieces",
+      "lead": "Each opens {dest}. Open Print Preview to check bleed and test the code with your phone.",
+      "printPreview": "Print Preview",
+      "test": "Test on your phone",
+      "continue": "Review and check out",
+      "editBrand": "Change logo and colors"
+    },
+    "test": {
+      "none": "Not tested yet",
+      "passed": "Phone test passed",
+      "problem": "Phone test found a problem",
+      "outdated": "Tested before a change · test again",
+      "unavailable": "Phone test after the menu is published"
+    },
+    "review": {
+      "kicker": "Step 4 · Before checkout",
+      "title": "Before checkout",
+      "lead": "Everything you’ll get, at the sizes you’ll print.",
+      "piece": "Piece",
+      "finished": "Finished size",
+      "withBleed": "With bleed",
+      "test": "Phone test",
+      "dest": "Guests open",
+      "files": "Included files · {count} files in one ZIP",
+      "file": {
+        "pdf": "Print PDF × 3",
+        "pdfText": "3 mm bleed and crop marks, one per piece",
+        "svg": "Editable SVG × 3",
+        "svgText": "sRGB at the finished size, for your designer or print shop",
+        "png": "PNG 300 dpi × 3",
+        "pngText": "For menus, social posts and online ordering",
+        "spec": "Print specifications",
+        "specText": "Sizes, colors and paper notes for all three pieces"
+      },
+      "code": "Code",
+      "dynamic": "Dynamic · recommended",
+      "static": "Static",
+      "ongoing": "Ongoing · Dynamic plan",
+      "once": "One-time · Print export",
+      "line": {
+        "plan": "Your {plan} plan",
+        "planUses": "Uses 1 of {limit} active Dynamic slots ({used} in use)",
+        "planHas": "1 of {limit} active Dynamic slots ({used} in use)",
+        "starter": "Starter · Dynamic QR",
+        "starterValue": "{price}/month",
+        "trial": "Starter trial · 7 days",
+        "trialValue": "No card · then Starter {price}/month to keep the link live",
+        "none": "No subscription",
+        "noneValue": "Static code, link fixed in the pattern",
+        "pack": "Print Pack · table tent, window sticker, counter card · 1 QR",
+        "packIncluded": "Included · {left} of {limit} left this month",
+        "packOwned": "Already purchased",
+        "single": "Single QR · 3 layouts",
+        "unlockIncluded": "Included unlock · {left} of {limit} left this month",
+        "credit": "1 static credit ({credits} left)"
+      },
+      "ongoingNote": "Keeps the short link redirecting, monitored and editable. If the plan ends, the printed QR stops redirecting.",
+      "ongoingStatic": "Nothing recurring.",
+      "onceNote": "One Print Pack covers all three pieces because they share one QR. Download again at no cost.",
+      "due": "Due today",
+      "dueMonthly": "Due today · then {price}/month",
+      "dynReq": "Dynamic plan required",
+      "dynReqText": "Monitoring, changing the link after printing and placements need a Dynamic code. Starter is {starter}/month for 5 Dynamic codes; Studio is {studio}/month for 25.",
+      "trialChoice": "Or start with the 7-day trial",
+      "trialChoiceText": "No card. The menu goes live for 7 days; buy Starter to keep it live. The Print Pack is charged once.",
+      "trialAction": "Start the trial and pay the Print Pack",
+      "staticNote": "A static code can’t be monitored, changed after printing or split into placements.",
+      "hostedDynamic": "A menu hosted by HeyQR is always a Dynamic code.",
+      "limit": "All {limit} Dynamic slots of your {plan} plan are in use",
+      "limitText": "Pause or delete a code in My QR codes, or move to Studio for 25 slots. Nothing is charged until a slot is free.",
+      "freeSlots": "Free a slot",
+      "upgrade": "See Studio",
+      "checkout": "Continue to checkout",
+      "confirm": "Confirm and export",
+      "owned": "Already purchased",
+      "ownedText": "Nothing to pay. Download the kit again at no cost.",
+      "downloadAgain": "Download again",
+      "stripe": "Secure checkout by Stripe. You can test on your phone before or after paying.",
+      "pricing": "Pricing and Print Pack details",
+      "cancelled": "Checkout cancelled. Nothing was charged and your kit is saved.",
+      "error": {
+        "limit": "No Dynamic slot is free. Free one or move to Studio, then try again.",
+        "processing": "A payment for this code is already being confirmed. Wait a moment and reload.",
+        "has_plan": "Your account already has a plan; the code goes live under it.",
+        "not_offered": "This purchase isn’t available in your currency right now.",
+        "failed": "Something went wrong. Nothing was charged; try again."
+      },
+      "hostedAt": "your HeyQR menu at {link}",
+      "hostedDraft": "your HeyQR menu (its short link is issued when it goes live)"
+    },
+    "done": {
+      "title": "Your Café Kit is ready",
+      "lead": "{dest} is behind all three pieces. Download the files or send them to your print shop.",
+      "confirming": "Confirming your payment…",
+      "confirmingText": "Stripe has your payment. Your files unlock as soon as it’s confirmed; this page updates by itself.",
+      "zip": "Download all · ZIP",
+      "zipText": "10 files: print PDFs, editable SVGs, PNGs at 300 dpi and the print specifications.",
+      "again": "Downloading again is free: no new checkout and no allowance used.",
+      "files": "Files by piece",
+      "pdf": "Print PDF",
+      "svg": "SVG",
+      "png": "PNG 300 dpi",
+      "spec": "Specifications",
+      "monitor": "Link monitoring",
+      "monitorHosted": "Hosted by HeyQR",
+      "monitorHostedText": "Your menu is a HeyQR page, so there’s no outside link to watch. Link monitoring checks external websites only.",
+      "monitorStatic": "Not monitored",
+      "monitorStaticText": "A static code holds the link itself; link monitoring is for Dynamic codes.",
+      "monitorTrial": "Starts with Starter or Studio",
+      "monitorTrialText": "Codes live on the trial alone aren’t monitored. Starter and Studio include basic checks and email alerts.",
+      "details": "Open QR details",
+      "library": "My QR codes",
+      "placements": "Add placements",
+      "test": "Test on your phone"
     }
   }
 }

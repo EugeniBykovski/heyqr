@@ -153,7 +153,15 @@ function stripeOrderPort(customer: string, input: SessionInput): CheckoutPort {
   };
 }
 
-export async function createCheckout(input: ExportBack & { user: User; currency: Currency; plan?: PlanId }): Promise<CodeCheckout> {
+export async function createCheckout(
+  input: ExportBack & {
+    user: User;
+    currency: Currency;
+    plan?: PlanId;
+    /** HEY-211: where Stripe returns instead of Export (the Café Kit's own page, on this app's origin). */
+    returnUrl?: string;
+  },
+): Promise<CodeCheckout> {
   const { user, currency } = input;
   const qr = await db.query.qrCode.findFirst({
     where: and(eq(schema.qrCode.id, input.qrCodeId), eq(schema.qrCode.userId, user.id), isNull(schema.qrCode.deletedAt)),
@@ -163,7 +171,7 @@ export async function createCheckout(input: ExportBack & { user: User; currency:
   // The action checks the same; a code and layout that don't belong together never reach Stripe.
   if (!qr || !layout) throw new Error("QR code not found");
   const printPack = Boolean(input.printPack) && layout?.design.layout.unit === "mm" && !qr.printPackAt;
-  const back = exportReturnUrl({ ...input, printPack });
+  const back = input.returnUrl ?? exportReturnUrl({ ...input, printPack });
   const metadata: Record<string, string> = {
     userId: user.id,
     qrCodeId: qr.id,
@@ -255,13 +263,17 @@ export async function createPrintPackCheckout(input: {
   layoutId: string;
   settings: string;
   locale: string;
+  /** HEY-211: where Stripe returns instead of Print Preview (the Café Kit's own page, on this app's origin). */
+  returnUrl?: string;
 }): Promise<string> {
   const price = await verifiedPrice(input.currency, "printPack");
   const qr = await db.query.qrCode.findFirst({
     where: and(eq(schema.qrCode.id, input.qrCodeId), eq(schema.qrCode.userId, input.user.id), isNull(schema.qrCode.deletedAt)),
   });
   if (!qr) throw new Error("QR code not found");
-  const back = `${env.NEXT_PUBLIC_APP_URL}/${input.locale}/print?${new URLSearchParams({ qr: input.qrCodeId, layout: input.layoutId }).toString()}&${input.settings}`;
+  const back =
+    input.returnUrl ??
+    `${env.NEXT_PUBLIC_APP_URL}/${input.locale}/print?${new URLSearchParams({ qr: input.qrCodeId, layout: input.layoutId }).toString()}&${input.settings}`;
   return session({
     user: input.user,
     mode: "payment",

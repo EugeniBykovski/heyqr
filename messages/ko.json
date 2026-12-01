@@ -2353,7 +2353,8 @@
     "unlocked": "Print Pack 잠금 해제됨",
     "back": {
       "details": "QR 세부 정보로 돌아가기",
-      "export": "내보내기로 돌아가기"
+      "export": "내보내기로 돌아가기",
+      "cafeKit": "Café Kit으로 돌아가기"
     },
     "toDesign": "디자인으로 돌아가기",
     "canvas": "PDF 페이지 미리보기",
@@ -2518,7 +2519,8 @@
       "text": "데모 QR로 Print Pack에 무엇이 들어 있는지 정확히 보여 드려요. 나만의 코드를 만든 후 구매하기 전에 여기에서 인쇄 파일을 확인하세요.",
       "create": "QR 코드 만들기",
       "pricing": "Print Pack 자세히 보기"
-    }
+    },
+    "kitPieces": "Café Kit 인쇄물"
   },
   "plans": {
     "title": "코드 몇 개는 한 번만 결제하고, 많이 필요하면 요금제를 선택하세요.",
@@ -4901,6 +4903,295 @@
       "text": "이 디자인을 여러 곳에 인쇄하고 위치마다 별도의 동적 QR 코드를 사용해 위치별 스캔 수를 비교하세요.",
       "action": "설치 위치 설정",
       "open": "{count, plural, other {설치 위치 #곳 열기}}"
+    }
+  },
+  "cafeKit": {
+    "meta": {
+      "title": "Café Kit",
+      "description": "메뉴 링크 하나와 바로 인쇄할 수 있는 세 가지 인쇄물: 테이블 텐트, 창문 스티커, 카운터 카드."
+    },
+    "kicker": "Café Kit",
+    "example": "Little Fern Café 예시",
+    "title": "모든 테이블에 메뉴를, 키트 하나로",
+    "lead": "메뉴 링크 하나와 바로 인쇄할 수 있는 세 가지 인쇄물: 테이블 텐트, 창문 스티커, 카운터 카드. 손님이 스캔하면 휴대폰에서 메뉴가 열려요.",
+    "paths": {
+      "label": "어떻게 시작할까요?",
+      "link": "이미 메뉴 링크가 있어요",
+      "linkSub": "링크를 붙여 넣고 로고와 브랜드 색상을 추가하세요.",
+      "menu": "HeyQR에서 메뉴를 만들고 싶어요",
+      "menuSub": "호스팅 메뉴를 만든 뒤 키트로 돌아오세요."
+    },
+    "points": {
+      "sizes": "어느 인쇄소에서나 쓸 수 있는 정확한 크기, 재단 여백, 재단선",
+      "oneLink": "세 가지 인쇄물 모두에 메뉴 링크 하나",
+      "after": "인쇄 후에도 휴대폰 테스트, 링크 모니터링, 설치 위치"
+    },
+    "resume": {
+      "title": "Café Kit 계속 만들기",
+      "text": "{name} · {step}",
+      "action": "계속"
+    },
+    "stage": {
+      "pieces": "Café Kit 인쇄물",
+      "scannedFrom": "스캔한 곳: {piece}",
+      "demo": "데모 데이터",
+      "phone": "스캔 후 손님에게 보이는 화면",
+      "qr": "메뉴 QR 코드가 있는 {piece}"
+    },
+    "pieces": {
+      "title": "키트 구성",
+      "lead": "실제 테이블과 창문에 맞춘 크기의 인쇄물 세 가지",
+      "bleed": "{w} × {h} mm · 재단 여백 3 mm",
+      "tableTent": {
+        "name": "테이블 텐트",
+        "use": "모든 테이블 · 텐트 모양으로 접고 양면 인쇄"
+      },
+      "windowSticker": {
+        "name": "창문 스티커",
+        "use": "매장 창문 · 바깥 방향, 방수 비닐"
+      },
+      "counterCard": {
+        "name": "카운터 카드",
+        "use": "계산대와 카운터 · 작은 받침대에 세워요"
+      }
+    },
+    "captions": {
+      "tableTent": "Scan for the menu\n{venue}",
+      "windowSticker": "Menu inside",
+      "counterCard": "{venue}\nToday’s menu, one scan away"
+    },
+    "after": {
+      "title": "인쇄한 뒤에도 키트는 계속 일해요",
+      "test": {
+        "title": "인쇄 전에 실제 휴대폰으로 테스트",
+        "text": "테스트 코드를 스캔해서 인쇄할 레이아웃과 크기 그대로 메뉴가 열리는지 확인하세요.",
+        "avail": "인쇄 미리보기에서 구매 전에 무료"
+      },
+      "monitor": {
+        "title": "메뉴 링크가 작동하지 않으면 알림 받기",
+        "text": "10분마다 연결 주소를 확인하고, 손님에게 오류가 보일 상황이면 이메일로 알려 드려요.",
+        "avail": "Starter와 Studio에서 기본 확인과 이메일 알림"
+      },
+      "placements": {
+        "title": "테이블, 창문, 포장별 스캔 비교",
+        "text": "디자인과 메뉴는 하나, 장소마다 별도의 동적 QR을 사용해요.",
+        "avail": "설치 위치마다 동적 슬롯 1개를 사용해요"
+      },
+      "pricingLink": "요금 및 Print Pack 자세히 보기"
+    },
+    "pricing": {
+      "title": "키트가 아니라 코드에만 비용을 내세요",
+      "lead": "세 가지 레이아웃은 코드에 포함돼요. 가격은 HeyQR의 일반 가격과 같아요.",
+      "dynamic": {
+        "title": "동적",
+        "badge": "추천",
+        "price": "{price}/월",
+        "sub": "Starter · 동적 코드 5개 · 7일 체험 · + Print Pack {pack}",
+        "items": "인쇄 후에도 메뉴 링크 변경|이메일 알림이 있는 링크 모니터링|설치 위치: 테이블, 창문, 포장 비교|일별 스캔 수"
+      },
+      "static": {
+        "title": "정적",
+        "price": "{price}",
+        "sub": "일회성 · 단일 QR 코드 {single} + Print Pack {pack}",
+        "items": "세 가지 레이아웃과 인쇄 파일 모두|구독 없이 사용 가능|링크가 코드에 고정됨|모니터링과 설치 위치 없음"
+      }
+    },
+    "steps": {
+      "label": "Café Kit 단계",
+      "link": "메뉴 링크",
+      "menu": "메뉴",
+      "brand": "로고와 색상",
+      "preview": "미리보기",
+      "review": "검토",
+      "done": "완료",
+      "doneMark": "완료:",
+      "back": "뒤로",
+      "home": "Café Kit"
+    },
+    "link": {
+      "kicker": "1단계 · 메뉴",
+      "title": "키트에서 어떤 메뉴를 열까요?",
+      "lead": "지금 손님이 쓰는 링크를 붙여 넣으세요. 웹사이트, 온라인 주문 페이지, PDF 메뉴 모두 괜찮아요.",
+      "venue": "카페 이름",
+      "venueHint": "테이블 텐트와 카운터 카드에 인쇄돼요.",
+      "venueRequired": "카페 이름을 입력하세요.",
+      "url": "메뉴 링크",
+      "dynamicNote": "키트는 동적 코드를 사용하므로 인쇄 후에도 이 링크를 바꿀 수 있고, 저희가 대신 모니터링할 수도 있어요.",
+      "continue": "로고와 색상으로 계속",
+      "noLink": "메뉴 링크가 없어요",
+      "check": "링크 확인",
+      "checking": "링크를 확인하는 중…",
+      "opens": "링크가 열려요",
+      "opensIn": "{ms} ms 만에 {status} 응답 · 방금 확인",
+      "warn": "링크를 확인하지 못했어요",
+      "warnText": "사이트가 확인 요청에 응답하지 않았어요({reason}). 손님은 열 수 있을 수도 있으니 휴대폰으로 확인해 보세요.",
+      "fail": "손님에게 오류가 보여요",
+      "failText": "링크가 {reason}(으)로 응답했어요. 계속할 수는 있지만 인쇄 전에 링크를 고치세요.",
+      "preview": "손님에게 보이는 화면",
+      "previewLive": "{host} 실시간 미리보기",
+      "noEmbed": "{host}은(는) 다른 사이트 안에서 미리보기를 허용하지 않아요",
+      "noEmbedText": "사이트의 설정일 뿐 링크에 문제가 있는 건 아니에요. 손님은 브라우저에서 바로 열어요.",
+      "openSite": "새 탭에서 {host} 열기",
+      "previewEmpty": "링크를 입력하면 손님이 열게 될 화면을 볼 수 있어요."
+    },
+    "menu": {
+      "kicker": "1단계 · 메뉴",
+      "title": "HeyQR에서 메뉴 만들기",
+      "lead": "익숙한 호스팅 메뉴 빌더를 열어요. 게시하면 바로 여기로 돌아와요.",
+      "s1": "메뉴 만들기",
+      "s1Text": "섹션, 요리, 가격을 입력하거나 Little Fern Café 예시로 시작하세요.",
+      "s2": "게시",
+      "s2Text": "메뉴가 고유한 동적 단축 링크로 게시돼요.",
+      "s3": "Café Kit으로 돌아오기",
+      "s3Text": "메뉴가 테이블 텐트, 창문 스티커, 카운터 카드에 연결돼요.",
+      "open": "메뉴 빌더 열기",
+      "resume": "메뉴 계속 만들기",
+      "useLink": "이미 메뉴 링크가 있어요",
+      "planNote": "만들기와 미리보기는 무료예요. 게시하려면 활성 동적 요금제(Starter 체험, Starter 또는 Studio)가 필요해요.",
+      "banner": "Café Kit용 메뉴를 만드는 중",
+      "bannerText": "게시하면 메뉴가 세 가지 인쇄물 모두에 연결되고 키트로 돌아와요.",
+      "backToKit": "Café Kit으로 돌아가기",
+      "publish": "메뉴 게시 후 돌아가기",
+      "publishing": "게시하는 중…",
+      "fix": "먼저 메뉴를 완성하세요. {count, plural, other {#개 항목}}을 확인해야 해요.",
+      "published": "메뉴가 {link}에 게시됐어요. 세 가지 인쇄물 모두에 연결돼 있어요. 내 QR 코드에서 언제든 수정할 수 있어요.",
+      "saved": "메뉴를 저장하고 세 가지 인쇄물 모두에 연결했어요. 결제할 때 동적 요금제를 추가하면 게시돼요. 게시하려면 활성 Starter 체험, Starter 또는 Studio가 필요해요.",
+      "failed": "메뉴를 게시하지 못했어요. 메뉴는 그대로 남아 있으니 다시 시도하세요."
+    },
+    "brand": {
+      "kicker": "2단계 · 로고와 색상",
+      "title": "{venue}답게 꾸미기",
+      "lead": "로고를 업로드하세요. 로고에서 색상을 추천하고 모든 인쇄물을 읽기 쉽게 유지해요.",
+      "logo": "로고",
+      "sample": "Little Fern 로고 사용",
+      "ink": "코드와 글자 색상",
+      "paper": "배경",
+      "fromLogo": "로고에서 추출",
+      "swatch": "색상 {hex}",
+      "contrastOk": "안정적으로 스캔돼요",
+      "contrastLow": "대비가 너무 낮아요",
+      "contrastSub": "대비 {ratio}:1 · 코드에는 최소 3:1이 필요해요",
+      "continue": "키트 미리보기",
+      "saving": "저장하는 중…",
+      "failed": "색상을 저장하지 못했어요. 다시 시도하세요.",
+      "remove": "로고 삭제"
+    },
+    "preview": {
+      "kicker": "3단계 · 미리보기",
+      "title": "세 가지 인쇄물",
+      "lead": "모두 {dest}을(를) 열어요. 인쇄 미리보기에서 재단 여백을 확인하고 휴대폰으로 코드를 테스트하세요.",
+      "printPreview": "인쇄 미리보기",
+      "test": "휴대폰으로 테스트",
+      "continue": "검토 후 결제",
+      "editBrand": "로고와 색상 변경"
+    },
+    "test": {
+      "none": "아직 테스트하지 않음",
+      "passed": "휴대폰 테스트 통과",
+      "problem": "휴대폰 테스트에서 문제 발견",
+      "outdated": "변경 전에 테스트함 · 다시 테스트하세요",
+      "unavailable": "메뉴를 게시한 후 휴대폰 테스트 가능"
+    },
+    "review": {
+      "kicker": "4단계 · 결제 전",
+      "title": "결제 전 확인",
+      "lead": "받게 될 모든 것을 인쇄할 크기 그대로 보여 드려요.",
+      "piece": "인쇄물",
+      "finished": "완성 크기",
+      "withBleed": "재단 여백 포함",
+      "test": "휴대폰 테스트",
+      "dest": "손님이 여는 곳",
+      "files": "포함된 파일 · ZIP 하나에 파일 {count}개",
+      "file": {
+        "pdf": "인쇄용 PDF × 3",
+        "pdfText": "재단 여백 3 mm와 재단선, 인쇄물마다 1개",
+        "svg": "편집 가능한 SVG × 3",
+        "svgText": "완성 크기의 sRGB, 디자이너나 인쇄소용",
+        "png": "PNG 300 dpi × 3",
+        "pngText": "메뉴, SNS 게시물, 온라인 주문용",
+        "spec": "인쇄 사양",
+        "specText": "세 가지 인쇄물의 크기, 색상, 용지 참고 사항"
+      },
+      "code": "코드",
+      "dynamic": "동적 · 추천",
+      "static": "정적",
+      "ongoing": "정기 결제 · 동적 요금제",
+      "once": "일회성 · 인쇄용 내보내기",
+      "line": {
+        "plan": "현재 {plan} 요금제",
+        "planUses": "활성 동적 슬롯 {limit}개 중 1개 사용(현재 {used}개 사용 중)",
+        "planHas": "활성 동적 슬롯 {limit}개 중 1개(현재 {used}개 사용 중)",
+        "starter": "Starter · 동적 QR",
+        "starterValue": "{price}/월",
+        "trial": "Starter 체험 · 7일",
+        "trialValue": "카드 불필요 · 이후 링크를 유지하려면 Starter {price}/월",
+        "none": "구독 없음",
+        "noneValue": "정적 코드, 링크가 패턴에 고정됨",
+        "pack": "Print Pack · 테이블 텐트, 창문 스티커, 카운터 카드 · QR 1개",
+        "packIncluded": "포함됨 · 이번 달 {limit}개 중 {left}개 남음",
+        "packOwned": "이미 구매함",
+        "single": "단일 QR 코드 · 레이아웃 3개",
+        "unlockIncluded": "포함된 잠금 해제 · 이번 달 {limit}개 중 {left}개 남음",
+        "credit": "정적 크레딧 1개({credits}개 남음)"
+      },
+      "ongoingNote": "단축 링크의 리디렉션, 모니터링, 수정이 계속 유지돼요. 요금제가 끝나면 인쇄된 QR 코드는 더 이상 리디렉션되지 않아요.",
+      "ongoingStatic": "정기 결제 없음.",
+      "onceNote": "세 가지 인쇄물이 QR 코드 하나를 공유하므로 Print Pack 하나로 모두 포함돼요. 다시 다운로드는 무료예요.",
+      "due": "오늘 결제 금액",
+      "dueMonthly": "오늘 결제 · 이후 {price}/월",
+      "dynReq": "동적 요금제 필요",
+      "dynReqText": "모니터링, 인쇄 후 링크 변경, 설치 위치에는 동적 코드가 필요해요. Starter는 동적 코드 5개에 {starter}/월, Studio는 25개에 {studio}/월이에요.",
+      "trialChoice": "또는 7일 체험으로 시작",
+      "trialChoiceText": "카드 불필요. 메뉴가 7일 동안 게시돼요. 계속 유지하려면 Starter를 구매하세요. Print Pack은 한 번만 결제돼요.",
+      "trialAction": "체험 시작하고 Print Pack 결제",
+      "staticNote": "정적 코드는 모니터링, 인쇄 후 변경, 설치 위치 분리가 불가능해요.",
+      "hostedDynamic": "HeyQR에서 호스팅하는 메뉴는 항상 동적 코드예요.",
+      "limit": "{plan} 요금제의 동적 슬롯 {limit}개가 모두 사용 중이에요",
+      "limitText": "내 QR 코드에서 코드를 일시 중지하거나 삭제하거나, 슬롯 25개인 Studio로 변경하세요. 슬롯이 빌 때까지 결제되지 않아요.",
+      "freeSlots": "슬롯 비우기",
+      "upgrade": "Studio 보기",
+      "checkout": "결제로 계속",
+      "confirm": "확인하고 내보내기",
+      "owned": "이미 구매함",
+      "ownedText": "결제할 금액이 없어요. 키트를 무료로 다시 다운로드하세요.",
+      "downloadAgain": "다시 다운로드",
+      "stripe": "Stripe의 안전한 결제. 결제 전이나 후에 휴대폰으로 테스트할 수 있어요.",
+      "pricing": "요금 및 Print Pack 자세히 보기",
+      "cancelled": "결제를 취소했어요. 청구된 금액은 없고 키트는 저장돼 있어요.",
+      "error": {
+        "limit": "비어 있는 동적 슬롯이 없어요. 슬롯을 비우거나 Studio로 변경한 뒤 다시 시도하세요.",
+        "processing": "이 코드의 결제를 이미 확인하는 중이에요. 잠시 기다린 뒤 새로고침하세요.",
+        "has_plan": "계정에 이미 요금제가 있어요. 코드는 그 요금제로 게시돼요.",
+        "not_offered": "현재 사용 중인 통화로는 이 상품을 구매할 수 없어요.",
+        "failed": "문제가 발생했어요. 청구된 금액은 없으니 다시 시도하세요."
+      },
+      "hostedAt": "{link}의 HeyQR 메뉴",
+      "hostedDraft": "HeyQR 메뉴(단축 링크는 게시될 때 발급돼요)"
+    },
+    "done": {
+      "title": "Café Kit이 준비됐어요",
+      "lead": "세 가지 인쇄물 모두 {dest}을(를) 열어요. 파일을 다운로드하거나 인쇄소에 보내세요.",
+      "confirming": "결제를 확인하는 중…",
+      "confirmingText": "Stripe에서 결제를 받았어요. 결제가 확인되는 즉시 파일 잠금이 해제되고, 이 페이지는 자동으로 업데이트돼요.",
+      "zip": "모두 다운로드 · ZIP",
+      "zipText": "파일 10개: 인쇄용 PDF, 편집 가능한 SVG, 300 dpi PNG, 인쇄 사양.",
+      "again": "다시 다운로드는 무료예요. 새로 결제하지 않고 제공량도 쓰지 않아요.",
+      "files": "인쇄물별 파일",
+      "pdf": "인쇄용 PDF",
+      "svg": "SVG",
+      "png": "PNG 300 dpi",
+      "spec": "사양",
+      "monitor": "링크 모니터링",
+      "monitorHosted": "HeyQR에서 호스팅",
+      "monitorHostedText": "메뉴가 HeyQR 페이지라서 확인할 외부 링크가 없어요. 링크 모니터링은 외부 웹사이트만 확인해요.",
+      "monitorStatic": "모니터링 안 함",
+      "monitorStaticText": "정적 코드는 링크 자체를 담고 있어요. 링크 모니터링은 동적 코드용이에요.",
+      "monitorTrial": "Starter 또는 Studio에서 시작",
+      "monitorTrialText": "체험만으로 게시된 코드는 모니터링되지 않아요. Starter와 Studio에는 기본 확인과 이메일 알림이 포함돼요.",
+      "details": "QR 세부 정보 열기",
+      "library": "내 QR 코드",
+      "placements": "설치 위치 추가",
+      "test": "휴대폰으로 테스트"
     }
   }
 }

@@ -2365,7 +2365,8 @@
     "unlocked": "Print Pack odblokowany",
     "back": {
       "details": "Wróć do szczegółów kodu QR",
-      "export": "Wróć do eksportu"
+      "export": "Wróć do eksportu",
+      "cafeKit": "Wróć do Café Kit"
     },
     "toDesign": "Wróć do wyglądu",
     "canvas": "Podgląd strony PDF",
@@ -2530,7 +2531,8 @@
       "text": "Demonstracyjny kod QR pokazuje dokładnie, co zawiera Print Pack. Utwórz własny kod, a potem sprawdź tu jego pliki do druku przed zakupem.",
       "create": "Utwórz swój kod QR",
       "pricing": "Zobacz szczegóły Print Pack"
-    }
+    },
+    "kitPieces": "Materiały Café Kit"
   },
   "plans": {
     "title": "Zapłać raz za kilka kodów albo wybierz plan na wiele.",
@@ -4917,6 +4919,295 @@
       "text": "Wydrukuj ten projekt w kilku miejscach, z osobnym Dynamicznym kodem QR dla każdego, i porównaj skany według lokalizacji.",
       "action": "Skonfiguruj lokalizacje",
       "open": "{count, plural, one {Otwórz # lokalizację} few {Otwórz # lokalizacje} many {Otwórz # lokalizacji} other {Otwórz # lokalizacji}}"
+    }
+  },
+  "cafeKit": {
+    "meta": {
+      "title": "Café Kit",
+      "description": "Jeden link do menu i trzy materiały gotowe do druku: stojak na stolik, naklejka na szybę i karta na ladę."
+    },
+    "kicker": "Café Kit",
+    "example": "Przykład: Little Fern Café",
+    "title": "Twoje menu na każdym stoliku, w jednym zestawie",
+    "lead": "Jeden link do menu i trzy materiały gotowe do druku: stojak na stolik, naklejka na szybę i karta na ladę. Goście skanują kod, a menu otwiera się na ich telefonie.",
+    "paths": {
+      "label": "Od czego chcesz zacząć?",
+      "link": "Mam już link do menu",
+      "linkSub": "Wklej go, dodaj logo i kolory marki.",
+      "menu": "Chcę utworzyć menu w HeyQR",
+      "menuSub": "Zbuduj menu hostowane w HeyQR, a potem wróć do zestawu."
+    },
+    "points": {
+      "sizes": "Dokładne rozmiary, spad i znaczniki cięcia dla każdej drukarni",
+      "oneLink": "Jeden link do menu za wszystkimi trzema materiałami",
+      "after": "Test na telefonie, monitorowanie linku i lokalizacje po wydrukowaniu"
+    },
+    "resume": {
+      "title": "Kontynuuj Café Kit",
+      "text": "{name} · {step}",
+      "action": "Kontynuuj"
+    },
+    "stage": {
+      "pieces": "Materiały do druku Café Kit",
+      "scannedFrom": "Zeskanowano z: {piece}",
+      "demo": "Dane demonstracyjne",
+      "phone": "Co goście widzą po zeskanowaniu",
+      "qr": "{piece} z kodem QR menu"
+    },
+    "pieces": {
+      "title": "Co jest w zestawie",
+      "lead": "Trzy materiały w rozmiarach dopasowanych do prawdziwych stolików i witryn",
+      "bleed": "{w} × {h} mm · spad 3 mm",
+      "tableTent": {
+        "name": "Stojak na stolik",
+        "use": "Każdy stolik · składany w namiocik, druk po obu stronach"
+      },
+      "windowSticker": {
+        "name": "Naklejka na szybę",
+        "use": "Witryna · skierowana na zewnątrz, odporny na warunki atmosferyczne winyl"
+      },
+      "counterCard": {
+        "name": "Karta na ladę",
+        "use": "Kasa i lada · stoi na małej podstawce"
+      }
+    },
+    "captions": {
+      "tableTent": "Zeskanuj, aby zobaczyć menu\n{venue}",
+      "windowSticker": "Menu w środku",
+      "counterCard": "{venue}\nDzisiejsze menu jednym skanem"
+    },
+    "after": {
+      "title": "Po wydrukowaniu zestaw dalej działa",
+      "test": {
+        "title": "Przetestuj na prawdziwym telefonie przed drukiem",
+        "text": "Zeskanuj kod testowy i sprawdź, czy otwiera menu, dla dokładnie tego układu i rozmiaru, który wydrukujesz.",
+        "avail": "Za darmo w podglądzie wydruku, przed zakupem"
+      },
+      "monitor": {
+        "title": "Alert, gdy link do menu przestanie działać",
+        "text": "Sprawdzamy adres docelowy co 10 minut i wysyłamy Ci e-mail, jeśli goście zobaczyliby błąd.",
+        "avail": "Podstawowe sprawdzanie i alerty e-mail w planach Starter i Studio"
+      },
+      "placements": {
+        "title": "Porównuj skany ze stolika, witryny i opakowań",
+        "text": "Jeden projekt i jedno menu, osobny Dynamiczny QR dla każdego miejsca.",
+        "avail": "Każda lokalizacja zajmuje jeden Dynamiczny slot"
+      },
+      "pricingLink": "Ceny i szczegóły Print Pack"
+    },
+    "pricing": {
+      "title": "Płacisz za kod, nie za zestaw",
+      "lead": "Trzy układy są wliczone w cenę kodu. Ceny to zwykłe ceny HeyQR.",
+      "dynamic": {
+        "title": "Dynamiczny",
+        "badge": "Polecany",
+        "price": "{price}/mies.",
+        "sub": "Starter · 5 kodów dynamicznych · 7 dni na próbę · plus Print Pack {pack}",
+        "items": "Zmieniaj link do menu po wydrukowaniu|Monitorowanie linku z alertami e-mail|Lokalizacje: porównaj stolik, witrynę i opakowania|Dzienne statystyki skanów"
+      },
+      "static": {
+        "title": "Statyczny",
+        "price": "{price}",
+        "sub": "Jednorazowo · Single QR {single} + Print Pack {pack}",
+        "items": "Wszystkie trzy układy i pliki do druku|Działa bez subskrypcji|Link zapisany na stałe w kodzie|Bez monitorowania i lokalizacji"
+      }
+    },
+    "steps": {
+      "label": "Kroki Café Kit",
+      "link": "Link do menu",
+      "menu": "Menu",
+      "brand": "Logo i kolory",
+      "preview": "Podgląd",
+      "review": "Przegląd",
+      "done": "Gotowe",
+      "doneMark": "Gotowe:",
+      "back": "Wstecz",
+      "home": "Café Kit"
+    },
+    "link": {
+      "kicker": "Krok 1 · Twoje menu",
+      "title": "Które menu ma otwierać zestaw?",
+      "lead": "Wklej link, z którego goście korzystają dziś: Twoją stronę, stronę zamówień online lub menu w PDF.",
+      "venue": "Nazwa kawiarni",
+      "venueHint": "Drukowana na stojaku na stolik i karcie na ladę.",
+      "venueRequired": "Wpisz nazwę kawiarni.",
+      "url": "Link do menu",
+      "dynamicNote": "Zestaw korzysta z Dynamicznego kodu, więc możesz zmienić ten link po wydrukowaniu, a my możemy go dla Ciebie pilnować.",
+      "continue": "Przejdź do logo i kolorów",
+      "noLink": "Nie mam linku do menu",
+      "check": "Sprawdź link",
+      "checking": "Sprawdzamy link…",
+      "opens": "Link się otwiera",
+      "opensIn": "Odpowiedź {status} w {ms} ms · sprawdzono przed chwilą",
+      "warn": "Nie udało się potwierdzić linku",
+      "warnText": "Strona nie odpowiedziała na nasze sprawdzenie ({reason}). Goście mogą nadal ją otworzyć; sprawdź ją na telefonie.",
+      "fail": "Goście zobaczyliby błąd",
+      "failText": "Link odpowiedział: {reason}. Możesz kontynuować, ale popraw link przed drukiem.",
+      "preview": "Co zobaczą goście",
+      "previewLive": "Podgląd na żywo: {host}",
+      "noEmbed": "{host} nie pozwala na podgląd wewnątrz innych stron",
+      "noEmbedText": "To ustawienie tej strony, a nie problem z Twoim linkiem. Goście otwierają ją bezpośrednio w przeglądarce.",
+      "openSite": "Otwórz {host} w nowej karcie",
+      "previewEmpty": "Wpisz link, aby zobaczyć, co otworzą goście."
+    },
+    "menu": {
+      "kicker": "Krok 1 · Twoje menu",
+      "title": "Utwórz menu w HeyQR",
+      "lead": "Otwieramy znany Ci kreator menu hostowanego. Po opublikowaniu wrócisz prosto tutaj.",
+      "s1": "Zbuduj menu",
+      "s1Text": "Sekcje, dania i ceny albo zacznij od przykładu Little Fern Café.",
+      "s2": "Opublikuj",
+      "s2Text": "Menu zaczyna działać pod własnym Dynamicznym krótkim linkiem.",
+      "s3": "Wróć do Café Kit",
+      "s3Text": "Menu zostaje połączone ze stojakiem na stolik, naklejką na szybę i kartą na ladę.",
+      "open": "Otwórz kreator menu",
+      "resume": "Kontynuuj menu",
+      "useLink": "Mam już link do menu",
+      "planNote": "Tworzenie i podgląd są za darmo. Publikacja wymaga aktywnego planu dynamicznego: okresu próbnego Starter, planu Starter lub Studio.",
+      "banner": "Tworzysz menu do swojego Café Kit",
+      "bannerText": "Po opublikowaniu menu zostanie połączone ze wszystkimi trzema materiałami, a Ty wrócisz do zestawu.",
+      "backToKit": "Wróć do Café Kit",
+      "publish": "Opublikuj menu i wróć",
+      "publishing": "Publikowanie…",
+      "fix": "Najpierw dokończ menu: {count, plural, one {# pole wymaga} few {# pola wymagają} many {# pól wymaga} other {# pola wymaga}} uwagi.",
+      "published": "Menu opublikowane pod adresem {link}. Jest połączone ze wszystkimi trzema materiałami. Możesz je edytować w każdej chwili w Moich kodach QR.",
+      "saved": "Menu zapisane i połączone ze wszystkimi trzema materiałami. Zacznie działać, gdy dodasz plan dynamiczny przy płatności: publikacja wymaga aktywnego okresu próbnego Starter, planu Starter lub Studio.",
+      "failed": "Nie udało się opublikować menu. Twoje menu nadal tu jest; spróbuj ponownie."
+    },
+    "brand": {
+      "kicker": "Krok 2 · Logo i kolory",
+      "title": "Dopasuj zestaw do stylu {venue}",
+      "lead": "Prześlij logo. Zaproponujemy kolory na jego podstawie i zadbamy o czytelność każdego materiału.",
+      "logo": "Logo",
+      "sample": "Użyj logo Little Fern",
+      "ink": "Kolor kodu i tekstu",
+      "paper": "Tło",
+      "fromLogo": "Z Twojego logo",
+      "swatch": "Kolor {hex}",
+      "contrastOk": "Skanuje się niezawodnie",
+      "contrastLow": "Za mały kontrast",
+      "contrastSub": "Kontrast {ratio}:1 · kod wymaga co najmniej 3:1",
+      "continue": "Podgląd zestawu",
+      "saving": "Zapisywanie…",
+      "failed": "Nie udało się zapisać kolorów. Spróbuj ponownie.",
+      "remove": "Usuń logo"
+    },
+    "preview": {
+      "kicker": "Krok 3 · Podgląd",
+      "title": "Twoje trzy materiały do druku",
+      "lead": "Każdy otwiera {dest}. Otwórz podgląd wydruku, aby sprawdzić spad i przetestować kod na telefonie.",
+      "printPreview": "Podgląd wydruku",
+      "test": "Przetestuj na telefonie",
+      "continue": "Przejrzyj i zapłać",
+      "editBrand": "Zmień logo i kolory"
+    },
+    "test": {
+      "none": "Jeszcze nie przetestowano",
+      "passed": "Test na telefonie zaliczony",
+      "problem": "Test na telefonie wykrył problem",
+      "outdated": "Przetestowano przed zmianą · przetestuj ponownie",
+      "unavailable": "Test na telefonie po opublikowaniu menu"
+    },
+    "review": {
+      "kicker": "Krok 4 · Przed płatnością",
+      "title": "Przed płatnością",
+      "lead": "Wszystko, co otrzymasz, w rozmiarach do druku.",
+      "piece": "Materiał",
+      "finished": "Format netto",
+      "withBleed": "Ze spadem",
+      "test": "Test na telefonie",
+      "dest": "Goście otwierają",
+      "files": "Pliki w zestawie · w jednym ZIP: {count}",
+      "file": {
+        "pdf": "PDF do druku × 3",
+        "pdfText": "Spad 3 mm i znaczniki cięcia, jeden na materiał",
+        "svg": "Edytowalny SVG × 3",
+        "svgText": "sRGB w formacie netto, dla grafika lub drukarni",
+        "png": "PNG 300 dpi × 3",
+        "pngText": "Do menu, social mediów i zamówień online",
+        "spec": "Specyfikacja druku",
+        "specText": "Rozmiary, kolory i uwagi o papierze dla wszystkich trzech materiałów"
+      },
+      "code": "Kod",
+      "dynamic": "Dynamiczny · polecany",
+      "static": "Statyczny",
+      "ongoing": "Cyklicznie · plan dynamiczny",
+      "once": "Jednorazowo · eksport do druku",
+      "line": {
+        "plan": "Twój plan {plan}",
+        "planUses": "Zajmuje 1 z {limit} aktywnych Dynamicznych slotów (zajęte: {used})",
+        "planHas": "1 z {limit} aktywnych Dynamicznych slotów (zajęte: {used})",
+        "starter": "Starter · Dynamiczny QR",
+        "starterValue": "{price}/mies.",
+        "trial": "Okres próbny Starter · 7 dni",
+        "trialValue": "Bez karty · potem Starter za {price}/mies., aby link dalej działał",
+        "none": "Bez subskrypcji",
+        "noneValue": "Kod statyczny, link zapisany na stałe we wzorze",
+        "pack": "Print Pack · stojak na stolik, naklejka na szybę, karta na ladę · 1 QR",
+        "packIncluded": "W cenie planu · w tym miesiącu zostało {left} z {limit}",
+        "packOwned": "Już kupione",
+        "single": "Single QR · 3 układy",
+        "unlockIncluded": "Odblokowanie w cenie planu · w tym miesiącu zostało {left} z {limit}",
+        "credit": "1 kredyt statyczny (pozostało: {credits})"
+      },
+      "ongoingNote": "Krótki link dalej przekierowuje, jest monitorowany i można go edytować. Jeśli plan wygaśnie, wydrukowany QR przestanie przekierowywać.",
+      "ongoingStatic": "Bez opłat cyklicznych.",
+      "onceNote": "Jeden Print Pack obejmuje wszystkie trzy materiały, bo mają wspólny QR. Ponowne pobranie jest bezpłatne.",
+      "due": "Do zapłaty dziś",
+      "dueMonthly": "Do zapłaty dziś · potem {price}/mies.",
+      "dynReq": "Wymagany plan dynamiczny",
+      "dynReqText": "Monitorowanie, zmiana linku po wydrukowaniu i lokalizacje wymagają Dynamicznego kodu. Starter kosztuje {starter}/mies. za 5 kodów dynamicznych; Studio {studio}/mies. za 25.",
+      "trialChoice": "Albo zacznij od 7-dniowego okresu próbnego",
+      "trialChoiceText": "Bez karty. Menu działa przez 7 dni; kup Starter, aby działało dalej. Print Pack jest płatny jednorazowo.",
+      "trialAction": "Rozpocznij okres próbny i zapłać za Print Pack",
+      "staticNote": "Kodu statycznego nie można monitorować, zmienić po wydrukowaniu ani podzielić na lokalizacje.",
+      "hostedDynamic": "Menu hostowane w HeyQR to zawsze Dynamiczny kod.",
+      "limit": "Wszystkie Dynamiczne sloty planu {plan} ({limit}) są zajęte",
+      "limitText": "Wstrzymaj lub usuń kod w Moich kodach QR albo przejdź na Studio z 25 slotami. Nic nie zostanie pobrane, dopóki slot się nie zwolni.",
+      "freeSlots": "Zwolnij slot",
+      "upgrade": "Zobacz Studio",
+      "checkout": "Przejdź do płatności",
+      "confirm": "Potwierdź i eksportuj",
+      "owned": "Już kupione",
+      "ownedText": "Nic do zapłaty. Pobierz zestaw ponownie bez opłat.",
+      "downloadAgain": "Pobierz ponownie",
+      "stripe": "Bezpieczna płatność przez Stripe. Możesz przetestować na telefonie przed płatnością lub po niej.",
+      "pricing": "Ceny i szczegóły Print Pack",
+      "cancelled": "Płatność anulowana. Nie pobrano opłaty, a zestaw jest zapisany.",
+      "error": {
+        "limit": "Brak wolnego Dynamicznego slotu. Zwolnij slot lub przejdź na Studio i spróbuj ponownie.",
+        "processing": "Płatność za ten kod jest już potwierdzana. Poczekaj chwilę i odśwież stronę.",
+        "has_plan": "Twoje konto ma już plan; kod zacznie działać w jego ramach.",
+        "not_offered": "Ten zakup nie jest teraz dostępny w Twojej walucie.",
+        "failed": "Coś poszło nie tak. Nie pobrano opłaty; spróbuj ponownie."
+      },
+      "hostedAt": "Twoje menu w HeyQR pod adresem {link}",
+      "hostedDraft": "Twoje menu w HeyQR (krótki link zostanie nadany, gdy menu zacznie działać)"
+    },
+    "done": {
+      "title": "Twój Café Kit jest gotowy",
+      "lead": "{dest} kryje się za wszystkimi trzema materiałami. Pobierz pliki lub wyślij je do drukarni.",
+      "confirming": "Potwierdzamy płatność…",
+      "confirmingText": "Stripe otrzymał Twoją płatność. Pliki odblokują się, gdy tylko zostanie potwierdzona; ta strona odświeży się sama.",
+      "zip": "Pobierz wszystko · ZIP",
+      "zipText": "10 plików: PDF do druku, edytowalne SVG, PNG 300 dpi i specyfikacja druku.",
+      "again": "Ponowne pobranie jest bezpłatne: bez nowej płatności i bez zużycia limitu.",
+      "files": "Pliki według materiału",
+      "pdf": "PDF do druku",
+      "svg": "SVG",
+      "png": "PNG 300 dpi",
+      "spec": "Specyfikacja",
+      "monitor": "Monitorowanie linku",
+      "monitorHosted": "Hostowane w HeyQR",
+      "monitorHostedText": "Twoje menu to strona HeyQR, więc nie ma zewnętrznego linku do pilnowania. Monitorowanie linku sprawdza tylko zewnętrzne strony.",
+      "monitorStatic": "Bez monitorowania",
+      "monitorStaticText": "Kod statyczny sam zawiera link; monitorowanie linku dotyczy kodów dynamicznych.",
+      "monitorTrial": "Rusza z planem Starter lub Studio",
+      "monitorTrialText": "Kody działające tylko w okresie próbnym nie są monitorowane. Starter i Studio obejmują podstawowe sprawdzanie i alerty e-mail.",
+      "details": "Otwórz szczegóły QR",
+      "library": "Moje kody QR",
+      "placements": "Dodaj lokalizacje",
+      "test": "Przetestuj na telefonie"
     }
   }
 }

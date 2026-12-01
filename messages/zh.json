@@ -2348,7 +2348,8 @@
     "unlocked": "Print Pack 已解锁",
     "back": {
       "details": "返回二维码详情",
-      "export": "返回导出"
+      "export": "返回导出",
+      "cafeKit": "返回 Café Kit"
     },
     "toDesign": "返回设计",
     "canvas": "PDF 页面预览",
@@ -2513,7 +2514,8 @@
       "text": "演示二维码准确展示了 Print Pack 包含的内容。制作你自己的二维码，然后在购买前在这里检查它的打印文件。",
       "create": "创建你的二维码",
       "pricing": "查看 Print Pack 详情"
-    }
+    },
+    "kitPieces": "Café Kit 物料"
   },
   "plans": {
     "title": "少量二维码一次性付费，大量需求选择套餐。",
@@ -4869,6 +4871,295 @@
       "text": "将此设计印刷在多个位置，每个位置使用单独的动态二维码，然后按位置比较扫描次数。",
       "action": "设置投放位置",
       "open": "{count, plural, other {打开 # 个投放位置}}"
+    }
+  },
+  "cafeKit": {
+    "meta": {
+      "title": "Café Kit",
+      "description": "一个菜单链接和三件可直接印刷的物料：桌牌、橱窗贴纸和柜台卡。"
+    },
+    "kicker": "Café Kit",
+    "example": "Little Fern Café 示例",
+    "title": "一套物料，让菜单出现在每张桌上",
+    "lead": "一个菜单链接和三件可直接印刷的物料：桌牌、橱窗贴纸和柜台卡。顾客扫码后，菜单会在手机上打开。",
+    "paths": {
+      "label": "你想从哪里开始？",
+      "link": "我已有菜单链接",
+      "linkSub": "粘贴链接，添加你的 Logo 和品牌色。",
+      "menu": "我想在 HeyQR 中创建菜单",
+      "menuSub": "先创建托管菜单，再回到这套物料。"
+    },
+    "points": {
+      "sizes": "精确尺寸、出血和裁切标记，适用于任何印刷厂",
+      "oneLink": "三件物料共用一个菜单链接",
+      "after": "印刷后仍可用手机测试、链接监控和投放位置"
+    },
+    "resume": {
+      "title": "继续制作你的 Café Kit",
+      "text": "{name} · {step}",
+      "action": "继续"
+    },
+    "stage": {
+      "pieces": "Café Kit 印刷物料",
+      "scannedFrom": "扫描来源：{piece}",
+      "demo": "演示数据",
+      "phone": "顾客扫码后看到的内容",
+      "qr": "带菜单二维码的{piece}"
+    },
+    "pieces": {
+      "title": "这套物料包含什么",
+      "lead": "三件物料，尺寸适合真实的桌面和橱窗",
+      "bleed": "{w} × {h} mm · 3 mm 出血",
+      "tableTent": {
+        "name": "桌牌",
+        "use": "每张桌子 · 折成三角立牌，双面印刷"
+      },
+      "windowSticker": {
+        "name": "橱窗贴纸",
+        "use": "店铺橱窗 · 朝外张贴，耐候乙烯材质"
+      },
+      "counterCard": {
+        "name": "柜台卡",
+        "use": "收银台和柜台 · 放在小支架上"
+      }
+    },
+    "captions": {
+      "tableTent": "Scan for the menu\n{venue}",
+      "windowSticker": "Menu inside",
+      "counterCard": "{venue}\nToday’s menu, one scan away"
+    },
+    "after": {
+      "title": "印刷之后，这套物料依然在发挥作用",
+      "test": {
+        "title": "印刷前先用真实手机测试",
+        "text": "扫描测试码，确认它能以你要印刷的版式和尺寸打开菜单。",
+        "avail": "在印刷预览中免费使用，购买前即可"
+      },
+      "monitor": {
+        "title": "菜单链接失效时收到提醒",
+        "text": "我们每 10 分钟检查一次目标链接，如果顾客会看到错误，就发邮件通知你。",
+        "avail": "Starter 和 Studio 包含基础检查和邮件警报"
+      },
+      "placements": {
+        "title": "比较桌面、橱窗和包装的扫描量",
+        "text": "一个设计、一个菜单，每个位置使用单独的动态二维码。",
+        "avail": "每个投放位置占用一个动态名额"
+      },
+      "pricingLink": "价格和 Print Pack 详情"
+    },
+    "pricing": {
+      "title": "为二维码付费，而不是为物料付费",
+      "lead": "三种版式随二维码附赠。价格与 HeyQR 平时的价格相同。",
+      "dynamic": {
+        "title": "动态",
+        "badge": "推荐",
+        "price": "{price}/月",
+        "sub": "Starter · 5 个动态二维码 · 7 天试用 · 另加 Print Pack {pack}",
+        "items": "印刷后可更改菜单链接|带邮件警报的链接监控|投放位置：比较桌面、橱窗和包装|每日扫描次数"
+      },
+      "static": {
+        "title": "静态",
+        "price": "{price}",
+        "sub": "一次性 · 单个二维码 {single} + Print Pack {pack}",
+        "items": "全部三种版式和印刷文件|无需订阅即可使用|链接固定在二维码中|不含监控和投放位置"
+      }
+    },
+    "steps": {
+      "label": "Café Kit 步骤",
+      "link": "菜单链接",
+      "menu": "菜单",
+      "brand": "Logo 和颜色",
+      "preview": "预览",
+      "review": "确认",
+      "done": "完成",
+      "doneMark": "已完成：",
+      "back": "返回",
+      "home": "Café Kit"
+    },
+    "link": {
+      "kicker": "第 1 步 · 你的菜单",
+      "title": "这套物料要打开哪个菜单？",
+      "lead": "粘贴顾客现在使用的链接：你的网站、在线点餐页面或 PDF 菜单。",
+      "venue": "咖啡馆名称",
+      "venueHint": "印在桌牌和柜台卡上。",
+      "venueRequired": "请输入你的咖啡馆名称。",
+      "url": "菜单链接",
+      "dynamicNote": "这套物料使用动态二维码，因此印刷后仍可更改此链接，我们也可以替你监控它。",
+      "continue": "继续设置 Logo 和颜色",
+      "noLink": "我没有菜单链接",
+      "check": "检查链接",
+      "checking": "正在检查链接…",
+      "opens": "链接可以打开",
+      "opensIn": "{ms} ms 内返回 {status} · 刚刚检查",
+      "warn": "无法确认此链接",
+      "warnText": "该网站没有响应我们的检查（{reason}）。顾客可能仍能打开；请用手机检查一下。",
+      "fail": "顾客会看到错误",
+      "failText": "链接返回了 {reason}。你可以继续，但请在印刷前修复链接。",
+      "preview": "顾客看到的内容",
+      "previewLive": "{host} 的实时预览",
+      "noEmbed": "{host} 不允许在其他网站内预览",
+      "noEmbedText": "这是该网站的设置，并不是你的链接有问题。顾客会直接在浏览器中打开它。",
+      "openSite": "在新标签页中打开 {host}",
+      "previewEmpty": "输入链接即可查看顾客将打开的内容。"
+    },
+    "menu": {
+      "kicker": "第 1 步 · 你的菜单",
+      "title": "在 HeyQR 中创建菜单",
+      "lead": "我们会打开你熟悉的托管菜单编辑器。发布后会直接回到这里。",
+      "s1": "创建菜单",
+      "s1Text": "添加分类、菜品和价格，或从 Little Fern Café 示例开始。",
+      "s2": "发布",
+      "s2Text": "菜单会在自己的动态短链接上线。",
+      "s3": "返回 Café Kit",
+      "s3Text": "菜单会关联到桌牌、橱窗贴纸和柜台卡。",
+      "open": "打开菜单编辑器",
+      "resume": "继续编辑菜单",
+      "useLink": "我已有菜单链接",
+      "planNote": "创建和预览免费。发布需要有效的动态套餐：Starter 试用、Starter 或 Studio。",
+      "banner": "正在为你的 Café Kit 创建菜单",
+      "bannerText": "发布后，菜单会关联到全部三件物料，并返回这套物料。",
+      "backToKit": "返回 Café Kit",
+      "publish": "发布菜单并返回",
+      "publishing": "正在发布…",
+      "fix": "请先完成菜单：{count, plural, other {# 个字段}}需要处理。",
+      "published": "菜单已发布在 {link}，并已关联到全部三件物料。你可以随时在“我的二维码”中编辑。",
+      "saved": "菜单已保存并关联到全部三件物料。在结账时添加动态套餐后即可上线：发布需要有效的 Starter 试用、Starter 或 Studio。",
+      "failed": "菜单未能发布。你的菜单仍保留在这里；请重试。"
+    },
+    "brand": {
+      "kicker": "第 2 步 · Logo 和颜色",
+      "title": "打造 {venue} 的风格",
+      "lead": "上传你的 Logo。我们会根据它推荐颜色，并让每件物料都清晰易读。",
+      "logo": "Logo",
+      "sample": "使用 Little Fern Logo",
+      "ink": "二维码和文字颜色",
+      "paper": "背景",
+      "fromLogo": "来自你的 Logo",
+      "swatch": "颜色 {hex}",
+      "contrastOk": "可稳定扫描",
+      "contrastLow": "对比度太低",
+      "contrastSub": "对比度 {ratio}:1 · 二维码至少需要 3:1",
+      "continue": "预览物料",
+      "saving": "正在保存…",
+      "failed": "颜色未能保存。请重试。",
+      "remove": "移除 Logo"
+    },
+    "preview": {
+      "kicker": "第 3 步 · 预览",
+      "title": "你的三件印刷物料",
+      "lead": "每件都会打开{dest}。打开印刷预览检查出血，并用手机测试二维码。",
+      "printPreview": "印刷预览",
+      "test": "用手机测试",
+      "continue": "确认并结账",
+      "editBrand": "更改 Logo 和颜色"
+    },
+    "test": {
+      "none": "尚未测试",
+      "passed": "手机测试已通过",
+      "problem": "手机测试发现问题",
+      "outdated": "测试早于更改 · 请重新测试",
+      "unavailable": "菜单发布后可进行手机测试"
+    },
+    "review": {
+      "kicker": "第 4 步 · 结账前",
+      "title": "结账前确认",
+      "lead": "你将获得的全部内容，按实际印刷尺寸展示。",
+      "piece": "物料",
+      "finished": "成品尺寸",
+      "withBleed": "含出血",
+      "test": "手机测试",
+      "dest": "顾客打开",
+      "files": "包含的文件 · 一个 ZIP 中共 {count} 个文件",
+      "file": {
+        "pdf": "印刷 PDF × 3",
+        "pdfText": "3 mm 出血和裁切标记，每件物料一个",
+        "svg": "可编辑 SVG × 3",
+        "svgText": "成品尺寸的 sRGB，供设计师或印刷厂使用",
+        "png": "PNG 300 dpi × 3",
+        "pngText": "用于菜单、社交媒体帖子和在线点餐",
+        "spec": "打印规格",
+        "specText": "全部三件物料的尺寸、颜色和纸张说明"
+      },
+      "code": "二维码",
+      "dynamic": "动态 · 推荐",
+      "static": "静态",
+      "ongoing": "持续 · 动态套餐",
+      "once": "一次性 · 印刷导出",
+      "line": {
+        "plan": "你的 {plan} 套餐",
+        "planUses": "占用 {limit} 个有效动态名额中的 1 个（已用 {used} 个）",
+        "planHas": "{limit} 个有效动态名额中的 1 个（已用 {used} 个）",
+        "starter": "Starter · 动态二维码",
+        "starterValue": "{price}/月",
+        "trial": "Starter 试用 · 7 天",
+        "trialValue": "无需银行卡 · 之后需 Starter {price}/月 以保持链接生效",
+        "none": "无订阅",
+        "noneValue": "静态二维码，链接固定在图案中",
+        "pack": "Print Pack · 桌牌、橱窗贴纸、柜台卡 · 1 个二维码",
+        "packIncluded": "已包含 · 本月剩余 {left}/{limit}",
+        "packOwned": "已购买",
+        "single": "单个二维码 · 3 种版式",
+        "unlockIncluded": "套餐内含解锁 · 本月剩余 {left}/{limit}",
+        "credit": "1 个静态额度（剩余 {credits} 个）"
+      },
+      "ongoingNote": "让短链接持续跳转、受到监控并可编辑。套餐结束后，已印刷的二维码将停止跳转。",
+      "ongoingStatic": "无持续费用。",
+      "onceNote": "三件物料共用一个二维码，因此一个 Print Pack 即可覆盖全部。可免费重新下载。",
+      "due": "今日应付",
+      "dueMonthly": "今日应付 · 之后 {price}/月",
+      "dynReq": "需要动态套餐",
+      "dynReqText": "监控、印刷后更改链接和投放位置都需要动态二维码。Starter 为 {starter}/月，含 5 个动态二维码；Studio 为 {studio}/月，含 25 个。",
+      "trialChoice": "或先开始 7 天试用",
+      "trialChoiceText": "无需银行卡。菜单上线 7 天；购买 Starter 即可保持上线。Print Pack 只收费一次。",
+      "trialAction": "开始试用并支付 Print Pack",
+      "staticNote": "静态二维码无法监控、无法在印刷后更改，也无法拆分为投放位置。",
+      "hostedDynamic": "由 HeyQR 托管的菜单始终是动态二维码。",
+      "limit": "你的 {plan} 套餐的 {limit} 个动态名额已全部占用",
+      "limitText": "在“我的二维码”中暂停或删除一个二维码，或升级到含 25 个名额的 Studio。在有空闲名额之前不会收费。",
+      "freeSlots": "释放名额",
+      "upgrade": "查看 Studio",
+      "checkout": "继续结账",
+      "confirm": "确认并导出",
+      "owned": "已购买",
+      "ownedText": "无需付款。可免费重新下载这套物料。",
+      "downloadAgain": "重新下载",
+      "stripe": "由 Stripe 提供安全结账。付款前后都可以用手机测试。",
+      "pricing": "价格和 Print Pack 详情",
+      "cancelled": "已取消结账。未产生任何费用，你的物料已保存。",
+      "error": {
+        "limit": "没有空闲的动态名额。请释放一个名额或升级到 Studio，然后重试。",
+        "processing": "此二维码的付款正在确认中。请稍候再刷新页面。",
+        "has_plan": "你的账户已有套餐；二维码将在该套餐下上线。",
+        "not_offered": "此项购买目前不支持你的货币。",
+        "failed": "出了点问题。未产生任何费用；请重试。"
+      },
+      "hostedAt": "你位于 {link} 的 HeyQR 菜单",
+      "hostedDraft": "你的 HeyQR 菜单（上线时会分配短链接）"
+    },
+    "done": {
+      "title": "你的 Café Kit 已准备就绪",
+      "lead": "全部三件物料都指向{dest}。下载文件或发送给你的印刷厂。",
+      "confirming": "正在确认你的付款…",
+      "confirmingText": "Stripe 已收到你的付款。确认后文件会立即解锁；此页面会自动更新。",
+      "zip": "全部下载 · ZIP",
+      "zipText": "10 个文件：印刷 PDF、可编辑 SVG、300 dpi PNG 和打印规格。",
+      "again": "重新下载免费：无需再次结账，也不占用配额。",
+      "files": "按物料分类的文件",
+      "pdf": "印刷 PDF",
+      "svg": "SVG",
+      "png": "PNG 300 dpi",
+      "spec": "规格",
+      "monitor": "链接监控",
+      "monitorHosted": "由 HeyQR 托管",
+      "monitorHostedText": "你的菜单是 HeyQR 页面，因此没有需要监控的外部链接。链接监控只检查外部网站。",
+      "monitorStatic": "未监控",
+      "monitorStaticText": "静态二维码本身包含链接；链接监控适用于动态二维码。",
+      "monitorTrial": "随 Starter 或 Studio 开启",
+      "monitorTrialText": "仅靠试用上线的二维码不会被监控。Starter 和 Studio 包含基础检查和邮件警报。",
+      "details": "打开二维码详情",
+      "library": "我的二维码",
+      "placements": "添加投放位置",
+      "test": "用手机测试"
     }
   }
 }
