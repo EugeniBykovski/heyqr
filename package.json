@@ -32,6 +32,7 @@
     "db:seed": "tsx --env-file-if-exists=.env src/server/db/seed.ts",
     "db:verify": "tsx --env-file-if-exists=.env src/server/db/verify.ts",
     "assets:cleanup": "tsx --env-file-if-exists=.env src/server/db/assets-cleanup.ts",
+    "qr:purge": "tsx --env-file-if-exists=.env src/server/db/qr-purge.ts",
     "email:dev": "email dev --dir src/server/email/templates --port 3001",
     "probe:short-link": "tsx scripts/short-link-probe.ts",
     "stripe:listen": "stripe listen --forward-to localhost:3000/api/stripe/webhook",

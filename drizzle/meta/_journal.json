@@ -197,6 +197,13 @@
       "when": 1796160419203,
       "tag": "0027_menu_availability",
       "breakpoints": true
+    },
+    {
+      "idx": 28,
+      "version": "7",
+      "when": 1796162627833,
+      "tag": "0028_qr_purge",
+      "breakpoints": true
     }
   ]
 }
