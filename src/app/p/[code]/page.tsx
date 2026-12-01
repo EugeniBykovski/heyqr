@@ -7,6 +7,7 @@ import { env } from "@/env";
 import { resolveShortLink } from "@/server/billing/access";
 import { db } from "@/server/db";
 import { publicHostedContent } from "@/server/qr/hosted";
+import { soldOutIds } from "@/server/qr/menu-availability";
 import { deviceFromUserAgent } from "@/server/qr/hosted-device";
 import { shortLinkUrl } from "@/shared/lib/short-link";
 import { applyVisitorLocale } from "../locale";
@@ -43,7 +44,9 @@ export default async function PublicHostedPage({ params }: PageProps<"/p/[code]"
   const answer = await load(code);
   if (!answer) return <Unavailable />;
   const now = new Date();
-  const content = publicHostedContent(answer.page.content, code, now);
+  // HEY-215: sold-out dishes are read with every request (the page is never cached), so a change shows right away.
+  const soldOut = answer.page.content.type === "menu" ? await soldOutIds(db, answer.qrCodeId) : new Set<string>();
+  const content = publicHostedContent(answer.page.content, code, now, soldOut);
   // HEY-214: a scheduled menu says which menu is on and until when, on the café's clock (never the guest's).
   const scheduled = answer.page.content.type === "menu" ? scheduledMenuAt(answer.page.content, now).current : null;
   const tDays = await getTranslations("hosted.business.days");

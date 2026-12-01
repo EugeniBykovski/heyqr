@@ -2092,7 +2092,8 @@
       "rules": "Certains éléments doivent être corrigés avant la publication. Modifiez la page pour les corriger.",
       "failed": "Publication impossible. Réessayez.",
       "open": "Ouvrir la page",
-      "takenDown": "Nous avons retiré cette page à la suite d’un signalement : son lien court affiche « Cette page n’est pas disponible ». Votre contenu et vos scans sont conservés. Écrivez au support si vous pensez qu’il s’agit d’une erreur."
+      "takenDown": "Nous avons retiré cette page à la suite d’un signalement : son lien court affiche « Cette page n’est pas disponible ». Votre contenu et vos scans sont conservés. Écrivez au support si vous pensez qu’il s’agit d’une erreur.",
+      "availability": "Épuisé"
     },
     "hostedEditor": {
       "title": "Modifier la page",
@@ -2106,6 +2107,33 @@
       "unsaved": "Modifications non enregistrées",
       "loading": "Chargement de l’éditeur de page",
       "planRequired": "Les menus programmés nécessitent un forfait Dynamique actif. Souscrivez à Starter ou Studio, ou utilisez votre essai Starter, puis publiez à nouveau. Le menu en ligne n’a pas changé."
+    },
+    "availability": {
+      "title": "Épuisé",
+      "back": "Détails du QR code",
+      "lead": "Touchez un plat quand la cuisine n’en a plus. « {name} » change au prochain scan ; rien à publier.",
+      "soldNow": "Épuisés en ce moment",
+      "noneSold": "Tous les plats sont au menu.",
+      "unnamed": "Plat sans nom",
+      "soldOut": "Épuisé",
+      "saving": "Enregistrement…",
+      "soldOutLabel": "Marquer {dish} comme épuisé",
+      "backLabel": "Remettre {dish} au menu",
+      "savedSoldOut": "Retiré du menu.",
+      "savedBack": "De retour au menu.",
+      "doneSoldOut": "{dish} est épuisé et retiré du menu.",
+      "doneBack": "{dish} est de retour au menu.",
+      "failed": "Impossible d’enregistrer {dish}.",
+      "error": "Impossible d’enregistrer. L’état enregistré est affiché : {state}.",
+      "stateSoldOut": "épuisé",
+      "stateOn": "au menu",
+      "retrySoldOut": "Réessayer « Épuisé »",
+      "retryBack": "Réessayer « Remettre au menu »",
+      "planRequired": "Modifier les plats d’un menu en ligne nécessite un forfait Dynamique actif (Starter, Studio ou votre essai Starter).",
+      "openLive": "Ouvrir le menu en ligne",
+      "note": "Seul le menu que voient les clients est listé. Les modifications et les nouveaux plats sont mis en ligne quand vous les publiez depuis « Modifier la page » ; un plat reste épuisé quand vous publiez à nouveau.",
+      "notPublished": "Publiez d’abord le menu, puis marquez ici les plats épuisés.",
+      "backDish": "Remettre au menu"
     }
   },
   "billing": {
@@ -2778,8 +2806,8 @@
       "phoneTestFree": "Gratuit",
       "monitor": "Surveillance de la destination et alertes par e-mail",
       "monitorHint": "Vérifications de base pour les QR codes Dynamiques actifs pris en charge",
-      "menuSchedule": "Menus hébergés programmés",
-      "menuScheduleHint": "Le menu change selon le jour et l’heure sur le même QR"
+      "menuSchedule": "Outils du menu hébergé",
+      "menuScheduleHint": "Menus programmés et « Épuisé » en un geste, sur le même QR"
     },
     "errors": {
       "not_offered": "Cet article ne peut pas encore être acheté dans la devise sélectionnée. Aucun montant n’a été débité.",
@@ -5333,7 +5361,8 @@
       "details": "Ouvrir les détails du QR code",
       "library": "Mes QR codes",
       "placements": "Ajouter des placements",
-      "test": "Tester sur votre téléphone"
+      "test": "Tester sur votre téléphone",
+      "availability": "Plats épuisés"
     },
     "empty": {
       "title": "Pas encore de Café Kit",

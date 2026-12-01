@@ -164,3 +164,33 @@ describe("Scheduled menu content (HEY-214)", () => {
     });
   });
 });
+
+describe("Sold-out dishes (HEY-215)", () => {
+  const twin = { id: "twin2", name: "Main dish", desc: "same name", price: "9.00", photo: null };
+  const menu: MenuContent = {
+    type: "menu",
+    v: 1,
+    name: "Little Fern Café",
+    note: "",
+    currency: "USD",
+    sections: [{ id: "l", name: "Lunch", dishes: [dish("ld", "Main dish"), twin] }, section("x", "Extra")],
+    schedule: fern,
+  };
+
+  it("hides dishes by id, keeps a same-named dish, drops a section left empty, and applies to scheduled menus", async () => {
+    const { withoutSoldOut, menuDishes } = await import("./hosted");
+    const out = withoutSoldOut(menu, new Set(["ld", "xd", "bd"]));
+    expect(out.sections.map((s) => [s.name, s.dishes.map((d) => d.id)])).toEqual([["Lunch", ["twin2"]]]);
+    expect(out.schedule?.variants.find((v) => v.id === "breakfast")?.sections).toEqual([]);
+    expect(out.sections[0]?.dishes[0]).toEqual(twin); // the remaining dish is untouched
+    expect(scheduledMenuAt(out, la("09:00")).content.sections).toEqual([]); // breakfast's only dish is sold out
+    expect(withoutSoldOut(menu, new Set())).toBe(menu);
+    expect(menuDishes(menu).map((d) => [d.menu, d.dish.id])).toEqual([
+      ["main", "ld"],
+      ["main", "twin2"],
+      ["main", "xd"],
+      ["breakfast", "bd"],
+      ["happy", "hd"],
+    ]);
+  });
+});

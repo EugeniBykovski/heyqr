@@ -2088,7 +2088,8 @@
       "rules": "Vissa uppgifter behöver åtgärdas innan publicering. Redigera sidan för att rätta dem.",
       "failed": "Det gick inte att publicera. Försök igen.",
       "open": "Öppna sidan",
-      "takenDown": "Vi tog ner sidan efter en anmälan, så kortlänken visar ”Sidan är inte tillgänglig”. Ditt innehåll och dina skanningar behålls. Skriv till supporten om du tror att det är ett misstag."
+      "takenDown": "Vi tog ner sidan efter en anmälan, så kortlänken visar ”Sidan är inte tillgänglig”. Ditt innehåll och dina skanningar behålls. Skriv till supporten om du tror att det är ett misstag.",
+      "availability": "Slutsålt"
     },
     "hostedEditor": {
       "title": "Redigera sida",
@@ -2102,6 +2103,33 @@
       "unsaved": "Osparade ändringar",
       "loading": "Laddar sidredigeraren",
       "planRequired": "Schemalagda menyer kräver en aktiv dynamisk plan. Starta Starter eller Studio, eller använd din Starter-provperiod, och publicera sedan igen. Livemenyn har inte ändrats."
+    },
+    "availability": {
+      "title": "Slutsålt",
+      "back": "QR-detaljer",
+      "lead": "Tryck på en rätt när köket får slut på den. ”{name}” ändras vid nästa skanning; du behöver inte publicera något.",
+      "soldNow": "Slutsålt nu",
+      "noneSold": "Alla rätter finns på menyn.",
+      "unnamed": "Namnlös rätt",
+      "soldOut": "Slutsåld",
+      "saving": "Sparar…",
+      "soldOutLabel": "Markera {dish} som slutsåld",
+      "backLabel": "Sätt tillbaka {dish} på menyn",
+      "savedSoldOut": "Dold från menyn.",
+      "savedBack": "Tillbaka på menyn.",
+      "doneSoldOut": "{dish} är slutsåld och dold från menyn.",
+      "doneBack": "{dish} är tillbaka på menyn.",
+      "failed": "{dish} kunde inte sparas.",
+      "error": "Det gick inte att spara. Sparat läge visas: {state}.",
+      "stateSoldOut": "slutsåld",
+      "stateOn": "på menyn",
+      "retrySoldOut": "Försök igen: Slutsåld",
+      "retryBack": "Försök igen: Tillbaka på menyn",
+      "planRequired": "Att ändra rätter på en livemeny kräver en aktiv dynamisk plan (Starter, Studio eller din Starter-provperiod).",
+      "openLive": "Öppna livemenyn",
+      "note": "Bara menyn som gästerna ser visas här. Ändringar och nya rätter går live när du publicerar dem under Redigera sida; en rätt förblir slutsåld när du publicerar igen.",
+      "notPublished": "Publicera menyn först och markera sedan slutsålda rätter här.",
+      "backDish": "Tillbaka på menyn"
     }
   },
   "billing": {
@@ -2774,8 +2802,8 @@
       "phoneTestFree": "Gratis",
       "monitor": "Destinationsövervakning och varningar via e-post",
       "monitorHint": "Grundläggande kontroller för aktiva dynamiska QR-koder som stöds",
-      "menuSchedule": "Schemalagda hostade menyer",
-      "menuScheduleHint": "Menyn byts efter veckodag och tid på samma QR"
+      "menuSchedule": "Verktyg för hostade menyer",
+      "menuScheduleHint": "Schemalagda menyer och Slutsåld med ett tryck, på samma QR"
     },
     "errors": {
       "not_offered": "Det här kan inte köpas i den valda valutan än. Inget har debiterats.",
@@ -5315,7 +5343,8 @@
       "details": "Öppna QR-detaljer",
       "library": "Mina QR-koder",
       "placements": "Lägg till placeringar",
-      "test": "Testa i mobilen"
+      "test": "Testa i mobilen",
+      "availability": "Slutsålda rätter"
     },
     "empty": {
       "title": "Inget Café Kit än",

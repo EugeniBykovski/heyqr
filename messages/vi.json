@@ -2088,7 +2088,8 @@
       "rules": "Một số chi tiết cần xem lại trước khi xuất bản. Hãy sửa trang để khắc phục.",
       "failed": "Không xuất bản được. Hãy thử lại.",
       "open": "Mở trang",
-      "takenDown": "Chúng tôi đã gỡ trang này sau một báo cáo, nên liên kết rút gọn hiển thị “Trang này không khả dụng”. Nội dung và lượt quét của bạn vẫn được giữ. Hãy liên hệ bộ phận hỗ trợ nếu bạn cho rằng đây là nhầm lẫn."
+      "takenDown": "Chúng tôi đã gỡ trang này sau một báo cáo, nên liên kết rút gọn hiển thị “Trang này không khả dụng”. Nội dung và lượt quét của bạn vẫn được giữ. Hãy liên hệ bộ phận hỗ trợ nếu bạn cho rằng đây là nhầm lẫn.",
+      "availability": "Hết món"
     },
     "hostedEditor": {
       "title": "Sửa trang",
@@ -2102,6 +2103,33 @@
       "unsaved": "Thay đổi chưa lưu",
       "loading": "Đang tải trình sửa trang",
       "planRequired": "Thực đơn theo lịch cần gói Động đang hoạt động. Bắt đầu Starter hoặc Studio, hoặc dùng bản dùng thử Starter, rồi xuất bản lại. Thực đơn đang hiển thị không thay đổi."
+    },
+    "availability": {
+      "title": "Hết món",
+      "back": "Chi tiết QR",
+      "lead": "Chạm vào món khi bếp hết món đó. “{name}” thay đổi ở lần quét tiếp theo; không cần xuất bản gì cả.",
+      "soldNow": "Đang hết món",
+      "noneSold": "Mọi món đều có trên thực đơn.",
+      "unnamed": "Món chưa đặt tên",
+      "soldOut": "Hết món",
+      "saving": "Đang lưu…",
+      "soldOutLabel": "Đánh dấu {dish} là hết món",
+      "backLabel": "Mở bán lại {dish}",
+      "savedSoldOut": "Đã ẩn khỏi thực đơn.",
+      "savedBack": "Đã trở lại thực đơn.",
+      "doneSoldOut": "{dish} đã hết và được ẩn khỏi thực đơn.",
+      "doneBack": "{dish} đã trở lại thực đơn.",
+      "failed": "Không lưu được {dish}.",
+      "error": "Không lưu được. Đang hiển thị trạng thái đã lưu: {state}.",
+      "stateSoldOut": "hết món",
+      "stateOn": "có trên thực đơn",
+      "retrySoldOut": "Thử lại: Hết món",
+      "retryBack": "Thử lại: Mở bán lại",
+      "planRequired": "Thay đổi món trên thực đơn đang hiển thị cần gói Động đang hoạt động (Starter, Studio hoặc bản dùng thử Starter của bạn).",
+      "openLive": "Mở thực đơn đang hiển thị",
+      "note": "Chỉ thực đơn khách đang xem mới được liệt kê. Chỉnh sửa và món mới sẽ hiển thị khi bạn xuất bản chúng ở Sửa trang; món vẫn giữ trạng thái Hết món khi bạn xuất bản lại.",
+      "notPublished": "Hãy xuất bản thực đơn trước, rồi đánh dấu món hết ở đây.",
+      "backDish": "Mở bán lại"
     }
   },
   "billing": {
@@ -2774,8 +2802,8 @@
       "phoneTestFree": "Miễn phí",
       "monitor": "Giám sát đích đến và cảnh báo qua email",
       "monitorHint": "Kiểm tra cơ bản cho các mã QR Động đang hoạt động được hỗ trợ",
-      "menuSchedule": "Thực đơn lưu trữ theo lịch",
-      "menuScheduleHint": "Thực đơn thay đổi theo thứ trong tuần và giờ trên cùng một mã QR"
+      "menuSchedule": "Công cụ thực đơn lưu trữ",
+      "menuScheduleHint": "Thực đơn theo lịch và Hết món chỉ một chạm, trên cùng mã QR"
     },
     "errors": {
       "not_offered": "Hiện chưa thể mua mục này bằng loại tiền tệ đã chọn. Bạn chưa bị trừ tiền.",
@@ -5319,7 +5347,8 @@
       "details": "Mở chi tiết QR",
       "library": "Mã QR của tôi",
       "placements": "Thêm vị trí đặt",
-      "test": "Thử trên điện thoại"
+      "test": "Thử trên điện thoại",
+      "availability": "Món đã hết"
     },
     "empty": {
       "title": "Chưa có Café Kit",

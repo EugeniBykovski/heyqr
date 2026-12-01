@@ -2088,7 +2088,8 @@
       "rules": "Einige Angaben müssen vor dem Veröffentlichen geprüft werden. Bearbeite die Seite, um sie zu korrigieren.",
       "failed": "Veröffentlichen fehlgeschlagen. Versuch es noch einmal.",
       "open": "Seite öffnen",
-      "takenDown": "Wir haben diese Seite nach einer Meldung entfernt, daher zeigt ihr Kurzlink „Diese Seite ist nicht verfügbar“. Deine Inhalte und Scans bleiben erhalten. Schreib an den Support, wenn du das für einen Fehler hältst."
+      "takenDown": "Wir haben diese Seite nach einer Meldung entfernt, daher zeigt ihr Kurzlink „Diese Seite ist nicht verfügbar“. Deine Inhalte und Scans bleiben erhalten. Schreib an den Support, wenn du das für einen Fehler hältst.",
+      "availability": "Ausverkauft"
     },
     "hostedEditor": {
       "title": "Seite bearbeiten",
@@ -2102,6 +2103,33 @@
       "unsaved": "Ungespeicherte Änderungen",
       "loading": "Seiteneditor wird geladen",
       "planRequired": "Geplante Speisekarten brauchen einen aktiven dynamischen Tarif. Starte Starter oder Studio oder nutze deine Starter-Testphase und veröffentliche dann erneut. Die aktuelle Speisekarte ist unverändert."
+    },
+    "availability": {
+      "title": "Ausverkauft",
+      "back": "QR-Details",
+      "lead": "Tippe auf ein Gericht, wenn es in der Küche ausgeht. „{name}“ ändert sich beim nächsten Scan; du musst nichts veröffentlichen.",
+      "soldNow": "Gerade ausverkauft",
+      "noneSold": "Alle Gerichte stehen auf der Karte.",
+      "unnamed": "Gericht ohne Namen",
+      "soldOut": "Ausverkauft",
+      "saving": "Wird gespeichert…",
+      "soldOutLabel": "{dish} als ausverkauft markieren",
+      "backLabel": "{dish} wieder auf die Karte setzen",
+      "savedSoldOut": "Von der Karte genommen.",
+      "savedBack": "Wieder auf der Karte.",
+      "doneSoldOut": "{dish} ist ausverkauft und von der Karte genommen.",
+      "doneBack": "{dish} ist wieder auf der Karte.",
+      "failed": "{dish} konnte nicht gespeichert werden.",
+      "error": "Speichern fehlgeschlagen. Angezeigt wird der gespeicherte Stand: {state}.",
+      "stateSoldOut": "ausverkauft",
+      "stateOn": "auf der Karte",
+      "retrySoldOut": "„Ausverkauft“ erneut versuchen",
+      "retryBack": "„Wieder auf die Karte“ erneut versuchen",
+      "planRequired": "Um Gerichte auf der veröffentlichten Speisekarte zu ändern, brauchst du einen aktiven dynamischen Tarif (Starter, Studio oder deine Starter-Testphase).",
+      "openLive": "Aktuelle Speisekarte öffnen",
+      "note": "Hier steht nur die Speisekarte, die Gäste sehen. Änderungen und neue Gerichte gehen live, wenn du sie unter „Seite bearbeiten“ veröffentlichst; beim erneuten Veröffentlichen bleibt ein Gericht ausverkauft.",
+      "notPublished": "Veröffentliche zuerst die Speisekarte und markiere dann hier ausverkaufte Gerichte.",
+      "backDish": "Wieder auf die Karte"
     }
   },
   "billing": {
@@ -2774,8 +2802,8 @@
       "phoneTestFree": "Kostenlos",
       "monitor": "Ziel-Überwachung und E-Mail-Warnungen",
       "monitorHint": "Einfache Prüfungen für unterstützte aktive dynamische QR-Codes",
-      "menuSchedule": "Geplante gehostete Speisekarten",
-      "menuScheduleHint": "Die Speisekarte wechselt nach Wochentag und Uhrzeit auf demselben QR-Code"
+      "menuSchedule": "Werkzeuge für gehostete Speisekarten",
+      "menuScheduleHint": "Geplante Speisekarten und „Ausverkauft“ mit einem Tipp, auf demselben QR-Code"
     },
     "errors": {
       "not_offered": "Das kann in der gewählten Währung noch nicht gekauft werden. Es wurde nichts berechnet.",
@@ -5326,7 +5354,8 @@
       "details": "QR-Details öffnen",
       "library": "Meine QR-Codes",
       "placements": "Standorte hinzufügen",
-      "test": "Auf dem Handy testen"
+      "test": "Auf dem Handy testen",
+      "availability": "Ausverkaufte Gerichte"
     },
     "empty": {
       "title": "Noch kein Café Kit",

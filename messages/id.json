@@ -2092,7 +2092,8 @@
       "rules": "Beberapa detail perlu diperhatikan sebelum dipublikasikan. Edit halaman untuk memperbaikinya.",
       "failed": "Tidak dapat memublikasikan. Coba lagi.",
       "open": "Buka halaman",
-      "takenDown": "Kami menurunkan halaman ini setelah ada laporan, sehingga tautan pendeknya menampilkan “Halaman ini tidak tersedia”. Konten dan pindaian Anda tetap tersimpan. Hubungi dukungan jika menurut Anda ini sebuah kesalahan."
+      "takenDown": "Kami menurunkan halaman ini setelah ada laporan, sehingga tautan pendeknya menampilkan “Halaman ini tidak tersedia”. Konten dan pindaian Anda tetap tersimpan. Hubungi dukungan jika menurut Anda ini sebuah kesalahan.",
+      "availability": "Habis"
     },
     "hostedEditor": {
       "title": "Edit halaman",
@@ -2106,6 +2107,33 @@
       "unsaved": "Perubahan belum disimpan",
       "loading": "Memuat editor halaman",
       "planRequired": "Menu terjadwal memerlukan paket Dinamis yang aktif. Mulai Starter atau Studio, atau gunakan uji coba Starter Anda, lalu publikasikan lagi. Menu yang tayang tidak berubah."
+    },
+    "availability": {
+      "title": "Habis",
+      "back": "Detail QR",
+      "lead": "Ketuk hidangan saat dapur kehabisan. “{name}” berubah pada pemindaian berikutnya; tidak ada yang perlu dipublikasikan.",
+      "soldNow": "Habis sekarang",
+      "noneSold": "Semua hidangan ada di menu.",
+      "unnamed": "Hidangan tanpa nama",
+      "soldOut": "Habis",
+      "saving": "Menyimpan…",
+      "soldOutLabel": "Tandai {dish} sebagai habis",
+      "backLabel": "Kembalikan {dish} ke menu",
+      "savedSoldOut": "Disembunyikan dari menu.",
+      "savedBack": "Kembali di menu.",
+      "doneSoldOut": "{dish} habis dan disembunyikan dari menu.",
+      "doneBack": "{dish} kembali ada di menu.",
+      "failed": "{dish} tidak dapat disimpan.",
+      "error": "Tidak dapat menyimpan. Status tersimpan ditampilkan: {state}.",
+      "stateSoldOut": "habis",
+      "stateOn": "ada di menu",
+      "retrySoldOut": "Coba lagi: Habis",
+      "retryBack": "Coba lagi: Kembalikan ke menu",
+      "planRequired": "Mengubah hidangan di menu yang tayang memerlukan paket Dinamis yang aktif (Starter, Studio, atau uji coba Starter Anda).",
+      "openLive": "Buka menu yang tayang",
+      "note": "Hanya menu yang dilihat tamu yang ditampilkan. Perubahan dan hidangan baru tayang saat Anda memublikasikannya di Edit halaman; hidangan tetap berstatus Habis saat Anda memublikasikan lagi.",
+      "notPublished": "Publikasikan menu terlebih dahulu, lalu tandai hidangan yang habis di sini.",
+      "backDish": "Kembalikan ke menu"
     }
   },
   "billing": {
@@ -2778,8 +2806,8 @@
       "phoneTestFree": "Gratis",
       "monitor": "Pemantauan tujuan dan peringatan email",
       "monitorHint": "Pemeriksaan dasar untuk kode QR Dinamis aktif yang didukung",
-      "menuSchedule": "Menu di-hosting terjadwal",
-      "menuScheduleHint": "Menu berganti menurut hari dan jam pada QR yang sama"
+      "menuSchedule": "Alat Menu di-hosting",
+      "menuScheduleHint": "Menu terjadwal dan Habis sekali ketuk, di QR yang sama"
     },
     "errors": {
       "not_offered": "Ini belum dapat dibeli dalam mata uang yang dipilih. Tidak ada biaya yang ditagih.",
@@ -5323,7 +5351,8 @@
       "details": "Buka detail QR",
       "library": "Kode QR saya",
       "placements": "Tambahkan penempatan",
-      "test": "Uji di ponsel Anda"
+      "test": "Uji di ponsel Anda",
+      "availability": "Hidangan habis"
     },
     "empty": {
       "title": "Belum ada Café Kit",

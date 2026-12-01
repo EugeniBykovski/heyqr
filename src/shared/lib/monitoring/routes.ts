@@ -20,6 +20,8 @@ export const STATIC_SEGMENTS = new Set(
     "cafe-kit link menu brand review checkout done " +
     // HEY-213: Batch Studio, its jobs, retries, ZIPs and scheduled worker.
     "batch jobs retry new templates " +
+    // HEY-215: one-tap Sold out for a Hosted Menu.
+    "availability " +
     // HEY-212: the homepage example's piece images.
     "demo"
   ).split(" "),

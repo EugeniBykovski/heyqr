@@ -2088,7 +2088,8 @@
       "rules": "Sommige gegevens moeten worden aangepast voordat je publiceert. Bewerk de pagina om ze op te lossen.",
       "failed": "Publiceren mislukt. Probeer het opnieuw.",
       "open": "Pagina openen",
-      "takenDown": "We hebben deze pagina na een melding offline gehaald, dus de korte link toont “Deze pagina is niet beschikbaar”. Je inhoud en scans blijven bewaard. Schrijf naar support als je denkt dat dit een vergissing is."
+      "takenDown": "We hebben deze pagina na een melding offline gehaald, dus de korte link toont “Deze pagina is niet beschikbaar”. Je inhoud en scans blijven bewaard. Schrijf naar support als je denkt dat dit een vergissing is.",
+      "availability": "Uitverkocht"
     },
     "hostedEditor": {
       "title": "Pagina bewerken",
@@ -2102,6 +2103,33 @@
       "unsaved": "Niet-opgeslagen wijzigingen",
       "loading": "Pagina-editor laden",
       "planRequired": "Geplande menukaarten vereisen een actief Dynamisch abonnement. Start Starter of Studio, of gebruik je Starter-proefperiode, en publiceer daarna opnieuw. De live menukaart is niet gewijzigd."
+    },
+    "availability": {
+      "title": "Uitverkocht",
+      "back": "QR-details",
+      "lead": "Tik op een gerecht als de keuken het niet meer heeft. “{name}” verandert bij de volgende scan; je hoeft niets te publiceren.",
+      "soldNow": "Nu uitverkocht",
+      "noneSold": "Alle gerechten staan op de kaart.",
+      "unnamed": "Naamloos gerecht",
+      "soldOut": "Uitverkocht",
+      "saving": "Opslaan…",
+      "soldOutLabel": "{dish} als uitverkocht markeren",
+      "backLabel": "{dish} terug op de kaart zetten",
+      "savedSoldOut": "Van de kaart gehaald.",
+      "savedBack": "Weer op de kaart.",
+      "doneSoldOut": "{dish} is uitverkocht en van de kaart gehaald.",
+      "doneBack": "{dish} staat weer op de kaart.",
+      "failed": "{dish} kon niet worden opgeslagen.",
+      "error": "Opslaan mislukt. De opgeslagen status wordt getoond: {state}.",
+      "stateSoldOut": "uitverkocht",
+      "stateOn": "op de kaart",
+      "retrySoldOut": "“Uitverkocht” opnieuw proberen",
+      "retryBack": "“Terug op de kaart” opnieuw proberen",
+      "planRequired": "Gerechten op een live menukaart wijzigen vereist een actief Dynamisch abonnement (Starter, Studio of je Starter-proefperiode).",
+      "openLive": "Live menukaart openen",
+      "note": "Alleen de menukaart die gasten zien, staat hier. Wijzigingen en nieuwe gerechten gaan live als je ze publiceert via Pagina bewerken; een gerecht blijft uitverkocht als je opnieuw publiceert.",
+      "notPublished": "Publiceer eerst de menukaart en markeer hier daarna uitverkochte gerechten.",
+      "backDish": "Terug op de kaart"
     }
   },
   "billing": {
@@ -2774,8 +2802,8 @@
       "phoneTestFree": "Gratis",
       "monitor": "Bewaking van de bestemming en e-mailmeldingen",
       "monitorHint": "Basiscontroles voor ondersteunde actieve Dynamische QR-codes",
-      "menuSchedule": "Geplande gehoste menukaarten",
-      "menuScheduleHint": "De menukaart wisselt per weekdag en tijdstip op dezelfde QR"
+      "menuSchedule": "Tools voor gehoste menukaarten",
+      "menuScheduleHint": "Geplande menukaarten en “Uitverkocht” met één tik, op dezelfde QR"
     },
     "errors": {
       "not_offered": "Dit kan nog niet in de gekozen valuta worden gekocht. Er is niets afgeschreven.",
@@ -5322,7 +5350,8 @@
       "details": "QR-details openen",
       "library": "Mijn QR-codes",
       "placements": "Plaatsingen toevoegen",
-      "test": "Test op je telefoon"
+      "test": "Test op je telefoon",
+      "availability": "Uitverkochte gerechten"
     },
     "empty": {
       "title": "Nog geen Café Kit",
