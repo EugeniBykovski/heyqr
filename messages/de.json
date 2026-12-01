@@ -2089,7 +2089,8 @@
       "failed": "Veröffentlichen fehlgeschlagen. Versuch es noch einmal.",
       "open": "Seite öffnen",
       "takenDown": "Wir haben diese Seite nach einer Meldung entfernt, daher zeigt ihr Kurzlink „Diese Seite ist nicht verfügbar“. Deine Inhalte und Scans bleiben erhalten. Schreib an den Support, wenn du das für einen Fehler hältst.",
-      "availability": "Ausverkauft"
+      "availability": "Ausverkauft",
+      "languages": "Sprachen & Allergene"
     },
     "hostedEditor": {
       "title": "Seite bearbeiten",
@@ -2130,6 +2131,66 @@
       "note": "Hier steht nur die Speisekarte, die Gäste sehen. Änderungen und neue Gerichte gehen live, wenn du sie unter „Seite bearbeiten“ veröffentlichst; beim erneuten Veröffentlichen bleibt ein Gericht ausverkauft.",
       "notPublished": "Veröffentliche zuerst die Speisekarte und markiere dann hier ausverkaufte Gerichte.",
       "backDish": "Wieder auf die Karte"
+    },
+    "menuLanguages": {
+      "title": "Sprachen & Allergene",
+      "back": "QR-Details",
+      "lead": "Gäste sehen „{name}“ in der Sprache ihres Handys, wenn du diese Sprache veröffentlicht hast. Sonst sehen sie deine Standardsprache, mit einer Sprachauswahl oben auf der Karte.",
+      "unpublished": "Du hast Änderungen, die Gäste noch nicht sehen. Veröffentliche sie, damit sie unter demselben QR-Code live gehen.",
+      "upToDate": "Gäste sehen alles, was unten steht.",
+      "openLive": "Aktuelle Speisekarte öffnen",
+      "defaultTitle": "Standardsprache",
+      "defaultLead": "Die Sprache, in der deine Speisekarte geschrieben ist. Gäste, deren Sprache nicht veröffentlicht ist, sehen diese.",
+      "chooseDefault": "Sprache wählen",
+      "languagesTitle": "Sprachen",
+      "languagesCount": "{published} von {total} veröffentlicht · Standard: {lang}",
+      "languagesLead": "Du gibst jede Übersetzung selbst ein; HeyQR übersetzt Speisekarten nicht automatisch.",
+      "needDefault": "Wähle zuerst die Standardsprache und füge dann Übersetzungen hinzu.",
+      "status": {
+        "published": "Veröffentlicht",
+        "draft": "Entwurf",
+        "notStarted": "Nicht begonnen"
+      },
+      "offer": "{language} beim Veröffentlichen für Gäste anbieten",
+      "fallbackNote": "Lässt du ein Feld leer, sehen Gäste dort den Text der Standardsprache.",
+      "field": {
+        "name": "Name der Speisekarte",
+        "note": "Hinweis",
+        "mainName": "Hauptkarte",
+        "menu": "Zeitgesteuerte Karte",
+        "section": "Bereich",
+        "dishName": "Gericht",
+        "dishDesc": "Beschreibung"
+      },
+      "placeholder": "Noch nicht übersetzt",
+      "saveLanguage": "{language} speichern",
+      "saving": "Wird gespeichert…",
+      "saved": "Im Entwurf gespeichert",
+      "error": "Speichern fehlgeschlagen. Versuch es noch einmal.",
+      "allergensTitle": "Zutaten und Allergene",
+      "allergensCount": "{done} von {total} Gerichten haben Allergenangaben",
+      "allergensLead": "Gäste können Gerichte ausblenden, die ein Allergen enthalten. Gerichte ohne ausreichende Angaben bleiben aus gefilterten Ergebnissen heraus, und wir bezeichnen ein Gericht nie als sicher.",
+      "allergenUnknown": "Keine Angaben · beim Filtern ausgeblendet",
+      "allergenNone": "Keine Allergene angegeben",
+      "allergenContains": "Enthält: {list}",
+      "allergenPartial": "Enthält: {list} · Liste unvollständig",
+      "verifiedShort": "Vom Betrieb geprüft",
+      "unnamed": "Gericht ohne Namen",
+      "addInfo": "Angaben hinzufügen",
+      "editInfo": "Bearbeiten",
+      "addInfoLabel": "Allergenangaben für {dish} hinzufügen",
+      "editInfoLabel": "Allergenangaben für {dish} bearbeiten",
+      "infoKind": "Was du weißt",
+      "kind": {
+        "none": "Keine Angaben",
+        "complete": "Vollständige Liste: enthält nur das Ausgewählte",
+        "partial": "Teilweise: enthält mindestens das Ausgewählte"
+      },
+      "contains": "Enthält",
+      "noneListedHint": "Ist nichts ausgewählt, sehen Gäste „Keine Allergene angegeben“.",
+      "verify": "Ich habe diese Angaben geprüft (Gäste sehen „Vom Betrieb geprüft“)",
+      "unknownHint": "Gäste sehen „Keine Allergenangaben“, und das Gericht wird beim Filtern ausgeblendet.",
+      "saveAllergens": "Allergenangaben speichern"
     }
   },
   "billing": {
@@ -2803,7 +2864,11 @@
       "monitor": "Ziel-Überwachung und E-Mail-Warnungen",
       "monitorHint": "Einfache Prüfungen für unterstützte aktive dynamische QR-Codes",
       "menuSchedule": "Werkzeuge für gehostete Speisekarten",
-      "menuScheduleHint": "Geplante Speisekarten und „Ausverkauft“ mit einem Tipp, auf demselben QR-Code"
+      "menuScheduleHint": "Geplante Speisekarten und „Ausverkauft“ mit einem Tipp, auf demselben QR-Code",
+      "menuLanguages": "Veröffentlichte Sprachversionen",
+      "menuLanguagesHint": "Sprachen, die du hinzufügst und veröffentlichst. Speisekarten werden nicht automatisch übersetzt.",
+      "menuAllergens": "Allergenfilter für Gäste",
+      "menuAllergensHint": "Basierend auf deinen Angaben zu Zutaten und Allergenen"
     },
     "errors": {
       "not_offered": "Das kann in der gewählten Währung noch nicht gekauft werden. Es wurde nichts berechnet.",
@@ -2853,7 +2918,37 @@
       "sections": "Bereiche der Speisekarte",
       "now": "Aktuelle Speisekarte",
       "nowDraft": "Entwurf · Speisekarte zu dieser Zeit",
-      "until": "bis {time}"
+      "until": "bis {time}",
+      "fallback": "{wanted} ist noch nicht verfügbar. Angezeigt wird {shown}.",
+      "language": "Sprache",
+      "languageLabel": "Sprache der Speisekarte ändern",
+      "languagesNote": "{venue} veröffentlicht {count, plural, one {diese Sprache} other {diese # Sprachen}}.",
+      "allergensButton": "Allergene",
+      "filterTitle": "Gerichte ausblenden, die Folgendes enthalten",
+      "clearFilters": "Filter zurücksetzen",
+      "without": "Ohne",
+      "removeFilter": "Filter „{allergen}“ entfernen",
+      "resultCount": "{shown} von {total} Gerichten angezeigt",
+      "noMatch": "Kein Gericht passt zu allen deinen Filtern",
+      "noMatchHint": "Entferne einen Filter.",
+      "removeLast": "Letzten Filter entfernen",
+      "omitted": "{count, plural, one {# Gericht ist} other {# Gerichte sind}} ausgeblendet, weil {venue} für deine Filter nicht genug Allergenangaben gemacht hat.",
+      "disclaimer": "Die Allergenangaben stammen von {venue}. Wenn du eine schwere Allergie hast, frag vor der Bestellung das Personal.",
+      "statusUnknown": "Keine Allergenangaben",
+      "statusNone": "Keine Allergene angegeben",
+      "statusContains": "Enthält: {list}",
+      "statusContainsPartial": "Enthält: {list} · weitere Allergene nicht angegeben",
+      "verified": "Vom Betrieb geprüft",
+      "allergens": {
+        "gluten": "Gluten",
+        "milk": "Milch",
+        "eggs": "Eier",
+        "treeNuts": "Schalenfrüchte",
+        "soy": "Soja",
+        "sesame": "Sesam",
+        "mustard": "Senf",
+        "sulphites": "Sulfite"
+      }
     },
     "coupon": {
       "kicker": "Gutschein",
@@ -5355,7 +5450,8 @@
       "library": "Meine QR-Codes",
       "placements": "Standorte hinzufügen",
       "test": "Auf dem Handy testen",
-      "availability": "Ausverkaufte Gerichte"
+      "availability": "Ausverkaufte Gerichte",
+      "languages": "Sprachen & Allergene"
     },
     "empty": {
       "title": "Noch kein Café Kit",

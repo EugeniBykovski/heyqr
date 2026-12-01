@@ -68,6 +68,9 @@ export function compareData(t: T, sheet: Record<Offer, number | null>, currency:
     { id: "monitor", label: t("cmp.monitor"), hint: t("cmp.monitorHint"), cells: [no, no, no, text(t("cmp.basic")), text(t("cmp.basic"))] },
     // HEY-214 / HEY-215: Hosted Menu tools (weekly scheduling, one-tap Sold out) on both Dynamic plans and the trial's code.
     { id: "menuSchedule", label: t("cmp.menuSchedule"), hint: t("cmp.menuScheduleHint"), cells: [no, no, no, yes, yes] },
+    // HEY-216 (design "Pricing & entitlements"): published language versions and guest allergen filters.
+    { id: "menuLanguages", label: t("cmp.menuLanguages"), hint: t("cmp.menuLanguagesHint"), cells: [no, no, no, yes, yes] },
+    { id: "menuAllergens", label: t("cmp.menuAllergens"), hint: t("cmp.menuAllergensHint"), cells: [no, no, no, yes, yes] },
     {
       id: "printPack",
       label: t("cmp.printPack"),

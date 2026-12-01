@@ -10,6 +10,7 @@ import {
   scheduleErrors,
   type MenuSchedule,
 } from "./menu-schedule";
+import { MENU_ALLERGENS, MENU_LANGUAGES, type DishAllergens, type MenuLanguage, type MenuTranslations } from "./menu-languages";
 
 /*
  * Hosted QR pages (design 10.x / 11.x, developer handoff "Types 4.0"): seven types whose code opens a HeyQR-hosted
@@ -60,7 +61,15 @@ export const HOSTED_LIMITS = {
 /** A data URL (unsaved draft) or `asset:<id>` (stored in the owner's private storage). */
 export type HostedImage = string;
 
-export type MenuDish = { id: string; name: string; desc: string; price: string; photo: HostedImage | null };
+export type MenuDish = {
+  id: string;
+  name: string;
+  desc: string;
+  price: string;
+  photo: HostedImage | null;
+  /** HEY-216: the venue's allergen information (menu-languages.ts). Absent: not provided. */
+  allergens?: DishAllergens;
+};
 export type MenuSection = { id: string; name: string; dishes: MenuDish[] };
 export type MenuContent = {
   type: "menu";
@@ -71,6 +80,10 @@ export type MenuContent = {
   sections: MenuSection[];
   /** HEY-214: weekly scheduling of menu variants on the same QR (menu-schedule.ts). Absent: one menu all the time. */
   schedule?: MenuSchedule;
+  /** HEY-216: the language the menu is written in (its default). Absent: a single-language menu, as before. */
+  lang?: MenuLanguage;
+  /** HEY-216: the owner's translations by language, keyed by stable ids (menu-languages.ts). */
+  translations?: MenuTranslations;
 };
 
 export type CouponContent = {
@@ -356,6 +369,8 @@ export function hostedErrors(content: HostedContent, now: Date = new Date()): Ho
         content.schedule.variants.forEach((v, i) => sectionsErrors(v.sections, `schedule.variants.${i}.`));
         Object.assign(e, scheduleErrors(content.schedule));
       }
+      // HEY-216: a language offered to guests needs the menu's own language (the default) set.
+      if (!content.lang && Object.values(content.translations ?? {}).some((t) => t.live)) e.lang = "menuLang";
       break;
     }
     case "coupon":
@@ -473,6 +488,19 @@ const tz = z
   .max(64)
   .regex(/^[A-Za-z0-9_+\-/]+$/);
 
+// HEY-216: translations keyed by stable ids; bounded like the menu itself.
+const idRecord = <T extends z.ZodType>(value: T) =>
+  z.record(id, value).refine((r) => Object.keys(r).length <= HOSTED_LIMITS.sections * HOSTED_LIMITS.dishes, "size");
+const menuTranslation = z.strictObject({
+  live: z.boolean(),
+  name: str(HOSTED_LIMITS.name).optional(),
+  note: str(HOSTED_LIMITS.note).optional(),
+  mainName: str(HOSTED_LIMITS.name).optional(),
+  menus: idRecord(str(HOSTED_LIMITS.name)).optional(),
+  sections: idRecord(str(HOSTED_LIMITS.name)).optional(),
+  dishes: idRecord(z.strictObject({ name: str(HOSTED_LIMITS.name).optional(), desc: str(HOSTED_LIMITS.note).optional() })).optional(),
+});
+
 const menuSections = z
   .array(
     z.strictObject({
@@ -486,6 +514,14 @@ const menuSections = z
             desc: str(HOSTED_LIMITS.note),
             price: str(HOSTED_LIMITS.price),
             photo: image.nullable(),
+            // HEY-216: the venue's allergen information.
+            allergens: z
+              .strictObject({
+                contains: z.array(z.enum(MENU_ALLERGENS)).max(MENU_ALLERGENS.length),
+                complete: z.boolean(),
+                verified: z.string().max(200).optional(),
+              })
+              .optional(),
           }),
         )
         .max(HOSTED_LIMITS.dishes),
@@ -526,6 +562,9 @@ export const hostedContentSchema = z.discriminatedUnion("type", [
           .max(SCHEDULE_LIMITS.rules),
       })
       .optional(),
+    // HEY-216: the default language and the owner's translations.
+    lang: z.enum(MENU_LANGUAGES).optional(),
+    translations: z.partialRecord(z.enum(MENU_LANGUAGES), menuTranslation).optional(),
   }),
   z.strictObject({
     type: z.literal("coupon"),

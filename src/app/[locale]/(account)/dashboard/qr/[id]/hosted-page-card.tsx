@@ -1,4 +1,4 @@
-import { ExternalLinkIcon, PencilIcon, UtensilsCrossedIcon } from "lucide-react";
+import { ExternalLinkIcon, PencilIcon, UtensilsCrossedIcon, LanguagesIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { PublishButton } from "@/features/qr-editor";
 import { Link } from "@/i18n/navigation";
@@ -61,6 +61,14 @@ export async function HostedPageCard({
             <Link href={`/dashboard/qr/${qrCodeId}/availability`}>
               <UtensilsCrossedIcon aria-hidden />
               {t("availability")}
+            </Link>
+          </Button>
+        ) : null}
+        {menu ? (
+          <Button asChild size="sm" variant="secondary">
+            <Link href={`/dashboard/qr/${qrCodeId}/languages`}>
+              <LanguagesIcon aria-hidden />
+              {t("languages")}
             </Link>
           </Button>
         ) : null}

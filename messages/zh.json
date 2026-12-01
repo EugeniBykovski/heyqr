@@ -2081,7 +2081,8 @@
       "failed": "发布失败，请重试。",
       "open": "打开页面",
       "takenDown": "由于收到举报，我们已下架此页面，因此其短链接显示“此页面不可用”。你的内容和扫描记录都会保留。如果你认为这是误判，请联系客服。",
-      "availability": "售罄"
+      "availability": "售罄",
+      "languages": "语言与过敏原"
     },
     "hostedEditor": {
       "title": "编辑页面",
@@ -2122,6 +2123,66 @@
       "note": "这里只列出顾客看到的菜单。修改和新菜品要在“编辑页面”发布后才会上线；重新发布时，菜品会保持售罄状态。",
       "notPublished": "请先发布菜单，再在这里将菜品标记为售罄。",
       "backDish": "恢复供应"
+    },
+    "menuLanguages": {
+      "title": "语言与过敏原",
+      "back": "二维码详情",
+      "lead": "如果你已发布顾客手机所用的语言，顾客会以该语言看到“{name}”。否则会看到你的默认语言，菜单顶部会有语言切换器。",
+      "unpublished": "有些更改顾客还看不到。发布后即可在同一个二维码上线。",
+      "upToDate": "顾客能看到下方的全部内容。",
+      "openLive": "打开线上菜单",
+      "defaultTitle": "默认语言",
+      "defaultLead": "你编写菜单所用的语言。语言未发布的顾客会看到这种语言。",
+      "chooseDefault": "选择语言",
+      "languagesTitle": "语言",
+      "languagesCount": "已发布 {published} / {total} · 默认 {lang}",
+      "languagesLead": "每种译文都由你自行输入；HeyQR 不会自动翻译菜单。",
+      "needDefault": "请先选择默认语言，再添加译文。",
+      "status": {
+        "published": "已发布",
+        "draft": "草稿",
+        "notStarted": "未开始"
+      },
+      "offer": "发布时向顾客提供{language}",
+      "fallbackNote": "如果某个字段留空，顾客会在该处看到默认语言的文本。",
+      "field": {
+        "name": "菜单名称",
+        "note": "备注",
+        "mainName": "主菜单",
+        "menu": "定时菜单",
+        "section": "分类",
+        "dishName": "菜品",
+        "dishDesc": "描述"
+      },
+      "placeholder": "尚未翻译",
+      "saveLanguage": "保存{language}",
+      "saving": "正在保存…",
+      "saved": "已保存到草稿",
+      "error": "无法保存，请重试。",
+      "allergensTitle": "配料与过敏原",
+      "allergensCount": "{total} 道菜品中有 {done} 道已填写过敏原信息",
+      "allergensLead": "顾客可以隐藏含有某种过敏原的菜品。信息不足的菜品不会出现在筛选结果中，我们也绝不会称任何菜品是安全的。",
+      "allergenUnknown": "未提供 · 顾客筛选时隐藏",
+      "allergenNone": "未列出过敏原",
+      "allergenContains": "含有：{list}",
+      "allergenPartial": "含有：{list} · 列表不完整",
+      "verifiedShort": "已由店家核实",
+      "unnamed": "未命名菜品",
+      "addInfo": "添加信息",
+      "editInfo": "编辑",
+      "addInfoLabel": "为{dish}添加过敏原信息",
+      "editInfoLabel": "编辑{dish}的过敏原信息",
+      "infoKind": "你掌握的信息",
+      "kind": {
+        "none": "未提供",
+        "complete": "完整列表：只含所选成分",
+        "partial": "部分：至少含有所选成分"
+      },
+      "contains": "含有",
+      "noneListedHint": "如果什么都不选，顾客会看到“未列出过敏原”。",
+      "verify": "我已核对此信息（顾客会看到“已由店家核实”）",
+      "unknownHint": "顾客会看到“未提供过敏原信息”，且在筛选时该菜品会被隐藏。",
+      "saveAllergens": "保存过敏原信息"
     }
   },
   "billing": {
@@ -2790,7 +2851,11 @@
       "monitor": "目标链接监控和邮件警报",
       "monitorHint": "对支持的生效中动态二维码进行基础检查",
       "menuSchedule": "托管菜单工具",
-      "menuScheduleHint": "定时菜单与一键售罄，同一个二维码"
+      "menuScheduleHint": "定时菜单与一键售罄，同一个二维码",
+      "menuLanguages": "已发布的语言版本",
+      "menuLanguagesHint": "你添加并发布的语言。菜单不会自动翻译。",
+      "menuAllergens": "顾客过敏原筛选",
+      "menuAllergensHint": "基于你提供的配料和过敏原信息"
     },
     "errors": {
       "not_offered": "暂不支持以所选币种购买。未收取任何费用。",
@@ -2840,7 +2905,37 @@
       "sections": "菜单分类",
       "now": "当前菜单",
       "nowDraft": "草稿 · 此时段的菜单",
-      "until": "至 {time}"
+      "until": "至 {time}",
+      "fallback": "暂无{wanted}版本，当前显示{shown}。",
+      "language": "语言",
+      "languageLabel": "切换菜单语言",
+      "languagesNote": "{venue}发布了{count, plural, other {# 种语言}}的菜单。",
+      "allergensButton": "过敏原",
+      "filterTitle": "隐藏含有以下成分的菜品",
+      "clearFilters": "清除筛选",
+      "without": "不含",
+      "removeFilter": "移除“{allergen}”筛选",
+      "resultCount": "显示 {shown} / {total} 道菜品",
+      "noMatch": "没有符合所有筛选条件的菜品",
+      "noMatchHint": "试试移除一个筛选条件。",
+      "removeLast": "移除最后一个筛选条件",
+      "omitted": "由于{venue}提供的过敏原信息不足以匹配你的筛选条件，已隐藏 {count, plural, other {# 道菜品}}。",
+      "disclaimer": "过敏原信息由{venue}提供。如有严重过敏，请在点餐前询问店员。",
+      "statusUnknown": "未提供过敏原信息",
+      "statusNone": "未列出过敏原",
+      "statusContains": "含有：{list}",
+      "statusContainsPartial": "含有：{list} · 其他过敏原未列出",
+      "verified": "已由店家核实",
+      "allergens": {
+        "gluten": "麸质",
+        "milk": "乳制品",
+        "eggs": "蛋类",
+        "treeNuts": "坚果",
+        "soy": "大豆",
+        "sesame": "芝麻",
+        "mustard": "芥末",
+        "sulphites": "亚硫酸盐"
+      }
     },
     "coupon": {
       "kicker": "优惠券",
@@ -5300,7 +5395,8 @@
       "library": "我的二维码",
       "placements": "添加投放位置",
       "test": "用手机测试",
-      "availability": "售罄菜品"
+      "availability": "售罄菜品",
+      "languages": "语言与过敏原"
     },
     "empty": {
       "title": "还没有 Café Kit",

@@ -34,6 +34,7 @@ import {
 } from "@/entities/qr";
 import { cn } from "@/shared/lib/utils";
 import { CopyCode } from "./copy-code";
+import { MenuGuest, type MenuGuestProps } from "./menu-guest";
 import { ProductGallery } from "./product-gallery";
 
 /*
@@ -62,6 +63,8 @@ export type HostedPageProps = {
    * marks the owner's preview of an unpublished schedule.
    */
   menuNow?: { name: string; until: string | null; draft?: boolean };
+  /** HEY-216: the public menu's published languages and the guest's (with the allergen filter). */
+  menuGuest?: MenuGuestProps;
 };
 
 export function HostedPage(props: HostedPageProps) {
@@ -178,10 +181,8 @@ function Img({ src, alt, className }: { src: string; alt: string; className?: st
 
 /* ── Menu (10.4) ─────────────────────────────────────────────────────────────────────────────────────────────── */
 
-function MenuPage({ content, mode, menuNow }: HostedPageProps & { content: MenuContent }) {
+function MenuPage({ content, mode, menuNow, menuGuest }: HostedPageProps & { content: MenuContent }) {
   const t = useTranslations("hosted.menu");
-  const locale = useLocale();
-  const sections = content.sections;
   return (
     <>
       {menuNow ? (
@@ -198,49 +199,8 @@ function MenuPage({ content, mode, menuNow }: HostedPageProps & { content: MenuC
           {content.note.trim() ? <span className={cn(sub, "opacity-85")}>{content.note}</span> : null}
         </Hero>
       )}
-      {sections.length > 1 ? (
-        <nav aria-label={t("sections")} className="flex [scrollbar-width:none] gap-1.5 overflow-x-auto px-3">
-          {sections.map((s, i) => (
-            <Action
-              key={s.id}
-              mode={mode}
-              href={`#menu-${s.id}`}
-              className={cn(
-                "flex min-h-8 shrink-0 items-center rounded-full px-3 text-[0.75rem] font-semibold whitespace-nowrap",
-                i === 0 ? "bg-inverse text-inverse-foreground" : "bg-subtle",
-              )}
-            >
-              {s.name.trim() || "—"}
-            </Action>
-          ))}
-        </nav>
-      ) : null}
-      {sections.map((s) => (
-        <section key={s.id} id={`menu-${s.id}`} aria-label={s.name || undefined} className={cn(pad, "flex scroll-mt-4 flex-col")}>
-          <h2 className="py-1 text-[0.6875rem] font-bold tracking-[0.08em] text-muted-foreground uppercase">
-            {s.name.trim() || <Ph mode={mode} className="h-2.5 w-1/3" />}
-          </h2>
-          <ul className="flex flex-col">
-            {s.dishes.map((d) => {
-              const price = formatHostedPrice(d.price, content.currency, locale);
-              return (
-                <li key={d.id} className="flex items-start gap-2.5 border-b border-border py-2.5 last:border-b-0">
-                  {d.photo ? <Img src={d.photo} alt="" className="size-14 shrink-0 rounded-[0.625rem] bg-subtle" /> : null}
-                  <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                    {d.name.trim() ? (
-                      <b className="text-[0.875rem] [overflow-wrap:anywhere]">{d.name}</b>
-                    ) : (
-                      <Ph mode={mode} className="w-2/3" />
-                    )}
-                    {d.desc.trim() ? <span className="text-[0.75rem] leading-[1.4] text-secondary-foreground">{d.desc}</span> : null}
-                  </span>
-                  {price ? <span className="font-bold whitespace-nowrap tabular-nums">{price}</span> : null}
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-      ))}
+      {/* HEY-216: languages, allergen filters and each dish's declared status (client: filters run on the phone). */}
+      <MenuGuest content={content} mode={mode} guest={menuGuest} venue={content.name.trim() || "HeyQR"} />
     </>
   );
 }

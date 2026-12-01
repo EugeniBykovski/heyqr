@@ -8,6 +8,10 @@
     {
       "path": "/api/cron/batch",
       "schedule": "* * * * *"
+    },
+    {
+      "path": "/api/cron/qr-purge",
+      "schedule": "*/15 * * * *"
     }
   ]
 }

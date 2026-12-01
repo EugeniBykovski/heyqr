@@ -523,6 +523,20 @@ export const exportFile = pgTable(
   (t) => [uniqueIndex("export_file_hash_idx").on(t.layoutId, t.format, t.contentHash)],
 );
 
+/**
+ * Permanent QR cleanup: storage objects to remove after their database rows were deleted for good (export files a
+ * purged code owned exclusively). Queued in the same transaction as the delete, removed by the cleanup job; a failed
+ * removal stays queued with its error and is retried later, so no object is forgotten.
+ */
+export const storageDeletion = pgTable("storage_deletion", {
+  storageKey: text("storage_key").primaryKey(),
+  reason: text("reason").notNull(),
+  attempts: integer("attempts").notNull().default(0),
+  lastError: text("last_error"),
+  nextAttemptAt: timestamp("next_attempt_at", { withTimezone: true }).notNull().defaultNow(),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
 /** Processed Stripe webhook events, for idempotency. */
 export const webhookEvent = pgTable("webhook_event", {
   id: text("id").primaryKey(),

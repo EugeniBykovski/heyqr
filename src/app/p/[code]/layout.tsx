@@ -5,8 +5,8 @@ import { getMessages } from "next-intl/server";
 import type { ReactNode } from "react";
 import { env } from "@/env";
 import { textDirection } from "@/i18n/locales";
-import { applyVisitorLocale } from "./locale";
-import "../globals.css";
+import { applyGuestLocale } from "../guest";
+import "../../globals.css";
 
 const dmSans = DM_Sans({ subsets: ["latin", "latin-ext"], axes: ["opsz"], variable: "--font-dm-sans", display: "swap" });
 const plexMono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-plex-mono", display: "swap" });
@@ -23,9 +23,10 @@ export function generateMetadata(): Metadata {
  * Design 11.0: the shared mobile-first layout of every public hosted page. Its own root layout: no site header or
  * footer, just the owner's page in a phone-width column on a quiet background.
  */
-export default async function HostedRootLayout({ children }: { children: ReactNode }) {
-  const locale = await applyVisitorLocale();
-  // Only what the page's client parts use (the report form): the rest renders on the server.
+export default async function HostedRootLayout({ children, params }: { children: ReactNode; params: Promise<{ code: string }> }) {
+  // HEY-216: a multilingual menu sets the whole page's language and direction (Arabic reads right to left).
+  const { locale } = await applyGuestLocale((await params).code);
+  // Only what the page's client parts use (the report form, the menu's language and allergen controls).
   const all = await getMessages({ locale });
   const messages = { hosted: all.hosted };
   return (

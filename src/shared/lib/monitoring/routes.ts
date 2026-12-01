@@ -22,6 +22,10 @@ export const STATIC_SEGMENTS = new Set(
     "batch jobs retry new templates " +
     // HEY-215: one-tap Sold out for a Hosted Menu.
     "availability " +
+    // Permanent QR cleanup cron.
+    "qr-purge " +
+    // HEY-216: menu languages and allergens.
+    "languages " +
     // HEY-212: the homepage example's piece images.
     "demo"
   ).split(" "),

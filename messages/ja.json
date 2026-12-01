@@ -2089,7 +2089,8 @@
       "failed": "公開できませんでした。もう一度お試しください。",
       "open": "ページを開く",
       "takenDown": "報告を受けてこのページを非公開にしたため、短縮リンクには「このページはご利用いただけません」と表示されます。コンテンツとスキャン数は保持されています。誤りだと思われる場合はサポートまでご連絡ください。",
-      "availability": "売り切れ"
+      "availability": "売り切れ",
+      "languages": "言語とアレルゲン"
     },
     "hostedEditor": {
       "title": "ページを編集",
@@ -2130,6 +2131,66 @@
       "note": "ここにはお客様に表示されるメニューだけが並びます。編集や新しい料理は「ページを編集」で公開すると反映されます。もう一度公開しても売り切れの状態は保たれます。",
       "notPublished": "先にメニューを公開してから、ここで料理を売り切れにしてください。",
       "backDish": "メニューに戻す"
+    },
+    "menuLanguages": {
+      "title": "言語とアレルゲン",
+      "back": "QRコードの詳細",
+      "lead": "お客様のスマートフォンの言語を公開済みなら、「{name}」はその言語で表示されます。そうでない場合は既定の言語で表示され、メニュー上部に言語の切り替えが表示されます。",
+      "unpublished": "お客様にまだ表示されていない変更があります。公開すると、同じQRコードで反映されます。",
+      "upToDate": "以下の内容がすべてお客様に表示されています。",
+      "openLive": "公開中のメニューを開く",
+      "defaultTitle": "既定の言語",
+      "defaultLead": "メニューを書いている言語です。言語が公開されていないお客様にはこの言語で表示されます。",
+      "chooseDefault": "言語を選択",
+      "languagesTitle": "言語",
+      "languagesCount": "{total}件中{published}件を公開・既定：{lang}",
+      "languagesLead": "翻訳はご自身で入力します。HeyQRはメニューを自動翻訳しません。",
+      "needDefault": "先に既定の言語を選んでから、翻訳を追加してください。",
+      "status": {
+        "published": "公開済み",
+        "draft": "下書き",
+        "notStarted": "未着手"
+      },
+      "offer": "公開時に{language}をお客様に表示する",
+      "fallbackNote": "空欄のままにすると、お客様にはその項目が既定の言語で表示されます。",
+      "field": {
+        "name": "メニュー名",
+        "note": "メモ",
+        "mainName": "メインメニュー",
+        "menu": "時間帯メニュー",
+        "section": "セクション",
+        "dishName": "料理",
+        "dishDesc": "説明"
+      },
+      "placeholder": "未翻訳",
+      "saveLanguage": "{language}を保存",
+      "saving": "保存中…",
+      "saved": "下書きに保存しました",
+      "error": "保存できませんでした。もう一度お試しください。",
+      "allergensTitle": "原材料とアレルゲン",
+      "allergensCount": "{total}品中{done}品にアレルゲン情報あり",
+      "allergensLead": "お客様は特定のアレルゲンを含む料理を非表示にできます。情報が不十分な料理は絞り込み結果に表示されません。また、料理を安全と表示することはありません。",
+      "allergenUnknown": "記載なし・絞り込み時は非表示",
+      "allergenNone": "記載されたアレルゲンなし",
+      "allergenContains": "含む：{list}",
+      "allergenPartial": "含む：{list}・一部のみ記載",
+      "verifiedShort": "店舗が確認済み",
+      "unnamed": "名前のない料理",
+      "addInfo": "情報を追加",
+      "editInfo": "編集",
+      "addInfoLabel": "{dish}のアレルゲン情報を追加",
+      "editInfoLabel": "{dish}のアレルゲン情報を編集",
+      "infoKind": "把握している情報",
+      "kind": {
+        "none": "記載なし",
+        "complete": "完全なリスト：選択したものだけを含む",
+        "partial": "一部：少なくとも選択したものを含む"
+      },
+      "contains": "含むもの",
+      "noneListedHint": "何も選択しない場合、お客様には「記載されたアレルゲンなし」と表示されます。",
+      "verify": "この情報を確認しました（お客様には「店舗が確認済み」と表示されます）",
+      "unknownHint": "お客様には「アレルゲン情報の記載なし」と表示され、絞り込み中はこの料理が非表示になります。",
+      "saveAllergens": "アレルゲン情報を保存"
     }
   },
   "billing": {
@@ -2803,7 +2864,11 @@
       "monitor": "リンク先の監視とメール通知",
       "monitorHint": "対応している有効な動的QRコードの基本チェック",
       "menuSchedule": "ホストメニューのツール",
-      "menuScheduleHint": "スケジュール設定メニューとワンタップの売り切れを同じQRコードで"
+      "menuScheduleHint": "スケジュール設定メニューとワンタップの売り切れを同じQRコードで",
+      "menuLanguages": "公開済みの言語版",
+      "menuLanguagesHint": "追加して公開した言語。メニューは自動翻訳されません。",
+      "menuAllergens": "お客様向けアレルゲンフィルター",
+      "menuAllergensHint": "ご入力いただいた原材料とアレルゲンの情報に基づきます"
     },
     "errors": {
       "not_offered": "選択した通貨ではまだ購入できません。請求は発生していません。",
@@ -2853,7 +2918,37 @@
       "sections": "メニューのセクション",
       "now": "現在のメニュー",
       "nowDraft": "下書き・この時間のメニュー",
-      "until": "{time}まで"
+      "until": "{time}まで",
+      "fallback": "{wanted}はまだありません。{shown}で表示しています。",
+      "language": "言語",
+      "languageLabel": "メニューの言語を変更",
+      "languagesNote": "{venue}は{count, plural, other {#つの言語}}でメニューを公開しています。",
+      "allergensButton": "アレルゲン",
+      "filterTitle": "次を含む料理を非表示",
+      "clearFilters": "フィルターをクリア",
+      "without": "除外",
+      "removeFilter": "{allergen}のフィルターを解除",
+      "resultCount": "{total}品中{shown}品を表示",
+      "noMatch": "すべてのフィルターに合う料理はありません",
+      "noMatchHint": "フィルターを1つ解除してみてください。",
+      "removeLast": "最後のフィルターを解除",
+      "omitted": "{venue}がフィルターに必要なアレルゲン情報を十分に記載していないため、{count, plural, other {#品}}を非表示にしています。",
+      "disclaimer": "アレルゲン情報は{venue}が提供しています。重いアレルギーがある場合は、注文前にスタッフにご確認ください。",
+      "statusUnknown": "アレルゲン情報の記載なし",
+      "statusNone": "記載されたアレルゲンなし",
+      "statusContains": "含む：{list}",
+      "statusContainsPartial": "含む：{list}・その他のアレルゲンは記載なし",
+      "verified": "店舗が確認済み",
+      "allergens": {
+        "gluten": "グルテン",
+        "milk": "乳",
+        "eggs": "卵",
+        "treeNuts": "ナッツ類",
+        "soy": "大豆",
+        "sesame": "ごま",
+        "mustard": "マスタード",
+        "sulphites": "亜硫酸塩"
+      }
     },
     "coupon": {
       "kicker": "クーポン",
@@ -5356,7 +5451,8 @@
       "library": "マイQRコード",
       "placements": "設置場所を追加",
       "test": "スマートフォンでテスト",
-      "availability": "売り切れの料理"
+      "availability": "売り切れの料理",
+      "languages": "言語とアレルゲン"
     },
     "empty": {
       "title": "Café Kitはまだありません",

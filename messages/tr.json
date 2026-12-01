@@ -2093,7 +2093,8 @@
       "failed": "Yayınlanamadı. Tekrar deneyin.",
       "open": "Sayfayı aç",
       "takenDown": "Bir şikâyet üzerine bu sayfayı kaldırdık, bu yüzden kısa bağlantısı “Bu sayfa kullanılamıyor” gösteriyor. İçeriğiniz ve taramalarınız korunur. Bunun bir hata olduğunu düşünüyorsanız destek ekibine yazın.",
-      "availability": "Tükendi"
+      "availability": "Tükendi",
+      "languages": "Diller ve alerjenler"
     },
     "hostedEditor": {
       "title": "Sayfayı düzenle",
@@ -2134,6 +2135,66 @@
       "note": "Burada yalnızca misafirlerin gördüğü menü listelenir. Düzenlemeler ve yeni yemekler, Sayfayı düzenle’de yayınladığınızda yayına girer; yeniden yayınladığınızda yemek Tükendi durumunu korur.",
       "notPublished": "Önce menüyü yayınlayın, sonra tükenen yemekleri burada işaretleyin.",
       "backDish": "Menüye geri al"
+    },
+    "menuLanguages": {
+      "title": "Diller ve alerjenler",
+      "back": "QR ayrıntıları",
+      "lead": "Misafirler, yayınladıysanız “{name}” menüsünü telefonlarının dilinde görür. Aksi halde varsayılan dilinizi, menünün üstünde bir dil seçiciyle görürler.",
+      "unpublished": "Misafirlerin henüz görmediği değişiklikleriniz var. Aynı QR kodda yayına almak için yayınlayın.",
+      "upToDate": "Misafirler aşağıdaki her şeyi görüyor.",
+      "openLive": "Yayındaki menüyü aç",
+      "defaultTitle": "Varsayılan dil",
+      "defaultLead": "Menünüzün yazıldığı dil. Dili yayınlanmamış misafirler bunu görür.",
+      "chooseDefault": "Bir dil seçin",
+      "languagesTitle": "Diller",
+      "languagesCount": "{total} dilden {published} tanesi yayında · varsayılan {lang}",
+      "languagesLead": "Her çeviriyi siz girersiniz; HeyQR menüleri otomatik olarak çevirmez.",
+      "needDefault": "Önce varsayılan dili seçin, sonra çeviri ekleyin.",
+      "status": {
+        "published": "Yayınlandı",
+        "draft": "Taslak",
+        "notStarted": "Başlanmadı"
+      },
+      "offer": "Yayınladığınızda misafirlere {language} seçeneğini sun",
+      "fallbackNote": "Bir alanı boş bırakırsanız misafirler o alanda varsayılan dildeki metni görür.",
+      "field": {
+        "name": "Menü adı",
+        "note": "Not",
+        "mainName": "Ana menü",
+        "menu": "Zamanlanmış menü",
+        "section": "Bölüm",
+        "dishName": "Yemek",
+        "dishDesc": "Açıklama"
+      },
+      "placeholder": "Henüz çevrilmedi",
+      "saveLanguage": "Kaydet: {language}",
+      "saving": "Kaydediliyor…",
+      "saved": "Taslağınıza kaydedildi",
+      "error": "Kaydedilemedi. Tekrar deneyin.",
+      "allergensTitle": "İçindekiler ve alerjenler",
+      "allergensCount": "{total} yemekten {done} tanesinde alerjen bilgisi var",
+      "allergensLead": "Misafirler bir alerjen içeren yemekleri gizleyebilir. Yeterli bilgisi olmayan yemekler filtrelenmiş sonuçlarda gösterilmez ve bir yemeği asla güvenli olarak nitelendirmeyiz.",
+      "allergenUnknown": "Verilmedi · misafirler filtrelediğinde gizlenir",
+      "allergenNone": "Belirtilen alerjen yok",
+      "allergenContains": "İçerir: {list}",
+      "allergenPartial": "İçerir: {list} · liste eksiksiz değil",
+      "verifiedShort": "İşletme tarafından doğrulandı",
+      "unnamed": "Adsız yemek",
+      "addInfo": "Bilgi ekle",
+      "editInfo": "Düzenle",
+      "addInfoLabel": "{dish} için alerjen bilgisi ekle",
+      "editInfoLabel": "{dish} için alerjen bilgisini düzenle",
+      "infoKind": "Bildikleriniz",
+      "kind": {
+        "none": "Verilmedi",
+        "complete": "Tam liste: yalnızca seçilenleri içerir",
+        "partial": "Kısmi: en azından seçilenleri içerir"
+      },
+      "contains": "İçerir",
+      "noneListedHint": "Hiçbir şey seçilmezse misafirler “Belirtilen alerjen yok” görür.",
+      "verify": "Bu bilgiyi kontrol ettim (misafirler “İşletme tarafından doğrulandı” görür)",
+      "unknownHint": "Misafirler “Alerjen bilgisi verilmedi” görür ve filtreleme yaparken yemek gizlenir.",
+      "saveAllergens": "Alerjen bilgisini kaydet"
     }
   },
   "billing": {
@@ -2807,7 +2868,11 @@
       "monitor": "Hedef izleme ve e-posta uyarıları",
       "monitorHint": "Desteklenen etkin Dinamik QR kodları için temel kontroller",
       "menuSchedule": "Barındırılan menü araçları",
-      "menuScheduleHint": "Zamanlanmış menüler ve tek dokunuşla Tükendi, aynı QR’da"
+      "menuScheduleHint": "Zamanlanmış menüler ve tek dokunuşla Tükendi, aynı QR’da",
+      "menuLanguages": "Yayınlanan dil sürümleri",
+      "menuLanguagesHint": "Eklediğiniz ve yayınladığınız diller. Menüler otomatik olarak çevrilmez.",
+      "menuAllergens": "Misafirler için alerjen filtreleri",
+      "menuAllergensHint": "Sağladığınız içerik ve alerjen bilgilerine göre"
     },
     "errors": {
       "not_offered": "Bu, seçili para biriminde henüz satın alınamıyor. Ücret alınmadı.",
@@ -2857,7 +2922,37 @@
       "sections": "Menü bölümleri",
       "now": "Şu anki menü",
       "nowDraft": "Taslak · bu saatteki menü",
-      "until": "{time} saatine kadar"
+      "until": "{time} saatine kadar",
+      "fallback": "{wanted} henüz mevcut değil. {shown} gösteriliyor.",
+      "language": "Dil",
+      "languageLabel": "Menünün dilini değiştir",
+      "languagesNote": "{venue} menüyü {count, plural, one {bu dilde} other {bu # dilde}} yayınlıyor.",
+      "allergensButton": "Alerjenler",
+      "filterTitle": "Şunları içeren yemekleri gizle",
+      "clearFilters": "Filtreleri temizle",
+      "without": "İçermeyen",
+      "removeFilter": "{allergen} filtresini kaldır",
+      "resultCount": "{total} yemekten {shown} tanesi gösteriliyor",
+      "noMatch": "Tüm filtrelerinize uyan yemek yok",
+      "noMatchHint": "Bir filtreyi kaldırmayı deneyin.",
+      "removeLast": "Son filtreyi kaldır",
+      "omitted": "{venue} filtreleriniz için yeterli alerjen bilgisi vermediğinden {count, plural, one {# yemek} other {# yemek}} gizlendi.",
+      "disclaimer": "Alerjen bilgileri {venue} tarafından sağlanır. Ciddi bir alerjiniz varsa sipariş vermeden önce personele sorun.",
+      "statusUnknown": "Alerjen bilgisi verilmedi",
+      "statusNone": "Belirtilen alerjen yok",
+      "statusContains": "İçerir: {list}",
+      "statusContainsPartial": "İçerir: {list} · diğer alerjenler belirtilmedi",
+      "verified": "İşletme tarafından doğrulandı",
+      "allergens": {
+        "gluten": "Gluten",
+        "milk": "Süt",
+        "eggs": "Yumurta",
+        "treeNuts": "Sert kabuklu yemişler",
+        "soy": "Soya",
+        "sesame": "Susam",
+        "mustard": "Hardal",
+        "sulphites": "Sülfitler"
+      }
     },
     "coupon": {
       "kicker": "Kupon",
@@ -5355,7 +5450,8 @@
       "library": "QR kodlarım",
       "placements": "Konum ekle",
       "test": "Telefonunuzda test edin",
-      "availability": "Tükenen yemekler"
+      "availability": "Tükenen yemekler",
+      "languages": "Diller ve alerjenler"
     },
     "empty": {
       "title": "Henüz Café Kit yok",

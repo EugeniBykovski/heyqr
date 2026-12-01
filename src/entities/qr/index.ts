@@ -187,6 +187,32 @@ export {
   withoutSoldOut,
 } from "./model/hosted";
 export { contentErrors, urlProblem } from "./model/content-validation";
+// HEY-216: menu languages and allergens.
+export {
+  acceptedLanguages,
+  allergenSignature,
+  allergenStatus,
+  allergenVerdict,
+  isMenuLanguage,
+  localizeMenu,
+  MENU_ALLERGENS,
+  MENU_LANGUAGES,
+  menuLanguageCookie,
+  menuLanguagesOf,
+  pickGuestLanguage,
+  translatableFields,
+  translatedField,
+  translationCoverage,
+  withTranslatedField,
+  type AllergenStatus,
+  type AllergenVerdict,
+  type DishAllergens,
+  type GuestLanguage,
+  type MenuAllergen,
+  type MenuLanguage,
+  type MenuTranslation,
+  type MenuTranslations,
+} from "./model/menu-languages";
 export {
   formatMinutes,
   isTime,

@@ -1,12 +1,12 @@
 import { getTranslations } from "next-intl/server";
-import { applyVisitorLocale } from "../locale";
+import { visitorLocale } from "../locale";
 import { HostedPageSkeleton } from "@/entities/hosted-page";
 import { HostedShell } from "./shell";
 
 /** Design 11.0 "Loading": neutral shapes in the page's layout, no owner content and no branding. */
 export default async function Loading() {
-  await applyVisitorLocale();
-  const t = await getTranslations("hosted");
+  // No code here (a loading state has no params): the guest's browser language, without changing the page's.
+  const t = await getTranslations({ locale: await visitorLocale(), namespace: "hosted" });
   return (
     <HostedShell>
       <div aria-busy>
