@@ -517,6 +517,27 @@
           }
         }
       }
+    },
+    "cafeKit": {
+      "badge": "Novo",
+      "title": "Um só QR de cardápio em cada mesa, vitrine e balcão",
+      "lead": "O Café Kit imprime um só QR de cardápio em três layouts: um display de mesa, um adesivo de vitrine e um cartão de balcão. Use o link do cardápio que você já tem ou crie o cardápio no HeyQR.",
+      "facts": {
+        "oneQr": {
+          "title": "Um QR, três layouts de impressão",
+          "text": "As três peças têm o mesmo código e abrem o mesmo cardápio, com tamanhos exatos, sangria e marcas de corte para a gráfica."
+        },
+        "test": {
+          "title": "Teste no seu celular antes de comprar",
+          "text": "A prévia de impressão mostra um código de teste para cada peça no tamanho real. Escaneie com o celular e confirme que o cardápio abre. É grátis e nunca conta como escaneamento."
+        },
+        "monitor": {
+          "title": "Monitoramento do link no Starter e no Studio",
+          "text": "Para um código Dinâmico que abre o site do seu próprio cardápio, verificamos o link a cada 10 minutos e enviamos um e-mail se os clientes forem ver um erro. Um cardápio hospedado no HeyQR não precisa disso."
+        }
+      },
+      "same": "Qualquer que seja a peça escaneada, o mesmo cardápio abre no celular do cliente.",
+      "example": "Ver o exemplo do Little Fern Café"
     }
   },
   "pricing": {

@@ -25,6 +25,7 @@ import { Badge } from "@/shared/ui/badge";
 import { Button } from "@/shared/ui/button";
 import { Card } from "@/shared/ui/card";
 import { Container } from "@/shared/ui/container";
+import { CafeKitHomeSection } from "@/widgets/cafe-kit";
 import { HennyShowcase } from "@/widgets/henny-showcase";
 import { HomeFooter } from "@/widgets/site-footer";
 import { PrintPackShowcase } from "@/widgets/print-pack";
@@ -110,6 +111,9 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         />
         <ExploreTypes shortLabel={previewShortLink(env.NEXT_PUBLIC_SHORT_LINK_BASE).replace(/^https?:\/\//, "")} />
       </section>
+
+      {/* HEY-212: the Café Kit sits between Explore QR types and My QR codes (design CK-212-02). */}
+      <CafeKitHomeSection />
 
       {session ? (
         <Suspense fallback={<StudioSkeleton label={t("studio.loading")} />}>

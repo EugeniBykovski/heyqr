@@ -517,6 +517,27 @@
           }
         }
       }
+    },
+    "cafeKit": {
+      "badge": "Neu",
+      "title": "Ein Speisekarten-QR für Tisch, Fenster und Theke",
+      "lead": "Das Café Kit druckt einen Speisekarten-QR in drei Layouts: Tischaufsteller, Fensteraufkleber und Thekenkarte. Nutze den Speisekarten-Link, den du schon hast, oder erstelle die Speisekarte in HeyQR.",
+      "facts": {
+        "oneQr": {
+          "title": "Ein QR, drei Drucklayouts",
+          "text": "Alle drei Teile tragen denselben Code und öffnen dieselbe Speisekarte, mit exakten Maßen, Beschnitt und Schnittmarken für die Druckerei."
+        },
+        "test": {
+          "title": "Vor dem Kauf auf dem Handy testen",
+          "text": "Die Druckvorschau zeigt für jedes Teil einen Testcode in Originalgröße. Scanne ihn mit deinem Handy und prüfe, ob sich die Speisekarte öffnet. Das ist kostenlos und zählt nie als Scan."
+        },
+        "monitor": {
+          "title": "Link-Überwachung in Starter und Studio",
+          "text": "Wenn ein dynamischer Code deine eigene Speisekarten-Website öffnet, prüfen wir den Link alle 10 Minuten und schicken dir eine E-Mail, wenn Gäste einen Fehler sehen würden. Eine bei HeyQR gehostete Speisekarte braucht das nicht."
+        }
+      },
+      "same": "Egal, welches der drei Teile gescannt wird: Auf dem Handy des Gastes öffnet sich dieselbe Speisekarte.",
+      "example": "Beispiel Little Fern Café ansehen"
     }
   },
   "pricing": {

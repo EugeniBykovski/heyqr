@@ -517,6 +517,27 @@
           }
         }
       }
+    },
+    "cafeKit": {
+      "badge": "Yeni",
+      "title": "Her masada, vitrinde ve tezgâhta tek menü QR’ı",
+      "lead": "Café Kit tek bir menü QR’ını üç düzende basar: masa kartı, vitrin etiketi ve tezgâh kartı. Zaten sahip olduğunuz menü bağlantısını kullanın ya da menüyü HeyQR’da oluşturun.",
+      "facts": {
+        "oneQr": {
+          "title": "Tek QR, üç baskı düzeni",
+          "text": "Üç parçanın hepsi aynı kodu taşır ve aynı menüyü açar; matbaa için tam boyutlar, taşma payı ve kesim işaretleriyle."
+        },
+        "test": {
+          "title": "Satın almadan önce telefonunuzda test edin",
+          "text": "Baskı Önizlemesi her parça için gerçek boyutunda bir test kodu gösterir. Telefonunuzla tarayın ve menünün açıldığını doğrulayın. Ücretsizdir ve asla tarama olarak sayılmaz."
+        },
+        "monitor": {
+          "title": "Starter ve Studio’da bağlantı izleme",
+          "text": "Kendi menü web sitenizi açan bir Dinamik kod için bağlantıyı 10 dakikada bir kontrol eder, misafirler bir hatayla karşılaşacaksa size e-posta göndeririz. HeyQR’da barındırılan bir menünün buna ihtiyacı yoktur."
+        }
+      },
+      "same": "Üç parçadan hangisi taranırsa taransın, misafirin telefonunda aynı menü açılır.",
+      "example": "Little Fern Café örneğini görün"
     }
   },
   "pricing": {

@@ -517,6 +517,27 @@
           }
         }
       }
+    },
+    "cafeKit": {
+      "badge": "Nytt",
+      "title": "En meny-QR på varje bord, fönster och disk",
+      "lead": "Café Kit trycker en meny-QR i tre layouter: ett bordsställ, en fönsterdekal och ett diskkort. Använd menylänken du redan har, eller bygg menyn i HeyQR.",
+      "facts": {
+        "oneQr": {
+          "title": "En QR, tre trycklayouter",
+          "text": "Alla tre delarna har samma kod och öppnar samma meny, med exakta mått, utfall och skärmärken för tryckeriet."
+        },
+        "test": {
+          "title": "Testa i mobilen innan du köper",
+          "text": "Tryckförhandsvisningen visar en testkod för varje del i verklig storlek. Skanna den med mobilen och bekräfta att menyn öppnas. Det är gratis och räknas aldrig som en skanning."
+        },
+        "monitor": {
+          "title": "Länkövervakning i Starter och Studio",
+          "text": "För en dynamisk kod som öppnar din egen menywebbplats kontrollerar vi länken var tionde minut och mejlar dig om gästerna skulle få ett fel. En meny som HeyQR hostar behöver det inte."
+        }
+      },
+      "same": "Oavsett vilken av de tre delarna gästen skannar öppnas samma meny i mobilen.",
+      "example": "Se exemplet Little Fern Café"
     }
   },
   "pricing": {

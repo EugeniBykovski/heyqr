@@ -517,6 +517,27 @@
           }
         }
       }
+    },
+    "cafeKit": {
+      "badge": "Nouveau",
+      "title": "Un seul QR de menu sur chaque table, vitrine et comptoir",
+      "lead": "Le Café Kit imprime un seul QR de menu en trois mises en page : un chevalet de table, une vitrophanie et une carte de comptoir. Utilisez le lien de menu que vous avez déjà, ou créez le menu dans HeyQR.",
+      "facts": {
+        "oneQr": {
+          "title": "Un QR, trois mises en page à imprimer",
+          "text": "Les trois supports portent le même code et ouvrent le même menu, avec les dimensions exactes, le fond perdu et les traits de coupe pour l’imprimeur."
+        },
+        "test": {
+          "title": "Testez sur votre téléphone avant d’acheter",
+          "text": "L’aperçu avant impression affiche un code de test pour chaque support à sa taille réelle. Scannez-le avec votre téléphone et vérifiez que le menu s’ouvre. C’est gratuit et ce n’est jamais compté comme un scan."
+        },
+        "monitor": {
+          "title": "Surveillance du lien dans Starter et Studio",
+          "text": "Pour un code Dynamique qui ouvre le site de votre propre menu, nous vérifions le lien toutes les 10 minutes et vous envoyons un e-mail si les clients risquent de voir une erreur. Un menu hébergé par HeyQR n’en a pas besoin."
+        }
+      },
+      "same": "Quel que soit le support scanné, le même menu s’ouvre sur le téléphone du client.",
+      "example": "Voir l’exemple de Little Fern Café"
     }
   },
   "pricing": {

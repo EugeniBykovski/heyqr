@@ -517,6 +517,27 @@
           }
         }
       }
+    },
+    "cafeKit": {
+      "badge": "New",
+      "title": "One menu QR on every table, window and counter",
+      "lead": "The Café Kit prints one menu QR in three layouts: a table tent, a window sticker and a counter card. Bring the menu link you already have, or build the menu in HeyQR.",
+      "facts": {
+        "oneQr": {
+          "title": "One QR, three print layouts",
+          "text": "All three pieces carry the same code and open the same menu, with exact sizes, bleed and crop marks for the print shop."
+        },
+        "test": {
+          "title": "Test it on your phone before you buy",
+          "text": "Print Preview shows a test code for each piece at its real size. Scan it with your phone and confirm the menu opens. It's free and never counted as a scan."
+        },
+        "monitor": {
+          "title": "Link monitoring on Starter and Studio",
+          "text": "For a Dynamic code that opens your own menu website, we check the link every 10 minutes and email you if guests would see an error. A menu hosted by HeyQR doesn't need it."
+        }
+      },
+      "same": "Scanned from any of the three pieces, the same menu opens on the guest's phone.",
+      "example": "See the Little Fern Café example"
     }
   },
   "pricing": {

@@ -517,6 +517,27 @@
           }
         }
       }
+    },
+    "cafeKit": {
+      "badge": "Novità",
+      "title": "Un solo QR del menu su ogni tavolo, vetrina e bancone",
+      "lead": "Il Café Kit stampa un solo QR del menu in tre layout: un segnatavolo, una vetrofania e un cartoncino da banco. Usa il link al menu che hai già, oppure crea il menu in HeyQR.",
+      "facts": {
+        "oneQr": {
+          "title": "Un QR, tre layout di stampa",
+          "text": "Tutti e tre i materiali hanno lo stesso codice e aprono lo stesso menu, con dimensioni esatte, abbondanza e crocini di taglio per la tipografia."
+        },
+        "test": {
+          "title": "Provalo sul telefono prima di acquistare",
+          "text": "L’anteprima di stampa mostra un codice di prova per ogni materiale nella sua dimensione reale. Scansionalo con il telefono e verifica che il menu si apra. È gratis e non viene mai conteggiato come scansione."
+        },
+        "monitor": {
+          "title": "Monitoraggio del link in Starter e Studio",
+          "text": "Per un codice Dinamico che apre il sito del tuo menu, controlliamo il link ogni 10 minuti e ti scriviamo via email se i clienti vedrebbero un errore. Un menu ospitato da HeyQR non ne ha bisogno."
+        }
+      },
+      "same": "Qualunque dei tre materiali venga scansionato, sul telefono del cliente si apre lo stesso menu.",
+      "example": "Vedi l’esempio di Little Fern Café"
     }
   },
   "pricing": {
