@@ -4,7 +4,7 @@ import { NextIntlClientProvider } from "next-intl";
 import type { AnchorHTMLAttributes } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import messages from "../../../messages/en.json";
-import { DEFAULT_DESIGN } from "@/entities/qr";
+import { DEFAULT_DESIGN, emptyContent } from "@/entities/qr";
 import { QuickStart } from "./quick-start";
 import { writeDraft } from "./use-draft";
 
@@ -99,5 +99,17 @@ describe("Homepage quick builder (HEY-16)", () => {
     expect(screen.getByText(/Your draft is a Text code/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /Continue designing/ }));
     expect(push).toHaveBeenCalledWith("/create?step=content");
+  });
+
+  it("renders a restored, unfinished Hosted Menu draft without crashing, and keeps it (HEY-212 hotfix)", async () => {
+    const menu = { ...emptyContent("menu"), name: "Fern pop-up" };
+    writeDraft({ ...DEFAULT_DESIGN, model: "dynamic", content: menu });
+    renderHome();
+    await act(async () => {});
+    // The hosted draft still previews (its short link) instead of crashing the homepage.
+    expect(screen.getByRole("img", { name: "Preview of your QR code" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /Continue designing/ }));
+    expect(push).toHaveBeenCalledWith(expect.stringMatching(/^\/create\?step=/));
+    expect(stored()).toMatchObject({ content: { type: "menu", name: "Fern pop-up" } });
   });
 });

@@ -111,8 +111,11 @@ export function QuickStart({ copy, revealLine }: { copy: ReactNode; revealLine: 
   const tooLong = capacity.ok ? null : capacity;
   const value = design.model === "dynamic" || valid || tooLong ? encoded : PLACEHOLDER_VALUE;
   const scan = useMemo(() => (tooLong ? null : composeShared(layout, value).scan), [layout, value, tooLong]);
-  // Nothing typed yet: the stage shows the demo code, which is a complete, scannable code of its own.
-  const showingDemo = !valid && !tooLong && JSON.stringify(design.content) === JSON.stringify(directContent(emptyContent(type)));
+  // Nothing typed yet: the stage shows the demo code, which is a complete, scannable code of its own. Only the quick
+  // generator's own types (Website, Wi-Fi, Contact) have an empty template to compare with: a restored hosted draft
+  // (a Hosted Menu, say) has no direct payload, so it never counts as the demo and directContent isn't asked for one.
+  const showingDemo =
+    quick !== null && !valid && !tooLong && JSON.stringify(design.content) === JSON.stringify(directContent(emptyContent(quick)));
   // "Scan verified" only when the code actually drawn passes the scan check (HEY-212); otherwise "Live preview".
   const verified = Boolean(scan?.ok) && (valid || showingDemo);
   const prices = usePrices();
