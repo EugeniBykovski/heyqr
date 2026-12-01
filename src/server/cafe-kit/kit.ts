@@ -43,6 +43,12 @@ export async function openKit(db: Db, userId: string): Promise<KitRow | null> {
   return rows[0]?.kit ?? null;
 }
 
+/** HEY-217: whether the owner has any Café Kit at all (the empty state shows only without one). */
+export async function hasKit(db: Db, userId: string): Promise<boolean> {
+  const [row] = await db.select({ id: schema.cafeKit.id }).from(schema.cafeKit).where(eq(schema.cafeKit.userId, userId)).limit(1);
+  return Boolean(row);
+}
+
 /** The kit's code layouts in piece order (the first three by sort order). */
 export async function kitLayouts(db: Db, qrCodeId: string) {
   return db.query.qrLayout.findMany({ where: eq(schema.qrLayout.qrCodeId, qrCodeId), orderBy: [asc(schema.qrLayout.sortOrder)], limit: 3 });

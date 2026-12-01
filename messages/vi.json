@@ -4822,8 +4822,9 @@
       "since": "{time} · {count} lần kiểm tra liên tiếp",
       "printed": "Không sao, không cần in lại",
       "body": "Hãy kiểm tra trang, hoặc trỏ mã đến một trang đang hoạt động. Mã đã in sẽ mở địa chỉ mới ngay.",
-      "cta": "Kiểm tra hoặc đổi đích đến",
-      "secondary": "Đã sửa rồi? Chúng tôi kiểm tra lại trong vòng 10 phút và gửi email cho bạn khi liên kết hoạt động."
+      "cta": "Kiểm tra hoặc đổi liên kết",
+      "secondary": "Đã sửa rồi? Chúng tôi kiểm tra lại trong vòng 10 phút và gửi email cho bạn khi liên kết hoạt động.",
+      "henny": "Henny đang để mắt đến nó."
     },
     "recovered": {
       "subject": "Đã ổn: liên kết “{name}” đã hoạt động lại",
@@ -4835,9 +4836,13 @@
       "printed": "Đang hoạt động, không cần thay đổi gì",
       "body": "Chúng tôi đã đóng cảnh báo. Các lượt quét trong thời gian lỗi vẫn được tính vào thống kê của bạn.",
       "cta": "Xem mã",
-      "secondary": "Nếu việc này xảy ra thường xuyên, hãy hỏi nhà cung cấp hosting về thời gian hoạt động."
+      "secondary": "Nếu việc này xảy ra thường xuyên, hãy hỏi nhà cung cấp hosting về thời gian hoạt động.",
+      "henny": "Tin vui từ Henny: liên kết mở được và đang hoạt động."
     },
-    "footer": "Bạn nhận được email này vì giám sát đích đến có trong gói của bạn cho “{name}”, một mã QR Động. HeyQR"
+    "footer": "Bạn nhận được email này vì giám sát đích đến có trong gói của bạn cho “{name}”, một mã QR Động. HeyQR",
+    "henny": {
+      "alt": "Henny, chú chó con của HeyQR"
+    }
   },
   "placements": {
     "title": "Vị trí đặt",
@@ -5251,6 +5256,11 @@
       "library": "Mã QR của tôi",
       "placements": "Thêm vị trí đặt",
       "test": "Thử trên điện thoại"
+    },
+    "empty": {
+      "title": "Chưa có Café Kit",
+      "text": "Henny có thể chuẩn bị một bộ trong khoảng năm phút: bảng để bàn, nhãn dán cửa kính và thẻ để quầy, tất cả cùng mở một thực đơn mà bạn có thể thay đổi bất cứ lúc nào.",
+      "alt": "Henny, chú chó con của HeyQR"
     }
   }
 }

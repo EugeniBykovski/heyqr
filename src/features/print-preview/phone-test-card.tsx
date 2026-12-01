@@ -8,6 +8,7 @@ import type { PolledTest, SpecimenView, StartedTest } from "@/server/phone-test/
 import { cn } from "@/shared/lib/utils";
 import { Badge } from "@/shared/ui/badge";
 import { Button } from "@/shared/ui/button";
+import henny from "./henny-head-240.webp";
 
 /** Why this preview can't be tested on a phone (server/phone-test/specimen.ts testDestination). */
 export type PhoneTestReason = "not_web" | "no_destination" | "hosted_unpublished" | "inactive";
@@ -46,6 +47,7 @@ export function PhoneTestCard({
   layoutName: string;
 }) {
   const t = useTranslations("phoneTest.card");
+  const tPhone = useTranslations("phoneTest.phone");
   const format = useFormatter();
   const [attempt, setAttempt] = useState<StartedTest | null>(null);
   const [answer, setAnswer] = useState<PolledTest | null>(null);
@@ -242,21 +244,29 @@ export function PhoneTestCard({
       );
     if (r.status === "passed")
       return (
-        <Result tone="ok" icon={<CheckIcon aria-hidden className="size-5 shrink-0" />} title={t("passed.title")}>
-          <span>
-            {[
-              r.device ?? t("passed.phone"),
-              r.answeredAt ? format.dateTime(new Date(r.answeredAt), { timeStyle: "short" }) : null,
-              subjectOf(s),
-            ]
-              .filter(Boolean)
-              .join(" · ")}
-          </span>
-          <span>
-            {t("passed.opened")} <bdi dir="ltr">{shownUrl(s.destination)}</bdi>
-          </span>
-          <span className="text-muted-foreground">{scopeOf(s)}</span>
-        </Result>
+        <div className="flex flex-col gap-2.5">
+          {/* HEY-217: Henny's "Good scan!" once the owner confirmed on the phone; the result and its details follow. */}
+          <div className="flex items-center gap-3">
+            {/* eslint-disable-next-line @next/next/no-img-element -- a small decorative image, no optimizer needed. */}
+            <img src={henny.src} alt="" width={56} height={56} className="size-14 shrink-0 rounded-full bg-subtle object-cover" />
+            <b className="text-h3">{tPhone("passed.title")}</b>
+          </div>
+          <Result tone="ok" icon={<CheckIcon aria-hidden className="size-5 shrink-0" />} title={t("passed.title")}>
+            <span>
+              {[
+                r.device ?? t("passed.phone"),
+                r.answeredAt ? format.dateTime(new Date(r.answeredAt), { timeStyle: "short" }) : null,
+                subjectOf(s),
+              ]
+                .filter(Boolean)
+                .join(" · ")}
+            </span>
+            <span>
+              {t("passed.opened")} <bdi dir="ltr">{shownUrl(s.destination)}</bdi>
+            </span>
+            <span className="text-muted-foreground">{scopeOf(s)}</span>
+          </Result>
+        </div>
       );
     return (
       <Result tone="bad" icon={<AlertTriangleIcon aria-hidden className="size-5 shrink-0" />} title={t("problem.title")}>

@@ -4829,8 +4829,9 @@
       "since": "{time} · art arda {count} kontrol",
       "printed": "Sorun yok, yeniden baskı gerekmez",
       "body": "Sayfayı kontrol edin veya kodu çalışan bir sayfaya yönlendirin. Basılı kodlar yeni adresi hemen açar.",
-      "cta": "Hedefi kontrol edin veya değiştirin",
-      "secondary": "Zaten düzelttiniz mi? 10 dakika içinde yeniden kontrol eder, çalıştığında size e-posta göndeririz."
+      "cta": "Bağlantıyı kontrol edin veya değiştirin",
+      "secondary": "Zaten düzelttiniz mi? 10 dakika içinde yeniden kontrol eder, çalıştığında size e-posta göndeririz.",
+      "henny": "Henny onu gözlüyor."
     },
     "recovered": {
       "subject": "Düzeldi: “{name}” bağlantısı yeniden çalışıyor",
@@ -4842,9 +4843,13 @@
       "printed": "Çalışıyor, değiştirilecek bir şey yok",
       "body": "Uyarıyı kapattık. Kesinti sırasındaki taramalar yine de istatistiklerinize sayılır.",
       "cta": "Kodu görüntüle",
-      "secondary": "Bu sık oluyorsa, web barındırma sağlayıcınıza erişilebilirliği sorun."
+      "secondary": "Bu sık oluyorsa, web barındırma sağlayıcınıza erişilebilirliği sorun.",
+      "henny": "Henny’den iyi haber: bağlantı açılıyor ve çalışıyor."
     },
-    "footer": "Bu e-postayı, bir Dinamik QR kodu olan “{name}” için hedef izleme planınıza dahil olduğu için alıyorsunuz. HeyQR"
+    "footer": "Bu e-postayı, bir Dinamik QR kodu olan “{name}” için hedef izleme planınıza dahil olduğu için alıyorsunuz. HeyQR",
+    "henny": {
+      "alt": "HeyQR’ın yavru köpeği Henny"
+    }
   },
   "placements": {
     "title": "Konumlar",
@@ -5258,6 +5263,11 @@
       "library": "QR kodlarım",
       "placements": "Konum ekle",
       "test": "Telefonunuzda test edin"
+    },
+    "empty": {
+      "title": "Henüz Café Kit yok",
+      "text": "Henny yaklaşık beş dakikada bir tane hazırlayabilir: masa kartı, vitrin etiketi ve tezgâh kartı. Hepsi istediğiniz zaman değiştirebileceğiniz tek bir menüyü açar.",
+      "alt": "HeyQR’ın yavru köpeği Henny"
     }
   }
 }

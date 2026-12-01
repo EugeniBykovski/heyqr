@@ -4826,8 +4826,9 @@
       "since": "{time} · {count} pemeriksaan berturut-turut",
       "printed": "Aman, tidak perlu cetak ulang",
       "body": "Periksa halamannya, atau arahkan kode ke halaman yang berfungsi. Kode cetak langsung membuka alamat baru.",
-      "cta": "Periksa atau ubah tujuan",
-      "secondary": "Sudah diperbaiki? Kami memeriksa lagi dalam 10 menit dan mengirim email kepada Anda saat tautan berfungsi."
+      "cta": "Periksa atau ubah tautan",
+      "secondary": "Sudah diperbaiki? Kami memeriksa lagi dalam 10 menit dan mengirim email kepada Anda saat tautan berfungsi.",
+      "henny": "Henny terus memantaunya."
     },
     "recovered": {
       "subject": "Diperbaiki: tautan “{name}” berfungsi lagi",
@@ -4839,9 +4840,13 @@
       "printed": "Berfungsi, tidak ada yang perlu diubah",
       "body": "Kami telah menutup peringatan. Pindaian selama gangguan tetap dihitung dalam statistik Anda.",
       "cta": "Lihat kode",
-      "secondary": "Jika ini sering terjadi, tanyakan kepada penyedia hosting web Anda tentang uptime."
+      "secondary": "Jika ini sering terjadi, tanyakan kepada penyedia hosting web Anda tentang uptime.",
+      "henny": "Kabar baik dari Henny: tautan terbuka dan berfungsi."
     },
-    "footer": "Anda menerima email ini karena pemantauan tujuan termasuk dalam paket Anda untuk “{name}”, sebuah kode QR Dinamis. HeyQR"
+    "footer": "Anda menerima email ini karena pemantauan tujuan termasuk dalam paket Anda untuk “{name}”, sebuah kode QR Dinamis. HeyQR",
+    "henny": {
+      "alt": "Henny, anak anjing HeyQR"
+    }
   },
   "placements": {
     "title": "Penempatan",
@@ -5255,6 +5260,11 @@
       "library": "Kode QR saya",
       "placements": "Tambahkan penempatan",
       "test": "Uji di ponsel Anda"
+    },
+    "empty": {
+      "title": "Belum ada Café Kit",
+      "text": "Henny bisa menyiapkannya dalam sekitar lima menit: papan meja, stiker jendela, dan kartu kasir, yang semuanya membuka satu menu yang bisa Anda ubah kapan saja.",
+      "alt": "Henny, anak anjing HeyQR"
     }
   }
 }

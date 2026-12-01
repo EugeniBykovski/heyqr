@@ -1,9 +1,10 @@
-import { Body, Button, Container, Head, Heading, Html, Preview, Section, Text } from "@react-email/components";
+import { Body, Button, Container, Head, Heading, Html, Img, Preview, Section, Text } from "@react-email/components";
 
 /*
- * HEY-209 design "Alert email · link down / works again" (without the later Henny artwork): the affected code, what
- * happened, since when, that the printed QR needs no reprint, and one button into the signed-in destination editor.
- * All copy arrives translated for the owner's language; `dir` follows it.
+ * HEY-209 design "Alert email · link down / works again", with HEY-217's Henny: the affected code, what happened, since
+ * when, that the printed QR needs no reprint, and one button into the signed-in destination editor; Henny comes after
+ * all of that (a small head crop from the app's public files, with alt text), so with images blocked the email reads
+ * exactly the same. All copy arrives translated for the owner's language; `dir` follows it.
  */
 type Props = {
   lang: string;
@@ -19,13 +20,18 @@ type Props = {
   url: string;
   secondary: string;
   footer: string;
+  /** HEY-217: Henny's line and picture, below the essential information. */
+  henny: { src: string; alt: string; line: string };
 };
 
 export function LinkAlertEmail(p: Props) {
   const chip = p.tone === "bad" ? { backgroundColor: "#FDECEC", color: "#A61B1B" } : { backgroundColor: "#E8F6EE", color: "#11663D" };
   return (
     <Html lang={p.lang} dir={p.dir}>
-      <Head />
+      <Head>
+        {/* HEY-217: phones' mail apps lay the email out at the screen's width (no zoomed-out desktop page). */}
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+      </Head>
       <Preview>{p.preview}</Preview>
       <Body style={{ backgroundColor: "#F7F7F8", fontFamily: "'DM Sans', Arial, sans-serif", color: "#0D0D12" }}>
         <Container style={{ backgroundColor: "#FFFFFF", borderRadius: 20, padding: 32, margin: "32px auto", maxWidth: 520 }}>
@@ -66,6 +72,16 @@ export function LinkAlertEmail(p: Props) {
             </Button>
           </Section>
           <Text style={{ fontSize: 14, lineHeight: "22px", color: "#4A4A57" }}>{p.secondary}</Text>
+          <table role="presentation" style={{ borderCollapse: "collapse", margin: "20px 0 0" }}>
+            <tbody>
+              <tr>
+                <td style={{ verticalAlign: "middle", paddingInlineEnd: 12, width: 64 }}>
+                  <Img src={p.henny.src} width="64" height="64" alt={p.henny.alt} style={{ display: "block", borderRadius: 32 }} />
+                </td>
+                <td style={{ verticalAlign: "middle", fontSize: 14, lineHeight: "20px", color: "#4A4A57" }}>{p.henny.line}</td>
+              </tr>
+            </tbody>
+          </table>
           <Text style={{ fontSize: 12, lineHeight: "18px", color: "#6B6B78", marginTop: 24 }}>{p.footer}</Text>
         </Container>
       </Body>
@@ -87,9 +103,10 @@ LinkAlertEmail.PreviewProps = {
     { label: "Printed QR", value: "Fine, no reprint needed" },
   ],
   body: "Check the page, or point the code to a working page. Printed codes open the new address right away.",
-  cta: "Check or change the destination",
+  cta: "Check or change the link",
   url: "https://www.heyqr.me/dashboard/qr/q1?edit=destination#destination",
   secondary: "Fixed it already? We check again within 10 minutes and tell you when it works.",
   footer: "You get this because destination monitoring is part of your plan for this Dynamic QR code. HeyQR",
+  henny: { src: "https://www.heyqr.me/email/henny-head-240.png", alt: "Henny, the HeyQR puppy", line: "Henny is keeping an eye on it." },
 } satisfies Props;
 export default LinkAlertEmail;

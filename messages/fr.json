@@ -4836,8 +4836,9 @@
       "since": "{time} · {count} vérifications consécutives",
       "printed": "Aucun souci, pas besoin de réimprimer",
       "body": "Vérifiez la page, ou faites pointer le code vers une page qui fonctionne. Les codes imprimés ouvrent la nouvelle adresse tout de suite.",
-      "cta": "Vérifier ou modifier la destination",
-      "secondary": "Déjà réparé ? Nous vérifions à nouveau d’ici 10 minutes et vous envoyons un e-mail quand le lien fonctionne."
+      "cta": "Vérifier ou modifier le lien",
+      "secondary": "Déjà réparé ? Nous vérifions à nouveau d’ici 10 minutes et vous envoyons un e-mail quand le lien fonctionne.",
+      "henny": "Henny garde un œil dessus."
     },
     "recovered": {
       "subject": "Réparé : le lien « {name} » fonctionne à nouveau",
@@ -4849,9 +4850,13 @@
       "printed": "Fonctionne, rien à changer",
       "body": "Nous avons clos l’alerte. Les scans effectués pendant la panne sont tout de même comptés dans vos statistiques.",
       "cta": "Voir le code",
-      "secondary": "Si cela arrive souvent, interrogez votre hébergeur web sur la disponibilité de son service."
+      "secondary": "Si cela arrive souvent, interrogez votre hébergeur web sur la disponibilité de son service.",
+      "henny": "Bonne nouvelle de la part de Henny : le lien s’ouvre et fonctionne."
     },
-    "footer": "Vous recevez ce message parce que la surveillance de la destination fait partie de votre forfait pour « {name} », un QR code Dynamique. HeyQR"
+    "footer": "Vous recevez ce message parce que la surveillance de la destination fait partie de votre forfait pour « {name} », un QR code Dynamique. HeyQR",
+    "henny": {
+      "alt": "Henny, le chiot de HeyQR"
+    }
   },
   "placements": {
     "title": "Placements",
@@ -5265,6 +5270,11 @@
       "library": "Mes QR codes",
       "placements": "Ajouter des placements",
       "test": "Tester sur votre téléphone"
+    },
+    "empty": {
+      "title": "Pas encore de Café Kit",
+      "text": "Henny peut vous en préparer un en cinq minutes environ : un chevalet de table, une vitrophanie et une carte de comptoir, qui ouvrent tous un même menu modifiable à tout moment.",
+      "alt": "Henny, le chiot de HeyQR"
     }
   }
 }

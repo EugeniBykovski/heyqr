@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { resolveLocale } from "@/i18n/server";
 import { getSession } from "@/server/auth";
-import { openKit } from "@/server/cafe-kit/kit";
+import { hasKit, openKit } from "@/server/cafe-kit/kit";
 import { db } from "@/server/db";
 import { getQrCode } from "@/server/qr/repository";
 import { kitStepHref } from "@/features/cafe-kit";
@@ -25,9 +25,11 @@ export default async function CafeKitPage({ params }: PageProps<"/[locale]/cafe-
     const step = kit.step === "done" ? "review" : (kit.step as Parameters<typeof kitStepHref>[1]);
     resume = { href: kitStepHref(kit.id, step, kit.path), name: qr?.name ?? t("kicker"), step: t(`steps.${step}`) };
   }
+  // HEY-217: a signed-in owner without any kit sees Henny's empty state where a kit would continue.
+  const empty = session && !kit ? !(await hasKit(db, session.user.id)) : false;
   return (
     <div className="mx-auto w-full max-w-wide px-4 py-10 sm:px-6 lg:py-14">
-      <CafeKitLanding locale={locale} resume={resume} />
+      <CafeKitLanding locale={locale} resume={resume} empty={empty} />
     </div>
   );
 }
