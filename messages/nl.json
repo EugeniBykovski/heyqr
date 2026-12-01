@@ -5649,6 +5649,27 @@
       "template_missing": "De sjabloonrevisie is niet beschikbaar",
       "file_missing": "Het opgeslagen bestand ontbrak toen de ZIP werd gemaakt",
       "unknown": "Niet gecontroleerd"
+    },
+    "remove": {
+      "short": "Verwijderen",
+      "cancel": "Annuleren",
+      "removing": "Verwijderen…",
+      "running": "Een lopende batch kan niet worden verwijderd. Wacht tot hij klaar is.",
+      "failed": "Verwijderen is niet gelukt. Probeer het opnieuw.",
+      "job": {
+        "action": "{name} verwijderen",
+        "title": "{name} verwijderen?",
+        "text": "De bestanden, de ZIP en het manifest worden definitief verwijderd. Het sjabloon blijft bestaan.",
+        "confirm": "Batch verwijderen",
+        "done": "{name} verwijderd."
+      },
+      "template": {
+        "action": "Sjabloon {name} verwijderen",
+        "title": "“{name}” verwijderen?",
+        "text": "Alle revisies worden verwijderd{runs, plural, =0 {.} one {, samen met # batch en de bestanden ervan.} other {, samen met # batches en hun bestanden.}} Dit kan niet ongedaan worden gemaakt.",
+        "confirm": "Sjabloon verwijderen",
+        "done": "“{name}” verwijderd."
+      }
     }
   }
 }

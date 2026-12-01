@@ -5642,6 +5642,27 @@
       "template_missing": "Mallrevisionen är inte tillgänglig",
       "file_missing": "Den lagrade filen saknades när ZIP-filen skapades",
       "unknown": "Inte verifierad"
+    },
+    "remove": {
+      "short": "Radera",
+      "cancel": "Avbryt",
+      "removing": "Raderar…",
+      "running": "En batch som körs kan inte raderas. Vänta tills den är klar.",
+      "failed": "Det gick inte att radera. Försök igen.",
+      "job": {
+        "action": "Radera {name}",
+        "title": "Radera {name}?",
+        "text": "Dess filer, ZIP och manifest raderas för gott. Mallen finns kvar.",
+        "confirm": "Radera batch",
+        "done": "{name} har raderats."
+      },
+      "template": {
+        "action": "Radera mallen {name}",
+        "title": "Radera ”{name}”?",
+        "text": "Alla revisioner raderas{runs, plural, =0 {.} one {, tillsammans med # batch och dess filer.} other {, tillsammans med # batchar och deras filer.}} Det går inte att ångra.",
+        "confirm": "Radera mall",
+        "done": "”{name}” har raderats."
+      }
     }
   }
 }

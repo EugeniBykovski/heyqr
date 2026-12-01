@@ -5660,6 +5660,27 @@
       "template_missing": "La révision du modèle n’est pas disponible",
       "file_missing": "Le fichier stocké manquait lors de la création du ZIP",
       "unknown": "Non vérifié"
+    },
+    "remove": {
+      "short": "Supprimer",
+      "cancel": "Annuler",
+      "removing": "Suppression…",
+      "running": "Un lot en cours ne peut pas être supprimé. Attendez qu’il se termine.",
+      "failed": "La suppression a échoué. Réessayez.",
+      "job": {
+        "action": "Supprimer {name}",
+        "title": "Supprimer {name} ?",
+        "text": "Ses fichiers, son ZIP et son manifeste sont supprimés définitivement. Le modèle est conservé.",
+        "confirm": "Supprimer le lot",
+        "done": "{name} supprimé."
+      },
+      "template": {
+        "action": "Supprimer le modèle {name}",
+        "title": "Supprimer « {name} » ?",
+        "text": "Toutes les révisions sont supprimées{runs, plural, =0 {.} one {, avec # lot et ses fichiers.} many {, avec # lots et leurs fichiers.} other {, avec # lots et leurs fichiers.}} Cette action est irréversible.",
+        "confirm": "Supprimer le modèle",
+        "done": "« {name} » supprimé."
+      }
     }
   }
 }

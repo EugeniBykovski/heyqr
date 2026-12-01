@@ -5649,6 +5649,27 @@
       "template_missing": "La revisione del modello non è disponibile",
       "file_missing": "Il file salvato mancava quando è stato creato lo ZIP",
       "unknown": "Non verificato"
+    },
+    "remove": {
+      "short": "Elimina",
+      "cancel": "Annulla",
+      "removing": "Eliminazione…",
+      "running": "Non puoi eliminare un lotto in corso. Attendi che finisca.",
+      "failed": "Non è stato possibile eliminarlo. Riprova.",
+      "job": {
+        "action": "Elimina {name}",
+        "title": "Eliminare {name}?",
+        "text": "I suoi file, lo ZIP e il manifest vengono eliminati definitivamente. Il modello resta.",
+        "confirm": "Elimina lotto",
+        "done": "{name} eliminato."
+      },
+      "template": {
+        "action": "Elimina il modello {name}",
+        "title": "Eliminare “{name}”?",
+        "text": "Tutte le revisioni vengono eliminate{runs, plural, =0 {.} one {, insieme a # lotto e ai suoi file.} many {, insieme a # lotti e ai loro file.} other {, insieme a # lotti e ai loro file.}} L’operazione non si può annullare.",
+        "confirm": "Elimina modello",
+        "done": "“{name}” eliminato."
+      }
     }
   }
 }

@@ -5598,6 +5598,27 @@
       "template_missing": "模板修订不可用",
       "file_missing": "生成 ZIP 时缺少已存储的文件",
       "unknown": "未验证"
+    },
+    "remove": {
+      "short": "删除",
+      "cancel": "取消",
+      "removing": "正在删除…",
+      "running": "正在运行的批次无法删除。请等待其完成。",
+      "failed": "无法删除，请重试。",
+      "job": {
+        "action": "删除 {name}",
+        "title": "删除 {name}？",
+        "text": "其文件、ZIP 和清单将被永久删除。模板会保留。",
+        "confirm": "删除批次",
+        "done": "已删除 {name}。"
+      },
+      "template": {
+        "action": "删除模板 {name}",
+        "title": "删除“{name}”？",
+        "text": "{runs, plural, =0 {所有修订版本都将被删除。} other {所有修订版本以及 # 个批次及其文件都将被删除。}}此操作无法撤销。",
+        "confirm": "删除模板",
+        "done": "已删除“{name}”。"
+      }
     }
   }
 }

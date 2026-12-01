@@ -3,7 +3,8 @@
 import { CheckIcon, CircleCheckIcon, DownloadIcon, RotateCwIcon, TriangleAlertIcon } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useCallback, useEffect, useState } from "react";
-import { Link } from "@/i18n/navigation";
+import { Link, useRouter } from "@/i18n/navigation";
+import { RemoveButton } from "./remove-button";
 import type { BatchJobView as JobStatus } from "@/entities/batch";
 import { Badge } from "@/shared/ui/badge";
 import { Button } from "@/shared/ui/button";
@@ -36,6 +37,7 @@ export function BatchRun({ initial }: { initial: JobStatus }) {
   const format = useFormatter();
   const n = (v: number) => format.number(v);
   const [job, setJob] = useState(initial);
+  const router = useRouter();
   const [retrying, setRetrying] = useState(false);
   const [retryError, setRetryError] = useState(false);
 
@@ -268,6 +270,7 @@ export function BatchRun({ initial }: { initial: JobStatus }) {
             <Button asChild variant="secondary">
               <Link href={`/batch/new?template=${job.template.id}`}>{t("runAgain")}</Link>
             </Button>
+            <RemoveButton kind="job" id={job.id} name={`B-${job.number}`} onRemoved={() => router.push("/batch")} />
             {job.template.latest !== job.template.revision ? (
               <span className="self-center text-caption text-muted-foreground">
                 {t("newerRevision", { revision: job.template.latest })}

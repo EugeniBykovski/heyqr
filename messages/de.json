@@ -5653,6 +5653,27 @@
       "template_missing": "Die Revision der Vorlage ist nicht verfügbar",
       "file_missing": "Die gespeicherte Datei fehlte, als das ZIP erstellt wurde",
       "unknown": "Nicht geprüft"
+    },
+    "remove": {
+      "short": "Löschen",
+      "cancel": "Abbrechen",
+      "removing": "Wird gelöscht…",
+      "running": "Ein laufender Batch kann nicht gelöscht werden. Warte, bis er fertig ist.",
+      "failed": "Das Löschen hat nicht geklappt. Versuch es noch einmal.",
+      "job": {
+        "action": "{name} löschen",
+        "title": "{name} löschen?",
+        "text": "Seine Dateien, das ZIP und das Manifest werden endgültig gelöscht. Die Vorlage bleibt erhalten.",
+        "confirm": "Batch löschen",
+        "done": "{name} gelöscht."
+      },
+      "template": {
+        "action": "Vorlage {name} löschen",
+        "title": "„{name}“ löschen?",
+        "text": "Alle Revisionen werden gelöscht{runs, plural, =0 {.} one {, zusammen mit # Batch und seinen Dateien.} other {, zusammen mit # Batches und ihren Dateien.}} Das lässt sich nicht rückgängig machen.",
+        "confirm": "Vorlage löschen",
+        "done": "„{name}“ gelöscht."
+      }
     }
   }
 }

@@ -5653,6 +5653,27 @@
       "template_missing": "Şablon revizyonu kullanılamıyor",
       "file_missing": "ZIP oluşturulurken saklanan dosya bulunamadı",
       "unknown": "Doğrulanmadı"
+    },
+    "remove": {
+      "short": "Sil",
+      "cancel": "İptal",
+      "removing": "Siliniyor…",
+      "running": "Çalışan bir toplu işlem silinemez. Bitmesini bekleyin.",
+      "failed": "Silinemedi. Tekrar deneyin.",
+      "job": {
+        "action": "Sil: {name}",
+        "title": "{name} silinsin mi?",
+        "text": "Dosyaları, ZIP dosyası ve manifest kalıcı olarak silinir. Şablon korunur.",
+        "confirm": "Toplu işlemi sil",
+        "done": "{name} silindi."
+      },
+      "template": {
+        "action": "Şablonu sil: {name}",
+        "title": "“{name}” silinsin mi?",
+        "text": "Tüm revizyonlar silinir{runs, plural, =0 {.} one {; # toplu işlem ve dosyaları da silinir.} other {; # toplu işlem ve dosyaları da silinir.}} Bu işlem geri alınamaz.",
+        "confirm": "Şablonu sil",
+        "done": "“{name}” silindi."
+      }
     }
   }
 }

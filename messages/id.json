@@ -5650,6 +5650,27 @@
       "template_missing": "Revisi templat tidak tersedia",
       "file_missing": "File yang disimpan hilang saat ZIP dibuat",
       "unknown": "Tidak terverifikasi"
+    },
+    "remove": {
+      "short": "Hapus",
+      "cancel": "Batal",
+      "removing": "Menghapus…",
+      "running": "Batch yang sedang berjalan tidak dapat dihapus. Tunggu hingga selesai.",
+      "failed": "Tidak dapat dihapus. Coba lagi.",
+      "job": {
+        "action": "Hapus {name}",
+        "title": "Hapus {name}?",
+        "text": "File, ZIP, dan manifesnya dihapus permanen. Templat tetap ada.",
+        "confirm": "Hapus batch",
+        "done": "{name} dihapus."
+      },
+      "template": {
+        "action": "Hapus templat {name}",
+        "title": "Hapus “{name}”?",
+        "text": "Semua revisi dihapus{runs, plural, =0 {.} other {, beserta # batch dan file-filenya.}} Tindakan ini tidak dapat dibatalkan.",
+        "confirm": "Hapus templat",
+        "done": "“{name}” dihapus."
+      }
     }
   }
 }

@@ -21,6 +21,8 @@ import {
   launchJob,
   listJobs,
   listTemplates,
+  removeJob,
+  removeTemplate,
   retryFailed,
   reviseTemplate,
   rowCounts,
@@ -283,5 +285,79 @@ describe.skipIf(!url)("Batch Studio (HEY-213, real PostgreSQL)", () => {
     ).toEqual([3, 7]);
     // A retry of a completed job starts nothing.
     expect((await retryFailed(db, owner.id, job.job.id))?.started).toBe(false);
+  });
+
+  it("removes a finished batch (owner only, never while running) and a template with its revisions and batches", async () => {
+    const t = must(await createTemplate(db, owner.id, { name: "To remove", design: record(""), patterns: patterns() }, newId));
+    const job = await launchJob(
+      db,
+      owner.id,
+      {
+        templateId: t.templateId,
+        revisionId: t.revisionId,
+        format: "svg",
+        idempotencyKey: `rm-${tag}`,
+        sourceName: "rm.csv",
+        skipped: 0,
+        rows: rows(2),
+      },
+      newId,
+    );
+    if (!job.ok) throw new Error("launch");
+    // Running: refused, for the owner too; another account doesn't find it.
+    expect(await removeJob(db, owner.id, job.job.id)).toEqual({ ok: false, error: "running" });
+    expect(await removeTemplate(db, owner.id, t.templateId)).toEqual({ ok: false, error: "running" });
+    expect(await removeJob(db, other.id, job.job.id)).toEqual({ ok: false, error: "not_found" });
+    for (;;) {
+      const claims = (await mine(`RM-${tag}`)).filter((c) => c.jobId === job.job.id || true);
+      if (!claims.length) break;
+      for (const c of claims)
+        await completeRow(db, c, { status: "verified", fileKey: `files/${c.rowId}.svg`, bytes: 1, decoded: c.payload });
+    }
+    for (const f of await claimFinishes(db, `RMF-${tag}`, 50))
+      await completeFinish(db, f, { key: `zip/${f.job.id}.zip`, name: "z.zip", files: 2, partial: false });
+    const second = await launchJob(
+      db,
+      owner.id,
+      {
+        templateId: t.templateId,
+        revisionId: t.revisionId,
+        format: "svg",
+        idempotencyKey: `rm2-${tag}`,
+        sourceName: "rm.csv",
+        skipped: 0,
+        rows: rows(1),
+      },
+      newId,
+    );
+    if (!second.ok) throw new Error("launch");
+    for (const c of await mine(`RM2-${tag}`))
+      await completeRow(db, c, { status: "verified", fileKey: `files/${c.rowId}.svg`, bytes: 1, decoded: c.payload });
+    for (const f of await claimFinishes(db, `RMF2-${tag}`, 50))
+      await completeFinish(db, f, { key: `zip/${f.job.id}.zip`, name: "z.zip", files: 1, partial: false });
+
+    const removed = await removeJob(db, owner.id, job.job.id);
+    expect(removed.ok && removed.keys).toEqual(expect.arrayContaining([`zip/${job.job.id}.zip`]));
+    expect(removed.ok && removed.keys.length).toBe(3); // two row files and the ZIP
+    expect(await jobOf(db, owner.id, job.job.id)).toBeNull();
+    expect(
+      Number(
+        (
+          await db
+            .select({ n: sql<number>`count(*)::int` })
+            .from(schema.batchRow)
+            .where(eq(schema.batchRow.jobId, job.job.id))
+        )[0]?.n,
+      ),
+    ).toBe(0);
+    // Another account can't remove the template; the owner removes it with its revisions and remaining batch.
+    expect(await removeTemplate(db, other.id, t.templateId)).toEqual({ ok: false, error: "not_found" });
+    const gone = await removeTemplate(db, owner.id, t.templateId);
+    expect(gone.ok && gone.keys.length).toBe(2); // the second batch's row file and ZIP
+    expect(await templateRevision(db, owner.id, t.templateId)).toBeNull();
+    expect(
+      await db.query.batchTemplateRevision.findFirst({ where: eq(schema.batchTemplateRevision.templateId, t.templateId) }),
+    ).toBeUndefined();
+    expect(await jobOf(db, owner.id, second.job.id)).toBeNull();
   });
 });

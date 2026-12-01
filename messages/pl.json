@@ -5646,6 +5646,27 @@
       "template_missing": "Wersja szablonu jest niedostępna",
       "file_missing": "Zapisanego pliku brakowało podczas tworzenia ZIP",
       "unknown": "Niezweryfikowane"
+    },
+    "remove": {
+      "short": "Usuń",
+      "cancel": "Anuluj",
+      "removing": "Usuwanie…",
+      "running": "Nie można usunąć partii w trakcie przetwarzania. Poczekaj, aż się zakończy.",
+      "failed": "Nie udało się usunąć. Spróbuj ponownie.",
+      "job": {
+        "action": "Usuń {name}",
+        "title": "Usunąć {name}?",
+        "text": "Jej pliki, ZIP i manifest zostaną trwale usunięte. Szablon pozostanie.",
+        "confirm": "Usuń partię",
+        "done": "Usunięto {name}."
+      },
+      "template": {
+        "action": "Usuń szablon {name}",
+        "title": "Usunąć „{name}”?",
+        "text": "Wszystkie wersje zostaną usunięte{runs, plural, =0 {.} one {, razem z # partią i jej plikami.} few {, razem z # partiami i ich plikami.} many {, razem z # partiami i ich plikami.} other {, razem z # partii i ich plikami.}} Tego nie da się cofnąć.",
+        "confirm": "Usuń szablon",
+        "done": "Usunięto „{name}”."
+      }
     }
   }
 }

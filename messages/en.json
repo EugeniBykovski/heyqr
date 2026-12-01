@@ -5630,6 +5630,27 @@
       "template_missing": "The template revision isn’t available",
       "file_missing": "The stored file was missing when the ZIP was built",
       "unknown": "Not verified"
+    },
+    "remove": {
+      "short": "Remove",
+      "cancel": "Cancel",
+      "removing": "Removing…",
+      "running": "A running batch can’t be removed. Wait until it finishes.",
+      "failed": "It couldn’t be removed. Try again.",
+      "job": {
+        "action": "Remove {name}",
+        "title": "Remove {name}?",
+        "text": "Its files, ZIP and manifest are deleted for good. The template stays.",
+        "confirm": "Remove batch",
+        "done": "{name} removed."
+      },
+      "template": {
+        "action": "Remove template {name}",
+        "title": "Remove “{name}”?",
+        "text": "Every revision is deleted{runs, plural, =0 {.} one {, with # batch and its files.} other {, with # batches and their files.}} This can’t be undone.",
+        "confirm": "Remove template",
+        "done": "“{name}” removed."
+      }
     }
   }
 }

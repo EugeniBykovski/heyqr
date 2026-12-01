@@ -5646,6 +5646,27 @@
       "template_missing": "Phiên bản mẫu không khả dụng",
       "file_missing": "Thiếu tệp đã lưu khi tạo ZIP",
       "unknown": "Chưa xác minh"
+    },
+    "remove": {
+      "short": "Xóa",
+      "cancel": "Hủy",
+      "removing": "Đang xóa…",
+      "running": "Không thể xóa lô đang chạy. Hãy đợi đến khi lô hoàn tất.",
+      "failed": "Không xóa được. Hãy thử lại.",
+      "job": {
+        "action": "Xóa {name}",
+        "title": "Xóa {name}?",
+        "text": "Các tệp, tệp ZIP và manifest của lô sẽ bị xóa vĩnh viễn. Mẫu vẫn được giữ lại.",
+        "confirm": "Xóa lô",
+        "done": "Đã xóa {name}."
+      },
+      "template": {
+        "action": "Xóa mẫu {name}",
+        "title": "Xóa “{name}”?",
+        "text": "Mọi bản sửa đổi sẽ bị xóa{runs, plural, =0 {.} other {, cùng với # lô và các tệp của chúng.}} Không thể hoàn tác.",
+        "confirm": "Xóa mẫu",
+        "done": "Đã xóa “{name}”."
+      }
     }
   }
 }

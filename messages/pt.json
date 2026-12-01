@@ -5650,6 +5650,27 @@
       "template_missing": "A revisão do modelo não está disponível",
       "file_missing": "O arquivo armazenado estava faltando quando o ZIP foi criado",
       "unknown": "Não verificado"
+    },
+    "remove": {
+      "short": "Excluir",
+      "cancel": "Cancelar",
+      "removing": "Excluindo…",
+      "running": "Não é possível excluir um lote em andamento. Aguarde até ele terminar.",
+      "failed": "Não foi possível excluir. Tente novamente.",
+      "job": {
+        "action": "Excluir {name}",
+        "title": "Excluir {name}?",
+        "text": "Os arquivos, o ZIP e o manifesto dele são excluídos de vez. O modelo continua.",
+        "confirm": "Excluir lote",
+        "done": "{name} excluído."
+      },
+      "template": {
+        "action": "Excluir modelo {name}",
+        "title": "Excluir “{name}”?",
+        "text": "Todas as revisões são excluídas{runs, plural, =0 {.} one {, com # lote e seus arquivos.} many {, com # lotes e seus arquivos.} other {, com # lotes e seus arquivos.}} Isso não pode ser desfeito.",
+        "confirm": "Excluir modelo",
+        "done": "“{name}” excluído."
+      }
     }
   }
 }
