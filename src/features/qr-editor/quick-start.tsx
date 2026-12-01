@@ -51,8 +51,11 @@ const QUICK_FIELDS: Record<QuickType, readonly string[]> = {
   wifi: ["ssid", "security", "password"],
   contact: ["firstName", "lastName", "phone", "email"],
 };
-/** What the stage shows until the fields are complete: HeyQR's own address, never a domain it doesn't own. */
-const PLACEHOLDER_VALUE = env.NEXT_PUBLIC_APP_URL;
+/**
+ * What the stage shows until the fields are complete: a public HeyQR demo (the Little Fern Café Café Kit example,
+ * HEY-212), never a domain HeyQR doesn't own, so the first code a visitor sees really opens something.
+ */
+const PLACEHOLDER_VALUE = `${env.NEXT_PUBLIC_APP_URL}/cafe-kit`;
 
 /**
  * Design "hero": the real tool on the first screen. Copy, live stage and tool card share one grid:
@@ -108,6 +111,10 @@ export function QuickStart({ copy, revealLine }: { copy: ReactNode; revealLine: 
   const tooLong = capacity.ok ? null : capacity;
   const value = design.model === "dynamic" || valid || tooLong ? encoded : PLACEHOLDER_VALUE;
   const scan = useMemo(() => (tooLong ? null : composeShared(layout, value).scan), [layout, value, tooLong]);
+  // Nothing typed yet: the stage shows the demo code, which is a complete, scannable code of its own.
+  const showingDemo = !valid && !tooLong && JSON.stringify(design.content) === JSON.stringify(directContent(emptyContent(type)));
+  // "Scan verified" only when the code actually drawn passes the scan check (HEY-212); otherwise "Live preview".
+  const verified = Boolean(scan?.ok) && (valid || showingDemo);
   const prices = usePrices();
   const price = formatMoney(prices.cents.single, prices.currency);
 
@@ -187,11 +194,15 @@ export function QuickStart({ copy, revealLine }: { copy: ReactNode; revealLine: 
           <Stage>
             <StageBar>
               <span className="min-w-0 grow truncate px-1 text-label">{stageLabel ?? t("stageTitle", { type: tTypes(type) })}</span>
-              <Badge variant={tooLong ? "danger" : scan?.ok && valid ? "success" : "neutral"}>
-                {tooLong ? tEditor("tooLong.badge") : scan?.ok && valid ? t("scans") : t("livePreview")}
+              <Badge variant={tooLong ? "danger" : verified ? "success" : "neutral"}>
+                {tooLong ? tEditor("tooLong.badge") : verified ? t("scanVerified") : t("livePreview")}
               </Badge>
             </StageBar>
-            <StageCanvas height="clamp(13.75rem, 26cqi, 26rem)">
+            {/* HEY-212: a restrained violet-to-coral wash around the art (outside the code's own quiet zone). */}
+            <StageCanvas
+              height="clamp(13.75rem, 26cqi, 26rem)"
+              className="bg-linear-135 from-(--color-violet-200) via-(--color-violet-50) to-(--color-red-50)"
+            >
               <QrPreview
                 layout={layout}
                 value={value}
