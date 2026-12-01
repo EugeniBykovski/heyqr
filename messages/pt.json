@@ -520,24 +520,46 @@
     },
     "cafeKit": {
       "badge": "Novo",
-      "title": "Um só QR de cardápio em cada mesa, vitrine e balcão",
-      "lead": "O Café Kit imprime um só QR de cardápio em três layouts: um display de mesa, um adesivo de vitrine e um cartão de balcão. Use o link do cardápio que você já tem ou crie o cardápio no HeyQR.",
-      "facts": {
-        "oneQr": {
-          "title": "Um QR, três layouts de impressão",
-          "text": "As três peças têm o mesmo código e abrem o mesmo cardápio, com tamanhos exatos, sangria e marcas de corte para a gráfica."
-        },
+      "title": "Do seu cardápio a cada mesa, e depois",
+      "lead": "O Little Fern Café traz o cardápio, imprime um só QR de cardápio como display de mesa, adesivo de vitrine e cartão de balcão, e continua gerenciando o QR depois do lançamento.",
+      "plans": {
+        "menuTitle": "Criar o cardápio no HeyQR",
+        "menu": "Montar e visualizar é grátis. Para publicar, é preciso um plano Dinâmico ativo: o teste do Starter de {days} dias (sem cartão) ou o Starter por {starter}/mês para {dyn} códigos Dinâmicos.",
+        "filesTitle": "Baixar os arquivos de impressão",
+        "files": "Os PDFs de impressão com sangria e a ficha de especificações exigem um Print Pack: {pack} uma única vez por QR, ou um dos {packs} incluídos todo mês no Studio. PNG e SVG vêm com o código (um plano Dinâmico, ou QR avulso por {single} para um código estático)."
+      },
+      "sameQr": "As três peças têm o mesmo QR e abrem o mesmo cardápio.",
+      "menuPreview": "Cardápio do Little Fern Café como os clientes veem (demo)",
+      "example": "Abrir o exemplo completo do Little Fern Café",
+      "after": {
+        "title": "Depois da impressão, o mesmo QR continua funcionando",
         "test": {
-          "title": "Teste no seu celular antes de comprar",
-          "text": "A prévia de impressão mostra um código de teste para cada peça no tamanho real. Escaneie com o celular e confirme que o cardápio abre. É grátis e nunca conta como escaneamento."
+          "title": "Teste no seu celular",
+          "text": "Antes de imprimir, a prévia de impressão mostra um código de teste para a peça e o tamanho exatos. Escaneie com o celular e confirme que o cardápio abre. Escaneamentos de teste nunca são contados.",
+          "chip": "Escaneamento OK",
+          "line": "{piece} · {size}",
+          "avail": "Grátis na prévia de impressão, antes de comprar",
+          "cta": "Experimentar o teste de exemplo"
         },
         "monitor": {
-          "title": "Monitoramento do link no Starter e no Studio",
-          "text": "Para um código Dinâmico que abre o site do seu próprio cardápio, verificamos o link a cada 10 minutos e enviamos um e-mail se os clientes forem ver um erro. Um cardápio hospedado no HeyQR não precisa disso."
+          "title": "Monitoramento do link",
+          "text": "Abrimos o link do cardápio a cada 10 minutos e enviamos um e-mail se os clientes forem ver um erro, para você corrigir sem reimprimir.",
+          "chip": "Link OK",
+          "line": "verificado há 4 min",
+          "avail": "Para códigos Dinâmicos ativos que abrem um site, no Starter e no Studio. Um cardápio hospedado no HeyQR não tem link externo para verificar.",
+          "cta": "Veja o que cada plano inclui"
+        },
+        "placements": {
+          "title": "Compare escaneamentos por local",
+          "text": "Os três layouts do Café Kit compartilham um QR, então os escaneamentos deles são contados juntos. Para comparar lugares, adicione locais: cada um é um link Dinâmico próprio, com sua própria contagem de escaneamentos.",
+          "chart": "Escaneamentos por local, últimos 30 dias (dados de demonstração)",
+          "table": "Mesa 01",
+          "window": "Vitrine",
+          "packaging": "Embalagem",
+          "avail": "Cada local usa uma vaga Dinâmica (o Starter tem {dyn}). Os locais partem de um código Dinâmico que abre um site; um cardápio hospedado no HeyQR ainda não pode ser dividido em locais.",
+          "cta": "Comece com o link do seu cardápio"
         }
-      },
-      "same": "Qualquer que seja a peça escaneada, o mesmo cardápio abre no celular do cliente.",
-      "example": "Ver o exemplo do Little Fern Café"
+      }
     }
   },
   "pricing": {

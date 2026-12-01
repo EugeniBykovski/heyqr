@@ -520,24 +520,46 @@
     },
     "cafeKit": {
       "badge": "New",
-      "title": "One menu QR on every table, window and counter",
-      "lead": "The Café Kit prints one menu QR in three layouts: a table tent, a window sticker and a counter card. Bring the menu link you already have, or build the menu in HeyQR.",
-      "facts": {
-        "oneQr": {
-          "title": "One QR, three print layouts",
-          "text": "All three pieces carry the same code and open the same menu, with exact sizes, bleed and crop marks for the print shop."
-        },
+      "title": "From your menu to every table, and after",
+      "lead": "Little Fern Café brings its menu, prints one menu QR as a table tent, a window sticker and a counter card, and keeps managing the QR after launch.",
+      "plans": {
+        "menuTitle": "Creating the menu in HeyQR",
+        "menu": "Building and previewing are free. Publishing needs an active Dynamic plan: the {days}-day Starter trial (no card) or Starter at {starter}/month for {dyn} Dynamic codes.",
+        "filesTitle": "Downloading the print files",
+        "files": "The print PDFs with bleed and the specifications sheet need a Print Pack: {pack} once per QR, or one of the {packs} included each month with Studio. PNG and SVG come with the code (a Dynamic plan, or Single QR {single} for a static code)."
+      },
+      "sameQr": "All three pieces carry the same QR and open the same menu.",
+      "menuPreview": "Little Fern Café menu as guests see it (demo)",
+      "example": "Open the full Little Fern Café example",
+      "after": {
+        "title": "After printing, the same QR keeps working",
         "test": {
-          "title": "Test it on your phone before you buy",
-          "text": "Print Preview shows a test code for each piece at its real size. Scan it with your phone and confirm the menu opens. It's free and never counted as a scan."
+          "title": "Test on your phone",
+          "text": "Before you print, Print Preview shows a test code for the exact piece and size. Scan it with your phone and confirm the menu opens. Test scans are never counted.",
+          "chip": "Good scan",
+          "line": "{piece} · {size}",
+          "avail": "Free in Print Preview, before you buy",
+          "cta": "Try the sample test"
         },
         "monitor": {
-          "title": "Link monitoring on Starter and Studio",
-          "text": "For a Dynamic code that opens your own menu website, we check the link every 10 minutes and email you if guests would see an error. A menu hosted by HeyQR doesn't need it."
+          "title": "Destination monitoring",
+          "text": "We open the menu link every 10 minutes and email you if guests would see an error, so you can fix it without reprinting.",
+          "chip": "Link OK",
+          "line": "checked 4 min ago",
+          "avail": "For active Dynamic codes that open a website, on Starter and Studio. A menu hosted by HeyQR has no outside link to check.",
+          "cta": "See what each plan includes"
+        },
+        "placements": {
+          "title": "Compare scans by placement",
+          "text": "The three Café Kit layouts share one QR, so their scans count together. To compare places, add placements: each one is its own Dynamic link with its own scan count.",
+          "chart": "Scans by placement, last 30 days (demo data)",
+          "table": "Table 01",
+          "window": "Window",
+          "packaging": "Packaging",
+          "avail": "Each placement uses one Dynamic slot (Starter has {dyn}). Placements start from a Dynamic code that opens a website; a menu hosted by HeyQR can't be split into placements yet.",
+          "cta": "Start with your menu link"
         }
-      },
-      "same": "Scanned from any of the three pieces, the same menu opens on the guest's phone.",
-      "example": "See the Little Fern Café example"
+      }
     }
   },
   "pricing": {

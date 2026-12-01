@@ -520,24 +520,46 @@
     },
     "cafeKit": {
       "badge": "Novità",
-      "title": "Un solo QR del menu su ogni tavolo, vetrina e bancone",
-      "lead": "Il Café Kit stampa un solo QR del menu in tre layout: un segnatavolo, una vetrofania e un cartoncino da banco. Usa il link al menu che hai già, oppure crea il menu in HeyQR.",
-      "facts": {
-        "oneQr": {
-          "title": "Un QR, tre layout di stampa",
-          "text": "Tutti e tre i materiali hanno lo stesso codice e aprono lo stesso menu, con dimensioni esatte, abbondanza e crocini di taglio per la tipografia."
-        },
+      "title": "Dal tuo menu a ogni tavolo, e oltre",
+      "lead": "Little Fern Café porta il suo menu, stampa un solo QR del menu come segnatavolo, vetrofania e cartoncino da banco, e continua a gestire il QR dopo il lancio.",
+      "plans": {
+        "menuTitle": "Creare il menu in HeyQR",
+        "menu": "Creare e visualizzare l’anteprima è gratis. Per pubblicare serve un piano Dinamico attivo: la prova Starter di {days} giorni (senza carta) o Starter a {starter}/mese per {dyn} codici Dinamici.",
+        "filesTitle": "Scaricare i file di stampa",
+        "files": "I PDF di stampa con abbondanza e la scheda delle specifiche richiedono un Print Pack: {pack} una tantum per QR, oppure uno dei {packs} inclusi ogni mese con Studio. PNG e SVG sono inclusi con il codice (un piano Dinamico, o Single QR a {single} per un codice statico)."
+      },
+      "sameQr": "Tutti e tre i materiali hanno lo stesso QR e aprono lo stesso menu.",
+      "menuPreview": "Il menu di Little Fern Café come lo vedono i clienti (demo)",
+      "example": "Apri l’esempio completo di Little Fern Café",
+      "after": {
+        "title": "Dopo la stampa, lo stesso QR continua a funzionare",
         "test": {
-          "title": "Provalo sul telefono prima di acquistare",
-          "text": "L’anteprima di stampa mostra un codice di prova per ogni materiale nella sua dimensione reale. Scansionalo con il telefono e verifica che il menu si apra. È gratis e non viene mai conteggiato come scansione."
+          "title": "Prova sul tuo telefono",
+          "text": "Prima di stampare, l’anteprima di stampa mostra un codice di prova per il materiale e la dimensione esatti. Scansionalo con il telefono e verifica che il menu si apra. Le scansioni di prova non vengono mai conteggiate.",
+          "chip": "Scansione riuscita",
+          "line": "{piece} · {size}",
+          "avail": "Gratis nell’anteprima di stampa, prima dell’acquisto",
+          "cta": "Prova il test di esempio"
         },
         "monitor": {
-          "title": "Monitoraggio del link in Starter e Studio",
-          "text": "Per un codice Dinamico che apre il sito del tuo menu, controlliamo il link ogni 10 minuti e ti scriviamo via email se i clienti vedrebbero un errore. Un menu ospitato da HeyQR non ne ha bisogno."
+          "title": "Monitoraggio del link",
+          "text": "Apriamo il link al menu ogni 10 minuti e ti scriviamo via email se i clienti vedrebbero un errore, così puoi correggerlo senza ristampare.",
+          "chip": "Link OK",
+          "line": "controllato 4 min fa",
+          "avail": "Per i codici Dinamici attivi che aprono un sito web, con Starter e Studio. Un menu ospitato da HeyQR non ha un link esterno da controllare.",
+          "cta": "Scopri cosa include ogni piano"
+        },
+        "placements": {
+          "title": "Confronta le scansioni per collocazione",
+          "text": "I tre layout del Café Kit condividono un solo QR, quindi le loro scansioni si sommano. Per confrontare i luoghi, aggiungi collocazioni: ognuna è un link Dinamico a sé con il proprio conteggio di scansioni.",
+          "chart": "Scansioni per collocazione, ultimi 30 giorni (dati dimostrativi)",
+          "table": "Tavolo 01",
+          "window": "Vetrina",
+          "packaging": "Confezione",
+          "avail": "Ogni collocazione usa un posto Dinamico (Starter ne ha {dyn}). Le collocazioni partono da un codice Dinamico che apre un sito web; un menu ospitato da HeyQR non si può ancora suddividere in collocazioni.",
+          "cta": "Inizia dal link del tuo menu"
         }
-      },
-      "same": "Qualunque dei tre materiali venga scansionato, sul telefono del cliente si apre lo stesso menu.",
-      "example": "Vedi l’esempio di Little Fern Café"
+      }
     }
   },
   "pricing": {

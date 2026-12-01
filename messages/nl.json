@@ -520,24 +520,46 @@
     },
     "cafeKit": {
       "badge": "Nieuw",
-      "title": "Eén menukaart-QR op elke tafel, ruit en toonbank",
-      "lead": "De Café Kit print één menukaart-QR in drie lay-outs: een tafelstandaard, een raamsticker en een toonbankkaart. Gebruik de menulink die je al hebt, of maak de menukaart in HeyQR.",
-      "facts": {
-        "oneQr": {
-          "title": "Eén QR, drie printlay-outs",
-          "text": "Alle drie de stukken hebben dezelfde code en openen dezelfde menukaart, met exacte formaten, afloop en snijtekens voor de drukkerij."
-        },
+      "title": "Van je menukaart tot op elke tafel, en daarna",
+      "lead": "Little Fern Café brengt zijn menukaart mee, print één menukaart-QR als tafelstandaard, raamsticker en toonbankkaart, en blijft de QR na de lancering beheren.",
+      "plans": {
+        "menuTitle": "De menukaart maken in HeyQR",
+        "menu": "Samenstellen en bekijken is gratis. Voor publiceren is een actief Dynamisch abonnement nodig: de Starter-proefperiode van {days} dagen (geen kaart) of Starter voor {starter}/maand met {dyn} Dynamische codes.",
+        "filesTitle": "De printbestanden downloaden",
+        "files": "Voor de print-PDF’s met afloop en het specificatieblad heb je een Print Pack nodig: {pack} eenmalig per QR, of een van de {packs} die elke maand bij Studio zijn inbegrepen. PNG en SVG horen bij de code (een Dynamisch abonnement, of Single QR van {single} voor een statische code)."
+      },
+      "sameQr": "Alle drie de stukken hebben dezelfde QR en openen dezelfde menukaart.",
+      "menuPreview": "Menukaart van Little Fern Café zoals gasten die zien (demo)",
+      "example": "Open het volledige voorbeeld van Little Fern Café",
+      "after": {
+        "title": "Na het printen blijft dezelfde QR werken",
         "test": {
-          "title": "Test op je telefoon voordat je koopt",
-          "text": "Het printvoorbeeld toont voor elk stuk een testcode op ware grootte. Scan hem met je telefoon en controleer of de menukaart opent. Het is gratis en telt nooit als scan."
+          "title": "Test op je telefoon",
+          "text": "Voordat je print, toont het printvoorbeeld een testcode voor precies dit stuk en formaat. Scan hem met je telefoon en controleer of de menukaart opent. Testscans worden nooit geteld.",
+          "chip": "Scan gelukt",
+          "line": "{piece} · {size}",
+          "avail": "Gratis in het printvoorbeeld, voordat je koopt",
+          "cta": "Probeer de voorbeeldtest"
         },
         "monitor": {
-          "title": "Linkbewaking in Starter en Studio",
-          "text": "Voor een Dynamische code die je eigen menukaartwebsite opent, controleren we de link elke 10 minuten en mailen we je als gasten een foutmelding zouden zien. Een menukaart die door HeyQR wordt gehost, heeft dat niet nodig."
+          "title": "Linkbewaking",
+          "text": "We openen de menulink elke 10 minuten en mailen je als gasten een foutmelding zouden zien, zodat je het kunt oplossen zonder opnieuw te printen.",
+          "chip": "Link OK",
+          "line": "4 min geleden gecontroleerd",
+          "avail": "Voor actieve Dynamische codes die een website openen, in Starter en Studio. Een menukaart die door HeyQR wordt gehost, heeft geen externe link om te controleren.",
+          "cta": "Bekijk wat elk abonnement bevat"
+        },
+        "placements": {
+          "title": "Vergelijk scans per plaatsing",
+          "text": "De drie Café Kit-lay-outs delen één QR, dus hun scans tellen samen. Wil je plekken vergelijken, voeg dan plaatsingen toe: elke plaatsing is een eigen Dynamische link met een eigen aantal scans.",
+          "chart": "Scans per plaatsing, laatste 30 dagen (demogegevens)",
+          "table": "Tafel 01",
+          "window": "Etalage",
+          "packaging": "Verpakking",
+          "avail": "Elke plaatsing gebruikt één Dynamische plek (Starter heeft er {dyn}). Plaatsingen beginnen bij een Dynamische code die een website opent; een menukaart die door HeyQR wordt gehost, kan nog niet in plaatsingen worden opgesplitst.",
+          "cta": "Begin met je menulink"
         }
-      },
-      "same": "Welk van de drie stukken er ook wordt gescand, op de telefoon van de gast opent dezelfde menukaart.",
-      "example": "Bekijk het voorbeeld van Little Fern Café"
+      }
     }
   },
   "pricing": {

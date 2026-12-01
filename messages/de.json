@@ -520,24 +520,46 @@
     },
     "cafeKit": {
       "badge": "Neu",
-      "title": "Ein Speisekarten-QR für Tisch, Fenster und Theke",
-      "lead": "Das Café Kit druckt einen Speisekarten-QR in drei Layouts: Tischaufsteller, Fensteraufkleber und Thekenkarte. Nutze den Speisekarten-Link, den du schon hast, oder erstelle die Speisekarte in HeyQR.",
-      "facts": {
-        "oneQr": {
-          "title": "Ein QR, drei Drucklayouts",
-          "text": "Alle drei Teile tragen denselben Code und öffnen dieselbe Speisekarte, mit exakten Maßen, Beschnitt und Schnittmarken für die Druckerei."
-        },
+      "title": "Von der Speisekarte an jeden Tisch – und darüber hinaus",
+      "lead": "Das Little Fern Café bringt seine Speisekarte mit, druckt einen Speisekarten-QR als Tischaufsteller, Fensteraufkleber und Thekenkarte und verwaltet den QR auch nach dem Start weiter.",
+      "plans": {
+        "menuTitle": "Speisekarte in HeyQR erstellen",
+        "menu": "Erstellen und Vorschau sind kostenlos. Zum Veröffentlichen brauchst du einen aktiven dynamischen Tarif: die {days}-tägige Starter-Testphase (ohne Karte) oder Starter für {starter}/Monat mit {dyn} dynamischen Codes.",
+        "filesTitle": "Druckdateien herunterladen",
+        "files": "Für die Druck-PDFs mit Beschnitt und das Spezifikationsblatt brauchst du ein Print Pack: {pack} einmalig pro QR oder eines der {packs}, die in Studio jeden Monat enthalten sind. PNG und SVG gehören zum Code (ein dynamischer Tarif oder Single QR zu {single} für einen statischen Code)."
+      },
+      "sameQr": "Alle drei Teile tragen denselben QR und öffnen dieselbe Speisekarte.",
+      "menuPreview": "Speisekarte des Little Fern Café aus Sicht der Gäste (Demo)",
+      "example": "Vollständiges Beispiel Little Fern Café öffnen",
+      "after": {
+        "title": "Nach dem Druck funktioniert derselbe QR weiter",
         "test": {
-          "title": "Vor dem Kauf auf dem Handy testen",
-          "text": "Die Druckvorschau zeigt für jedes Teil einen Testcode in Originalgröße. Scanne ihn mit deinem Handy und prüfe, ob sich die Speisekarte öffnet. Das ist kostenlos und zählt nie als Scan."
+          "title": "Auf dem Handy testen",
+          "text": "Vor dem Druck zeigt die Druckvorschau einen Testcode für genau dieses Teil und diese Größe. Scanne ihn mit deinem Handy und prüfe, ob sich die Speisekarte öffnet. Testscans werden nie gezählt.",
+          "chip": "Scan erfolgreich",
+          "line": "{piece} · {size}",
+          "avail": "Kostenlos in der Druckvorschau, schon vor dem Kauf",
+          "cta": "Beispieltest ausprobieren"
         },
         "monitor": {
-          "title": "Link-Überwachung in Starter und Studio",
-          "text": "Wenn ein dynamischer Code deine eigene Speisekarten-Website öffnet, prüfen wir den Link alle 10 Minuten und schicken dir eine E-Mail, wenn Gäste einen Fehler sehen würden. Eine bei HeyQR gehostete Speisekarte braucht das nicht."
+          "title": "Link-Überwachung",
+          "text": "Wir öffnen den Speisekarten-Link alle 10 Minuten und schicken dir eine E-Mail, wenn Gäste einen Fehler sehen würden. So kannst du ihn beheben, ohne neu zu drucken.",
+          "chip": "Link OK",
+          "line": "vor 4 Min. geprüft",
+          "avail": "Für aktive dynamische Codes, die eine Website öffnen, in Starter und Studio. Eine bei HeyQR gehostete Speisekarte hat keinen externen Link, den wir prüfen könnten.",
+          "cta": "Leistungen der Tarife ansehen"
+        },
+        "placements": {
+          "title": "Scans nach Standort vergleichen",
+          "text": "Die drei Café-Kit-Layouts teilen sich einen QR, daher werden ihre Scans zusammengezählt. Um Orte zu vergleichen, füge Standorte hinzu: Jeder ist ein eigener dynamischer Link mit eigener Scanzahl.",
+          "chart": "Scans nach Standort, letzte 30 Tage (Demodaten)",
+          "table": "Tisch 01",
+          "window": "Schaufenster",
+          "packaging": "Verpackung",
+          "avail": "Jeder Standort belegt einen dynamischen Platz (Starter hat {dyn}). Standorte entstehen aus einem dynamischen Code, der eine Website öffnet; eine bei HeyQR gehostete Speisekarte lässt sich noch nicht in Standorte aufteilen.",
+          "cta": "Mit deinem Speisekarten-Link starten"
         }
-      },
-      "same": "Egal, welches der drei Teile gescannt wird: Auf dem Handy des Gastes öffnet sich dieselbe Speisekarte.",
-      "example": "Beispiel Little Fern Café ansehen"
+      }
     }
   },
   "pricing": {

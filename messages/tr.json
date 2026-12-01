@@ -520,24 +520,46 @@
     },
     "cafeKit": {
       "badge": "Yeni",
-      "title": "Her masada, vitrinde ve tezgâhta tek menü QR’ı",
-      "lead": "Café Kit tek bir menü QR’ını üç düzende basar: masa kartı, vitrin etiketi ve tezgâh kartı. Zaten sahip olduğunuz menü bağlantısını kullanın ya da menüyü HeyQR’da oluşturun.",
-      "facts": {
-        "oneQr": {
-          "title": "Tek QR, üç baskı düzeni",
-          "text": "Üç parçanın hepsi aynı kodu taşır ve aynı menüyü açar; matbaa için tam boyutlar, taşma payı ve kesim işaretleriyle."
-        },
+      "title": "Menünüzden her masaya ve sonrasına",
+      "lead": "Little Fern Café menüsünü getirir, tek bir menü QR’ını masa kartı, vitrin etiketi ve tezgâh kartı olarak basar ve yayından sonra da QR’ı yönetmeye devam eder.",
+      "plans": {
+        "menuTitle": "Menüyü HeyQR’da oluşturma",
+        "menu": "Oluşturmak ve önizlemek ücretsizdir. Yayınlamak için etkin bir Dinamik plan gerekir: {days} günlük Starter denemesi (kart gerekmez) veya {dyn} Dinamik kod için aylık {starter} ile Starter.",
+        "filesTitle": "Baskı dosyalarını indirme",
+        "files": "Taşma paylı baskı PDF’leri ve özellikler sayfası için Print Pack gerekir: QR başına bir kez {pack} veya Studio’ya her ay dahil olan {packs} paketten biri. PNG ve SVG kodla birlikte gelir (bir Dinamik plan veya statik kod için {single} ile Single QR)."
+      },
+      "sameQr": "Üç parçanın hepsi aynı QR’ı taşır ve aynı menüyü açar.",
+      "menuPreview": "Misafirlerin gördüğü haliyle Little Fern Café menüsü (demo)",
+      "example": "Little Fern Café örneğinin tamamını açın",
+      "after": {
+        "title": "Baskıdan sonra aynı QR çalışmaya devam eder",
         "test": {
-          "title": "Satın almadan önce telefonunuzda test edin",
-          "text": "Baskı Önizlemesi her parça için gerçek boyutunda bir test kodu gösterir. Telefonunuzla tarayın ve menünün açıldığını doğrulayın. Ücretsizdir ve asla tarama olarak sayılmaz."
+          "title": "Telefonunuzda test edin",
+          "text": "Baskıdan önce Baskı Önizlemesi tam olarak o parça ve boyut için bir test kodu gösterir. Telefonunuzla tarayın ve menünün açıldığını doğrulayın. Test taramaları asla sayılmaz.",
+          "chip": "Tarama başarılı",
+          "line": "{piece} · {size}",
+          "avail": "Baskı Önizlemesinde ücretsiz, satın almadan önce",
+          "cta": "Örnek testi deneyin"
         },
         "monitor": {
-          "title": "Starter ve Studio’da bağlantı izleme",
-          "text": "Kendi menü web sitenizi açan bir Dinamik kod için bağlantıyı 10 dakikada bir kontrol eder, misafirler bir hatayla karşılaşacaksa size e-posta göndeririz. HeyQR’da barındırılan bir menünün buna ihtiyacı yoktur."
+          "title": "Bağlantı izleme",
+          "text": "Menü bağlantısını 10 dakikada bir açar, misafirler bir hatayla karşılaşacaksa size e-posta göndeririz; böylece yeniden basmadan düzeltebilirsiniz.",
+          "chip": "Bağlantı çalışıyor",
+          "line": "4 dk önce kontrol edildi",
+          "avail": "Starter ve Studio’da, bir web sitesi açan etkin Dinamik kodlar için. HeyQR’da barındırılan bir menünün kontrol edilecek dış bağlantısı yoktur.",
+          "cta": "Her planın neler içerdiğini görün"
+        },
+        "placements": {
+          "title": "Taramaları konuma göre karşılaştırın",
+          "text": "Üç Café Kit düzeni tek bir QR’ı paylaşır, bu yüzden taramaları birlikte sayılır. Yerleri karşılaştırmak için konum ekleyin: her biri kendi tarama sayısı olan ayrı bir Dinamik bağlantıdır.",
+          "chart": "Konuma göre taramalar, son 30 gün (demo verisi)",
+          "table": "Masa 01",
+          "window": "Vitrin",
+          "packaging": "Ambalaj",
+          "avail": "Her konum bir Dinamik yer kullanır (Starter’da {dyn} yer vardır). Konumlar, bir web sitesi açan Dinamik bir koddan başlar; HeyQR’da barındırılan bir menü henüz konumlara ayrılamaz.",
+          "cta": "Menü bağlantınızla başlayın"
         }
-      },
-      "same": "Üç parçadan hangisi taranırsa taransın, misafirin telefonunda aynı menü açılır.",
-      "example": "Little Fern Café örneğini görün"
+      }
     }
   },
   "pricing": {

@@ -520,24 +520,46 @@
     },
     "cafeKit": {
       "badge": "Mới",
-      "title": "Một mã QR thực đơn trên mọi bàn, cửa kính và quầy",
-      "lead": "Café Kit in một mã QR thực đơn theo ba bố cục: bảng để bàn, nhãn dán cửa kính và thẻ để quầy. Dùng liên kết thực đơn bạn đã có, hoặc tạo thực đơn trên HeyQR.",
-      "facts": {
-        "oneQr": {
-          "title": "Một QR, ba bố cục in",
-          "text": "Cả ba ấn phẩm mang cùng một mã và mở cùng một thực đơn, với kích thước chính xác, tràn lề và dấu cắt cho nhà in."
-        },
+      "title": "Từ thực đơn đến từng bàn, và cả sau đó",
+      "lead": "Little Fern Café mang thực đơn của mình, in một mã QR thực đơn thành bảng để bàn, nhãn dán cửa kính và thẻ để quầy, rồi tiếp tục quản lý mã QR đó sau khi ra mắt.",
+      "plans": {
+        "menuTitle": "Tạo thực đơn trên HeyQR",
+        "menu": "Tạo và xem trước miễn phí. Để xuất bản cần gói Động đang hoạt động: dùng thử Starter {days} ngày (không cần thẻ) hoặc Starter {starter}/tháng cho {dyn} mã Động.",
+        "filesTitle": "Tải xuống tệp in",
+        "files": "PDF in có tràn lề và bảng thông số cần Print Pack: {pack} một lần cho mỗi QR, hoặc một trong {packs} Print Pack có sẵn mỗi tháng trong Studio. PNG và SVG đi kèm mã (gói Động, hoặc QR đơn lẻ {single} cho mã tĩnh)."
+      },
+      "sameQr": "Cả ba ấn phẩm mang cùng một mã QR và mở cùng một thực đơn.",
+      "menuPreview": "Thực đơn Little Fern Café như khách nhìn thấy (bản mẫu)",
+      "example": "Mở ví dụ đầy đủ của Little Fern Café",
+      "after": {
+        "title": "Sau khi in, vẫn mã QR đó tiếp tục hoạt động",
         "test": {
-          "title": "Thử trên điện thoại trước khi mua",
-          "text": "Xem trước bản in hiển thị mã thử cho từng ấn phẩm ở kích thước thật. Quét bằng điện thoại và xác nhận thực đơn mở ra. Hoàn toàn miễn phí và không bao giờ được tính là lượt quét."
+          "title": "Thử trên điện thoại",
+          "text": "Trước khi in, Xem trước bản in hiển thị mã thử cho đúng ấn phẩm và kích thước. Quét bằng điện thoại và xác nhận thực đơn mở ra. Lượt quét thử không bao giờ được tính.",
+          "chip": "Quét thành công",
+          "line": "{piece} · {size}",
+          "avail": "Miễn phí trong Xem trước bản in, trước khi mua",
+          "cta": "Thử bản kiểm tra mẫu"
         },
         "monitor": {
-          "title": "Giám sát liên kết trong Starter và Studio",
-          "text": "Với mã Động mở trang web thực đơn của riêng bạn, chúng tôi kiểm tra liên kết mỗi 10 phút và gửi email cho bạn nếu khách sẽ gặp lỗi. Thực đơn do HeyQR lưu trữ không cần tính năng này."
+          "title": "Giám sát liên kết",
+          "text": "Chúng tôi mở liên kết thực đơn mỗi 10 phút và gửi email cho bạn nếu khách sẽ gặp lỗi, để bạn sửa mà không cần in lại.",
+          "chip": "Liên kết ổn",
+          "line": "đã kiểm tra 4 phút trước",
+          "avail": "Dành cho mã Động đang hoạt động mở một trang web, trong Starter và Studio. Thực đơn do HeyQR lưu trữ không có liên kết bên ngoài để kiểm tra.",
+          "cta": "Xem mỗi gói gồm những gì"
+        },
+        "placements": {
+          "title": "So sánh lượt quét theo vị trí đặt",
+          "text": "Ba bố cục của Café Kit dùng chung một mã QR, nên lượt quét được tính chung. Để so sánh các nơi, hãy thêm vị trí đặt: mỗi vị trí là một liên kết Động riêng với số lượt quét riêng.",
+          "chart": "Lượt quét theo vị trí đặt, 30 ngày qua (dữ liệu mẫu)",
+          "table": "Bàn 01",
+          "window": "Cửa sổ",
+          "packaging": "Bao bì",
+          "avail": "Mỗi vị trí đặt dùng một suất Động (Starter có {dyn} suất). Vị trí đặt bắt đầu từ một mã Động mở trang web; thực đơn do HeyQR lưu trữ chưa thể chia thành vị trí đặt.",
+          "cta": "Bắt đầu với liên kết thực đơn"
         }
-      },
-      "same": "Dù khách quét ấn phẩm nào trong ba ấn phẩm, cùng một thực đơn sẽ mở trên điện thoại của họ.",
-      "example": "Xem ví dụ Little Fern Café"
+      }
     }
   },
   "pricing": {
