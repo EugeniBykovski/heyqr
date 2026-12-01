@@ -64,6 +64,8 @@ export function compareData(t: T, sheet: Record<Offer, number | null>, currency:
     },
     { id: "dynamic", label: t("cmp.dynamic"), hint: t("cmp.dynamicHint"), cells: [no, no, no, slots("starter"), slots("studio")] },
     { id: "analytics", label: t("cmp.analytics"), cells: [no, no, no, text(t("cmp.basic"), t("cmp.daily")), text(t("cmp.perCode"))] },
+    // HEY-209: basic destination checks and confirmed-outage email alerts on both plans, nothing faster or longer on Studio.
+    { id: "monitor", label: t("cmp.monitor"), hint: t("cmp.monitorHint"), cells: [no, no, no, text(t("cmp.basic")), text(t("cmp.basic"))] },
     {
       id: "printPack",
       label: t("cmp.printPack"),

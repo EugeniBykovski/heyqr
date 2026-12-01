@@ -6,6 +6,7 @@ const base = {
   NEXT_PUBLIC_APP_URL: "https://www.heyqr.me",
   NEXT_PUBLIC_SHORT_LINK_BASE: "https://www.heyqr.me/r",
   BETTER_AUTH_URL: "https://www.heyqr.me",
+  CRON_SECRET: "c".repeat(40),
 };
 const stripeLive = {
   STRIPE_SECRET_KEY: "sk_live_x",
@@ -106,5 +107,16 @@ describe("environmentProblems", () => {
       { variable: "SUPPORT_EMAIL", message: "required in production (the support contact shown before payment)" },
     ]);
     expect(environmentProblems("dev", { ...base })).not.toContainEqual(expect.objectContaining({ variable: "SUPPORT_EMAIL" }));
+  });
+
+  it("HEY-209: production needs the cron secret; the mail sink and loopback checks are refused outside local dev", () => {
+    const noCron = { ...base, CRON_SECRET: undefined };
+    expect(vars(environmentProblems("production", { ...noCron, ...stripeLive, ...email, ...storage }))).toEqual(["CRON_SECRET"]);
+    const devOnly = { EMAIL_SINK_DIR: "/tmp/mail", LINK_MONITOR_ALLOW_LOOPBACK: "1" };
+    expect(vars(environmentProblems("production", { ...base, ...stripeLive, ...email, ...storage, ...devOnly }))).toEqual([
+      "EMAIL_SINK_DIR",
+      "LINK_MONITOR_ALLOW_LOOPBACK",
+    ]);
+    expect(environmentProblems("dev", { DATABASE_URL: "postgres://localhost/heyqr", ...devOnly })).toEqual([]);
   });
 });

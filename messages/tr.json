@@ -2671,7 +2671,9 @@
       "foot": "Vergiler ödeme sırasında hesaplanır. Web sitesi kodları statik veya dinamik olabilir; Metin, Wi-Fi ve kişi kartı kodları statiktir.",
       "phoneTest": "Telefonda test ile Baskı önizlemesi",
       "phoneTestHint": "Satın almadan önce ücretsiz. Baskı dosyaları Print Pack kurallarına tabidir.",
-      "phoneTestFree": "Ücretsiz"
+      "phoneTestFree": "Ücretsiz",
+      "monitor": "Hedef izleme ve e-posta uyarıları",
+      "monitorHint": "Desteklenen etkin Dinamik QR kodları için temel kontroller"
     },
     "errors": {
       "not_offered": "Bu, seçili para biriminde henüz satın alınamıyor. Ücret alınmadı.",
@@ -4671,5 +4673,132 @@
         "text": "Bilgisayarınızdaki Baskı önizlemesinden yeni bir test kodu alın."
       }
     }
+  },
+  "monitor": {
+    "cardTitle": "Bağlantı izleme",
+    "chip": {
+      "pending": "Henüz kontrol edilmedi",
+      "ok": "Bağlantı çalışıyor",
+      "failing": "Yanıt vermiyor",
+      "down": "Bağlantı çalışmıyor",
+      "recovered": "Yeniden çalışıyor",
+      "off": "İzlenmiyor"
+    },
+    "sub": {
+      "pending": "İlk kontrol {minutes} dk içinde",
+      "ok": "{ago} kontrol edildi",
+      "failing": "{minutes} dk içinde yeniden kontrol edilecek",
+      "down": "{time} itibarıyla",
+      "downEmailed": "{time} itibarıyla · size e-posta gönderdik",
+      "recovered": "{time} itibarıyla düzeldi · {duration} çalışmadı",
+      "fixed": "Hedef değiştirildi · {ago} kontrol edildi",
+      "inconclusive": "Son kontrol yapılamadı",
+      "off_paused": "Duraklatılan kodlar kontrol edilmez",
+      "off_plan": "Starter ve Studio ile gelir",
+      "off_inactive": "Kod etkin olduğunda kontrol edilir"
+    },
+    "title": {
+      "pending": "İlk kontrol yakında",
+      "ok": "Bağlantı çalışıyor",
+      "failing": "Bağlantı bir kez yanıt vermedi",
+      "down": "Ziyaretçiler bu sayfayı açamıyor",
+      "recovered": "Bağlantı yeniden çalışıyor",
+      "fixed": "Yeniden basmadan düzeltildi",
+      "off_paused": "İzleme, kodla birlikte duraklatıldı",
+      "off_plan": "İzleme Starter ve Studio ile gelir",
+      "off_inactive": "İzleme, kod etkin olduğunda başlar"
+    },
+    "text": {
+      "pending": "Hedefi her {every} dakikada bir açarız ve çalışmayı durdurursa size e-posta göndeririz.",
+      "ok": "Hedefi her {every} dakikada bir açarız. Son kontrol {time} · {seconds} sn içinde {result}.",
+      "failing": "Saat {time} kontrolünde sayfa {what}. Tek bir başarısız kontrol geçici bir aksaklık olabilir, bu yüzden sizi uyarmadan önce yeniden kontrol ederiz.",
+      "down": "{time} itibarıyla art arda {count} kontrolde sayfa {what}. Basılı kodu tarayanlar bir hata görüyor.",
+      "recovered": "{from} ile {to} arasında çalışmadı ({duration}). Yeniden çalıştığı için uyarıyı kapattık ve size e-posta gönderdik.",
+      "fixed": "Hedefi değiştirdiniz. Basılı kod aynı kaldı ve yeni sayfa ilk kontrolde {result} yanıtı verdi.",
+      "off_paused": "Hedefin yeniden kontrol edilmesi için kodu devam ettirin. Kod duraklatılmışken hiçbir kontrol veya e-posta yapılmaz.",
+      "off_plan": "Starter veya Studio ile bu kodun hedefini her {every} dakikada bir kontrol eder, çalışmayı durdurduğunda size e-posta göndeririz.",
+      "off_inactive": "Bir plana dahil etkin Dinamik kodların hedefini kontrol ederiz."
+    },
+    "reason": {
+      "notFound": "{status} döndürdü (sayfa bulunamadı)",
+      "serverError": "{status} döndürdü (sunucu hatası)",
+      "timeout": "10 saniye içinde yanıt vermedi",
+      "dns": "bulunamadı (alan adı yanıt vermiyor)",
+      "refused": "bağlantıyı reddetti",
+      "tls": "güvenlik sertifikası sorunu yaşıyor",
+      "too_many_redirects": "çok fazla kez yönlendirdi",
+      "reset": "bağlantıyı kapattı",
+      "other": "açılamadı"
+    },
+    "result": {
+      "http": "HTTP {status}",
+      "timeout": "Zaman aşımı",
+      "dns": "Alan adı bulunamadı",
+      "refused": "Bağlantı reddedildi",
+      "tls": "Sertifika sorunu",
+      "too_many_redirects": "Çok fazla yönlendirme",
+      "reset": "Bağlantı kapandı",
+      "blocked": "Site kontrolü engelledi",
+      "rate_limited": "Site kontrolü sınırladı",
+      "other": "Kontrol edilemedi"
+    },
+    "outcome": {
+      "ok": "çalışıyor",
+      "fail": "başarısız",
+      "inconclusive": "sayılmadı"
+    },
+    "inconclusive": "Son kontrol sonuç vermedi: site kontrolümüzü engelledi veya sınırladı. Bu bir hata olarak sayılmaz.",
+    "changeDestination": "Hedefi değiştir · basılı QR aynı kalır",
+    "failingNote": "Sizi yalnızca art arda {threshold} başarısız kontrolden sonra uyarırız. Sonraki kontrol {minutes} dk içinde.",
+    "seePlans": "Planları görün",
+    "recent": "Son kontroller",
+    "lastCheck": "Son kontrol {time}",
+    "notChecked": "Henüz kontrol edilmedi",
+    "every": "Her {minutes} dakikada bir",
+    "alertsTo": "Uyarılar {email} adresine e-postayla gider"
+  },
+  "linkAlert": {
+    "unnamed": "QR kodunuz",
+    "facts": {
+      "what": "Ne oldu",
+      "since": "Başlangıç",
+      "downFor": "Çalışmama süresi",
+      "printed": "Basılı QR"
+    },
+    "reason": {
+      "notFound": "{dest} {status} döndürdü (sayfa bulunamadı)",
+      "serverError": "{dest} {status} döndürdü (sunucu hatası)",
+      "timeout": "{dest} 10 saniye içinde yanıt vermedi",
+      "dns": "{dest} bulunamadı (alan adı yanıt vermiyor)",
+      "refused": "{dest} bağlantıyı reddetti",
+      "tls": "{dest} güvenlik sertifikası sorunu yaşıyor",
+      "too_many_redirects": "{dest} çok fazla kez yönlendirdi",
+      "reset": "{dest} bağlantıyı kapattı",
+      "other": "{dest} açılamadı"
+    },
+    "down": {
+      "subject": "İşlem gerekiyor: “{name}” bağlantısı çalışmıyor",
+      "preview": "Tarayanlar bir hata görüyor. Hedefi değiştirin; basılı QR aynı kalır.",
+      "chip": "Bağlantı çalışmıyor",
+      "headline": "Bu kodu tarayanlar bir hata sayfası görüyor",
+      "since": "{time} · art arda {count} kontrol",
+      "printed": "Sorun yok, yeniden baskı gerekmez",
+      "body": "Sayfayı kontrol edin veya kodu çalışan bir sayfaya yönlendirin. Basılı kodlar yeni adresi hemen açar.",
+      "cta": "Hedefi kontrol edin veya değiştirin",
+      "secondary": "Zaten düzelttiniz mi? 10 dakika içinde yeniden kontrol eder, çalıştığında size e-posta göndeririz."
+    },
+    "recovered": {
+      "subject": "Düzeldi: “{name}” bağlantısı yeniden çalışıyor",
+      "preview": "{duration} boyunca çalışmadı. Bir şey yapmanız gerekmiyor.",
+      "chip": "Yeniden çalışıyor",
+      "headline": "Bağlantı yeniden çalışıyor",
+      "what": "{dest} {time} itibarıyla yeniden çalışıyor",
+      "downFor": "{duration} · {from} – {to}",
+      "printed": "Çalışıyor, değiştirilecek bir şey yok",
+      "body": "Uyarıyı kapattık. Kesinti sırasındaki taramalar yine de istatistiklerinize sayılır.",
+      "cta": "Kodu görüntüle",
+      "secondary": "Bu sık oluyorsa, web barındırma sağlayıcınıza erişilebilirliği sorun."
+    },
+    "footer": "Bu e-postayı, bir Dinamik QR kodu olan “{name}” için hedef izleme planınıza dahil olduğu için alıyorsunuz. HeyQR"
   }
 }

@@ -40,6 +40,7 @@ export function DestinationForm({
   previous: storedPrevious = null,
   changedAt: storedChangedAt = null,
   revision: storedRevision,
+  initiallyEditing = false,
 }: {
   qrCodeId: string;
   destination: string;
@@ -49,6 +50,8 @@ export function DestinationForm({
   changedAt?: string | null;
   /** HEY-128: the stored destination revision this page was rendered with. */
   revision: number;
+  /** HEY-209: open in editing (from a link-down alert or the monitor's "Change destination"). */
+  initiallyEditing?: boolean;
 }) {
   const t = useTranslations("qr.dest");
   const tErrors = useTranslations("errors");
@@ -63,7 +66,7 @@ export function DestinationForm({
   const [conflict, setConflict] = useState<DestinationState | null>(null);
   const [reviewing, setReviewing] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
-  const [editing, setEditing] = useState(false);
+  const [editing, setEditing] = useState(initiallyEditing);
   const [scheme, setScheme] = useState<Scheme>(splitScheme(destination).scheme ?? "https");
   const [value, setValue] = useState(splitScheme(destination).rest);
   const [problem, setProblem] = useState<Problem | null>(null);

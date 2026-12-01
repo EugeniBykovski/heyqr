@@ -31,6 +31,9 @@ import { loadPrint } from "@/server/print/load";
 import { encodedValue } from "@/server/qr/export";
 import { hostedStatus } from "@/server/qr/hosted";
 import { HostedPageCard } from "./hosted-page-card";
+import { CHECK_EVERY, FAILURE_THRESHOLD, monitorViews } from "@/server/monitor/monitor";
+import { rememberLocale } from "@/server/monitor/locale";
+import { coverageOf, MonitorCard, monitorDisplay } from "@/widgets/link-monitor";
 import { dailyScans, everScanned, getQrCode } from "@/server/qr/repository";
 import { Badge } from "@/shared/ui/badge";
 import { Button } from "@/shared/ui/button";
@@ -77,7 +80,8 @@ function contentLine(c: QrContent): string {
 export default async function QrDetailPage({ params, searchParams }: PageProps<"/[locale]/dashboard/qr/[id]">) {
   const locale = await resolveLocale(params);
   const { id } = await params;
-  const user = await requireAccount(locale, `/dashboard/qr/${encodeURIComponent(id)}`, await searchParams);
+  const query = await searchParams;
+  const user = await requireAccount(locale, `/dashboard/qr/${encodeURIComponent(id)}`, query);
   const qr = await getQrCode(user.id, id);
   if (!qr) notFound();
   const [t, tl, tp, tTypes, tDash, format, entitled, scans, phase, usage] = await Promise.all([
@@ -106,6 +110,13 @@ export default async function QrDetailPage({ params, searchParams }: PageProps<"
   const access = { plan: Boolean(usage.plan), trial: phase };
   const live = scansLive(qr, access);
   const status = ownerStatus(qr, access);
+  // HEY-209: the destination's monitoring (the checker's own rules: active, plan-held, website destination).
+  const monitor = monitorDisplay(
+    coverageOf(qr, isHostedContent(qr.content), access.plan),
+    qr.model === "dynamic" ? ((await monitorViews(db, [qr.id], { checks: 5 })).get(qr.id) ?? null) : null,
+  );
+  // Alert emails go out in the language the owner last used here.
+  await rememberLocale(user.id, locale);
 
   const printLayouts = qr.layouts.filter((l) => l.design.layout.unit === "mm");
   const printPackOpen = entitled && qr.printPackAt !== null;
@@ -248,17 +259,30 @@ export default async function QrDetailPage({ params, searchParams }: PageProps<"
                   <>
                     <hr className="border-border" />
                     <DestinationForm
+                      // A link with ?edit=destination (the monitor's action, an alert email) opens it in editing.
+                      key={query.edit === "destination" ? "edit" : "view"}
                       qrCodeId={qr.id}
                       destination={qr.destination ?? ""}
                       shortLink={shortShown}
                       previous={qr.previousDestination}
                       changedAt={qr.destinationChangedAt?.toISOString() ?? null}
                       revision={qr.destinationRevision}
+                      initiallyEditing={query.edit === "destination"}
                     />
                     <DestinationHistory entries={history} />
                   </>
                 ) : null}
               </Card>
+              {monitor && shortLink && !hosted ? (
+                <MonitorCard
+                  display={monitor}
+                  destination={qr.destination ?? ""}
+                  email={user.email}
+                  editHref={`/dashboard/qr/${qr.id}?edit=destination#destination`}
+                  threshold={FAILURE_THRESHOLD}
+                  everyMinutes={CHECK_EVERY}
+                />
+              ) : null}
               {scans ? (
                 <Card>
                   <ScansChart days={scans} earlierScans={earlierScans} />

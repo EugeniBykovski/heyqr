@@ -11,7 +11,9 @@ export const STATIC_SEGMENTS = new Set(
     "layouts link-unavailable logo notify p pdf preview pricing print privacy qr qr-codes r reader-wasm receipt report sample " +
     "scan sign-in stripe terms trial v1 webhook " +
     // HEY-208: the phone test's routes; a test link reads as /r/t/[id], never with its token.
-    "phone-test proof t test-scan"
+    "phone-test proof t test-scan " +
+    // HEY-209: the destination monitor's scheduled job.
+    "cron link-monitor"
   ).split(" "),
 );
 

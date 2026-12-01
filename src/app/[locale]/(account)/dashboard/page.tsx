@@ -18,6 +18,10 @@ import { db } from "@/server/db";
 import { priceSheet } from "@/shared/config/catalog";
 import { UsageTiles } from "@/widgets/usage";
 import { LibraryHeader, type LibraryItem, QrLibraryManager, type QrCardStatus } from "@/widgets/qr-library";
+import { coverageOf, monitorChip, monitorDisplay } from "@/widgets/link-monitor";
+import { CHECK_EVERY, monitorViews } from "@/server/monitor/monitor";
+import { rememberLocale } from "@/server/monitor/locale";
+import { isHostedContent } from "@/entities/qr";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("dashboard");
@@ -82,6 +86,19 @@ export default async function DashboardPage({ params, searchParams }: PageProps<
     );
 
   const shortBase = env.NEXT_PUBLIC_SHORT_LINK_BASE.replace(/\/$/, "");
+  // HEY-209 design 1: each Dynamic code's link status (the checker's own rules decide whether it is monitored).
+  const [tMonitor, views] = await Promise.all([
+    getTranslations("monitor"),
+    monitorViews(
+      db,
+      visible.filter((c) => c.model === "dynamic").map((c) => c.id),
+    ),
+    rememberLocale(user.id, locale),
+  ]);
+  const monitorOf = (qr: (typeof codes)[number]) => {
+    const d = monitorDisplay(coverageOf(qr, isHostedContent(qr.content), access.plan), views.get(qr.id) ?? null);
+    return d ? monitorChip(d, tMonitor, format, CHECK_EVERY) : undefined;
+  };
   const items: LibraryItem[] = visible.map((qr) => {
     const layout = qr.layouts[0];
     const paid = qr.model === "dynamic" ? live(qr) : qr.purchasedAt !== null;
@@ -106,6 +123,7 @@ export default async function DashboardPage({ params, searchParams }: PageProps<
       // HEY-199: only a live, plan-held Dynamic code frees a slot when deleted (not a trial, paused or no-plan code).
       holdsSlot: qr.model === "dynamic" && qr.status === "active" && !qr.isTrial && access.plan,
       printPackLabel: qr.printPackAt ? t("printPack") : undefined,
+      monitor: monitorOf(qr),
       shortLink: qr.shortCode ? `${shortBase.replace(/^https?:\/\//, "")}/${qr.shortCode}` : undefined,
       labels: {
         open: t("open", { name: qr.name }),

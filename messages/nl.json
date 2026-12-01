@@ -2667,7 +2667,9 @@
       "foot": "Btw wordt berekend bij het afrekenen. Websitecodes kunnen statisch of dynamisch zijn; tekst-, Wi-Fi- en visitekaartcodes zijn statisch.",
       "phoneTest": "Printvoorbeeld met Test op je telefoon",
       "phoneTestHint": "Gratis, voordat je koopt. Voor printbestanden gelden de regels van het Print Pack.",
-      "phoneTestFree": "Gratis"
+      "phoneTestFree": "Gratis",
+      "monitor": "Bewaking van de bestemming en e-mailmeldingen",
+      "monitorHint": "Basiscontroles voor ondersteunde actieve Dynamische QR-codes"
     },
     "errors": {
       "not_offered": "Dit kan nog niet in de gekozen valuta worden gekocht. Er is niets afgeschreven.",
@@ -4667,5 +4669,132 @@
         "text": "Maak een nieuwe testcode in Printvoorbeeld op je computer."
       }
     }
+  },
+  "monitor": {
+    "cardTitle": "Linkbewaking",
+    "chip": {
+      "pending": "Nog niet gecontroleerd",
+      "ok": "Link OK",
+      "failing": "Reageert niet",
+      "down": "Link onbereikbaar",
+      "recovered": "Weer bereikbaar",
+      "off": "Niet bewaakt"
+    },
+    "sub": {
+      "pending": "Eerste controle binnen {minutes} min",
+      "ok": "Gecontroleerd {ago}",
+      "failing": "Nieuwe controle over {minutes} min",
+      "down": "Sinds {time}",
+      "downEmailed": "Sinds {time} · we hebben je gemaild",
+      "recovered": "Hersteld om {time} · {duration} onbereikbaar",
+      "fixed": "Bestemming gewijzigd · gecontroleerd {ago}",
+      "inconclusive": "De vorige controle lukte niet",
+      "off_paused": "Gepauzeerde codes worden niet gecontroleerd",
+      "off_plan": "Inbegrepen bij Starter en Studio",
+      "off_inactive": "Gecontroleerd zodra de code actief is"
+    },
+    "title": {
+      "pending": "De eerste controle komt eraan",
+      "ok": "De link werkt",
+      "failing": "De link reageerde één keer niet",
+      "down": "Bezoekers kunnen deze pagina niet openen",
+      "recovered": "De link werkt weer",
+      "fixed": "Opgelost zonder opnieuw te printen",
+      "off_paused": "De bewaking is gepauzeerd, net als de code",
+      "off_plan": "Bewaking krijg je bij Starter en Studio",
+      "off_inactive": "De bewaking begint zodra de code actief is"
+    },
+    "text": {
+      "pending": "We openen de bestemming elke {every} minuten en mailen je als hij niet meer werkt.",
+      "ok": "We openen de bestemming elke {every} minuten. Laatste controle om {time} · {result} in {seconds} s.",
+      "failing": "Om {time} bleek dat de pagina {what}. Eén mislukte controle kan toeval zijn, dus we controleren opnieuw voordat we je waarschuwen.",
+      "down": "Bij {count} controles op rij sinds {time} bleek dat de pagina {what}. Wie de geprinte code scant, ziet een foutmelding.",
+      "recovered": "De link was onbereikbaar van {from} tot {to} ({duration}). Hij werkt weer, dus we hebben de melding gesloten en je gemaild.",
+      "fixed": "Je hebt de bestemming gewijzigd. De geprinte code bleef hetzelfde, en de nieuwe pagina gaf bij de eerste controle {result}.",
+      "off_paused": "Hervat de code om de bestemming weer te controleren. Zolang hij gepauzeerd is, wordt er niets gecontroleerd of gemaild.",
+      "off_plan": "Met Starter of Studio controleren we de bestemming van deze code elke {every} minuten en mailen we je als hij niet meer werkt.",
+      "off_inactive": "We controleren de bestemming van actieve Dynamische codes in een abonnement."
+    },
+    "reason": {
+      "notFound": "{status} teruggaf (pagina niet gevonden)",
+      "serverError": "{status} teruggaf (serverfout)",
+      "timeout": "niet binnen 10 seconden antwoordde",
+      "dns": "niet gevonden werd (het domein reageert niet)",
+      "refused": "de verbinding weigerde",
+      "tls": "een probleem met het beveiligingscertificaat had",
+      "too_many_redirects": "te vaak doorstuurde",
+      "reset": "de verbinding verbrak",
+      "other": "niet geopend kon worden"
+    },
+    "result": {
+      "http": "HTTP {status}",
+      "timeout": "Time-out",
+      "dns": "Domein niet gevonden",
+      "refused": "Verbinding geweigerd",
+      "tls": "Certificaatprobleem",
+      "too_many_redirects": "Te veel doorverwijzingen",
+      "reset": "Verbinding verbroken",
+      "blocked": "Controle geblokkeerd door de site",
+      "rate_limited": "Controle beperkt door de site",
+      "other": "Controle mislukt"
+    },
+    "outcome": {
+      "ok": "werkt",
+      "fail": "mislukt",
+      "inconclusive": "niet meegeteld"
+    },
+    "inconclusive": "De vorige controle gaf geen uitsluitsel: de site blokkeerde of beperkte onze controle. Dat telt niet als storing.",
+    "changeDestination": "Bestemming wijzigen · de geprinte QR blijft",
+    "failingNote": "We waarschuwen je pas na {threshold} mislukte controles op rij. Volgende controle over {minutes} min.",
+    "seePlans": "Abonnementen bekijken",
+    "recent": "Recente controles",
+    "lastCheck": "Laatste controle: {time}",
+    "notChecked": "Nog niet gecontroleerd",
+    "every": "Elke {minutes} minuten",
+    "alertsTo": "Meldingen per e-mail naar {email}"
+  },
+  "linkAlert": {
+    "unnamed": "Je QR-code",
+    "facts": {
+      "what": "Wat er gebeurde",
+      "since": "Sinds",
+      "downFor": "Onbereikbaar gedurende",
+      "printed": "Geprinte QR"
+    },
+    "reason": {
+      "notFound": "{dest} gaf {status} terug (pagina niet gevonden)",
+      "serverError": "{dest} gaf {status} terug (serverfout)",
+      "timeout": "{dest} antwoordde niet binnen 10 seconden",
+      "dns": "{dest} werd niet gevonden (het domein reageert niet)",
+      "refused": "{dest} weigerde de verbinding",
+      "tls": "{dest} heeft een probleem met het beveiligingscertificaat",
+      "too_many_redirects": "{dest} stuurde te vaak door",
+      "reset": "{dest} verbrak de verbinding",
+      "other": "{dest} kon niet worden geopend"
+    },
+    "down": {
+      "subject": "Actie nodig: link “{name}” is onbereikbaar",
+      "preview": "Wie scant, ziet een foutmelding. Wijzig de bestemming; de geprinte QR blijft hetzelfde.",
+      "chip": "Link onbereikbaar",
+      "headline": "Wie deze code scant, ziet een foutpagina",
+      "since": "{time} · {count} controles op rij",
+      "printed": "In orde, opnieuw printen is niet nodig",
+      "body": "Controleer de pagina, of laat de code naar een werkende pagina leiden. Geprinte codes openen het nieuwe adres meteen.",
+      "cta": "Bestemming controleren of wijzigen",
+      "secondary": "Al opgelost? We controleren binnen 10 minuten opnieuw en mailen je zodra het werkt."
+    },
+    "recovered": {
+      "subject": "Opgelost: link “{name}” werkt weer",
+      "preview": "Hij was {duration} onbereikbaar. Je hoeft niets te doen.",
+      "chip": "Weer bereikbaar",
+      "headline": "De link werkt weer",
+      "what": "{dest} werkt weer sinds {time}",
+      "downFor": "{duration} · van {from} tot {to}",
+      "printed": "Werkt, niets te wijzigen",
+      "body": "We hebben de melding gesloten. Scans tijdens de storing tellen gewoon mee in je statistieken.",
+      "cta": "Code bekijken",
+      "secondary": "Gebeurt dit vaak? Vraag je webhost naar de beschikbaarheid."
+    },
+    "footer": "Je krijgt deze e-mail omdat bewaking van de bestemming bij je abonnement hoort voor “{name}”, een Dynamische QR-code. HeyQR"
   }
 }

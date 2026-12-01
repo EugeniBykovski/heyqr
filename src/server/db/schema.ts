@@ -583,6 +583,117 @@ export const phoneTest = pgTable(
   ],
 );
 
+/*
+ * HEY-209 destination monitoring: after printing, the destinations of active Dynamic codes on a plan are checked on a
+ * schedule (server/monitor). One monitor row per code holds its current state; checks, incidents and alert emails are
+ * kept beside it. Every write that comes from a check names the monitor's lease and the destination revision it
+ * probed, so overlapping runs, retries and a destination edit during a check never apply a stale result.
+ */
+export const linkMonitorStatus = pgEnum("link_monitor_status", ["pending", "ok", "failing", "down"]);
+export const linkCheckOutcome = pgEnum("link_check_outcome", ["ok", "fail", "inconclusive"]);
+
+export const linkMonitor = pgTable(
+  "link_monitor",
+  {
+    qrCodeId: text("qr_code_id")
+      .primaryKey()
+      .references(() => qrCode.id, { onDelete: "cascade" }),
+    /** The destination and its revision (qr_code.destination_revision) this state belongs to. */
+    destination: text("destination").notNull(),
+    revision: integer("revision").notNull(),
+    status: linkMonitorStatus("status").notNull().default("pending"),
+    /** Conclusive failures in a row for this revision (inconclusive checks neither add nor reset). */
+    failures: integer("failures").notNull().default(0),
+    /** When the current failing streak began (the first conclusive failure after a success). */
+    failingSince: timestamp("failing_since", { withTimezone: true }),
+    lastCheckedAt: timestamp("last_checked_at", { withTimezone: true }),
+    lastOutcome: linkCheckOutcome("last_outcome"),
+    nextCheckAt: timestamp("next_check_at", { withTimezone: true }).notNull().defaultNow(),
+    /** A run's claim: only the run holding this token may write the check's result, until lease_until. */
+    leaseToken: text("lease_token"),
+    leaseUntil: timestamp("lease_until", { withTimezone: true }),
+    ...timestamps,
+  },
+  (t) => [index("link_monitor_due_idx").on(t.nextCheckAt)],
+);
+
+/** One check of a destination: what it answered, kept for the owner's "Recent checks" (pruned per code). */
+export const linkCheck = pgTable(
+  "link_check",
+  {
+    id: text("id").primaryKey(),
+    qrCodeId: text("qr_code_id")
+      .notNull()
+      .references(() => qrCode.id, { onDelete: "cascade" }),
+    revision: integer("revision").notNull(),
+    outcome: linkCheckOutcome("outcome").notNull(),
+    /** The final HTTP status, when there was one. */
+    httpStatus: integer("http_status"),
+    /** A short machine reason: "http_404", "timeout", "dns", "tls", "too_many_redirects", "blocked", "rate_limited", … */
+    reason: text("reason").notNull(),
+    durationMs: integer("duration_ms").notNull(),
+    checkedAt: timestamp("checked_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("link_check_code_idx").on(t.qrCodeId, t.checkedAt)],
+);
+
+/**
+ * A confirmed outage of one destination revision: opened when the failure threshold is reached, closed by the first
+ * successful check ("recovered"), a destination change ("fixed") or the code leaving monitoring ("ended"). At most one
+ * open incident per code (partial unique index).
+ */
+export const linkIncident = pgTable(
+  "link_incident",
+  {
+    id: text("id").primaryKey(),
+    qrCodeId: text("qr_code_id")
+      .notNull()
+      .references(() => qrCode.id, { onDelete: "cascade" }),
+    revision: integer("revision").notNull(),
+    destination: text("destination").notNull(),
+    /** The failure that opened it (e.g. "http_404"), its HTTP status, and when the failing streak began. */
+    reason: text("reason").notNull(),
+    httpStatus: integer("http_status"),
+    failingSince: timestamp("failing_since", { withTimezone: true }).notNull(),
+    openedAt: timestamp("opened_at", { withTimezone: true }).notNull().defaultNow(),
+    closedAt: timestamp("closed_at", { withTimezone: true }),
+    closeReason: text("close_reason"),
+  },
+  (t) => [
+    index("link_incident_code_idx").on(t.qrCodeId, t.openedAt),
+    uniqueIndex("link_incident_open_uq")
+      .on(t.qrCodeId)
+      .where(sql`closed_at is null`),
+  ],
+);
+
+/**
+ * Alert emails as an outbox: one row per incident and kind ("down", "recovered"), so a retry, a second run or an
+ * ambiguous send can never mail twice. Sent with Resend's idempotency key (the row's key) and claimed with a lease.
+ */
+export const monitorEmailStatus = pgEnum("monitor_email_status", ["pending", "sending", "sent", "failed", "cancelled"]);
+
+export const monitorEmail = pgTable(
+  "monitor_email",
+  {
+    id: text("id").primaryKey(),
+    incidentId: text("incident_id")
+      .notNull()
+      .references(() => linkIncident.id, { onDelete: "cascade" }),
+    kind: text("kind").notNull(),
+    status: monitorEmailStatus("status").notNull().default("pending"),
+    attempts: integer("attempts").notNull().default(0),
+    idempotencyKey: text("idempotency_key").notNull(),
+    leaseUntil: timestamp("lease_until", { withTimezone: true }),
+    nextAttemptAt: timestamp("next_attempt_at", { withTimezone: true }).notNull().defaultNow(),
+    providerId: text("provider_id"),
+    lastError: text("last_error"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    sentAt: timestamp("sent_at", { withTimezone: true }),
+  },
+  (t) => [uniqueIndex("monitor_email_incident_kind_uq").on(t.incidentId, t.kind), uniqueIndex("monitor_email_key_uq").on(t.idempotencyKey)],
+);
+
 /* ───────────── Relations ───────────── */
 
 export const userRelations = relations(user, ({ many }) => ({

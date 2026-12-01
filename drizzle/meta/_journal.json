@@ -162,6 +162,13 @@
       "when": 1796121253625,
       "tag": "0022_phone_test",
       "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1796133708772,
+      "tag": "0023_link_monitor",
+      "breakpoints": true
     }
   ]
 }
