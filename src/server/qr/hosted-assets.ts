@@ -165,17 +165,26 @@ export async function storeHostedContent(
 
   let next: HostedContent;
   switch (content.type) {
-    case "menu":
+    case "menu": {
+      const sections = (list: typeof content.sections) =>
+        Promise.all(
+          list.map(async (s) => ({ ...s, dishes: await Promise.all(s.dishes.map(async (d) => ({ ...d, photo: await maybe(d.photo) }))) })),
+        );
       next = {
         ...content,
-        sections: await Promise.all(
-          content.sections.map(async (s) => ({
-            ...s,
-            dishes: await Promise.all(s.dishes.map(async (d) => ({ ...d, photo: await maybe(d.photo) }))),
-          })),
-        ),
+        sections: await sections(content.sections),
+        // HEY-214: the scheduled menus' dish photos are stored the same way.
+        ...(content.schedule
+          ? {
+              schedule: {
+                ...content.schedule,
+                variants: await Promise.all(content.schedule.variants.map(async (v) => ({ ...v, sections: await sections(v.sections) }))),
+              },
+            }
+          : {}),
       };
       break;
+    }
     case "social":
       next = { ...content, photo: await maybe(content.photo) };
       break;

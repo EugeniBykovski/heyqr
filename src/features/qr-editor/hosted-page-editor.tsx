@@ -25,11 +25,14 @@ export function HostedPageEditor({
   initial,
   shortLabel,
   signedIn = true,
+  scheduleLive,
 }: {
   qrCodeId: string;
   initial: HostedContent;
   shortLabel: string;
   signedIn?: boolean;
+  /** HEY-214: the published schedule's menu now and its next change (null: no published schedule). */
+  scheduleLive?: { name: string; next: { name: string; at: string } | null; timeZone: string } | null;
 }) {
   const t = useTranslations("qr.hostedEditor");
   const tHosted = useTranslations("qr.hostedPage");
@@ -80,7 +83,8 @@ export function HostedPageEditor({
         setServerErrors(published.errors);
         setShowErrors(true);
         toast.error(tHosted("rules"), { id: "hosted-save" });
-      } else toast.error(tHosted("failed"), { id: "hosted-save" });
+      } else if (published.error === "plan_required") toast.error(t("planRequired"), { id: "hosted-save", duration: 10_000 });
+      else toast.error(tHosted("failed"), { id: "hosted-save" });
       router.refresh();
     });
 
@@ -118,6 +122,7 @@ export function HostedPageEditor({
           </div>
         </details>
         <HostedForm
+          scheduleLive={scheduleLive}
           content={content}
           onChange={(c) => {
             setServerErrors({});

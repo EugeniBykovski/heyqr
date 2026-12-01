@@ -1583,10 +1583,67 @@
         "productName": "제품 이름을 입력하세요.",
         "productLink": "사람들이 제품을 구매하거나 볼 수 있는 페이지를 추가하세요.",
         "productPrice": "38이나 38.50처럼 숫자만 사용하세요. 통화는 메뉴에서 선택하세요.",
-        "productImages": "사진은 최대 5장이에요."
+        "productImages": "사진은 최대 5장이에요.",
+        "scheduleTimeZone": "카페 시간대를 선택하세요.",
+        "scheduleMenuName": "이 메뉴의 이름을 입력하세요.",
+        "scheduleDefault": "기본 메뉴를 선택하세요.",
+        "ruleDays": "요일을 하나 이상 선택하세요.",
+        "ruleTime": "‘시작’과 ‘종료’ 시간을 다르게 설정하세요.",
+        "ruleMenu": "이 규칙에서 표시할 메뉴를 선택하세요."
       },
       "previewNote": "HeyQR이 이 페이지를 {short}에서 호스팅해요. 수정 사항은 게시할 때 반영되며, 인쇄된 코드는 계속 작동해요.",
-      "qrNote": "코드에 단축 링크 {short}이(가) 담겨 있어서 인쇄 후에도 페이지를 바꿀 수 있어요."
+      "qrNote": "코드에 단축 링크 {short}이(가) 담겨 있어서 인쇄 후에도 페이지를 바꿀 수 있어요.",
+      "schedule": {
+        "enableTitle": "시간대별로 다른 메뉴",
+        "enableText": "아침에는 아침 식사, 점심에는 점심 메뉴: 인쇄된 같은 QR이 시간에 맞는 메뉴를 보여줘요. Starter와 Studio에 포함돼요.",
+        "enable": "메뉴 일정 설정",
+        "mainDefault": "메인 메뉴",
+        "menus": "메뉴",
+        "untitled": "이름 없는 메뉴",
+        "defaultShort": "기본",
+        "addMenu": "메뉴 추가",
+        "newMenu": "메뉴 {n}",
+        "menuName": "메뉴 이름",
+        "removeMenu": "이 메뉴 삭제",
+        "title": "메뉴 일정",
+        "lead": "인쇄된 QR과 단축 링크는 하나, 메뉴는 카페 시간에 맞춰 바뀌어요.",
+        "off": "일정 끄기",
+        "liveNow": "지금 게시 중: {menu}",
+        "liveNext": "{when}에 {menu}(으)로 바뀌어요",
+        "liveNone": "아직 게시된 일정이 없어요",
+        "zone": "카페 시간대",
+        "zoneHint": "규칙은 손님 휴대폰 설정과 관계없이 카페 현지 시간을 따라요.",
+        "zoneInvalid": "목록에서 시간대를 선택하세요(예: Europe/Warsaw).",
+        "default": "기본 메뉴",
+        "defaultHint": "적용되는 규칙이 없을 때 표시돼요(예: 영업 시작 전).",
+        "rules": "규칙 · 위에 있는 규칙이 우선",
+        "rulesHint": "규칙이 겹치면 목록에서 더 위에 있는 규칙이 표시돼요. 화살표로 순서를 바꿀 수 있어요. 규칙은 ‘시작’ 시간에 시작해 ‘종료’ 시간 직전에 끝나요.",
+        "priority": "우선순위 {n}",
+        "enabled": "켜짐",
+        "moveUp": "규칙 {n} 위로 이동",
+        "moveDown": "규칙 {n} 아래로 이동",
+        "removeRule": "삭제",
+        "ruleMenu": "표시할 메뉴",
+        "from": "시작",
+        "to": "종료",
+        "days": "요일",
+        "overnight": "자정을 넘겨 다음 날 아침까지 이어져요.",
+        "addRule": "규칙 추가",
+        "ruleLabel": "규칙 {n} ({menu})",
+        "overlap": "{day} {from}–{to}: {rules}이(가) 겹쳐요.",
+        "overlapWinner": "{rule}이(가) 목록에서 더 위에 있어서 표시돼요.",
+        "week": "한눈에 보는 일주일",
+        "previewTitle": "요일과 시간 미리보기",
+        "draft": "초안",
+        "previewDay": "미리 볼 요일",
+        "previewTime": "시간",
+        "previewNow": "{day} {time}: {menu}",
+        "previewNext": "다음: {when} {menu}",
+        "noNext": "앞으로 일주일 동안 변경 없음",
+        "today": "오늘 {time}",
+        "dayTime": "{day} {time}",
+        "publishNote": "저장하면 초안으로 남아요. 게시하면 일정과 메뉴가 인쇄된 같은 QR과 단축 링크에서 함께 공개돼요. 일정을 쓰려면 활성 동적 요금제(Starter, Studio 또는 Starter 체험)가 필요해요."
+      }
     }
   },
   "scan": {
@@ -2035,7 +2092,8 @@
       "saveFailed": "초안을 저장하지 못했어요. 사진을 확인하고 다시 시도해 주세요.",
       "publish": "저장 및 게시",
       "unsaved": "저장되지 않은 변경 사항",
-      "loading": "페이지 편집기를 불러오는 중"
+      "loading": "페이지 편집기를 불러오는 중",
+      "planRequired": "일정 메뉴에는 활성 동적 요금제가 필요해요. Starter나 Studio를 시작하거나 Starter 체험을 이용한 뒤 다시 게시하세요. 게시 중인 메뉴는 바뀌지 않았어요."
     }
   },
   "billing": {
@@ -2707,7 +2765,9 @@
       "phoneTestHint": "구매 전 무료. 인쇄 파일은 Print Pack 규칙을 따라요.",
       "phoneTestFree": "무료",
       "monitor": "연결 주소 모니터링 및 이메일 알림",
-      "monitorHint": "지원되는 활성 동적 QR 코드 기본 확인"
+      "monitorHint": "지원되는 활성 동적 QR 코드 기본 확인",
+      "menuSchedule": "일정 기반 호스팅 메뉴",
+      "menuScheduleHint": "같은 QR에서 요일과 시간에 따라 메뉴가 바뀌어요"
     },
     "errors": {
       "not_offered": "선택한 통화로는 아직 구매할 수 없어요. 청구된 요금은 없어요.",
@@ -2754,7 +2814,10 @@
     "loading": "페이지를 불러오는 중",
     "menu": {
       "kicker": "메뉴",
-      "sections": "메뉴 섹션"
+      "sections": "메뉴 섹션",
+      "now": "지금 메뉴",
+      "nowDraft": "초안 · 이 시간의 메뉴",
+      "until": "{time}까지"
     },
     "coupon": {
       "kicker": "쿠폰",
@@ -5567,6 +5630,27 @@
       "template_missing": "템플릿 리비전을 사용할 수 없어요",
       "file_missing": "ZIP을 만들 때 저장된 파일이 없었어요",
       "unknown": "확인 안 됨"
+    },
+    "remove": {
+      "short": "삭제",
+      "cancel": "취소",
+      "removing": "삭제 중…",
+      "running": "실행 중인 배치는 삭제할 수 없어요. 완료될 때까지 기다려 주세요.",
+      "failed": "삭제하지 못했어요. 다시 시도해 주세요.",
+      "job": {
+        "action": "{name} 삭제",
+        "title": "{name}을(를) 삭제할까요?",
+        "text": "이 배치의 파일, ZIP, 매니페스트가 영구적으로 삭제돼요. 템플릿은 유지돼요.",
+        "confirm": "배치 삭제",
+        "done": "{name}이(가) 삭제되었어요."
+      },
+      "template": {
+        "action": "템플릿 {name} 삭제",
+        "title": "‘{name}’ 템플릿을 삭제할까요?",
+        "text": "{runs, plural, =0 {모든 리비전이 삭제돼요.} other {모든 리비전과 배치 #개, 그리고 해당 파일이 삭제돼요.}} 이 작업은 되돌릴 수 없어요.",
+        "confirm": "템플릿 삭제",
+        "done": "‘{name}’ 템플릿이 삭제되었어요."
+      }
     }
   }
 }

@@ -1591,10 +1591,67 @@
         "productName": "Thêm tên sản phẩm.",
         "productLink": "Thêm trang nơi mọi người có thể mua hoặc xem sản phẩm.",
         "productPrice": "Chỉ dùng chữ số, ví dụ 38 hoặc 38.50. Chọn tiền tệ trong menu.",
-        "productImages": "Tối đa 5 ảnh."
+        "productImages": "Tối đa 5 ảnh.",
+        "scheduleTimeZone": "Chọn múi giờ của quán.",
+        "scheduleMenuName": "Đặt tên cho thực đơn này.",
+        "scheduleDefault": "Chọn thực đơn mặc định.",
+        "ruleDays": "Chọn ít nhất một ngày.",
+        "ruleTime": "Giờ “Từ” và “Đến” phải khác nhau.",
+        "ruleMenu": "Chọn thực đơn mà quy tắc này hiển thị."
       },
       "previewNote": "HeyQR lưu trữ trang này tại {short}. Chỉnh sửa có hiệu lực khi bạn xuất bản; mã đã in vẫn hoạt động.",
-      "qrNote": "Mã chứa liên kết rút gọn {short}, nên trang có thể thay đổi sau khi in."
+      "qrNote": "Mã chứa liên kết rút gọn {short}, nên trang có thể thay đổi sau khi in.",
+      "schedule": {
+        "enableTitle": "Thực đơn khác nhau theo từng thời điểm",
+        "enableText": "Bữa sáng vào buổi sáng, bữa trưa vào buổi trưa: cùng một mã QR đã in hiển thị thực đơn theo giờ. Có trong Starter và Studio.",
+        "enable": "Lên lịch thực đơn",
+        "mainDefault": "Thực đơn chính",
+        "menus": "Thực đơn",
+        "untitled": "Thực đơn chưa đặt tên",
+        "defaultShort": "mặc định",
+        "addMenu": "Thêm thực đơn",
+        "newMenu": "Thực đơn {n}",
+        "menuName": "Tên thực đơn",
+        "removeMenu": "Xóa thực đơn này",
+        "title": "Lịch thực đơn",
+        "lead": "Một mã QR đã in và một liên kết rút gọn; thực đơn thay đổi theo giờ của quán.",
+        "off": "Tắt lịch",
+        "liveNow": "Đang hiển thị: {menu}",
+        "liveNext": "Chuyển sang {menu} {when}",
+        "liveNone": "Lịch chưa được xuất bản",
+        "zone": "Múi giờ của quán",
+        "zoneHint": "Quy tắc theo giờ địa phương của quán, bất kể điện thoại của khách được cài đặt thế nào.",
+        "zoneInvalid": "Chọn múi giờ trong danh sách, ví dụ Europe/Warsaw.",
+        "default": "Thực đơn mặc định",
+        "defaultHint": "Hiển thị khi không có quy tắc nào áp dụng, ví dụ trước giờ mở cửa.",
+        "rules": "Quy tắc · quy tắc ở trên được ưu tiên",
+        "rulesHint": "Khi các quy tắc chồng lên nhau, quy tắc ở vị trí cao hơn trong danh sách sẽ được hiển thị; dùng mũi tên để đổi thứ tự. Quy tắc bắt đầu từ giờ “Từ” và kết thúc ngay trước giờ “Đến”.",
+        "priority": "Ưu tiên {n}",
+        "enabled": "Bật",
+        "moveUp": "Chuyển quy tắc {n} lên",
+        "moveDown": "Chuyển quy tắc {n} xuống",
+        "removeRule": "Xóa",
+        "ruleMenu": "Hiển thị",
+        "from": "Từ",
+        "to": "Đến",
+        "days": "Ngày",
+        "overnight": "Kéo dài qua nửa đêm đến sáng hôm sau.",
+        "addRule": "Thêm quy tắc",
+        "ruleLabel": "Quy tắc {n} ({menu})",
+        "overlap": "{day} {from}–{to}: {rules} chồng lên nhau.",
+        "overlapWinner": "{rule} được hiển thị vì nằm cao hơn trong danh sách.",
+        "week": "Tổng quan cả tuần",
+        "previewTitle": "Xem trước một ngày và giờ",
+        "draft": "Bản nháp",
+        "previewDay": "Ngày xem trước",
+        "previewTime": "Giờ",
+        "previewNow": "{day} {time}: {menu}",
+        "previewNext": "Tiếp theo: {menu} {when}",
+        "noNext": "Không thay đổi trong tuần tới",
+        "today": "hôm nay lúc {time}",
+        "dayTime": "{day} lúc {time}",
+        "publishNote": "Lưu sẽ giữ nội dung này dưới dạng bản nháp. Xuất bản sẽ đưa lịch và các thực đơn của nó lên cùng lúc trên cùng mã QR đã in và liên kết rút gọn. Lên lịch cần gói Động đang hoạt động: Starter, Studio hoặc bản dùng thử Starter của bạn."
+      }
     }
   },
   "scan": {
@@ -2043,7 +2100,8 @@
       "saveFailed": "Không lưu được bản nháp. Hãy kiểm tra ảnh và thử lại.",
       "publish": "Lưu và xuất bản",
       "unsaved": "Thay đổi chưa lưu",
-      "loading": "Đang tải trình sửa trang"
+      "loading": "Đang tải trình sửa trang",
+      "planRequired": "Thực đơn theo lịch cần gói Động đang hoạt động. Bắt đầu Starter hoặc Studio, hoặc dùng bản dùng thử Starter, rồi xuất bản lại. Thực đơn đang hiển thị không thay đổi."
     }
   },
   "billing": {
@@ -2715,7 +2773,9 @@
       "phoneTestHint": "Miễn phí, trước khi mua. Tệp in theo quy định của Print Pack.",
       "phoneTestFree": "Miễn phí",
       "monitor": "Giám sát đích đến và cảnh báo qua email",
-      "monitorHint": "Kiểm tra cơ bản cho các mã QR Động đang hoạt động được hỗ trợ"
+      "monitorHint": "Kiểm tra cơ bản cho các mã QR Động đang hoạt động được hỗ trợ",
+      "menuSchedule": "Thực đơn lưu trữ theo lịch",
+      "menuScheduleHint": "Thực đơn thay đổi theo thứ trong tuần và giờ trên cùng một mã QR"
     },
     "errors": {
       "not_offered": "Hiện chưa thể mua mục này bằng loại tiền tệ đã chọn. Bạn chưa bị trừ tiền.",
@@ -2762,7 +2822,10 @@
     "loading": "Đang tải trang",
     "menu": {
       "kicker": "Thực đơn",
-      "sections": "Các mục thực đơn"
+      "sections": "Các mục thực đơn",
+      "now": "Thực đơn hiện tại",
+      "nowDraft": "Bản nháp · thực đơn vào giờ này",
+      "until": "đến {time}"
     },
     "coupon": {
       "kicker": "Phiếu giảm giá",
@@ -5583,6 +5646,27 @@
       "template_missing": "Phiên bản mẫu không khả dụng",
       "file_missing": "Thiếu tệp đã lưu khi tạo ZIP",
       "unknown": "Chưa xác minh"
+    },
+    "remove": {
+      "short": "Xóa",
+      "cancel": "Hủy",
+      "removing": "Đang xóa…",
+      "running": "Không thể xóa lô đang chạy. Hãy đợi đến khi lô hoàn tất.",
+      "failed": "Không xóa được. Hãy thử lại.",
+      "job": {
+        "action": "Xóa {name}",
+        "title": "Xóa {name}?",
+        "text": "Các tệp, tệp ZIP và manifest của lô sẽ bị xóa vĩnh viễn. Mẫu vẫn được giữ lại.",
+        "confirm": "Xóa lô",
+        "done": "Đã xóa {name}."
+      },
+      "template": {
+        "action": "Xóa mẫu {name}",
+        "title": "Xóa “{name}”?",
+        "text": "Mọi bản sửa đổi sẽ bị xóa{runs, plural, =0 {.} other {, cùng với # lô và các tệp của chúng.}} Không thể hoàn tác.",
+        "confirm": "Xóa mẫu",
+        "done": "Đã xóa “{name}”."
+      }
     }
   }
 }

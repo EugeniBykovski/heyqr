@@ -66,6 +66,8 @@ export function compareData(t: T, sheet: Record<Offer, number | null>, currency:
     { id: "analytics", label: t("cmp.analytics"), cells: [no, no, no, text(t("cmp.basic"), t("cmp.daily")), text(t("cmp.perCode"))] },
     // HEY-209: basic destination checks and confirmed-outage email alerts on both plans, nothing faster or longer on Studio.
     { id: "monitor", label: t("cmp.monitor"), hint: t("cmp.monitorHint"), cells: [no, no, no, text(t("cmp.basic")), text(t("cmp.basic"))] },
+    // HEY-214: weekly scheduling of a Hosted Menu on the same QR, on both Dynamic plans (and the Starter trial's code).
+    { id: "menuSchedule", label: t("cmp.menuSchedule"), hint: t("cmp.menuScheduleHint"), cells: [no, no, no, yes, yes] },
     {
       id: "printPack",
       label: t("cmp.printPack"),

@@ -21,7 +21,7 @@ import { priceSheet, type Currency } from "@/shared/config/catalog";
 import { shortLinkUrl } from "@/shared/lib/short-link";
 import { accountUsage, activateDynamicCode, applyPrintPackAllowance, unlockStatic } from "../billing/allowances";
 import { createCheckout, createPrintPackCheckout } from "../billing/checkout";
-import { activeSubscription, canDownload, userTrial } from "../billing/entitlements";
+import { activeSubscription, canDownload, scheduleAccessFor, userTrial } from "../billing/entitlements";
 import { activateTrialCode, startTrial, trialCode } from "../billing/trial";
 import { db } from "../db";
 import { newId, newShortCode } from "../db/ids";
@@ -117,7 +117,7 @@ export async function publishMenu(
   const phase = await userTrial(user.id);
   const trialLive = qr.isTrial && (phase.state === "active" || phase.state === "ending");
   if (qr.status === "active" && qr.shortCode && (!qr.isTrial || trialLive)) {
-    const published = await publishHosted(db, user.id, qr.id);
+    const published = await publishHosted(db, user.id, qr.id, new Date(), scheduleAccessFor(user.id));
     if (!published.ok) return { ok: false, error: "invalid", errors: "errors" in published ? published.errors : undefined };
     return { ok: true, state: "published", shortLink: link(qr.shortCode) };
   }

@@ -1595,10 +1595,67 @@
         "productName": "Agrega el nombre del producto.",
         "productLink": "Agrega la página donde se puede comprar o ver el producto.",
         "productPrice": "Usa solo dígitos, como 38 o 38.50. Elige la moneda en el menú.",
-        "productImages": "Hasta 5 fotos."
+        "productImages": "Hasta 5 fotos.",
+        "scheduleTimeZone": "Elige la zona horaria del café.",
+        "scheduleMenuName": "Ponle un nombre a este menú.",
+        "scheduleDefault": "Elige un menú predeterminado.",
+        "ruleDays": "Elige al menos un día.",
+        "ruleTime": "Usa horas «Desde» y «Hasta» distintas.",
+        "ruleMenu": "Elige el menú que muestra esta regla."
       },
       "previewNote": "HeyQR aloja esta página en {short}. Los cambios se aplican al publicar; los códigos impresos siguen funcionando.",
-      "qrNote": "El código contiene el enlace corto {short}, así que la página puede cambiar después de imprimirlo."
+      "qrNote": "El código contiene el enlace corto {short}, así que la página puede cambiar después de imprimirlo.",
+      "schedule": {
+        "enableTitle": "Menús distintos a distintas horas",
+        "enableText": "Desayuno por la mañana, almuerzo al mediodía: el mismo QR impreso muestra el menú según la hora. Incluido en Starter y Studio.",
+        "enable": "Programar menús",
+        "mainDefault": "Menú principal",
+        "menus": "Menús",
+        "untitled": "Menú sin nombre",
+        "defaultShort": "predeterminado",
+        "addMenu": "Agregar un menú",
+        "newMenu": "Menú {n}",
+        "menuName": "Nombre del menú",
+        "removeMenu": "Quitar este menú",
+        "title": "Programación de menús",
+        "lead": "Un solo QR impreso y un enlace corto; el menú cambia según el reloj del café.",
+        "off": "Desactivar la programación",
+        "liveNow": "En línea ahora: {menu}",
+        "liveNext": "Cambia a {menu} {when}",
+        "liveNone": "La programación aún no está publicada",
+        "zone": "Zona horaria del café",
+        "zoneHint": "Las reglas siguen la hora local del café, sin importar cómo esté configurado el teléfono del cliente.",
+        "zoneInvalid": "Elige una zona horaria de la lista, como Europe/Warsaw.",
+        "default": "Menú predeterminado",
+        "defaultHint": "Se muestra cuando no se aplica ninguna regla, por ejemplo antes de abrir.",
+        "rules": "Reglas · gana la regla más alta",
+        "rulesHint": "Cuando las reglas se superponen, se muestra la que está más arriba en la lista; usa las flechas para cambiar el orden. Una regla empieza a su hora «Desde» y termina justo antes de su hora «Hasta».",
+        "priority": "Prioridad {n}",
+        "enabled": "Activa",
+        "moveUp": "Subir la regla {n}",
+        "moveDown": "Bajar la regla {n}",
+        "removeRule": "Quitar",
+        "ruleMenu": "Mostrar",
+        "from": "Desde",
+        "to": "Hasta",
+        "days": "Días",
+        "overnight": "Sigue después de medianoche hasta la mañana siguiente.",
+        "addRule": "Agregar una regla",
+        "ruleLabel": "Regla {n} ({menu})",
+        "overlap": "{day} {from}–{to}: {rules} se superponen.",
+        "overlapWinner": "Se muestra {rule} porque está más arriba en la lista.",
+        "week": "La semana de un vistazo",
+        "previewTitle": "Previsualizar un día y una hora",
+        "draft": "Borrador",
+        "previewDay": "Día a previsualizar",
+        "previewTime": "Hora",
+        "previewNow": "{day} {time}: {menu}",
+        "previewNext": "Después: {menu} {when}",
+        "noNext": "Sin cambios en la próxima semana",
+        "today": "hoy a las {time}",
+        "dayTime": "{day} a las {time}",
+        "publishNote": "Al guardar, esto queda como borrador. Al publicar, la programación y sus menús se activan juntos en el mismo QR impreso y enlace corto. La programación requiere un plan Dinámico activo: Starter, Studio o tu prueba de Starter."
+      }
     }
   },
   "scan": {
@@ -2047,7 +2104,8 @@
       "saveFailed": "No se pudo guardar el borrador. Revisa las fotos e inténtalo de nuevo.",
       "publish": "Guardar y publicar",
       "unsaved": "Cambios sin guardar",
-      "loading": "Cargando el editor de la página"
+      "loading": "Cargando el editor de la página",
+      "planRequired": "Los menús programados requieren un plan Dinámico activo. Activa Starter o Studio, o usa tu prueba de Starter, y vuelve a publicar. El menú en línea no ha cambiado."
     }
   },
   "billing": {
@@ -2719,7 +2777,9 @@
       "phoneTestHint": "Gratis, antes de comprar. Los archivos de impresión siguen las reglas del Print Pack.",
       "phoneTestFree": "Gratis",
       "monitor": "Supervisión del destino y avisos por correo",
-      "monitorHint": "Comprobaciones básicas para códigos QR Dinámicos activos compatibles"
+      "monitorHint": "Comprobaciones básicas para códigos QR Dinámicos activos compatibles",
+      "menuSchedule": "Menús alojados programados",
+      "menuScheduleHint": "El menú cambia según el día de la semana y la hora en el mismo QR"
     },
     "errors": {
       "not_offered": "Esto aún no se puede comprar en la moneda seleccionada. No se cobró nada.",
@@ -2766,7 +2826,10 @@
     "loading": "Cargando la página",
     "menu": {
       "kicker": "Menú",
-      "sections": "Secciones del menú"
+      "sections": "Secciones del menú",
+      "now": "Menú ahora",
+      "nowDraft": "Borrador · menú a esta hora",
+      "until": "hasta las {time}"
     },
     "coupon": {
       "kicker": "Cupón",
@@ -5591,6 +5654,27 @@
       "template_missing": "La revisión de la plantilla no está disponible",
       "file_missing": "Faltaba el archivo guardado al crear el ZIP",
       "unknown": "No verificado"
+    },
+    "remove": {
+      "short": "Eliminar",
+      "cancel": "Cancelar",
+      "removing": "Eliminando…",
+      "running": "No se puede eliminar un lote en curso. Espera a que termine.",
+      "failed": "No se pudo eliminar. Inténtalo de nuevo.",
+      "job": {
+        "action": "Eliminar {name}",
+        "title": "¿Eliminar {name}?",
+        "text": "Sus archivos, el ZIP y el manifiesto se eliminan para siempre. La plantilla se conserva.",
+        "confirm": "Eliminar lote",
+        "done": "Se eliminó {name}."
+      },
+      "template": {
+        "action": "Eliminar plantilla {name}",
+        "title": "¿Eliminar “{name}”?",
+        "text": "Se eliminan todas las revisiones{runs, plural, =0 {.} one {, junto con # lote y sus archivos.} many {, junto con # lotes y sus archivos.} other {, junto con # lotes y sus archivos.}} Esto no se puede deshacer.",
+        "confirm": "Eliminar plantilla",
+        "done": "Se eliminó “{name}”."
+      }
     }
   }
 }

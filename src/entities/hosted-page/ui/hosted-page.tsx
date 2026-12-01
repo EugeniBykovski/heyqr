@@ -57,6 +57,11 @@ export type HostedPageProps = {
   reportHref?: string;
   /** PDF: a newer version is being prepared (design 11.0 "PDF processing"). */
   pdfWaiting?: boolean;
+  /**
+   * HEY-214: a scheduled menu: the menu on now and when it changes ("until 19:00", on the café's clock). `draft`
+   * marks the owner's preview of an unpublished schedule.
+   */
+  menuNow?: { name: string; until: string | null; draft?: boolean };
 };
 
 export function HostedPage(props: HostedPageProps) {
@@ -173,16 +178,26 @@ function Img({ src, alt, className }: { src: string; alt: string; className?: st
 
 /* ── Menu (10.4) ─────────────────────────────────────────────────────────────────────────────────────────────── */
 
-function MenuPage({ content, mode }: HostedPageProps & { content: MenuContent }) {
+function MenuPage({ content, mode, menuNow }: HostedPageProps & { content: MenuContent }) {
   const t = useTranslations("hosted.menu");
   const locale = useLocale();
   const sections = content.sections;
   return (
     <>
-      <Hero kicker={t("kicker")}>
-        {content.name.trim() ? <b className={title}>{content.name}</b> : <Ph mode={mode} onDark className="h-5 w-3/4" />}
-        {content.note.trim() ? <span className={cn(sub, "opacity-85")}>{content.note}</span> : null}
-      </Hero>
+      {menuNow ? (
+        // Design MO214-02: "Menu now · Happy Hour · Little Fern Café · until 19:00".
+        <Hero kicker={menuNow.draft ? t("nowDraft") : t("now")}>
+          <b className={title}>{menuNow.name}</b>
+          <span className={cn(sub, "opacity-85")}>
+            {[content.name.trim(), menuNow.until ? t("until", { time: menuNow.until }) : ""].filter(Boolean).join(" · ")}
+          </span>
+        </Hero>
+      ) : (
+        <Hero kicker={t("kicker")}>
+          {content.name.trim() ? <b className={title}>{content.name}</b> : <Ph mode={mode} onDark className="h-5 w-3/4" />}
+          {content.note.trim() ? <span className={cn(sub, "opacity-85")}>{content.note}</span> : null}
+        </Hero>
+      )}
       {sections.length > 1 ? (
         <nav aria-label={t("sections")} className="flex [scrollbar-width:none] gap-1.5 overflow-x-auto px-3">
           {sections.map((s, i) => (

@@ -1595,10 +1595,67 @@
         "productName": "Dodaj nazwę produktu.",
         "productLink": "Dodaj stronę, na której można kupić lub zobaczyć produkt.",
         "productPrice": "Używaj tylko cyfr, np. 38 lub 38.50. Walutę wybierz w menu.",
-        "productImages": "Do 5 zdjęć."
+        "productImages": "Do 5 zdjęć.",
+        "scheduleTimeZone": "Wybierz strefę czasową kawiarni.",
+        "scheduleMenuName": "Nadaj temu menu nazwę.",
+        "scheduleDefault": "Wybierz menu domyślne.",
+        "ruleDays": "Wybierz co najmniej jeden dzień.",
+        "ruleTime": "Godziny „Od” i „Do” muszą się różnić.",
+        "ruleMenu": "Wybierz menu, które pokazuje ta reguła."
       },
       "previewNote": "HeyQR hostuje tę stronę pod adresem {short}. Zmiany są widoczne po opublikowaniu; wydrukowane kody nadal działają.",
-      "qrNote": "Kod zawiera krótki link {short}, więc strona może się zmieniać po wydrukowaniu."
+      "qrNote": "Kod zawiera krótki link {short}, więc strona może się zmieniać po wydrukowaniu.",
+      "schedule": {
+        "enableTitle": "Różne menu o różnych porach",
+        "enableText": "Śniadanie rano, lunch w południe: ten sam wydrukowany kod QR pokazuje menu odpowiednie do pory. W planach Starter i Studio.",
+        "enable": "Zaplanuj menu",
+        "mainDefault": "Menu główne",
+        "menus": "Menu",
+        "untitled": "Menu bez nazwy",
+        "defaultShort": "domyślne",
+        "addMenu": "Dodaj menu",
+        "newMenu": "Menu {n}",
+        "menuName": "Nazwa menu",
+        "removeMenu": "Usuń to menu",
+        "title": "Harmonogram menu",
+        "lead": "Jeden wydrukowany kod QR i krótki link; menu zmienia się według zegara kawiarni.",
+        "off": "Wyłącz harmonogram",
+        "liveNow": "Teraz na żywo: {menu}",
+        "liveNext": "Zmiana na {menu}: {when}",
+        "liveNone": "Harmonogram nie jest jeszcze opublikowany",
+        "zone": "Strefa czasowa kawiarni",
+        "zoneHint": "Reguły działają według czasu lokalnego kawiarni, niezależnie od ustawień telefonu gościa.",
+        "zoneInvalid": "Wybierz strefę czasową z listy, np. Europe/Warsaw.",
+        "default": "Menu domyślne",
+        "defaultHint": "Wyświetlane, gdy nie obowiązuje żadna reguła, np. przed otwarciem.",
+        "rules": "Reguły · wygrywa wyższa reguła",
+        "rulesHint": "Gdy reguły się nakładają, wyświetlana jest ta wyżej na liście; kolejność zmienisz strzałkami. Reguła zaczyna się o godzinie „Od” i kończy tuż przed godziną „Do”.",
+        "priority": "Priorytet {n}",
+        "enabled": "Wł.",
+        "moveUp": "Przesuń regułę {n} w górę",
+        "moveDown": "Przesuń regułę {n} w dół",
+        "removeRule": "Usuń",
+        "ruleMenu": "Pokaż",
+        "from": "Od",
+        "to": "Do",
+        "days": "Dni",
+        "overnight": "Trwa po północy do następnego ranka.",
+        "addRule": "Dodaj regułę",
+        "ruleLabel": "Reguła {n} ({menu})",
+        "overlap": "{day} {from}–{to}: nakładają się {rules}.",
+        "overlapWinner": "Wyświetlana jest {rule}, bo jest wyżej na liście.",
+        "week": "Tydzień w skrócie",
+        "previewTitle": "Podgląd dnia i godziny",
+        "draft": "Szkic",
+        "previewDay": "Dzień podglądu",
+        "previewTime": "Godzina",
+        "previewNow": "{day} {time}: {menu}",
+        "previewNext": "Dalej: {menu}, {when}",
+        "noNext": "Brak zmian w ciągu najbliższego tygodnia",
+        "today": "dziś o {time}",
+        "dayTime": "{day}, {time}",
+        "publishNote": "Zapisanie zostawia to jako szkic. Publikacja uruchamia harmonogram i jego menu jednocześnie na tym samym wydrukowanym kodzie QR i krótkim linku. Harmonogram wymaga aktywnego planu Dynamicznego: Starter, Studio lub Twojego okresu próbnego Starter."
+      }
     }
   },
   "scan": {
@@ -2047,7 +2104,8 @@
       "saveFailed": "Nie udało się zapisać szkicu. Sprawdź zdjęcia i spróbuj ponownie.",
       "publish": "Zapisz i opublikuj",
       "unsaved": "Niezapisane zmiany",
-      "loading": "Ładowanie edytora strony"
+      "loading": "Ładowanie edytora strony",
+      "planRequired": "Menu według harmonogramu wymagają aktywnego planu Dynamicznego. Uruchom Starter lub Studio albo skorzystaj z okresu próbnego Starter, a potem opublikuj ponownie. Aktualne menu się nie zmieniło."
     }
   },
   "billing": {
@@ -2719,7 +2777,9 @@
       "phoneTestHint": "Za darmo, przed zakupem. Pliki do druku podlegają zasadom Print Pack.",
       "phoneTestFree": "Za darmo",
       "monitor": "Monitorowanie adresu docelowego i alerty e-mail",
-      "monitorHint": "Podstawowe sprawdzanie obsługiwanych aktywnych Dynamicznych kodów QR"
+      "monitorHint": "Podstawowe sprawdzanie obsługiwanych aktywnych Dynamicznych kodów QR",
+      "menuSchedule": "Hostowane menu według harmonogramu",
+      "menuScheduleHint": "Menu zmienia się według dnia tygodnia i godziny na tym samym kodzie QR"
     },
     "errors": {
       "not_offered": "Tego nie można jeszcze kupić w wybranej walucie. Nie pobrano opłaty.",
@@ -2766,7 +2826,10 @@
     "loading": "Ładowanie strony",
     "menu": {
       "kicker": "Menu",
-      "sections": "Sekcje menu"
+      "sections": "Sekcje menu",
+      "now": "Menu teraz",
+      "nowDraft": "Szkic · menu o tej porze",
+      "until": "do {time}"
     },
     "coupon": {
       "kicker": "Kupon",
@@ -5583,6 +5646,27 @@
       "template_missing": "Wersja szablonu jest niedostępna",
       "file_missing": "Zapisanego pliku brakowało podczas tworzenia ZIP",
       "unknown": "Niezweryfikowane"
+    },
+    "remove": {
+      "short": "Usuń",
+      "cancel": "Anuluj",
+      "removing": "Usuwanie…",
+      "running": "Nie można usunąć partii w trakcie przetwarzania. Poczekaj, aż się zakończy.",
+      "failed": "Nie udało się usunąć. Spróbuj ponownie.",
+      "job": {
+        "action": "Usuń {name}",
+        "title": "Usunąć {name}?",
+        "text": "Jej pliki, ZIP i manifest zostaną trwale usunięte. Szablon pozostanie.",
+        "confirm": "Usuń partię",
+        "done": "Usunięto {name}."
+      },
+      "template": {
+        "action": "Usuń szablon {name}",
+        "title": "Usunąć „{name}”?",
+        "text": "Wszystkie wersje zostaną usunięte{runs, plural, =0 {.} one {, razem z # partią i jej plikami.} few {, razem z # partiami i ich plikami.} many {, razem z # partiami i ich plikami.} other {, razem z # partii i ich plikami.}} Tego nie da się cofnąć.",
+        "confirm": "Usuń szablon",
+        "done": "Usunięto „{name}”."
+      }
     }
   }
 }

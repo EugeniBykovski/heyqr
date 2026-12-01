@@ -6,6 +6,7 @@ import { QrPreview } from "@/entities/qr";
 import { Link } from "@/i18n/navigation";
 import { Badge } from "@/shared/ui/badge";
 import { Button } from "@/shared/ui/button";
+import { RemoveButton } from "./remove-button";
 import { labelSize, withCaption } from "./size";
 
 const card = "flex flex-col gap-4 rounded-2xl border border-border bg-surface p-5 shadow-1 sm:p-6";
@@ -130,6 +131,7 @@ export async function BatchDashboard({ templates, jobs }: { templates: Dashboard
                         {t("templates.edit")}
                       </Link>
                     </Button>
+                    <RemoveButton kind="template" id={tpl.id} name={tpl.name} runs={tpl.runs} />
                   </div>
                 </li>
               );
@@ -146,7 +148,7 @@ export async function BatchDashboard({ templates, jobs }: { templates: Dashboard
           {/* BT-01: a table on wide screens (Batch · Template · Started · Progress · Result), stacked rows on phones. */}
           <div
             aria-hidden
-            className="hidden grid-cols-[8rem_minmax(0,1.4fr)_10rem_minmax(0,1.2fr)_minmax(0,1.2fr)_10.5rem] gap-x-4 border-b border-border pb-2 text-micro font-semibold tracking-wide text-muted-foreground uppercase lg:grid"
+            className="hidden grid-cols-[8rem_minmax(0,1.4fr)_10rem_minmax(0,1.2fr)_minmax(0,1.2fr)_15rem] gap-x-4 border-b border-border pb-2 text-micro font-semibold tracking-wide text-muted-foreground uppercase lg:grid"
           >
             <span>{t("history.cols.batch")}</span>
             <span>{t("history.cols.template")}</span>
@@ -161,7 +163,7 @@ export async function BatchDashboard({ templates, jobs }: { templates: Dashboard
               return (
                 <li
                   key={j.id}
-                  className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 py-3 lg:grid-cols-[8rem_minmax(0,1.4fr)_10rem_minmax(0,1.2fr)_minmax(0,1.2fr)_10.5rem]"
+                  className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 py-3 lg:grid-cols-[8rem_minmax(0,1.4fr)_10rem_minmax(0,1.2fr)_minmax(0,1.2fr)_15rem]"
                 >
                   <b className="font-mono">{t("history.number", { number: j.number })}</b>
                   <span className="text-caption text-secondary-foreground max-lg:col-span-2 max-lg:row-start-2">
@@ -212,6 +214,7 @@ export async function BatchDashboard({ templates, jobs }: { templates: Dashboard
                     <Button asChild variant="ghost" size="sm">
                       <Link href={`/batch/${j.id}`}>{t("history.open")}</Link>
                     </Button>
+                    <RemoveButton kind="job" id={j.id} name={t("history.number", { number: j.number })} disabled={j.status === "running"} />
                   </span>
                 </li>
               );

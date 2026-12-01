@@ -1,5 +1,15 @@
 import { parseWebsiteUrl, type QrContent, type QrContentType } from "@heyqr/qr-core";
 import { z } from "zod";
+import {
+  MAIN_MENU,
+  menuName,
+  nextChange,
+  resolveAt,
+  SCHEDULE_DAYS,
+  SCHEDULE_LIMITS,
+  scheduleErrors,
+  type MenuSchedule,
+} from "./menu-schedule";
 
 /*
  * Hosted QR pages (design 10.x / 11.x, developer handoff "Types 4.0"): seven types whose code opens a HeyQR-hosted
@@ -52,7 +62,16 @@ export type HostedImage = string;
 
 export type MenuDish = { id: string; name: string; desc: string; price: string; photo: HostedImage | null };
 export type MenuSection = { id: string; name: string; dishes: MenuDish[] };
-export type MenuContent = { type: "menu"; v: 1; name: string; note: string; currency: HostedCurrency; sections: MenuSection[] };
+export type MenuContent = {
+  type: "menu";
+  v: 1;
+  name: string;
+  note: string;
+  currency: HostedCurrency;
+  sections: MenuSection[];
+  /** HEY-214: weekly scheduling of menu variants on the same QR (menu-schedule.ts). Absent: one menu all the time. */
+  schedule?: MenuSchedule;
+};
 
 export type CouponContent = {
   type: "coupon";
@@ -320,15 +339,23 @@ export function hostedErrors(content: HostedContent, now: Date = new Date()): Ho
   switch (content.type) {
     case "menu": {
       if (blank(content.name)) e.name = "menuName";
-      if (content.sections.length === 0) e.sections = "menuSections";
-      content.sections.forEach((s, i) => {
-        if (blank(s.name)) e[`sections.${i}.name`] = "sectionName";
-        if (s.dishes.length === 0) e[`sections.${i}.dishes`] = "sectionDishes";
-        s.dishes.forEach((d, j) => {
-          if (blank(d.name)) e[`sections.${i}.dishes.${j}.name`] = "dishName";
-          if (!blank(d.price) && !PRICE.test(d.price.trim())) e[`sections.${i}.dishes.${j}.price`] = "price";
+      const sectionsErrors = (sections: MenuSection[], at: string) => {
+        if (sections.length === 0) e[`${at}sections`] = "menuSections";
+        sections.forEach((s, i) => {
+          if (blank(s.name)) e[`${at}sections.${i}.name`] = "sectionName";
+          if (s.dishes.length === 0) e[`${at}sections.${i}.dishes`] = "sectionDishes";
+          s.dishes.forEach((d, j) => {
+            if (blank(d.name)) e[`${at}sections.${i}.dishes.${j}.name`] = "dishName";
+            if (!blank(d.price) && !PRICE.test(d.price.trim())) e[`${at}sections.${i}.dishes.${j}.price`] = "price";
+          });
         });
-      });
+      };
+      sectionsErrors(content.sections, "");
+      // HEY-214: every scheduled menu follows the same rules, and so does the schedule itself.
+      if (content.schedule) {
+        content.schedule.variants.forEach((v, i) => sectionsErrors(v.sections, `schedule.variants.${i}.`));
+        Object.assign(e, scheduleErrors(content.schedule));
+      }
       break;
     }
     case "coupon":
@@ -410,7 +437,9 @@ export function formatHostedPrice(price: string, currency: HostedCurrency, local
 export function hostedImages(content: HostedContent): HostedImage[] {
   switch (content.type) {
     case "menu":
-      return content.sections.flatMap((s) => s.dishes.map((d) => d.photo)).filter((p): p is string => Boolean(p));
+      return [...content.sections, ...(content.schedule?.variants.flatMap((v) => v.sections) ?? [])]
+        .flatMap((s) => s.dishes.map((d) => d.photo))
+        .filter((p): p is string => Boolean(p));
     case "social":
       return content.photo ? [content.photo] : [];
     case "apps":
@@ -444,6 +473,26 @@ const tz = z
   .max(64)
   .regex(/^[A-Za-z0-9_+\-/]+$/);
 
+const menuSections = z
+  .array(
+    z.strictObject({
+      id,
+      name: str(HOSTED_LIMITS.name),
+      dishes: z
+        .array(
+          z.strictObject({
+            id,
+            name: str(HOSTED_LIMITS.name),
+            desc: str(HOSTED_LIMITS.note),
+            price: str(HOSTED_LIMITS.price),
+            photo: image.nullable(),
+          }),
+        )
+        .max(HOSTED_LIMITS.dishes),
+    }),
+  )
+  .max(HOSTED_LIMITS.sections);
+
 /**
  * The stored shape of every hosted type (strict: unknown fields are refused). It allows an unfinished draft (empty
  * strings, no file yet); `hostedErrors` decides whether it can be published.
@@ -455,25 +504,28 @@ export const hostedContentSchema = z.discriminatedUnion("type", [
     name: str(HOSTED_LIMITS.name),
     note: str(HOSTED_LIMITS.note),
     currency,
-    sections: z
-      .array(
-        z.strictObject({
-          id,
-          name: str(HOSTED_LIMITS.name),
-          dishes: z
-            .array(
-              z.strictObject({
-                id,
-                name: str(HOSTED_LIMITS.name),
-                desc: str(HOSTED_LIMITS.note),
-                price: str(HOSTED_LIMITS.price),
-                photo: image.nullable(),
-              }),
-            )
-            .max(HOSTED_LIMITS.dishes),
-        }),
-      )
-      .max(HOSTED_LIMITS.sections),
+    sections: menuSections,
+    // HEY-214: optional weekly schedule of menu variants (menu-schedule.ts); menus without one are unchanged.
+    schedule: z
+      .strictObject({
+        timeZone: tz,
+        mainName: str(HOSTED_LIMITS.name),
+        defaultMenu: id,
+        variants: z.array(z.strictObject({ id, name: str(HOSTED_LIMITS.name), sections: menuSections })).max(SCHEDULE_LIMITS.variants),
+        rules: z
+          .array(
+            z.strictObject({
+              id,
+              enabled: z.boolean(),
+              days: z.array(z.enum(SCHEDULE_DAYS)).max(7),
+              from: z.string().max(5),
+              to: z.string().max(5),
+              menu: id,
+            }),
+          )
+          .max(SCHEDULE_LIMITS.rules),
+      })
+      .optional(),
   }),
   z.strictObject({
     type: z.literal("coupon"),
@@ -592,4 +644,32 @@ export function formatFileSize(bytes: number): string {
 export function hostedImageSrc(ref: string): string {
   if (ref.startsWith("asset:")) return `/api/hosted/assets/${ref.slice(6)}`;
   return ref;
+}
+
+/**
+ * HEY-214: the menu a guest gets at `now` (the server's clock, read in the venue's time zone): the scheduled menu's
+ * sections in place of the main ones, the schedule itself left out, and what's on now with its next change. A menu
+ * without a schedule comes back as it is, with `current` null.
+ */
+export function scheduledMenuAt(
+  content: MenuContent,
+  now: Date,
+): { content: MenuContent; current: { menu: string; name: string; until: Date | null; timeZone: string } | null } {
+  const schedule = content.schedule;
+  if (!schedule) return { content, current: null };
+  const { menu } = resolveAt(schedule, now);
+  const variant = menu === MAIN_MENU ? null : schedule.variants.find((v) => v.id === menu);
+  // The guest's copy: the same menu fields with this menu's sections, and no schedule.
+  const shown: MenuContent = {
+    type: "menu",
+    v: content.v,
+    name: content.name,
+    note: content.note,
+    currency: content.currency,
+    sections: variant ? variant.sections : content.sections,
+  };
+  return {
+    content: shown,
+    current: { menu, name: menuName(schedule, menu), until: nextChange(schedule, now)?.at ?? null, timeZone: schedule.timeZone },
+  };
 }

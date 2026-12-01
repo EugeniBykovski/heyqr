@@ -1,9 +1,9 @@
 import "server-only";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { appEnv, isConfigured } from "@/server/config";
-import { getObject, presignDownload, putObject, putObjectStream } from "@/server/storage/s3";
+import { deleteObject, getObject, presignDownload, putObject, putObjectStream } from "@/server/storage/s3";
 
 /*
  * HEY-213: where a batch's files and ZIPs live. Private object storage (the paid files' bucket) in production; keys
@@ -16,6 +16,7 @@ export type BatchStore = {
   putStream(key: string, chunks: AsyncIterable<Uint8Array>, contentType: string, disposition: string): Promise<number>;
   /** A short-lived signed download link, or null when the store serves files itself (local development). */
   signedUrl(key: string, filename: string): Promise<string | null>;
+  remove(key: string): Promise<void>;
 };
 
 const safe = (s: string) => s.replace(/[^A-Za-z0-9_-]/g, "_").slice(0, 64);
@@ -29,6 +30,7 @@ const s3Store: BatchStore = {
   get: getObject,
   putStream: (key, chunks, type, disposition) => putObjectStream(key, chunks, type, disposition),
   signedUrl: (key, filename) => presignDownload(key, filename),
+  remove: (key) => deleteObject(key),
 };
 
 const ROOT = path.join(tmpdir(), "heyqr-batch");
@@ -51,6 +53,7 @@ const fileStore: BatchStore = {
     return body.length;
   },
   signedUrl: async () => null,
+  remove: (key) => rm(local(key), { force: true }),
 };
 
 /** The batch store for this server, or null when batches can't run here (production without storage). */

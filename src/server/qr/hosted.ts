@@ -7,6 +7,7 @@ import {
   hostedImages,
   isHostedContent,
   readHostedContent,
+  scheduledMenuAt,
   type HostedContent,
   type HostedErrors,
 } from "../../entities/qr/model/hosted";
@@ -88,14 +89,29 @@ export async function saveHostedDraft(
 export type PublishResult =
   | { ok: true; version: number; publishedAt: Date; unchanged: boolean }
   | { ok: false; error: "not_found" | "not_hosted" | "files" }
+  /** HEY-214: a weekly schedule on a live code whose owner has no active Dynamic plan (nor a trial covering it). */
+  | { ok: false; error: "plan_required" }
   | { ok: false; error: "invalid"; errors: HostedErrors };
 
 /**
  * Publish: the code's current draft becomes its live page. Owner only; the row is locked so two publishes get two
  * consecutive versions. Publishing the same content again is a no-op (no new version).
  */
-export async function publishHosted(db: Db, userId: string, qrCodeId: string, now: Date = new Date()): Promise<PublishResult> {
-  return db.transaction((tx) => publishInTransaction(tx, userId, qrCodeId, now));
+/**
+ * HEY-214: whether the owner's plan covers a scheduled menu on this code: the same rule as the short link's (an active
+ * Dynamic plan, or the trial's test code while the trial runs). Supplied by the caller (billing/access imports this
+ * module). Without it a scheduled menu can't be published on a live code.
+ */
+export type ScheduleAccess = (qr: { model: string; status: string; isTrial: boolean; takenDownAt: Date | null }) => Promise<boolean>;
+
+export async function publishHosted(
+  db: Db,
+  userId: string,
+  qrCodeId: string,
+  now: Date = new Date(),
+  scheduleAccess?: ScheduleAccess,
+): Promise<PublishResult> {
+  return db.transaction((tx) => publishInTransaction(tx, userId, qrCodeId, now, scheduleAccess));
 }
 
 /**
@@ -106,12 +122,26 @@ export async function publishHosted(db: Db, userId: string, qrCodeId: string, no
  */
 export async function publishOnFirstLive(tx: Tx, userId: string, qrCodeId: string, now: Date = new Date()): Promise<PublishResult | null> {
   if (await latestHostedVersion(tx, qrCodeId)) return null;
-  return publishInTransaction(tx, userId, qrCodeId, now);
+  // Going live means the plan or trial covers the code right now.
+  return publishInTransaction(tx, userId, qrCodeId, now, async () => true);
 }
 
-async function publishInTransaction(tx: Tx, userId: string, qrCodeId: string, now: Date): Promise<PublishResult> {
+async function publishInTransaction(
+  tx: Tx,
+  userId: string,
+  qrCodeId: string,
+  now: Date,
+  scheduleAccess?: ScheduleAccess,
+): Promise<PublishResult> {
   const [qr] = await tx
-    .select({ id: schema.qrCode.id, content: schema.qrCode.content, model: schema.qrCode.model })
+    .select({
+      id: schema.qrCode.id,
+      content: schema.qrCode.content,
+      model: schema.qrCode.model,
+      status: schema.qrCode.status,
+      isTrial: schema.qrCode.isTrial,
+      takenDownAt: schema.qrCode.takenDownAt,
+    })
     .from(schema.qrCode)
     .where(and(eq(schema.qrCode.id, qrCodeId), eq(schema.qrCode.userId, userId), isNull(schema.qrCode.deletedAt)))
     .for("update");
@@ -121,6 +151,10 @@ async function publishInTransaction(tx: Tx, userId: string, qrCodeId: string, no
   if (!content) return { ok: false, error: "invalid", errors: { content: "shape" } } as const;
   const errors = hostedErrors(content, now);
   if (Object.keys(errors).length) return { ok: false, error: "invalid", errors } as const;
+  // HEY-214: scheduling is part of the Dynamic plans (Starter, Studio, and the Starter trial's code). A code that isn't
+  // live yet may store it: nothing is public until the code goes live, which needs the plan or trial.
+  if (content.type === "menu" && content.schedule && qr.status === "active" && !(await (scheduleAccess ?? (async () => false))(qr)))
+    return { ok: false, error: "plan_required" } as const;
   // Every file must already be stored (no inline data) and be the owner's, of the right kind.
   if (hostedImages(content).some((i) => !i.startsWith("asset:")) || !(await contentAssetsOwned(tx, userId, content)))
     return { ok: false, error: "files" } as const;
@@ -164,11 +198,14 @@ export function publicHostedContent(content: HostedContent, shortCode: string, n
   switch (content.type) {
     case "coupon":
       return couponExpired(content, now) ? { ...content, code: "", link: "" } : content;
-    case "menu":
+    case "menu": {
+      // HEY-214: guests get only the menu that applies now (venue time zone, server clock); the schedule stays private.
+      const shown = scheduledMenuAt(content, now).content;
       return {
-        ...content,
-        sections: content.sections.map((s) => ({ ...s, dishes: s.dishes.map((d) => ({ ...d, photo: d.photo ? url(d.photo) : null })) })),
+        ...shown,
+        sections: shown.sections.map((s) => ({ ...s, dishes: s.dishes.map((d) => ({ ...d, photo: d.photo ? url(d.photo) : null })) })),
       };
+    }
     case "social":
       return { ...content, photo: content.photo ? url(content.photo) : null };
     case "apps":

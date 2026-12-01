@@ -1595,10 +1595,67 @@
         "productName": "Adicione o nome do produto.",
         "productLink": "Adicione a página onde as pessoas podem comprar ou ver o produto.",
         "productPrice": "Use apenas dígitos, como 38 ou 38.50. Escolha a moeda no menu.",
-        "productImages": "Até 5 fotos."
+        "productImages": "Até 5 fotos.",
+        "scheduleTimeZone": "Escolha o fuso horário do café.",
+        "scheduleMenuName": "Dê um nome a este cardápio.",
+        "scheduleDefault": "Escolha um cardápio padrão.",
+        "ruleDays": "Escolha pelo menos um dia.",
+        "ruleTime": "Use horários “De” e “Até” diferentes.",
+        "ruleMenu": "Escolha o cardápio que esta regra mostra."
       },
       "previewNote": "A HeyQR hospeda esta página em {short}. As edições entram no ar quando você publica; os códigos impressos continuam funcionando.",
-      "qrNote": "O código contém o link curto {short}, então a página pode mudar depois da impressão."
+      "qrNote": "O código contém o link curto {short}, então a página pode mudar depois da impressão.",
+      "schedule": {
+        "enableTitle": "Cardápios diferentes em horários diferentes",
+        "enableText": "Café da manhã de manhã, almoço ao meio-dia: o mesmo QR impresso mostra o cardápio do horário. Incluído no Starter e no Studio.",
+        "enable": "Programar cardápios",
+        "mainDefault": "Cardápio principal",
+        "menus": "Cardápios",
+        "untitled": "Cardápio sem nome",
+        "defaultShort": "padrão",
+        "addMenu": "Adicionar cardápio",
+        "newMenu": "Cardápio {n}",
+        "menuName": "Nome do cardápio",
+        "removeMenu": "Remover este cardápio",
+        "title": "Programação de cardápios",
+        "lead": "Um só QR impresso e um só link curto; o cardápio muda conforme o relógio do café.",
+        "off": "Desativar a programação",
+        "liveNow": "No ar agora: {menu}",
+        "liveNext": "Muda para {menu} {when}",
+        "liveNone": "Programação ainda não publicada",
+        "zone": "Fuso horário do café",
+        "zoneHint": "As regras seguem o horário local do café, seja qual for a configuração do celular do cliente.",
+        "zoneInvalid": "Escolha um fuso horário da lista, como Europe/Warsaw.",
+        "default": "Cardápio padrão",
+        "defaultHint": "Mostrado quando nenhuma regra se aplica, por exemplo antes de abrir.",
+        "rules": "Regras · a regra mais acima vence",
+        "rulesHint": "Quando regras se sobrepõem, aparece a que está mais acima na lista; use as setas para mudar a ordem. Uma regra começa no horário “De” e termina logo antes do horário “Até”.",
+        "priority": "Prioridade {n}",
+        "enabled": "Ativa",
+        "moveUp": "Subir a regra {n}",
+        "moveDown": "Descer a regra {n}",
+        "removeRule": "Remover",
+        "ruleMenu": "Mostrar",
+        "from": "De",
+        "to": "Até",
+        "days": "Dias",
+        "overnight": "Passa da meia-noite até a manhã seguinte.",
+        "addRule": "Adicionar regra",
+        "ruleLabel": "Regra {n} ({menu})",
+        "overlap": "{day} {from}–{to}: {rules} se sobrepõem.",
+        "overlapWinner": "{rule} aparece porque está mais acima na lista.",
+        "week": "A semana em resumo",
+        "previewTitle": "Visualizar um dia e horário",
+        "draft": "Rascunho",
+        "previewDay": "Dia para visualizar",
+        "previewTime": "Horário",
+        "previewNow": "{day} {time}: {menu}",
+        "previewNext": "Depois: {menu} {when}",
+        "noNext": "Nenhuma mudança na próxima semana",
+        "today": "hoje às {time}",
+        "dayTime": "{day} às {time}",
+        "publishNote": "Salvar mantém isto como rascunho. Publicar coloca a programação e seus cardápios no ar juntos, no mesmo QR impresso e link curto. A programação exige um plano Dinâmico ativo: Starter, Studio ou seu teste do Starter."
+      }
     }
   },
   "scan": {
@@ -2047,7 +2104,8 @@
       "saveFailed": "Não foi possível salvar o rascunho. Confira as fotos e tente novamente.",
       "publish": "Salvar e publicar",
       "unsaved": "Alterações não salvas",
-      "loading": "Carregando o editor de página"
+      "loading": "Carregando o editor de página",
+      "planRequired": "Cardápios programados exigem um plano Dinâmico ativo. Assine o Starter ou o Studio, ou use seu teste do Starter, e publique de novo. O cardápio no ar não mudou."
     }
   },
   "billing": {
@@ -2719,7 +2777,9 @@
       "phoneTestHint": "Grátis, antes de comprar. Os arquivos de impressão seguem as regras do Print Pack.",
       "phoneTestFree": "Grátis",
       "monitor": "Monitoramento do destino e alertas por e-mail",
-      "monitorHint": "Verificações básicas para QR codes Dinâmicos ativos compatíveis"
+      "monitorHint": "Verificações básicas para QR codes Dinâmicos ativos compatíveis",
+      "menuSchedule": "Cardápios hospedados programados",
+      "menuScheduleHint": "O cardápio muda por dia da semana e horário no mesmo QR"
     },
     "errors": {
       "not_offered": "Isto ainda não pode ser comprado na moeda selecionada. Nada foi cobrado.",
@@ -2766,7 +2826,10 @@
     "loading": "Carregando a página",
     "menu": {
       "kicker": "Cardápio",
-      "sections": "Seções do cardápio"
+      "sections": "Seções do cardápio",
+      "now": "Cardápio agora",
+      "nowDraft": "Rascunho · cardápio neste horário",
+      "until": "até {time}"
     },
     "coupon": {
       "kicker": "Cupom",
@@ -5587,6 +5650,27 @@
       "template_missing": "A revisão do modelo não está disponível",
       "file_missing": "O arquivo armazenado estava faltando quando o ZIP foi criado",
       "unknown": "Não verificado"
+    },
+    "remove": {
+      "short": "Excluir",
+      "cancel": "Cancelar",
+      "removing": "Excluindo…",
+      "running": "Não é possível excluir um lote em andamento. Aguarde até ele terminar.",
+      "failed": "Não foi possível excluir. Tente novamente.",
+      "job": {
+        "action": "Excluir {name}",
+        "title": "Excluir {name}?",
+        "text": "Os arquivos, o ZIP e o manifesto dele são excluídos de vez. O modelo continua.",
+        "confirm": "Excluir lote",
+        "done": "{name} excluído."
+      },
+      "template": {
+        "action": "Excluir modelo {name}",
+        "title": "Excluir “{name}”?",
+        "text": "Todas as revisões são excluídas{runs, plural, =0 {.} one {, com # lote e seus arquivos.} many {, com # lotes e seus arquivos.} other {, com # lotes e seus arquivos.}} Isso não pode ser desfeito.",
+        "confirm": "Excluir modelo",
+        "done": "“{name}” excluído."
+      }
     }
   }
 }

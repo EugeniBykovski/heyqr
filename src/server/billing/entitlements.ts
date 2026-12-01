@@ -3,7 +3,7 @@ import type { Currency, Offer } from "@/shared/config/catalog";
 import { purchasable } from "./catalog";
 import { isConfigured } from "../config";
 import { db } from "../db";
-import { accessSubscription, canDownloadCode, trialFor, type DownloadableCode } from "./access";
+import { accessSubscription, canDownloadCode, scansLive, trialFor, type DownloadableCode } from "./access";
 import type { TrialPhase } from "./trial";
 
 /**
@@ -39,3 +39,14 @@ export const forSale = (currency: Currency, offer: Offer) => isConfigured("payme
 
 /** The single rule for paid downloads (access.ts canDownloadCode), on the app's database. */
 export const canDownload = (userId: string, qr: DownloadableCode) => canDownloadCode(db, userId, qr);
+
+/**
+ * HEY-214: whether the owner's plan covers a scheduled Hosted Menu on this code: the short link's own rule (scansLive),
+ * an active Dynamic plan (Starter or Studio) or the Starter trial's test code while the trial runs.
+ */
+export const scheduleAccessFor =
+  (userId: string) =>
+  async (qr: { model: string; status: string; isTrial: boolean; takenDownAt: Date | null }): Promise<boolean> => {
+    const [plan, trial] = await Promise.all([activeSubscription(userId), userTrial(userId)]);
+    return scansLive(qr, { plan: Boolean(plan), trial });
+  };

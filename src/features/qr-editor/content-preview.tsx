@@ -4,6 +4,7 @@ import { parseWebsiteUrl, type QrContent } from "@heyqr/qr-core";
 import { CalendarIcon, GlobeIcon, LockIcon, MailIcon, MapPinIcon, MessageSquareIcon, PhoneIcon, WifiIcon } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
 import type { ReactNode } from "react";
+import { PhoneFrame } from "@/shared/ui/phone-frame";
 import { cn } from "@/shared/lib/utils";
 import { Badge } from "@/shared/ui/badge";
 import { Placeholder, Skeleton } from "@/shared/ui/skeleton";
@@ -208,8 +209,8 @@ export function ContentPreview({
         <span className="text-[0.8125rem] font-semibold text-secondary-foreground">{t("label")}</span>
         <Badge>{tTypes(content.type)}</Badge>
       </figcaption>
-      <div aria-hidden={loading || undefined} className="aspect-[9/17] w-full max-w-[18.75rem] rounded-[2.5rem] bg-inverse p-2 shadow-2">
-        <div className="flex h-full flex-col overflow-hidden rounded-[2rem] bg-surface">{body}</div>
+      <div aria-hidden={loading || undefined} className="w-full max-w-[20rem]">
+        <PhoneFrame>{body}</PhoneFrame>
       </div>
       {loading ? (
         <p role="status" className="sr-only">

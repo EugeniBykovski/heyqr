@@ -1591,10 +1591,67 @@
         "productName": "Gib den Produktnamen an.",
         "productLink": "Gib die Seite an, auf der die Leute das Produkt kaufen oder ansehen können.",
         "productPrice": "Nur Ziffern, z. B. 38 oder 38.50. Wähle die Währung im Menü.",
-        "productImages": "Bis zu 5 Fotos."
+        "productImages": "Bis zu 5 Fotos.",
+        "scheduleTimeZone": "Wähle die Zeitzone des Cafés.",
+        "scheduleMenuName": "Gib dieser Speisekarte einen Namen.",
+        "scheduleDefault": "Wähle eine Standard-Speisekarte.",
+        "ruleDays": "Wähle mindestens einen Tag.",
+        "ruleTime": "Von- und Bis-Zeit müssen sich unterscheiden.",
+        "ruleMenu": "Wähle die Speisekarte, die diese Regel zeigt."
       },
       "previewNote": "HeyQR hostet diese Seite unter {short}. Änderungen gehen live, wenn du veröffentlichst; gedruckte Codes funktionieren weiter.",
-      "qrNote": "Der Code enthält den Kurzlink {short}, daher kann sich die Seite nach dem Druck ändern."
+      "qrNote": "Der Code enthält den Kurzlink {short}, daher kann sich die Seite nach dem Druck ändern.",
+      "schedule": {
+        "enableTitle": "Verschiedene Speisekarten zu verschiedenen Zeiten",
+        "enableText": "Frühstück am Morgen, Mittagstisch am Mittag: Derselbe gedruckte QR-Code zeigt die Speisekarte zur jeweiligen Uhrzeit. In Starter und Studio enthalten.",
+        "enable": "Speisekarten planen",
+        "mainDefault": "Hauptspeisekarte",
+        "menus": "Speisekarten",
+        "untitled": "Unbenannte Speisekarte",
+        "defaultShort": "Standard",
+        "addMenu": "Speisekarte hinzufügen",
+        "newMenu": "Speisekarte {n}",
+        "menuName": "Name der Speisekarte",
+        "removeMenu": "Diese Speisekarte entfernen",
+        "title": "Speisekarten-Zeitplan",
+        "lead": "Ein gedruckter QR-Code und ein Kurzlink; die Speisekarte wechselt nach der Uhr des Cafés.",
+        "off": "Zeitplan ausschalten",
+        "liveNow": "Jetzt live: {menu}",
+        "liveNext": "Wechselt {when} zu {menu}",
+        "liveNone": "Zeitplan noch nicht veröffentlicht",
+        "zone": "Zeitzone des Cafés",
+        "zoneHint": "Die Regeln folgen der Ortszeit des Cafés, egal wie das Handy des Gastes eingestellt ist.",
+        "zoneInvalid": "Wähle eine Zeitzone aus der Liste, z. B. Europe/Warsaw.",
+        "default": "Standard-Speisekarte",
+        "defaultHint": "Wird angezeigt, wenn keine Regel greift, z. B. vor der Öffnung.",
+        "rules": "Regeln · die höhere Regel gewinnt",
+        "rulesHint": "Wenn sich Regeln überschneiden, wird die weiter oben stehende angezeigt; mit den Pfeilen änderst du die Reihenfolge. Eine Regel beginnt zur Von-Zeit und endet kurz vor der Bis-Zeit.",
+        "priority": "Priorität {n}",
+        "enabled": "Aktiv",
+        "moveUp": "Regel {n} nach oben",
+        "moveDown": "Regel {n} nach unten",
+        "removeRule": "Entfernen",
+        "ruleMenu": "Anzeigen",
+        "from": "Von",
+        "to": "Bis",
+        "days": "Tage",
+        "overnight": "Läuft über Mitternacht bis in den nächsten Morgen.",
+        "addRule": "Regel hinzufügen",
+        "ruleLabel": "Regel {n} ({menu})",
+        "overlap": "{day} {from}–{to}: {rules} überschneiden sich.",
+        "overlapWinner": "{rule} wird angezeigt, weil sie weiter oben steht.",
+        "week": "Wochenübersicht",
+        "previewTitle": "Tag und Uhrzeit ansehen",
+        "draft": "Entwurf",
+        "previewDay": "Tag für die Vorschau",
+        "previewTime": "Uhrzeit",
+        "previewNow": "{day} {time}: {menu}",
+        "previewNext": "Danach: {menu} {when}",
+        "noNext": "Keine Änderung in der nächsten Woche",
+        "today": "heute um {time}",
+        "dayTime": "{day} um {time}",
+        "publishNote": "Beim Speichern bleibt das ein Entwurf. Beim Veröffentlichen gehen der Zeitplan und seine Speisekarten gemeinsam live, auf demselben gedruckten QR-Code und Kurzlink. Zeitpläne brauchen einen aktiven dynamischen Tarif: Starter, Studio oder deine Starter-Testphase."
+      }
     }
   },
   "scan": {
@@ -2043,7 +2100,8 @@
       "saveFailed": "Entwurf konnte nicht gespeichert werden. Prüfe die Fotos und versuch es noch einmal.",
       "publish": "Speichern und veröffentlichen",
       "unsaved": "Ungespeicherte Änderungen",
-      "loading": "Seiteneditor wird geladen"
+      "loading": "Seiteneditor wird geladen",
+      "planRequired": "Geplante Speisekarten brauchen einen aktiven dynamischen Tarif. Starte Starter oder Studio oder nutze deine Starter-Testphase und veröffentliche dann erneut. Die aktuelle Speisekarte ist unverändert."
     }
   },
   "billing": {
@@ -2715,7 +2773,9 @@
       "phoneTestHint": "Kostenlos, schon vor dem Kauf. Für Druckdateien gelten die Print-Pack-Regeln.",
       "phoneTestFree": "Kostenlos",
       "monitor": "Ziel-Überwachung und E-Mail-Warnungen",
-      "monitorHint": "Einfache Prüfungen für unterstützte aktive dynamische QR-Codes"
+      "monitorHint": "Einfache Prüfungen für unterstützte aktive dynamische QR-Codes",
+      "menuSchedule": "Geplante gehostete Speisekarten",
+      "menuScheduleHint": "Die Speisekarte wechselt nach Wochentag und Uhrzeit auf demselben QR-Code"
     },
     "errors": {
       "not_offered": "Das kann in der gewählten Währung noch nicht gekauft werden. Es wurde nichts berechnet.",
@@ -2762,7 +2822,10 @@
     "loading": "Seite wird geladen",
     "menu": {
       "kicker": "Speisekarte",
-      "sections": "Bereiche der Speisekarte"
+      "sections": "Bereiche der Speisekarte",
+      "now": "Aktuelle Speisekarte",
+      "nowDraft": "Entwurf · Speisekarte zu dieser Zeit",
+      "until": "bis {time}"
     },
     "coupon": {
       "kicker": "Gutschein",
@@ -5590,6 +5653,27 @@
       "template_missing": "Die Revision der Vorlage ist nicht verfügbar",
       "file_missing": "Die gespeicherte Datei fehlte, als das ZIP erstellt wurde",
       "unknown": "Nicht geprüft"
+    },
+    "remove": {
+      "short": "Löschen",
+      "cancel": "Abbrechen",
+      "removing": "Wird gelöscht…",
+      "running": "Ein laufender Batch kann nicht gelöscht werden. Warte, bis er fertig ist.",
+      "failed": "Das Löschen hat nicht geklappt. Versuch es noch einmal.",
+      "job": {
+        "action": "{name} löschen",
+        "title": "{name} löschen?",
+        "text": "Seine Dateien, das ZIP und das Manifest werden endgültig gelöscht. Die Vorlage bleibt erhalten.",
+        "confirm": "Batch löschen",
+        "done": "{name} gelöscht."
+      },
+      "template": {
+        "action": "Vorlage {name} löschen",
+        "title": "„{name}“ löschen?",
+        "text": "Alle Revisionen werden gelöscht{runs, plural, =0 {.} one {, zusammen mit # Batch und seinen Dateien.} other {, zusammen mit # Batches und ihren Dateien.}} Das lässt sich nicht rückgängig machen.",
+        "confirm": "Vorlage löschen",
+        "done": "„{name}“ gelöscht."
+      }
     }
   }
 }

@@ -1591,10 +1591,67 @@
         "productName": "Lägg till produktens namn.",
         "productLink": "Lägg till sidan där folk kan köpa eller se produkten.",
         "productPrice": "Använd bara siffror, till exempel 38 eller 38.50. Välj valuta i menyn.",
-        "productImages": "Upp till 5 bilder."
+        "productImages": "Upp till 5 bilder.",
+        "scheduleTimeZone": "Välj kaféets tidszon.",
+        "scheduleMenuName": "Ge den här menyn ett namn.",
+        "scheduleDefault": "Välj en standardmeny.",
+        "ruleDays": "Välj minst en dag.",
+        "ruleTime": "Använd en Från- och en Till-tid som skiljer sig åt.",
+        "ruleMenu": "Välj menyn som den här regeln visar."
       },
       "previewNote": "HeyQR hostar sidan på {short}. Ändringar går live när du publicerar; tryckta koder fortsätter att fungera.",
-      "qrNote": "Koden innehåller kortlänken {short}, så sidan kan ändras efter tryck."
+      "qrNote": "Koden innehåller kortlänken {short}, så sidan kan ändras efter tryck.",
+      "schedule": {
+        "enableTitle": "Olika menyer vid olika tider",
+        "enableText": "Frukost på morgonen, lunch mitt på dagen: samma tryckta QR visar menyn för tidpunkten. Ingår i Starter och Studio.",
+        "enable": "Schemalägg menyer",
+        "mainDefault": "Huvudmeny",
+        "menus": "Menyer",
+        "untitled": "Namnlös meny",
+        "defaultShort": "standard",
+        "addMenu": "Lägg till en meny",
+        "newMenu": "Meny {n}",
+        "menuName": "Menyns namn",
+        "removeMenu": "Ta bort den här menyn",
+        "title": "Menyschema",
+        "lead": "En tryckt QR och kortlänk; menyn byts efter kaféets klocka.",
+        "off": "Stäng av schemat",
+        "liveNow": "Live nu: {menu}",
+        "liveNext": "Byts till {menu} {when}",
+        "liveNone": "Schemat är inte publicerat än",
+        "zone": "Kaféets tidszon",
+        "zoneHint": "Reglerna följer kaféets lokala tid, oavsett hur gästens telefon är inställd.",
+        "zoneInvalid": "Välj en tidszon i listan, till exempel Europe/Warsaw.",
+        "default": "Standardmeny",
+        "defaultHint": "Visas när ingen regel gäller, till exempel före öppning.",
+        "rules": "Regler · den högre regeln vinner",
+        "rulesHint": "När regler överlappar visas den som står högre i listan; ändra ordningen med pilarna. En regel börjar vid sin Från-tid och slutar precis före sin Till-tid.",
+        "priority": "Prioritet {n}",
+        "enabled": "På",
+        "moveUp": "Flytta regel {n} uppåt",
+        "moveDown": "Flytta regel {n} nedåt",
+        "removeRule": "Ta bort",
+        "ruleMenu": "Visa",
+        "from": "Från",
+        "to": "Till",
+        "days": "Dagar",
+        "overnight": "Fortsätter efter midnatt in på nästa morgon.",
+        "addRule": "Lägg till en regel",
+        "ruleLabel": "Regel {n} ({menu})",
+        "overlap": "{day} {from}–{to}: {rules} överlappar.",
+        "overlapWinner": "{rule} visas eftersom den står högre i listan.",
+        "week": "Veckan i överblick",
+        "previewTitle": "Förhandsvisa en dag och tid",
+        "draft": "Utkast",
+        "previewDay": "Dag att förhandsvisa",
+        "previewTime": "Tid",
+        "previewNow": "{day} {time}: {menu}",
+        "previewNext": "Sedan: {menu} {when}",
+        "noNext": "Ingen ändring den närmaste veckan",
+        "today": "i dag {time}",
+        "dayTime": "{day} {time}",
+        "publishNote": "När du sparar förblir detta ett utkast. När du publicerar går schemat och dess menyer live tillsammans på samma tryckta QR och kortlänk. Schemaläggning kräver en aktiv dynamisk plan: Starter, Studio eller din Starter-provperiod."
+      }
     }
   },
   "scan": {
@@ -2043,7 +2100,8 @@
       "saveFailed": "Det gick inte att spara utkastet. Kontrollera bilderna och försök igen.",
       "publish": "Spara och publicera",
       "unsaved": "Osparade ändringar",
-      "loading": "Laddar sidredigeraren"
+      "loading": "Laddar sidredigeraren",
+      "planRequired": "Schemalagda menyer kräver en aktiv dynamisk plan. Starta Starter eller Studio, eller använd din Starter-provperiod, och publicera sedan igen. Livemenyn har inte ändrats."
     }
   },
   "billing": {
@@ -2715,7 +2773,9 @@
       "phoneTestHint": "Gratis, innan du köper. Tryckfiler följer reglerna för Print Pack.",
       "phoneTestFree": "Gratis",
       "monitor": "Destinationsövervakning och varningar via e-post",
-      "monitorHint": "Grundläggande kontroller för aktiva dynamiska QR-koder som stöds"
+      "monitorHint": "Grundläggande kontroller för aktiva dynamiska QR-koder som stöds",
+      "menuSchedule": "Schemalagda hostade menyer",
+      "menuScheduleHint": "Menyn byts efter veckodag och tid på samma QR"
     },
     "errors": {
       "not_offered": "Det här kan inte köpas i den valda valutan än. Inget har debiterats.",
@@ -2762,7 +2822,10 @@
     "loading": "Laddar sidan",
     "menu": {
       "kicker": "Meny",
-      "sections": "Menyavsnitt"
+      "sections": "Menyavsnitt",
+      "now": "Meny nu",
+      "nowDraft": "Utkast · meny vid den här tiden",
+      "until": "till {time}"
     },
     "coupon": {
       "kicker": "Kupong",
@@ -5579,6 +5642,27 @@
       "template_missing": "Mallrevisionen är inte tillgänglig",
       "file_missing": "Den lagrade filen saknades när ZIP-filen skapades",
       "unknown": "Inte verifierad"
+    },
+    "remove": {
+      "short": "Radera",
+      "cancel": "Avbryt",
+      "removing": "Raderar…",
+      "running": "En batch som körs kan inte raderas. Vänta tills den är klar.",
+      "failed": "Det gick inte att radera. Försök igen.",
+      "job": {
+        "action": "Radera {name}",
+        "title": "Radera {name}?",
+        "text": "Dess filer, ZIP och manifest raderas för gott. Mallen finns kvar.",
+        "confirm": "Radera batch",
+        "done": "{name} har raderats."
+      },
+      "template": {
+        "action": "Radera mallen {name}",
+        "title": "Radera ”{name}”?",
+        "text": "Alla revisioner raderas{runs, plural, =0 {.} one {, tillsammans med # batch och dess filer.} other {, tillsammans med # batchar och deras filer.}} Det går inte att ångra.",
+        "confirm": "Radera mall",
+        "done": "”{name}” har raderats."
+      }
     }
   }
 }

@@ -7,6 +7,7 @@ import {
   HOSTED_CURRENCIES,
   HOSTED_LIMITS,
   itemId,
+  MAIN_MENU,
   normalizePromoCode,
   PRODUCT_CTAS,
   WEEKDAYS,
@@ -28,6 +29,7 @@ import { Label } from "@/shared/ui/label";
 import { Segmented } from "@/shared/ui/segmented";
 import { Textarea } from "@/shared/ui/textarea";
 import { CompactPhoto, FileProblem, PdfField, PhotoField, preparePhoto, type PdfState } from "./hosted-files";
+import { newSchedule, ScheduleMenus, SchedulePanel } from "./hosted-schedule";
 
 /*
  * Design 10.4–11.15: the Content forms of the seven hosted page types. The form holds whatever the owner typed
@@ -45,6 +47,8 @@ export type HostedFormProps = {
   /** Coupon "Preview the page as" (design 11.2): changes only the preview, never the saved date. */
   couponPreview: "valid" | "expired";
   onCouponPreview: (v: "valid" | "expired") => void;
+  /** HEY-214: what the published schedule shows now (QR details → Edit page); undefined in the create flow. */
+  scheduleLive?: { name: string; next: { name: string; at: string } | null; timeZone: string } | null;
 };
 
 export function HostedForm(props: HostedFormProps) {
@@ -228,13 +232,17 @@ function CurrencyChoice({ label, value, onChange }: { label: string; value: Host
 
 /* ── Menu ────────────────────────────────────────────────────────────────────────────────────────────────────── */
 
-function MenuForm({ content, onChange, errors }: HostedFormProps & { content: MenuContent }) {
+function MenuForm({ content, onChange, errors, scheduleLive }: HostedFormProps & { content: MenuContent }) {
   const t = useTranslations("editor.hosted.menu");
+  const tS = useTranslations("editor.hosted.schedule");
   const err = useErr(errors);
   const set = (patch: Partial<MenuContent>) => onChange({ ...content, ...patch });
   const setSections = (sections: MenuContent["sections"]) => set({ sections });
-  const sectionAt = (i: number, patch: Partial<MenuContent["sections"][number]>) =>
-    setSections(content.sections.map((s, j) => (j === i ? { ...s, ...patch } : s)));
+  // HEY-214: with a schedule, the tabs choose which menu's sections are edited below.
+  const [editing, setEditing] = useState<string>(MAIN_MENU);
+  const schedule = content.schedule;
+  const vIndex = schedule ? schedule.variants.findIndex((v) => v.id === editing) : -1;
+  const variant = schedule && vIndex >= 0 ? schedule.variants[vIndex] : undefined;
   return (
     <div className="flex flex-col gap-5">
       <TextField
@@ -256,9 +264,91 @@ function MenuForm({ content, onChange, errors }: HostedFormProps & { content: Me
         maxLength={HOSTED_LIMITS.note}
       />
       <CurrencyChoice label={t("currency")} value={content.currency} onChange={(currency) => set({ currency })} />
-      <ErrorText id="hosted-menu-sections-error">{err("sections")}</ErrorText>
+      {schedule ? (
+        <ScheduleMenus
+          content={{ ...content, schedule }}
+          onChange={onChange}
+          selected={variant ? editing : MAIN_MENU}
+          onSelect={setEditing}
+          err={err}
+        />
+      ) : (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-dashed border-border-strong p-3.5">
+          <span className="flex min-w-0 flex-col gap-0.5">
+            <b className="text-label">{tS("enableTitle")}</b>
+            <span className="text-caption text-secondary-foreground">{tS("enableText")}</span>
+          </span>
+          <Button type="button" variant="secondary" size="sm" onClick={() => set({ schedule: newSchedule(tS("mainDefault")) })}>
+            {tS("enable")}
+          </Button>
+        </div>
+      )}
+      {schedule && variant ? (
+        <SectionsEditor
+          sections={variant.sections}
+          currency={content.currency}
+          onChange={(sections) =>
+            onChange({
+              ...content,
+              schedule: { ...schedule, variants: schedule.variants.map((v, i) => (i === vIndex ? { ...v, sections } : v)) },
+            })
+          }
+          err={err}
+          at={`schedule.variants.${vIndex}.`}
+        />
+      ) : (
+        <SectionsEditor sections={content.sections} currency={content.currency} onChange={setSections} err={err} at="" />
+      )}
+      {schedule ? (
+        <SchedulePanel
+          content={{ ...content, schedule }}
+          onChange={onChange}
+          err={err}
+          live={scheduleLive}
+          onTurnOff={() => {
+            setEditing(MAIN_MENU);
+            onChange({
+              type: "menu",
+              v: content.v,
+              name: content.name,
+              note: content.note,
+              currency: content.currency,
+              sections: content.sections,
+            });
+          }}
+        />
+      ) : null}
+      <PhotoHint />
+    </div>
+  );
+}
+
+/**
+ * The sections and dishes of one menu: the menu's own (main) sections, or one of its scheduled menus (HEY-214). `at` is
+ * the error path prefix ("" or "schedule.variants.0.") so the shared publishing rules point at the right field.
+ */
+export function SectionsEditor({
+  sections,
+  currency,
+  onChange,
+  err,
+  at,
+}: {
+  sections: MenuContent["sections"];
+  currency: HostedCurrency;
+  onChange: (sections: MenuContent["sections"]) => void;
+  err: (path: string) => string | undefined;
+  at: string;
+}) {
+  const t = useTranslations("editor.hosted.menu");
+  const set = onChange;
+  const sectionAt = (i: number, patch: Partial<MenuContent["sections"][number]>) =>
+    set(sections.map((s, j) => (j === i ? { ...s, ...patch } : s)));
+  return (
+    <>
+      <ErrorText id={`hosted-${at || "menu-"}sections-error`}>{err(`${at}sections`)}</ErrorText>
       <ol className="flex flex-col gap-4">
-        {content.sections.map((s, i) => {
+        {sections.map((s, i) => {
           const sectionLabel = s.name.trim() || t("section", { n: i + 1 });
           return (
             <li key={s.id} className="flex flex-col gap-3 rounded-lg border border-border bg-surface p-3.5">
@@ -270,28 +360,28 @@ function MenuForm({ content, onChange, errors }: HostedFormProps & { content: Me
                   value={s.name}
                   onChange={(name) => sectionAt(i, { name })}
                   placeholder={t("sectionPlaceholder")}
-                  hint={err(`sections.${i}.name`) ? undefined : t("sectionHint")}
-                  error={err(`sections.${i}.name`)}
+                  hint={err(`${at}sections.${i}.name`) ? undefined : t("sectionHint")}
+                  error={err(`${at}sections.${i}.name`)}
                   maxLength={HOSTED_LIMITS.name}
                 />
                 <span className="pb-1">
                   <RowControls
                     index={i}
-                    count={content.sections.length}
+                    count={sections.length}
                     item={sectionLabel}
-                    onMove={(to) => setSections(move(content.sections, i, to))}
-                    onRemove={() => setSections(content.sections.filter((_, j) => j !== i))}
+                    onMove={(to) => set(move(sections, i, to))}
+                    onRemove={() => set(sections.filter((_, j) => j !== i))}
                   />
                 </span>
               </div>
-              <ErrorText id={`hosted-sec-${s.id}-dishes-error`}>{err(`sections.${i}.dishes`)}</ErrorText>
+              <ErrorText id={`hosted-sec-${s.id}-dishes-error`}>{err(`${at}sections.${i}.dishes`)}</ErrorText>
               <ul className="flex flex-col gap-2.5">
                 {s.dishes.map((d, k) => {
                   const dishLabel = d.name.trim() || t("dish", { n: k + 1 });
                   const dishAt = (patch: Partial<typeof d>) =>
                     sectionAt(i, { dishes: s.dishes.map((x, j) => (j === k ? { ...x, ...patch } : x)) });
-                  const nameErr = err(`sections.${i}.dishes.${k}.name`);
-                  const priceErr = err(`sections.${i}.dishes.${k}.price`);
+                  const nameErr = err(`${at}sections.${i}.dishes.${k}.name`);
+                  const priceErr = err(`${at}sections.${i}.dishes.${k}.price`);
                   return (
                     <li key={d.id} className="flex flex-col gap-2 border-t border-border pt-2.5 first:border-t-0 first:pt-0">
                       <div className="flex items-start gap-2">
@@ -322,7 +412,7 @@ function MenuForm({ content, onChange, errors }: HostedFormProps & { content: Me
                         </div>
                         <label className="flex w-24 shrink-0 items-center gap-1 rounded-md border border-input bg-surface ps-2.5 focus-within:border-ring">
                           <span aria-hidden className="text-caption text-muted-foreground">
-                            {SYMBOL[content.currency]}
+                            {SYMBOL[currency]}
                           </span>
                           <span className="sr-only">{t("price")}</span>
                           <input
@@ -371,19 +461,15 @@ function MenuForm({ content, onChange, errors }: HostedFormProps & { content: Me
         type="button"
         variant="secondary"
         className="self-start"
-        disabled={content.sections.length >= HOSTED_LIMITS.sections}
+        disabled={sections.length >= HOSTED_LIMITS.sections}
         onClick={() =>
-          setSections([
-            ...content.sections,
-            { id: itemId(), name: "", dishes: [{ id: itemId(), name: "", desc: "", price: "", photo: null }] },
-          ])
+          set([...sections, { id: itemId(), name: "", dishes: [{ id: itemId(), name: "", desc: "", price: "", photo: null }] }])
         }
       >
         <PlusIcon aria-hidden />
         {t("addSection")}
       </Button>
-      <PhotoHint />
-    </div>
+    </>
   );
 }
 

@@ -466,3 +466,60 @@ export async function rowsWithStatus(db: Db, userId: string, jobId: string, stat
     limit,
   });
 }
+
+/* ───────────── Removing ───────────── */
+
+export type RemoveResult = { ok: true; keys: string[] } | { ok: false; error: "not_found" | "running" };
+
+/** Storage keys of a job's files and ZIP (deleted by the caller once the rows are gone). */
+async function storageKeys(db: Db | Tx, jobIds: string[]): Promise<string[]> {
+  if (!jobIds.length) return [];
+  const rows = await db.select({ key: schema.batchRow.fileKey }).from(schema.batchRow).where(inArray(schema.batchRow.jobId, jobIds));
+  const jobs = await db.select({ zip: schema.batchJob.zipKey }).from(schema.batchJob).where(inArray(schema.batchJob.id, jobIds));
+  return [...rows.map((r) => r.key), ...jobs.map((j) => j.zip)].filter((k): k is string => Boolean(k));
+}
+
+/**
+ * Removes one of the owner's batches with its rows (and returns its storage keys to delete). A running batch can't be
+ * removed: its worker would write files for rows that no longer exist.
+ */
+export async function removeJob(db: Db, userId: string, jobId: string): Promise<RemoveResult> {
+  return db.transaction(async (tx) => {
+    const [job] = await tx
+      .select()
+      .from(schema.batchJob)
+      .where(and(eq(schema.batchJob.id, jobId), eq(schema.batchJob.userId, userId)))
+      .for("update");
+    if (!job) return { ok: false, error: "not_found" } as const;
+    if (job.status === "running") return { ok: false, error: "running" } as const;
+    const keys = await storageKeys(tx, [jobId]);
+    await tx.delete(schema.batchJob).where(eq(schema.batchJob.id, jobId));
+    return { ok: true, keys } as const;
+  });
+}
+
+/** Removes one of the owner's templates with every revision and every batch made from it (none may be running). */
+export async function removeTemplate(db: Db, userId: string, templateId: string): Promise<RemoveResult> {
+  return db.transaction(async (tx) => {
+    const [t] = await tx
+      .select()
+      .from(schema.batchTemplate)
+      .where(and(eq(schema.batchTemplate.id, templateId), eq(schema.batchTemplate.userId, userId)))
+      .for("update");
+    if (!t) return { ok: false, error: "not_found" } as const;
+    const jobs = await tx
+      .select({ id: schema.batchJob.id, status: schema.batchJob.status })
+      .from(schema.batchJob)
+      .where(eq(schema.batchJob.templateId, templateId))
+      .for("update");
+    if (jobs.some((j) => j.status === "running")) return { ok: false, error: "running" } as const;
+    const keys = await storageKeys(
+      tx,
+      jobs.map((j) => j.id),
+    );
+    // Jobs first (they point at the revisions with ON DELETE RESTRICT), then the template and its revisions.
+    if (jobs.length) await tx.delete(schema.batchJob).where(eq(schema.batchJob.templateId, templateId));
+    await tx.delete(schema.batchTemplate).where(eq(schema.batchTemplate.id, templateId));
+    return { ok: true, keys } as const;
+  });
+}
