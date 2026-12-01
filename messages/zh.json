@@ -2654,7 +2654,9 @@
       "foot": "税费在结账时计算。网址二维码可以是静态或动态的；文本、Wi-Fi 和联系人名片二维码为静态。",
       "phoneTest": "打印预览及用手机测试",
       "phoneTestHint": "购买前免费。打印文件遵循 Print Pack 的规则。",
-      "phoneTestFree": "免费"
+      "phoneTestFree": "免费",
+      "monitor": "目标链接监控和邮件警报",
+      "monitorHint": "对支持的生效中动态二维码进行基础检查"
     },
     "errors": {
       "not_offered": "暂不支持以所选币种购买。未收取任何费用。",
@@ -4616,5 +4618,132 @@
         "text": "请在电脑上的打印预览中获取新的测试码。"
       }
     }
+  },
+  "monitor": {
+    "cardTitle": "链接监控",
+    "chip": {
+      "pending": "尚未检查",
+      "ok": "链接正常",
+      "failing": "无响应",
+      "down": "链接失效",
+      "recovered": "已恢复",
+      "off": "未监控"
+    },
+    "sub": {
+      "pending": "{minutes} 分钟内首次检查",
+      "ok": "{ago}检查过",
+      "failing": "{minutes} 分钟后再次检查",
+      "down": "自 {time} 起",
+      "downEmailed": "自 {time} 起 · 已发邮件通知你",
+      "recovered": "{time} 恢复 · 失效 {duration}",
+      "fixed": "已修改目标链接 · {ago}检查过",
+      "inconclusive": "上次未能检查",
+      "off_paused": "已暂停的二维码不会被检查",
+      "off_plan": "Starter 和 Studio 套餐包含此功能",
+      "off_inactive": "二维码生效后开始检查"
+    },
+    "title": {
+      "pending": "即将进行首次检查",
+      "ok": "链接正常",
+      "failing": "链接有一次没有响应",
+      "down": "访客无法打开此页面",
+      "recovered": "链接已恢复正常",
+      "fixed": "无需重新印刷即已修复",
+      "off_paused": "监控随二维码一起暂停",
+      "off_plan": "Starter 和 Studio 套餐包含监控",
+      "off_inactive": "二维码生效后开始监控"
+    },
+    "text": {
+      "pending": "我们每 {every} 分钟打开一次目标链接，如果它无法访问，会发邮件通知你。",
+      "ok": "我们每 {every} 分钟打开一次目标链接。上次检查 {time} · {result}，用时 {seconds} 秒。",
+      "failing": "{time} 时，该页面{what}。一次检查失败可能只是临时故障，所以我们会再检查一次，然后才通知你。",
+      "down": "自 {time} 起，该页面连续 {count} 次检查都{what}。扫描已印刷二维码的人会看到错误页面。",
+      "recovered": "它从 {from} 到 {to} 无法访问（{duration}）。现在已恢复正常，我们已关闭警报并发邮件通知你。",
+      "fixed": "你修改了目标链接。已印刷的二维码保持不变，新页面在首次检查时返回了 {result}。",
+      "off_paused": "恢复此二维码即可再次检查其目标链接。暂停期间不会检查，也不会发送邮件。",
+      "off_plan": "使用 Starter 或 Studio 套餐时，我们每 {every} 分钟检查一次此二维码的目标链接，并在它无法访问时发邮件通知你。",
+      "off_inactive": "我们会检查套餐中生效中的动态二维码的目标链接。"
+    },
+    "reason": {
+      "notFound": "返回了 {status}（页面不存在）",
+      "serverError": "返回了 {status}（服务器错误）",
+      "timeout": "在 10 秒内没有响应",
+      "dns": "无法找到（其域名没有响应）",
+      "refused": "拒绝了连接",
+      "tls": "安全证书有问题",
+      "too_many_redirects": "重定向次数过多",
+      "reset": "关闭了连接",
+      "other": "无法打开"
+    },
+    "result": {
+      "http": "HTTP {status}",
+      "timeout": "超时",
+      "dns": "找不到域名",
+      "refused": "连接被拒绝",
+      "tls": "证书问题",
+      "too_many_redirects": "重定向过多",
+      "reset": "连接已关闭",
+      "blocked": "网站拦截了检查",
+      "rate_limited": "检查被网站限流",
+      "other": "无法检查"
+    },
+    "outcome": {
+      "ok": "正常",
+      "fail": "失败",
+      "inconclusive": "不计入"
+    },
+    "inconclusive": "上次检查无法判断：网站拦截或限制了我们的检查。这不计为失败。",
+    "changeDestination": "修改目标链接 · 已印刷的二维码保持不变",
+    "failingNote": "只有连续 {threshold} 次检查失败后我们才会通知你。下次检查在 {minutes} 分钟后。",
+    "seePlans": "查看套餐",
+    "recent": "最近的检查",
+    "lastCheck": "上次检查 {time}",
+    "notChecked": "尚未检查",
+    "every": "每 {minutes} 分钟",
+    "alertsTo": "警报邮件发送至 {email}"
+  },
+  "linkAlert": {
+    "unnamed": "你的二维码",
+    "facts": {
+      "what": "发生了什么",
+      "since": "开始时间",
+      "downFor": "失效时长",
+      "printed": "已印刷的二维码"
+    },
+    "reason": {
+      "notFound": "{dest} 返回了 {status}（页面不存在）",
+      "serverError": "{dest} 返回了 {status}（服务器错误）",
+      "timeout": "{dest} 在 10 秒内没有响应",
+      "dns": "无法找到 {dest}（其域名没有响应）",
+      "refused": "{dest} 拒绝了连接",
+      "tls": "{dest} 的安全证书有问题",
+      "too_many_redirects": "{dest} 重定向次数过多",
+      "reset": "{dest} 关闭了连接",
+      "other": "无法打开 {dest}"
+    },
+    "down": {
+      "subject": "需要处理：“{name}”的链接已失效",
+      "preview": "扫码的访客会看到错误页面。请修改目标链接；已印刷的二维码保持不变。",
+      "chip": "链接失效",
+      "headline": "扫描此二维码的访客会看到错误页面",
+      "since": "{time} · 连续 {count} 次检查",
+      "printed": "没问题，无需重新印刷",
+      "body": "请检查该页面，或让二维码指向一个可正常访问的页面。已印刷的二维码会立即打开新地址。",
+      "cta": "检查或修改目标链接",
+      "secondary": "已经修复了？我们会在 10 分钟内再次检查，恢复正常后发邮件通知你。"
+    },
+    "recovered": {
+      "subject": "已恢复：“{name}”的链接恢复正常",
+      "preview": "它失效了 {duration}。无需任何操作。",
+      "chip": "已恢复",
+      "headline": "链接已恢复正常",
+      "what": "{dest} 自 {time} 起恢复正常",
+      "downFor": "{duration} · {from} 至 {to}",
+      "printed": "正常，无需更改",
+      "body": "我们已关闭警报。失效期间的扫描仍会计入你的统计数据。",
+      "cta": "查看二维码",
+      "secondary": "如果经常发生这种情况，请向你的网站托管服务商询问可用性。"
+    },
+    "footer": "你收到此邮件，是因为你的套餐为动态二维码“{name}”提供了目标链接监控。HeyQR"
   }
 }

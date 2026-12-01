@@ -2671,7 +2671,9 @@
       "foot": "Les taxes sont calculées lors du paiement. Les codes Site web peuvent être statiques ou dynamiques ; les codes Texte, Wi-Fi et carte de contact sont statiques.",
       "phoneTest": "Aperçu avant impression avec test sur votre téléphone",
       "phoneTestHint": "Gratuit, avant d’acheter. Les fichiers d’impression suivent les règles du Print Pack.",
-      "phoneTestFree": "Gratuit"
+      "phoneTestFree": "Gratuit",
+      "monitor": "Surveillance de la destination et alertes par e-mail",
+      "monitorHint": "Vérifications de base pour les QR codes Dynamiques actifs pris en charge"
     },
     "errors": {
       "not_offered": "Cet article ne peut pas encore être acheté dans la devise sélectionnée. Aucun montant n’a été débité.",
@@ -4678,5 +4680,132 @@
         "text": "Obtenez un nouveau code de test dans l’Aperçu avant impression sur votre ordinateur."
       }
     }
+  },
+  "monitor": {
+    "cardTitle": "Surveillance du lien",
+    "chip": {
+      "pending": "Pas encore vérifié",
+      "ok": "Lien OK",
+      "failing": "Sans réponse",
+      "down": "Lien en panne",
+      "recovered": "Rétabli",
+      "off": "Non surveillé"
+    },
+    "sub": {
+      "pending": "Première vérification dans {minutes} min",
+      "ok": "Vérifié {ago}",
+      "failing": "Nouvelle vérification dans {minutes} min",
+      "down": "Depuis {time}",
+      "downEmailed": "Depuis {time} · nous vous avons envoyé un e-mail",
+      "recovered": "Rétabli à {time} · en panne pendant {duration}",
+      "fixed": "Destination modifiée · vérifié {ago}",
+      "inconclusive": "La dernière vérification n’a pas abouti",
+      "off_paused": "Les codes en pause ne sont pas vérifiés",
+      "off_plan": "Inclus avec Starter et Studio",
+      "off_inactive": "Vérifié dès que le code est actif"
+    },
+    "title": {
+      "pending": "La première vérification arrive",
+      "ok": "Le lien fonctionne",
+      "failing": "Le lien n’a pas répondu une fois",
+      "down": "Vos visiteurs ne peuvent pas ouvrir cette page",
+      "recovered": "Le lien fonctionne à nouveau",
+      "fixed": "Réparé sans réimprimer",
+      "off_paused": "La surveillance est en pause avec le code",
+      "off_plan": "La surveillance est incluse avec Starter et Studio",
+      "off_inactive": "La surveillance commence quand le code est actif"
+    },
+    "text": {
+      "pending": "Nous ouvrons la destination toutes les {every} minutes et vous envoyons un e-mail si elle ne fonctionne plus.",
+      "ok": "Nous ouvrons la destination toutes les {every} minutes. Dernière vérification à {time} · {result} en {seconds} s.",
+      "failing": "À {time}, la page {what}. Un seul échec peut être passager : nous vérifions donc à nouveau avant de vous alerter.",
+      "down": "La page {what} lors de {count} vérifications consécutives, depuis {time}. Les personnes qui scannent le code imprimé voient une erreur.",
+      "recovered": "Le lien était en panne de {from} à {to} ({duration}). Il fonctionne à nouveau : nous avons clos l’alerte et vous avons envoyé un e-mail.",
+      "fixed": "Vous avez modifié la destination. Le code imprimé est resté le même, et la nouvelle page a répondu {result} dès la première vérification.",
+      "off_paused": "Reprenez le code pour vérifier à nouveau sa destination. Rien n’est vérifié ni envoyé par e-mail tant qu’il est en pause.",
+      "off_plan": "Avec Starter ou Studio, nous vérifions la destination de ce code toutes les {every} minutes et vous envoyons un e-mail quand elle ne fonctionne plus.",
+      "off_inactive": "Nous vérifions la destination des codes Dynamiques actifs inclus dans un forfait."
+    },
+    "reason": {
+      "notFound": "a renvoyé {status} (page introuvable)",
+      "serverError": "a renvoyé {status} (erreur du serveur)",
+      "timeout": "n’a pas répondu en 10 secondes",
+      "dns": "est introuvable (son domaine ne répond pas)",
+      "refused": "a refusé la connexion",
+      "tls": "a un problème de certificat de sécurité",
+      "too_many_redirects": "a redirigé trop de fois",
+      "reset": "a fermé la connexion",
+      "other": "n’a pas pu être ouverte"
+    },
+    "result": {
+      "http": "HTTP {status}",
+      "timeout": "Délai dépassé",
+      "dns": "Domaine introuvable",
+      "refused": "Connexion refusée",
+      "tls": "Problème de certificat",
+      "too_many_redirects": "Trop de redirections",
+      "reset": "Connexion fermée",
+      "blocked": "Vérification bloquée par le site",
+      "rate_limited": "Vérification limitée par le site",
+      "other": "Vérification impossible"
+    },
+    "outcome": {
+      "ok": "fonctionne",
+      "fail": "échec",
+      "inconclusive": "non compté"
+    },
+    "inconclusive": "La dernière vérification n’a rien pu conclure : le site a bloqué ou limité notre outil de vérification. Cela ne compte pas comme un échec.",
+    "changeDestination": "Modifier la destination · garder le QR imprimé",
+    "failingNote": "Nous vous alertons seulement après {threshold} échecs consécutifs. Prochaine vérification dans {minutes} min.",
+    "seePlans": "Voir les forfaits",
+    "recent": "Vérifications récentes",
+    "lastCheck": "Dernière vérification : {time}",
+    "notChecked": "Pas encore vérifié",
+    "every": "Toutes les {minutes} minutes",
+    "alertsTo": "Alertes par e-mail à {email}"
+  },
+  "linkAlert": {
+    "unnamed": "Votre QR code",
+    "facts": {
+      "what": "Ce qui s’est passé",
+      "since": "Depuis",
+      "downFor": "En panne pendant",
+      "printed": "QR imprimé"
+    },
+    "reason": {
+      "notFound": "{dest} a renvoyé {status} (page introuvable)",
+      "serverError": "{dest} a renvoyé {status} (erreur du serveur)",
+      "timeout": "{dest} n’a pas répondu en 10 secondes",
+      "dns": "{dest} est introuvable (son domaine ne répond pas)",
+      "refused": "{dest} a refusé la connexion",
+      "tls": "{dest} a un problème de certificat de sécurité",
+      "too_many_redirects": "{dest} a redirigé trop de fois",
+      "reset": "{dest} a fermé la connexion",
+      "other": "Impossible d’ouvrir {dest}"
+    },
+    "down": {
+      "subject": "Action requise : le lien « {name} » est en panne",
+      "preview": "Les personnes qui scannent voient une erreur. Modifiez la destination ; le QR imprimé reste le même.",
+      "chip": "Lien en panne",
+      "headline": "Les personnes qui scannent ce code voient une page d’erreur",
+      "since": "{time} · {count} vérifications consécutives",
+      "printed": "Aucun souci, pas besoin de réimprimer",
+      "body": "Vérifiez la page, ou faites pointer le code vers une page qui fonctionne. Les codes imprimés ouvrent la nouvelle adresse tout de suite.",
+      "cta": "Vérifier ou modifier la destination",
+      "secondary": "Déjà réparé ? Nous vérifions à nouveau d’ici 10 minutes et vous envoyons un e-mail quand le lien fonctionne."
+    },
+    "recovered": {
+      "subject": "Réparé : le lien « {name} » fonctionne à nouveau",
+      "preview": "Il était en panne pendant {duration}. Aucune action nécessaire.",
+      "chip": "Rétabli",
+      "headline": "Le lien fonctionne à nouveau",
+      "what": "{dest} fonctionne à nouveau depuis {time}",
+      "downFor": "{duration} · de {from} à {to}",
+      "printed": "Fonctionne, rien à changer",
+      "body": "Nous avons clos l’alerte. Les scans effectués pendant la panne sont tout de même comptés dans vos statistiques.",
+      "cta": "Voir le code",
+      "secondary": "Si cela arrive souvent, interrogez votre hébergeur web sur la disponibilité de son service."
+    },
+    "footer": "Vous recevez ce message parce que la surveillance de la destination fait partie de votre forfait pour « {name} », un QR code Dynamique. HeyQR"
   }
 }

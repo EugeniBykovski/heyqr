@@ -2667,7 +2667,9 @@
       "foot": "Moms beräknas i kassan. Webbplatskoder kan vara statiska eller dynamiska; koder för text, Wi-Fi och kontaktkort är statiska.",
       "phoneTest": "Tryckförhandsvisning med test i mobilen",
       "phoneTestHint": "Gratis, innan du köper. Tryckfiler följer reglerna för Print Pack.",
-      "phoneTestFree": "Gratis"
+      "phoneTestFree": "Gratis",
+      "monitor": "Destinationsövervakning och varningar via e-post",
+      "monitorHint": "Grundläggande kontroller för aktiva dynamiska QR-koder som stöds"
     },
     "errors": {
       "not_offered": "Det här kan inte köpas i den valda valutan än. Inget har debiterats.",
@@ -4660,5 +4662,132 @@
         "text": "Hämta en ny testkod i tryckförhandsvisningen på datorn."
       }
     }
+  },
+  "monitor": {
+    "cardTitle": "Länkövervakning",
+    "chip": {
+      "pending": "Inte kontrollerad",
+      "ok": "Länken fungerar",
+      "failing": "Svarar inte",
+      "down": "Länken är nere",
+      "recovered": "Fungerar igen",
+      "off": "Övervakas inte"
+    },
+    "sub": {
+      "pending": "Första kontrollen inom {minutes} min",
+      "ok": "Kontrollerad {ago}",
+      "failing": "Ny kontroll om {minutes} min",
+      "down": "Sedan {time}",
+      "downEmailed": "Sedan {time} · vi har mejlat dig",
+      "recovered": "Fungerar igen {time} · nere i {duration}",
+      "fixed": "Destinationen ändrad · kontrollerad {ago}",
+      "inconclusive": "Senaste kontrollen gick inte att göra",
+      "off_paused": "Pausade koder kontrolleras inte",
+      "off_plan": "Ingår i Starter och Studio",
+      "off_inactive": "Kontrolleras när koden är aktiv"
+    },
+    "title": {
+      "pending": "Den första kontrollen kommer snart",
+      "ok": "Länken fungerar",
+      "failing": "Länken svarade inte en gång",
+      "down": "Gäster kan inte öppna sidan",
+      "recovered": "Länken fungerar igen",
+      "fixed": "Åtgärdat utan nytt tryck",
+      "off_paused": "Övervakningen är pausad med koden",
+      "off_plan": "Övervakning ingår i Starter och Studio",
+      "off_inactive": "Övervakningen startar när koden är aktiv"
+    },
+    "text": {
+      "pending": "Vi öppnar destinationen var {every}:e minut och mejlar dig om den slutar fungera.",
+      "ok": "Vi öppnar destinationen var {every}:e minut. Senaste kontrollen {time} · {result} på {seconds} s.",
+      "failing": "Vid kontrollen {time}: sidan {what}. En misslyckad kontroll kan vara en tillfällig störning, så vi kontrollerar igen innan vi varnar dig.",
+      "down": "Sidan {what} vid {count} kontroller i rad, från {time}. Den som skannar den tryckta koden ser ett fel.",
+      "recovered": "Den var nere från {from} till {to} ({duration}). Den fungerar igen, så vi stängde varningen och mejlade dig.",
+      "fixed": "Du ändrade destinationen. Den tryckta koden är densamma, och den nya sidan svarade {result} vid första kontrollen.",
+      "off_paused": "Återuppta koden för att kontrollera destinationen igen. Inget kontrolleras eller mejlas medan den är pausad.",
+      "off_plan": "Med Starter eller Studio kontrollerar vi den här kodens destination var {every}:e minut och mejlar dig när den slutar fungera.",
+      "off_inactive": "Vi kontrollerar destinationen för aktiva dynamiska koder som ingår i en plan."
+    },
+    "reason": {
+      "notFound": "returnerade {status} (sidan hittades inte)",
+      "serverError": "returnerade {status} (serverfel)",
+      "timeout": "svarade inte inom 10 sekunder",
+      "dns": "kunde inte hittas (domänen svarar inte)",
+      "refused": "nekade anslutningen",
+      "tls": "har ett problem med säkerhetscertifikatet",
+      "too_many_redirects": "omdirigerades för många gånger",
+      "reset": "stängde anslutningen",
+      "other": "kunde inte öppnas"
+    },
+    "result": {
+      "http": "HTTP {status}",
+      "timeout": "Tidsgränsen nåddes",
+      "dns": "Domänen hittades inte",
+      "refused": "Anslutningen nekades",
+      "tls": "Certifikatproblem",
+      "too_many_redirects": "För många omdirigeringar",
+      "reset": "Anslutningen stängdes",
+      "blocked": "Webbplatsen blockerade kontrollen",
+      "rate_limited": "Webbplatsen begränsade kontrollen",
+      "other": "Kunde inte kontrollera"
+    },
+    "outcome": {
+      "ok": "fungerar",
+      "fail": "misslyckades",
+      "inconclusive": "räknas inte"
+    },
+    "inconclusive": "Den senaste kontrollen gav inget svar: webbplatsen blockerade eller begränsade vår kontroll. Det räknas inte som ett fel.",
+    "changeDestination": "Ändra destination · behåll den tryckta QR-koden",
+    "failingNote": "Vi varnar dig först efter {threshold} misslyckade kontroller i rad. Nästa kontroll om {minutes} min.",
+    "seePlans": "Se planer",
+    "recent": "Senaste kontroller",
+    "lastCheck": "Senaste kontrollen {time}",
+    "notChecked": "Inte kontrollerad ännu",
+    "every": "Var {minutes}:e minut",
+    "alertsTo": "Varningar mejlas till {email}"
+  },
+  "linkAlert": {
+    "unnamed": "Din QR-kod",
+    "facts": {
+      "what": "Vad som hände",
+      "since": "Sedan",
+      "downFor": "Nere i",
+      "printed": "Tryckt QR"
+    },
+    "reason": {
+      "notFound": "{dest} returnerade {status} (sidan hittades inte)",
+      "serverError": "{dest} returnerade {status} (serverfel)",
+      "timeout": "{dest} svarade inte inom 10 sekunder",
+      "dns": "{dest} kunde inte hittas (domänen svarar inte)",
+      "refused": "{dest} nekade anslutningen",
+      "tls": "{dest} har ett problem med säkerhetscertifikatet",
+      "too_many_redirects": "{dest} omdirigerades för många gånger",
+      "reset": "{dest} stängde anslutningen",
+      "other": "{dest} kunde inte öppnas"
+    },
+    "down": {
+      "subject": "Åtgärd krävs: länken för ”{name}” är nere",
+      "preview": "Den som skannar ser ett fel. Ändra destinationen, den tryckta QR-koden förblir densamma.",
+      "chip": "Länken är nere",
+      "headline": "Den som skannar koden ser en felsida",
+      "since": "{time} · {count} kontroller i rad",
+      "printed": "Bra, inget nytt tryck behövs",
+      "body": "Kontrollera sidan, eller låt koden leda till en sida som fungerar. Tryckta koder öppnar den nya adressen direkt.",
+      "cta": "Kontrollera eller ändra destinationen",
+      "secondary": "Redan åtgärdat? Vi kontrollerar igen inom 10 minuter och mejlar dig när det fungerar."
+    },
+    "recovered": {
+      "subject": "Åtgärdat: länken för ”{name}” fungerar igen",
+      "preview": "Den var nere i {duration}. Du behöver inte göra något.",
+      "chip": "Fungerar igen",
+      "headline": "Länken fungerar igen",
+      "what": "{dest} fungerar igen sedan {time}",
+      "downFor": "{duration} · {from} till {to}",
+      "printed": "Fungerar, inget att ändra",
+      "body": "Vi har stängt varningen. Skanningar under avbrottet räknas fortfarande i din statistik.",
+      "cta": "Visa koden",
+      "secondary": "Om det här händer ofta, fråga ditt webbhotell om drifttiden."
+    },
+    "footer": "Du får det här eftersom destinationsövervakning ingår i din plan för ”{name}”, en dynamisk QR-kod. HeyQR"
   }
 }

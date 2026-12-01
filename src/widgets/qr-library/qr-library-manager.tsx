@@ -31,6 +31,8 @@ export type LibraryItem = {
   statusLabel: string;
   /** Design 9.6: the code's Print Pack is unlocked (badge label). */
   printPackLabel?: string;
+  /** HEY-209: the destination's link status (Dynamic codes with a website destination). */
+  monitor?: { tone: "ok" | "warn" | "bad" | "neutral"; label: string; sub: string };
   meta: string;
   paid: boolean;
   /** HEY-199: a live Dynamic code using one of the plan's slots, which deleting frees (the delete dialog says so). */

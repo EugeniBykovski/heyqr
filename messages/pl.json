@@ -2671,7 +2671,9 @@
       "foot": "Podatki są naliczane przy płatności. Kody stron mogą być statyczne lub dynamiczne; kody z tekstem, Wi-Fi i wizytówką są statyczne.",
       "phoneTest": "Podgląd wydruku z testem na telefonie",
       "phoneTestHint": "Za darmo, przed zakupem. Pliki do druku podlegają zasadom Print Pack.",
-      "phoneTestFree": "Za darmo"
+      "phoneTestFree": "Za darmo",
+      "monitor": "Monitorowanie adresu docelowego i alerty e-mail",
+      "monitorHint": "Podstawowe sprawdzanie obsługiwanych aktywnych Dynamicznych kodów QR"
     },
     "errors": {
       "not_offered": "Tego nie można jeszcze kupić w wybranej walucie. Nie pobrano opłaty.",
@@ -4664,5 +4666,132 @@
         "text": "Pobierz nowy kod testowy w Podglądzie wydruku na komputerze."
       }
     }
+  },
+  "monitor": {
+    "cardTitle": "Monitorowanie linku",
+    "chip": {
+      "pending": "Jeszcze nie sprawdzono",
+      "ok": "Link działa",
+      "failing": "Nie odpowiada",
+      "down": "Link nie działa",
+      "recovered": "Znów działa",
+      "off": "Bez monitorowania"
+    },
+    "sub": {
+      "pending": "Pierwsze sprawdzenie w ciągu {minutes} min",
+      "ok": "Sprawdzono {ago}",
+      "failing": "Ponowne sprawdzenie za {minutes} min",
+      "down": "Od {time}",
+      "downEmailed": "Od {time} · wysłaliśmy Ci e-mail",
+      "recovered": "Znów działa od {time} · przerwa {duration}",
+      "fixed": "Zmieniono adres docelowy · sprawdzono {ago}",
+      "inconclusive": "Ostatnie sprawdzenie się nie udało",
+      "off_paused": "Wstrzymane kody nie są sprawdzane",
+      "off_plan": "W planach Starter i Studio",
+      "off_inactive": "Sprawdzanie zacznie się, gdy kod będzie aktywny"
+    },
+    "title": {
+      "pending": "Pierwsze sprawdzenie już wkrótce",
+      "ok": "Link działa",
+      "failing": "Link raz nie odpowiedział",
+      "down": "Odwiedzający nie mogą otworzyć tej strony",
+      "recovered": "Link znów działa",
+      "fixed": "Naprawiono bez ponownego druku",
+      "off_paused": "Monitorowanie jest wstrzymane razem z kodem",
+      "off_plan": "Monitorowanie jest w planach Starter i Studio",
+      "off_inactive": "Monitorowanie zacznie się, gdy kod będzie aktywny"
+    },
+    "text": {
+      "pending": "Otwieramy adres docelowy co {every} minut i napiszemy do Ciebie, jeśli przestanie działać.",
+      "ok": "Otwieramy adres docelowy co {every} minut. Ostatnie sprawdzenie o {time} · {result} w {seconds} s.",
+      "failing": "O {time} strona {what}. Jedno nieudane sprawdzenie może być przypadkowe, więc sprawdzimy jeszcze raz, zanim Cię powiadomimy.",
+      "down": "Strona {what} w {count} kolejnych sprawdzeniach, od {time}. Osoby, które skanują wydrukowany kod, widzą błąd.",
+      "recovered": "Link nie działał od {from} do {to} ({duration}). Znów działa, więc zamknęliśmy alert i wysłaliśmy Ci e-mail.",
+      "fixed": "Adres docelowy został zmieniony. Wydrukowany kod pozostał ten sam, a nowa strona przy pierwszym sprawdzeniu odpowiedziała {result}.",
+      "off_paused": "Wznów kod, aby znów sprawdzać jego adres docelowy. Gdy kod jest wstrzymany, nic nie sprawdzamy i nie wysyłamy e-maili.",
+      "off_plan": "W planie Starter lub Studio sprawdzamy adres docelowy tego kodu co {every} minut i piszemy do Ciebie, gdy przestanie działać.",
+      "off_inactive": "Sprawdzamy adresy docelowe aktywnych kodów Dynamicznych w ramach planu."
+    },
+    "reason": {
+      "notFound": "zwróciła {status} (strony nie znaleziono)",
+      "serverError": "zwróciła {status} (błąd serwera)",
+      "timeout": "nie odpowiedziała w ciągu 10 sekund",
+      "dns": "nie została znaleziona (jej domena nie odpowiada)",
+      "refused": "odrzuciła połączenie",
+      "tls": "ma problem z certyfikatem bezpieczeństwa",
+      "too_many_redirects": "przekierowała zbyt wiele razy",
+      "reset": "zamknęła połączenie",
+      "other": "nie dała się otworzyć"
+    },
+    "result": {
+      "http": "HTTP {status}",
+      "timeout": "Przekroczono czas",
+      "dns": "Nie znaleziono domeny",
+      "refused": "Odrzucono połączenie",
+      "tls": "Problem z certyfikatem",
+      "too_many_redirects": "Zbyt wiele przekierowań",
+      "reset": "Zamknięto połączenie",
+      "blocked": "Strona zablokowała sprawdzanie",
+      "rate_limited": "Strona ograniczyła sprawdzanie",
+      "other": "Nie udało się sprawdzić"
+    },
+    "outcome": {
+      "ok": "działa",
+      "fail": "błąd",
+      "inconclusive": "nie liczy się"
+    },
+    "inconclusive": "Ostatnie sprawdzenie nie dało wyniku: strona zablokowała lub ograniczyła nasze sprawdzanie. Nie liczymy tego jako błędu.",
+    "changeDestination": "Zmień adres docelowy · wydrukowany QR zostaje bez zmian",
+    "failingNote": "Powiadomimy Cię dopiero po {threshold} nieudanych sprawdzeniach z rzędu. Następne sprawdzenie za {minutes} min.",
+    "seePlans": "Zobacz plany",
+    "recent": "Ostatnie sprawdzenia",
+    "lastCheck": "Ostatnie sprawdzenie o {time}",
+    "notChecked": "Jeszcze nie sprawdzono",
+    "every": "Co {minutes} minut",
+    "alertsTo": "Alerty e-mailem na {email}"
+  },
+  "linkAlert": {
+    "unnamed": "Twój kod QR",
+    "facts": {
+      "what": "Co się stało",
+      "since": "Od kiedy",
+      "downFor": "Czas przerwy",
+      "printed": "Wydrukowany QR"
+    },
+    "reason": {
+      "notFound": "Adres {dest} zwrócił {status} (strony nie znaleziono)",
+      "serverError": "Adres {dest} zwrócił {status} (błąd serwera)",
+      "timeout": "Adres {dest} nie odpowiedział w ciągu 10 sekund",
+      "dns": "Nie znaleziono adresu {dest} (jego domena nie odpowiada)",
+      "refused": "Adres {dest} odrzucił połączenie",
+      "tls": "Adres {dest} ma problem z certyfikatem bezpieczeństwa",
+      "too_many_redirects": "Adres {dest} przekierował zbyt wiele razy",
+      "reset": "Adres {dest} zamknął połączenie",
+      "other": "Nie udało się otworzyć adresu {dest}"
+    },
+    "down": {
+      "subject": "Wymagane działanie: link „{name}” nie działa",
+      "preview": "Osoby, które skanują kod, widzą błąd. Zmień adres docelowy, wydrukowany QR zostaje bez zmian.",
+      "chip": "Link nie działa",
+      "headline": "Osoby, które skanują ten kod, widzą stronę z błędem",
+      "since": "{time} · nieudane sprawdzenia z rzędu: {count}",
+      "printed": "W porządku, nie trzeba drukować ponownie",
+      "body": "Sprawdź stronę albo skieruj kod na działającą stronę. Wydrukowane kody od razu otworzą nowy adres.",
+      "cta": "Sprawdź lub zmień adres docelowy",
+      "secondary": "Już naprawione? Sprawdzimy ponownie w ciągu 10 minut i napiszemy, gdy link zadziała."
+    },
+    "recovered": {
+      "subject": "Naprawione: link „{name}” znów działa",
+      "preview": "Link nie działał przez {duration}. Nie musisz nic robić.",
+      "chip": "Znów działa",
+      "headline": "Link znów działa",
+      "what": "Adres {dest} znów działa od {time}",
+      "downFor": "{duration} · od {from} do {to}",
+      "printed": "Działa, nic nie trzeba zmieniać",
+      "body": "Zamknęliśmy alert. Skany z czasu przerwy są nadal liczone w Twoich statystykach.",
+      "cta": "Zobacz kod",
+      "secondary": "Jeśli zdarza się to często, zapytaj swojego dostawcę hostingu o dostępność strony."
+    },
+    "footer": "Otrzymujesz tę wiadomość, ponieważ monitorowanie adresu docelowego jest częścią Twojego planu dla Dynamicznego kodu QR „{name}”. HeyQR"
   }
 }

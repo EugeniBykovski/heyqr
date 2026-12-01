@@ -92,6 +92,19 @@ export async function changeDestination(
     if (!saved) return { ok: false, error: "not_found" } as const;
     // now() is the transaction's start time: the entry's time equals destination_changed_at.
     await tx.insert(schema.destinationChange).values({ qrCodeId, previousUrl: qr.destination, newUrl: parsed.url, changedAt: sql`now()` });
+    // HEY-209: monitoring follows the new revision and checks it on the next run (server/monitor/monitor.ts). A check
+    // of the old destination still in flight is discarded: its revision no longer matches.
+    await tx
+      .update(schema.linkMonitor)
+      .set({
+        destination: parsed.url,
+        revision: saved.destinationRevision,
+        status: "pending",
+        failures: 0,
+        failingSince: null,
+        nextCheckAt: sql`now()`,
+      })
+      .where(eq(schema.linkMonitor.qrCodeId, qrCodeId));
     return { ok: true, data: state(saved) } as const;
   });
 }

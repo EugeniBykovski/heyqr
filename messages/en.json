@@ -2663,7 +2663,9 @@
       "foot": "Taxes are calculated at checkout. Website codes can be static or dynamic; Text, Wi-Fi and contact card codes are static.",
       "phoneTest": "Print Preview with Test on your phone",
       "phoneTestHint": "Free, before you buy. Print files follow the Print Pack rules.",
-      "phoneTestFree": "Free"
+      "phoneTestFree": "Free",
+      "monitor": "Destination monitoring and email alerts",
+      "monitorHint": "Basic checks for supported active Dynamic QR codes"
     },
     "errors": {
       "not_offered": "This can’t be bought in the selected currency yet. Nothing was charged.",
@@ -4648,5 +4650,132 @@
         "text": "Get a new test code in Print Preview on your computer."
       }
     }
+  },
+  "monitor": {
+    "cardTitle": "Link monitoring",
+    "chip": {
+      "pending": "Not checked yet",
+      "ok": "Link OK",
+      "failing": "Not responding",
+      "down": "Link down",
+      "recovered": "Back up",
+      "off": "Not monitored"
+    },
+    "sub": {
+      "pending": "First check within {minutes} min",
+      "ok": "Checked {ago}",
+      "failing": "Checking again in {minutes} min",
+      "down": "Since {time}",
+      "downEmailed": "Since {time} · we emailed you",
+      "recovered": "Recovered {time} · down {duration}",
+      "fixed": "Destination changed · checked {ago}",
+      "inconclusive": "Couldn't check last time",
+      "off_paused": "Paused codes aren't checked",
+      "off_plan": "Comes with Starter and Studio",
+      "off_inactive": "Checked once the code is active"
+    },
+    "title": {
+      "pending": "The first check is coming",
+      "ok": "The link works",
+      "failing": "The link didn't answer once",
+      "down": "Guests can't open this page",
+      "recovered": "The link works again",
+      "fixed": "Fixed without reprinting",
+      "off_paused": "Monitoring is paused with the code",
+      "off_plan": "Monitoring comes with Starter and Studio",
+      "off_inactive": "Monitoring starts when the code is active"
+    },
+    "text": {
+      "pending": "We open the destination every {every} minutes and email you if it stops working.",
+      "ok": "We open the destination every {every} minutes. Last check {time} · {result} in {seconds} s.",
+      "failing": "At {time} the page {what}. One failed check can be a hiccup, so we check again before we alert you.",
+      "down": "The page {what} on {count} checks in a row, from {time}. People who scan the printed code see an error.",
+      "recovered": "It was down from {from} to {to} ({duration}). It works again, so we closed the alert and emailed you.",
+      "fixed": "You changed the destination. The printed code stayed the same, and the new page answered {result} on the first check.",
+      "off_paused": "Resume the code to check its destination again. Nothing is checked or emailed while it's paused.",
+      "off_plan": "With Starter or Studio we check this code's destination every {every} minutes and email you when it stops working.",
+      "off_inactive": "We check the destination of active Dynamic codes on a plan."
+    },
+    "reason": {
+      "notFound": "returned {status} (page not found)",
+      "serverError": "returned {status} (server error)",
+      "timeout": "didn't answer within 10 seconds",
+      "dns": "couldn't be found (its domain doesn't answer)",
+      "refused": "refused the connection",
+      "tls": "has a security certificate problem",
+      "too_many_redirects": "redirected too many times",
+      "reset": "closed the connection",
+      "other": "couldn't be opened"
+    },
+    "result": {
+      "http": "HTTP {status}",
+      "timeout": "Timed out",
+      "dns": "Domain not found",
+      "refused": "Connection refused",
+      "tls": "Certificate problem",
+      "too_many_redirects": "Too many redirects",
+      "reset": "Connection closed",
+      "blocked": "Checker blocked by the site",
+      "rate_limited": "Checker rate-limited",
+      "other": "Couldn't check"
+    },
+    "outcome": {
+      "ok": "works",
+      "fail": "failed",
+      "inconclusive": "not counted"
+    },
+    "inconclusive": "The last check couldn't tell: the site blocked or limited our checker. That isn't counted as a failure.",
+    "changeDestination": "Change destination · keep the printed QR",
+    "failingNote": "We alert you only after {threshold} failed checks in a row. Next check in {minutes} min.",
+    "seePlans": "See plans",
+    "recent": "Recent checks",
+    "lastCheck": "Last check {time}",
+    "notChecked": "Not checked yet",
+    "every": "Every {minutes} minutes",
+    "alertsTo": "Alerts by email to {email}"
+  },
+  "linkAlert": {
+    "unnamed": "Your QR code",
+    "facts": {
+      "what": "What happened",
+      "since": "Since",
+      "downFor": "Down for",
+      "printed": "Printed QR"
+    },
+    "reason": {
+      "notFound": "{dest} returned {status} (page not found)",
+      "serverError": "{dest} returned {status} (server error)",
+      "timeout": "{dest} didn't answer within 10 seconds",
+      "dns": "{dest} couldn't be found (its domain doesn't answer)",
+      "refused": "{dest} refused the connection",
+      "tls": "{dest} has a security certificate problem",
+      "too_many_redirects": "{dest} redirected too many times",
+      "reset": "{dest} closed the connection",
+      "other": "{dest} couldn't be opened"
+    },
+    "down": {
+      "subject": "Action needed: “{name}” link is down",
+      "preview": "Guests who scan see an error. Change the destination; the printed QR stays the same.",
+      "chip": "Link down",
+      "headline": "Guests who scan this code see an error page",
+      "since": "{time} · {count} checks in a row",
+      "printed": "Fine, no reprint needed",
+      "body": "Check the page, or point the code to a working page. Printed codes open the new address right away.",
+      "cta": "Check or change the destination",
+      "secondary": "Fixed it already? We check again within 10 minutes and email you when it works."
+    },
+    "recovered": {
+      "subject": "Fixed: “{name}” link works again",
+      "preview": "It was down for {duration}. No action needed.",
+      "chip": "Back up",
+      "headline": "The link works again",
+      "what": "{dest} works again since {time}",
+      "downFor": "{duration} · {from} to {to}",
+      "printed": "Working, nothing to change",
+      "body": "We closed the alert. Scans during the outage are still counted in your statistics.",
+      "cta": "View the code",
+      "secondary": "If this happens often, ask your web host about uptime."
+    },
+    "footer": "You get this because destination monitoring is part of your plan for “{name}”, a Dynamic QR code. HeyQR"
   }
 }

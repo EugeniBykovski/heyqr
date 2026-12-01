@@ -11,6 +11,8 @@ import { Button } from "@/shared/ui/button";
 import { libraryActions, libraryRow, libraryRowSelected, libraryRowSelecting, libraryThumb } from "./layout";
 
 /** HEY-185 `inactive`: a Dynamic code whose scans show "not active right now" (no plan, or the trial is over). */
+const MONITOR_VARIANT = { ok: "success", warn: "warning", bad: "danger", neutral: "neutral" } as const;
+
 export type QrCardStatus = "purchased" | "active" | "inactive" | "draft" | "paused" | "archived";
 
 const STATUS_VARIANT = {
@@ -36,6 +38,7 @@ export function QrCard({
   status,
   statusLabel,
   printPackLabel,
+  monitor,
   meta,
   paid,
   labels,
@@ -56,6 +59,8 @@ export function QrCard({
   status: QrCardStatus;
   statusLabel: string;
   printPackLabel?: string;
+  /** HEY-209 design 1: the destination's link status and its last check (Dynamic codes). */
+  monitor?: { tone: "ok" | "warn" | "bad" | "neutral"; label: string; sub: string };
   meta: string;
   paid: boolean;
   labels: {
@@ -175,6 +180,12 @@ export function QrCard({
           {printPackLabel ? <Badge>{printPackLabel}</Badge> : null}
           <span className="text-caption text-muted-foreground">{meta}</span>
         </div>
+        {monitor ? (
+          <p data-slot="link-status" className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <Badge variant={MONITOR_VARIANT[monitor.tone]}>{monitor.label}</Badge>
+            <span className="text-caption text-muted-foreground">{monitor.sub}</span>
+          </p>
+        ) : null}
       </div>
       {select ? null : (
         <div className={libraryActions}>

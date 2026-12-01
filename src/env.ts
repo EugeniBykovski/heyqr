@@ -58,6 +58,13 @@ export const env = createEnv({
       .string()
       .regex(/^[0-9a-fA-F]{64}$/)
       .optional(),
+    // HEY-209 destination monitoring: Vercel Cron sends "Authorization: Bearer <CRON_SECRET>" to /api/cron/link-monitor.
+    // Required in production (env-rules.ts); unset in dev, the job only runs when called with no secret configured.
+    CRON_SECRET: z.preprocess((v) => (v === "" ? undefined : v), z.string().min(32).optional()),
+    // Development only (env-rules.ts refuses them elsewhere): write emails to this folder instead of sending them, and
+    // let destination checks reach loopback addresses (local test servers).
+    EMAIL_SINK_DIR: z.preprocess((v) => (v === "" ? undefined : v), z.string().min(1).optional()),
+    LINK_MONITOR_ALLOW_LOOPBACK: z.preprocess((v) => (v === "" ? undefined : v), z.enum(["1"]).optional()),
     // HEY-178: the public API's requests per minute and account (defaults: server/api/v1/rate-limit.ts).
     API_RATE_LIMIT_PER_MINUTE: z.coerce.number().int().min(1).max(100_000).optional(),
     API_RATE_LIMIT_EXPORTS_PER_MINUTE: z.coerce.number().int().min(1).max(100_000).optional(),

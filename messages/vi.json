@@ -2667,7 +2667,9 @@
       "foot": "Thuế được tính khi thanh toán. Mã trang web có thể là Tĩnh hoặc Động; mã Văn bản, Wi-Fi và thẻ liên hệ là mã Tĩnh.",
       "phoneTest": "Xem trước bản in kèm Thử trên điện thoại",
       "phoneTestHint": "Miễn phí, trước khi mua. Tệp in theo quy định của Print Pack.",
-      "phoneTestFree": "Miễn phí"
+      "phoneTestFree": "Miễn phí",
+      "monitor": "Giám sát đích đến và cảnh báo qua email",
+      "monitorHint": "Kiểm tra cơ bản cho các mã QR Động đang hoạt động được hỗ trợ"
     },
     "errors": {
       "not_offered": "Hiện chưa thể mua mục này bằng loại tiền tệ đã chọn. Bạn chưa bị trừ tiền.",
@@ -4664,5 +4666,132 @@
         "text": "Hãy lấy mã thử mới trong Xem trước bản in trên máy tính."
       }
     }
+  },
+  "monitor": {
+    "cardTitle": "Giám sát liên kết",
+    "chip": {
+      "pending": "Chưa kiểm tra",
+      "ok": "Liên kết ổn",
+      "failing": "Không phản hồi",
+      "down": "Liên kết lỗi",
+      "recovered": "Đã hoạt động lại",
+      "off": "Không giám sát"
+    },
+    "sub": {
+      "pending": "Lần kiểm tra đầu tiên trong vòng {minutes} phút",
+      "ok": "Đã kiểm tra {ago}",
+      "failing": "Kiểm tra lại sau {minutes} phút",
+      "down": "Từ {time}",
+      "downEmailed": "Từ {time} · chúng tôi đã gửi email cho bạn",
+      "recovered": "Hoạt động lại lúc {time} · lỗi trong {duration}",
+      "fixed": "Đã đổi đích đến · kiểm tra {ago}",
+      "inconclusive": "Lần trước không kiểm tra được",
+      "off_paused": "Mã đã tạm dừng không được kiểm tra",
+      "off_plan": "Có trong gói Starter và Studio",
+      "off_inactive": "Được kiểm tra khi mã đang hoạt động"
+    },
+    "title": {
+      "pending": "Sắp có lần kiểm tra đầu tiên",
+      "ok": "Liên kết hoạt động",
+      "failing": "Liên kết không phản hồi một lần",
+      "down": "Khách không mở được trang này",
+      "recovered": "Liên kết đã hoạt động lại",
+      "fixed": "Đã sửa mà không cần in lại",
+      "off_paused": "Việc giám sát tạm dừng cùng với mã",
+      "off_plan": "Giám sát có trong gói Starter và Studio",
+      "off_inactive": "Giám sát bắt đầu khi mã đang hoạt động"
+    },
+    "text": {
+      "pending": "Chúng tôi mở đích đến mỗi {every} phút và gửi email cho bạn nếu trang ngừng hoạt động.",
+      "ok": "Chúng tôi mở đích đến mỗi {every} phút. Lần kiểm tra gần nhất {time} · {result} trong {seconds} giây.",
+      "failing": "Lúc {time}, trang {what}. Một lần kiểm tra lỗi có thể chỉ là trục trặc tạm thời, nên chúng tôi kiểm tra lại trước khi báo cho bạn.",
+      "down": "Từ {time}, trang {what} trong {count} lần kiểm tra liên tiếp. Người quét mã đã in sẽ thấy trang lỗi.",
+      "recovered": "Liên kết bị lỗi từ {from} đến {to} ({duration}). Giờ đã hoạt động lại, nên chúng tôi đã đóng cảnh báo và gửi email cho bạn.",
+      "fixed": "Bạn đã đổi đích đến. Mã đã in vẫn giữ nguyên, và trang mới trả về {result} ngay lần kiểm tra đầu tiên.",
+      "off_paused": "Hãy tiếp tục mã để kiểm tra lại đích đến. Khi mã tạm dừng, chúng tôi không kiểm tra và không gửi email.",
+      "off_plan": "Với gói Starter hoặc Studio, chúng tôi kiểm tra đích đến của mã này mỗi {every} phút và gửi email cho bạn khi trang ngừng hoạt động.",
+      "off_inactive": "Chúng tôi kiểm tra đích đến của các mã Động đang hoạt động trong một gói."
+    },
+    "reason": {
+      "notFound": "trả về {status} (không tìm thấy trang)",
+      "serverError": "trả về {status} (lỗi máy chủ)",
+      "timeout": "không phản hồi trong vòng 10 giây",
+      "dns": "không tìm thấy được (tên miền không phản hồi)",
+      "refused": "từ chối kết nối",
+      "tls": "có vấn đề về chứng chỉ bảo mật",
+      "too_many_redirects": "chuyển hướng quá nhiều lần",
+      "reset": "đóng kết nối",
+      "other": "không mở được"
+    },
+    "result": {
+      "http": "HTTP {status}",
+      "timeout": "Hết thời gian chờ",
+      "dns": "Không tìm thấy tên miền",
+      "refused": "Kết nối bị từ chối",
+      "tls": "Lỗi chứng chỉ",
+      "too_many_redirects": "Quá nhiều lần chuyển hướng",
+      "reset": "Kết nối bị đóng",
+      "blocked": "Trang web chặn trình kiểm tra",
+      "rate_limited": "Trình kiểm tra bị giới hạn tốc độ",
+      "other": "Không kiểm tra được"
+    },
+    "outcome": {
+      "ok": "hoạt động",
+      "fail": "lỗi",
+      "inconclusive": "không tính"
+    },
+    "inconclusive": "Lần kiểm tra gần nhất không xác định được: trang web đã chặn hoặc giới hạn trình kiểm tra của chúng tôi. Lần này không được tính là lỗi.",
+    "changeDestination": "Đổi đích đến · giữ nguyên mã QR đã in",
+    "failingNote": "Chúng tôi chỉ báo cho bạn sau {threshold} lần kiểm tra lỗi liên tiếp. Lần kiểm tra tiếp theo sau {minutes} phút.",
+    "seePlans": "Xem các gói",
+    "recent": "Các lần kiểm tra gần đây",
+    "lastCheck": "Lần kiểm tra gần nhất {time}",
+    "notChecked": "Chưa kiểm tra",
+    "every": "Mỗi {minutes} phút",
+    "alertsTo": "Cảnh báo qua email đến {email}"
+  },
+  "linkAlert": {
+    "unnamed": "Mã QR của bạn",
+    "facts": {
+      "what": "Chuyện gì đã xảy ra",
+      "since": "Từ",
+      "downFor": "Thời gian lỗi",
+      "printed": "Mã QR đã in"
+    },
+    "reason": {
+      "notFound": "{dest} trả về {status} (không tìm thấy trang)",
+      "serverError": "{dest} trả về {status} (lỗi máy chủ)",
+      "timeout": "{dest} không phản hồi trong vòng 10 giây",
+      "dns": "Không tìm thấy {dest} (tên miền không phản hồi)",
+      "refused": "{dest} từ chối kết nối",
+      "tls": "{dest} có vấn đề về chứng chỉ bảo mật",
+      "too_many_redirects": "{dest} chuyển hướng quá nhiều lần",
+      "reset": "{dest} đã đóng kết nối",
+      "other": "Không mở được {dest}"
+    },
+    "down": {
+      "subject": "Cần xử lý: liên kết “{name}” đang lỗi",
+      "preview": "Khách quét mã sẽ thấy trang lỗi. Hãy đổi đích đến; mã QR đã in vẫn giữ nguyên.",
+      "chip": "Liên kết lỗi",
+      "headline": "Khách quét mã này sẽ thấy trang lỗi",
+      "since": "{time} · {count} lần kiểm tra liên tiếp",
+      "printed": "Không sao, không cần in lại",
+      "body": "Hãy kiểm tra trang, hoặc trỏ mã đến một trang đang hoạt động. Mã đã in sẽ mở địa chỉ mới ngay.",
+      "cta": "Kiểm tra hoặc đổi đích đến",
+      "secondary": "Đã sửa rồi? Chúng tôi kiểm tra lại trong vòng 10 phút và gửi email cho bạn khi liên kết hoạt động."
+    },
+    "recovered": {
+      "subject": "Đã ổn: liên kết “{name}” đã hoạt động lại",
+      "preview": "Liên kết bị lỗi trong {duration}. Bạn không cần làm gì.",
+      "chip": "Đã hoạt động lại",
+      "headline": "Liên kết đã hoạt động lại",
+      "what": "{dest} hoạt động lại từ {time}",
+      "downFor": "{duration} · từ {from} đến {to}",
+      "printed": "Đang hoạt động, không cần thay đổi gì",
+      "body": "Chúng tôi đã đóng cảnh báo. Các lượt quét trong thời gian lỗi vẫn được tính vào thống kê của bạn.",
+      "cta": "Xem mã",
+      "secondary": "Nếu việc này xảy ra thường xuyên, hãy hỏi nhà cung cấp hosting về thời gian hoạt động."
+    },
+    "footer": "Bạn nhận được email này vì giám sát đích đến có trong gói của bạn cho “{name}”, một mã QR Động. HeyQR"
   }
 }

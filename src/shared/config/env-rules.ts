@@ -71,6 +71,14 @@ export function environmentProblems(appEnv: AppEnv, v: Values): EnvProblem[] {
     }
     const db = String(v.DATABASE_URL ?? "");
     if (/\/[^/?]*_test(\?|$)/.test(db)) add("DATABASE_URL", "points at a *_test database; production needs its own database");
+    // HEY-209: the scheduled destination checks run only when Vercel Cron presents this secret.
+    if (!present(v.CRON_SECRET)) add("CRON_SECRET", "required in production (the destination monitor's scheduled job)");
+  }
+  // HEY-209: the local mail sink and loopback checks are for local development only: never on a deployed environment
+  // (production, or any Vercel deployment, previews included).
+  if (appEnv !== "dev" || present(process.env.VERCEL)) {
+    if (present(v.EMAIL_SINK_DIR)) add("EMAIL_SINK_DIR", "is only allowed in dev");
+    if (present(v.LINK_MONITOR_ALLOW_LOOPBACK)) add("LINK_MONITOR_ALLOW_LOOPBACK", "is only allowed in dev");
   }
   return problems;
 }

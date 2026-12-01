@@ -21,8 +21,9 @@ export function withFallback(base: Record<string, unknown>, over: Record<string,
   return out;
 }
 
-export default getRequestConfig(async ({ requestLocale }) => {
-  const requested = await requestLocale;
+export default getRequestConfig(async ({ requestLocale, locale: explicit }) => {
+  // A locale passed explicitly (getTranslations({ locale }) outside a page, e.g. an alert email) wins over the request's.
+  const requested = explicit ?? (await requestLocale);
   const locale = hasLocale(routing.locales, requested) ? requested : routing.defaultLocale;
   if (locale === "en") return { locale, messages: en };
   const translated = await import(`../../messages/${locale}.json`).then((m: { default: Partial<Messages> }) => m.default).catch(() => ({}));

@@ -2667,7 +2667,9 @@
       "foot": "Steuern werden beim Bezahlen berechnet. Website-Codes können statisch oder dynamisch sein; Text-, Wi-Fi- und Visitenkarten-Codes sind statisch.",
       "phoneTest": "Druckvorschau mit Handytest",
       "phoneTestHint": "Kostenlos, schon vor dem Kauf. Für Druckdateien gelten die Print-Pack-Regeln.",
-      "phoneTestFree": "Kostenlos"
+      "phoneTestFree": "Kostenlos",
+      "monitor": "Ziel-Überwachung und E-Mail-Warnungen",
+      "monitorHint": "Einfache Prüfungen für unterstützte aktive dynamische QR-Codes"
     },
     "errors": {
       "not_offered": "Das kann in der gewählten Währung noch nicht gekauft werden. Es wurde nichts berechnet.",
@@ -4671,5 +4673,132 @@
         "text": "Hol dir einen neuen Testcode in der Druckvorschau am Computer."
       }
     }
+  },
+  "monitor": {
+    "cardTitle": "Link-Überwachung",
+    "chip": {
+      "pending": "Noch nicht geprüft",
+      "ok": "Link OK",
+      "failing": "Antwortet nicht",
+      "down": "Link ausgefallen",
+      "recovered": "Wieder erreichbar",
+      "off": "Nicht überwacht"
+    },
+    "sub": {
+      "pending": "Erste Prüfung innerhalb von {minutes} Min.",
+      "ok": "Geprüft {ago}",
+      "failing": "Nächste Prüfung in {minutes} Min.",
+      "down": "Seit {time}",
+      "downEmailed": "Seit {time} · wir haben dir eine E-Mail geschickt",
+      "recovered": "Wieder erreichbar seit {time} · Ausfall {duration}",
+      "fixed": "Ziel geändert · geprüft {ago}",
+      "inconclusive": "Letzte Prüfung nicht möglich",
+      "off_paused": "Pausierte Codes werden nicht geprüft",
+      "off_plan": "In Starter und Studio enthalten",
+      "off_inactive": "Wird geprüft, sobald der Code aktiv ist"
+    },
+    "title": {
+      "pending": "Die erste Prüfung kommt gleich",
+      "ok": "Der Link funktioniert",
+      "failing": "Der Link hat einmal nicht geantwortet",
+      "down": "Besucher können diese Seite nicht öffnen",
+      "recovered": "Der Link funktioniert wieder",
+      "fixed": "Behoben ohne Neudruck",
+      "off_paused": "Die Überwachung ist mit dem Code pausiert",
+      "off_plan": "Die Überwachung ist in Starter und Studio enthalten",
+      "off_inactive": "Die Überwachung beginnt, sobald der Code aktiv ist"
+    },
+    "text": {
+      "pending": "Wir öffnen das Ziel alle {every} Minuten und schreiben dir, wenn es nicht mehr funktioniert.",
+      "ok": "Wir öffnen das Ziel alle {every} Minuten. Letzte Prüfung {time} · {result} in {seconds} s.",
+      "failing": "{time}: Die Seite {what}. Eine einzelne fehlgeschlagene Prüfung kann ein kurzer Aussetzer sein, deshalb prüfen wir noch einmal, bevor wir dich benachrichtigen.",
+      "down": "Die Seite {what}, bei {count} Prüfungen in Folge seit {time}. Wer den gedruckten Code scannt, sieht einen Fehler.",
+      "recovered": "Der Link war von {from} bis {to} ausgefallen ({duration}). Er funktioniert wieder, deshalb haben wir die Warnung geschlossen und dir eine E-Mail geschickt.",
+      "fixed": "Du hast das Ziel geändert. Der gedruckte Code bleibt gleich, und die neue Seite hat bei der ersten Prüfung mit {result} geantwortet.",
+      "off_paused": "Setze den Code fort, um sein Ziel wieder zu prüfen. Solange er pausiert ist, prüfen wir nichts und senden keine E-Mails.",
+      "off_plan": "Mit Starter oder Studio prüfen wir das Ziel dieses Codes alle {every} Minuten und schreiben dir, wenn es nicht mehr funktioniert.",
+      "off_inactive": "Wir prüfen das Ziel aktiver dynamischer Codes in einem Tarif."
+    },
+    "reason": {
+      "notFound": "gab {status} zurück (Seite nicht gefunden)",
+      "serverError": "gab {status} zurück (Serverfehler)",
+      "timeout": "antwortete nicht innerhalb von 10 Sekunden",
+      "dns": "war nicht auffindbar (ihre Domain antwortet nicht)",
+      "refused": "lehnte die Verbindung ab",
+      "tls": "hatte ein Problem mit dem Sicherheitszertifikat",
+      "too_many_redirects": "leitete zu oft weiter",
+      "reset": "schloss die Verbindung",
+      "other": "ließ sich nicht öffnen"
+    },
+    "result": {
+      "http": "HTTP {status}",
+      "timeout": "Zeitüberschreitung",
+      "dns": "Domain nicht gefunden",
+      "refused": "Verbindung abgelehnt",
+      "tls": "Zertifikatsproblem",
+      "too_many_redirects": "Zu viele Weiterleitungen",
+      "reset": "Verbindung geschlossen",
+      "blocked": "Prüfung von der Website blockiert",
+      "rate_limited": "Prüfung von der Website begrenzt",
+      "other": "Prüfung nicht möglich"
+    },
+    "outcome": {
+      "ok": "funktioniert",
+      "fail": "fehlgeschlagen",
+      "inconclusive": "nicht gezählt"
+    },
+    "inconclusive": "Die letzte Prüfung war nicht eindeutig: Die Website hat unsere Prüfung blockiert oder begrenzt. Das zählt nicht als Ausfall.",
+    "changeDestination": "Ziel ändern · der gedruckte QR-Code bleibt",
+    "failingNote": "Wir benachrichtigen dich erst nach {threshold} fehlgeschlagenen Prüfungen in Folge. Nächste Prüfung in {minutes} Min.",
+    "seePlans": "Tarife ansehen",
+    "recent": "Letzte Prüfungen",
+    "lastCheck": "Letzte Prüfung {time}",
+    "notChecked": "Noch nicht geprüft",
+    "every": "Alle {minutes} Minuten",
+    "alertsTo": "Warnungen per E-Mail an {email}"
+  },
+  "linkAlert": {
+    "unnamed": "Dein QR-Code",
+    "facts": {
+      "what": "Was passiert ist",
+      "since": "Seit",
+      "downFor": "Ausfalldauer",
+      "printed": "Gedruckter QR-Code"
+    },
+    "reason": {
+      "notFound": "{dest} gab {status} zurück (Seite nicht gefunden)",
+      "serverError": "{dest} gab {status} zurück (Serverfehler)",
+      "timeout": "{dest} hat nicht innerhalb von 10 Sekunden geantwortet",
+      "dns": "{dest} wurde nicht gefunden (die Domain antwortet nicht)",
+      "refused": "{dest} hat die Verbindung abgelehnt",
+      "tls": "{dest} hat ein Problem mit dem Sicherheitszertifikat",
+      "too_many_redirects": "{dest} hat zu oft weitergeleitet",
+      "reset": "{dest} hat die Verbindung geschlossen",
+      "other": "{dest} ließ sich nicht öffnen"
+    },
+    "down": {
+      "subject": "Handlungsbedarf: Link „{name}“ ist ausgefallen",
+      "preview": "Wer scannt, sieht einen Fehler. Ändere das Ziel, der gedruckte QR-Code bleibt gleich.",
+      "chip": "Link ausgefallen",
+      "headline": "Wer diesen Code scannt, sieht eine Fehlerseite",
+      "since": "{time} · {count} Prüfungen in Folge",
+      "printed": "In Ordnung, kein Neudruck nötig",
+      "body": "Prüfe die Seite oder leite den Code auf eine funktionierende Seite um. Gedruckte Codes öffnen die neue Adresse sofort.",
+      "cta": "Ziel prüfen oder ändern",
+      "secondary": "Schon behoben? Wir prüfen innerhalb von 10 Minuten erneut und schreiben dir, wenn es wieder funktioniert."
+    },
+    "recovered": {
+      "subject": "Behoben: Link „{name}“ funktioniert wieder",
+      "preview": "Er war {duration} ausgefallen. Du musst nichts tun.",
+      "chip": "Wieder erreichbar",
+      "headline": "Der Link funktioniert wieder",
+      "what": "{dest} funktioniert wieder seit {time}",
+      "downFor": "{duration} · {from} bis {to}",
+      "printed": "Funktioniert, nichts zu ändern",
+      "body": "Wir haben die Warnung geschlossen. Scans während des Ausfalls werden weiterhin in deinen Statistiken gezählt.",
+      "cta": "Code ansehen",
+      "secondary": "Wenn das öfter passiert, frag deinen Webhoster nach der Verfügbarkeit."
+    },
+    "footer": "Du erhältst diese E-Mail, weil die Ziel-Überwachung Teil deines Tarifs für „{name}“ ist, einen dynamischen QR-Code. HeyQR"
   }
 }

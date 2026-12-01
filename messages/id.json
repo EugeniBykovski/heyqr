@@ -2671,7 +2671,9 @@
       "foot": "Pajak dihitung saat checkout. Kode situs web bisa statis atau dinamis; kode Teks, Wi-Fi, dan kartu kontak bersifat statis.",
       "phoneTest": "Pratinjau cetak dengan uji di ponsel Anda",
       "phoneTestHint": "Gratis, sebelum membeli. File cetak mengikuti aturan Print Pack.",
-      "phoneTestFree": "Gratis"
+      "phoneTestFree": "Gratis",
+      "monitor": "Pemantauan tujuan dan peringatan email",
+      "monitorHint": "Pemeriksaan dasar untuk kode QR Dinamis aktif yang didukung"
     },
     "errors": {
       "not_offered": "Ini belum dapat dibeli dalam mata uang yang dipilih. Tidak ada biaya yang ditagih.",
@@ -4668,5 +4670,132 @@
         "text": "Dapatkan kode uji baru di Pratinjau cetak di komputer Anda."
       }
     }
+  },
+  "monitor": {
+    "cardTitle": "Pemantauan tautan",
+    "chip": {
+      "pending": "Belum diperiksa",
+      "ok": "Tautan berfungsi",
+      "failing": "Tidak merespons",
+      "down": "Tautan mati",
+      "recovered": "Berfungsi lagi",
+      "off": "Tidak dipantau"
+    },
+    "sub": {
+      "pending": "Pemeriksaan pertama dalam {minutes} mnt",
+      "ok": "Diperiksa {ago}",
+      "failing": "Diperiksa lagi dalam {minutes} mnt",
+      "down": "Sejak {time}",
+      "downEmailed": "Sejak {time} · kami sudah mengirim email kepada Anda",
+      "recovered": "Pulih {time} · mati {duration}",
+      "fixed": "Tujuan diubah · diperiksa {ago}",
+      "inconclusive": "Pemeriksaan terakhir tidak dapat dilakukan",
+      "off_paused": "Kode yang dijeda tidak diperiksa",
+      "off_plan": "Tersedia di Starter dan Studio",
+      "off_inactive": "Diperiksa setelah kode aktif"
+    },
+    "title": {
+      "pending": "Pemeriksaan pertama segera dilakukan",
+      "ok": "Tautan berfungsi",
+      "failing": "Tautan sekali tidak merespons",
+      "down": "Pengunjung tidak dapat membuka halaman ini",
+      "recovered": "Tautan berfungsi lagi",
+      "fixed": "Diperbaiki tanpa mencetak ulang",
+      "off_paused": "Pemantauan dijeda bersama kode",
+      "off_plan": "Pemantauan tersedia di Starter dan Studio",
+      "off_inactive": "Pemantauan dimulai saat kode aktif"
+    },
+    "text": {
+      "pending": "Kami membuka tujuan setiap {every} menit dan mengirim email kepada Anda jika tujuan berhenti berfungsi.",
+      "ok": "Kami membuka tujuan setiap {every} menit. Pemeriksaan terakhir {time} · {result} dalam {seconds} dtk.",
+      "failing": "Pada pemeriksaan pukul {time}, halaman {what}. Satu pemeriksaan gagal bisa jadi gangguan sesaat, jadi kami memeriksa lagi sebelum memberi tahu Anda.",
+      "down": "Halaman {what} pada {count} pemeriksaan berturut-turut, sejak {time}. Orang yang memindai kode cetak melihat pesan galat.",
+      "recovered": "Tautan mati dari {from} hingga {to} ({duration}). Kini berfungsi lagi, jadi kami menutup peringatan dan mengirim email kepada Anda.",
+      "fixed": "Anda mengubah tujuan. Kode cetak tetap sama, dan halaman baru merespons {result} pada pemeriksaan pertama.",
+      "off_paused": "Lanjutkan kode agar tujuannya diperiksa lagi. Tidak ada pemeriksaan atau email selama kode dijeda.",
+      "off_plan": "Dengan Starter atau Studio, kami memeriksa tujuan kode ini setiap {every} menit dan mengirim email kepada Anda saat tujuan berhenti berfungsi.",
+      "off_inactive": "Kami memeriksa tujuan kode Dinamis aktif yang termasuk dalam paket."
+    },
+    "reason": {
+      "notFound": "mengembalikan {status} (halaman tidak ditemukan)",
+      "serverError": "mengembalikan {status} (galat server)",
+      "timeout": "tidak merespons dalam 10 detik",
+      "dns": "tidak dapat ditemukan (domainnya tidak merespons)",
+      "refused": "menolak koneksi",
+      "tls": "memiliki masalah sertifikat keamanan",
+      "too_many_redirects": "mengalihkan terlalu banyak kali",
+      "reset": "menutup koneksi",
+      "other": "tidak dapat dibuka"
+    },
+    "result": {
+      "http": "HTTP {status}",
+      "timeout": "Waktu habis",
+      "dns": "Domain tidak ditemukan",
+      "refused": "Koneksi ditolak",
+      "tls": "Masalah sertifikat",
+      "too_many_redirects": "Terlalu banyak pengalihan",
+      "reset": "Koneksi ditutup",
+      "blocked": "Situs memblokir pemeriksa",
+      "rate_limited": "Situs membatasi pemeriksa",
+      "other": "Tidak dapat diperiksa"
+    },
+    "outcome": {
+      "ok": "berfungsi",
+      "fail": "gagal",
+      "inconclusive": "tidak dihitung"
+    },
+    "inconclusive": "Pemeriksaan terakhir tidak memberi hasil: situs memblokir atau membatasi pemeriksa kami. Ini tidak dihitung sebagai kegagalan.",
+    "changeDestination": "Ubah tujuan · QR cetak tetap sama",
+    "failingNote": "Kami memberi tahu Anda hanya setelah {threshold} pemeriksaan gagal berturut-turut. Pemeriksaan berikutnya dalam {minutes} mnt.",
+    "seePlans": "Lihat paket",
+    "recent": "Pemeriksaan terbaru",
+    "lastCheck": "Pemeriksaan terakhir {time}",
+    "notChecked": "Belum diperiksa",
+    "every": "Setiap {minutes} menit",
+    "alertsTo": "Peringatan dikirim melalui email ke {email}"
+  },
+  "linkAlert": {
+    "unnamed": "Kode QR Anda",
+    "facts": {
+      "what": "Apa yang terjadi",
+      "since": "Sejak",
+      "downFor": "Lama mati",
+      "printed": "QR cetak"
+    },
+    "reason": {
+      "notFound": "{dest} mengembalikan {status} (halaman tidak ditemukan)",
+      "serverError": "{dest} mengembalikan {status} (galat server)",
+      "timeout": "{dest} tidak merespons dalam 10 detik",
+      "dns": "{dest} tidak dapat ditemukan (domainnya tidak merespons)",
+      "refused": "{dest} menolak koneksi",
+      "tls": "{dest} memiliki masalah sertifikat keamanan",
+      "too_many_redirects": "{dest} mengalihkan terlalu banyak kali",
+      "reset": "{dest} menutup koneksi",
+      "other": "{dest} tidak dapat dibuka"
+    },
+    "down": {
+      "subject": "Perlu tindakan: tautan “{name}” mati",
+      "preview": "Pemindai melihat pesan galat. Ubah tujuan; QR cetak tetap sama.",
+      "chip": "Tautan mati",
+      "headline": "Orang yang memindai kode ini melihat halaman galat",
+      "since": "{time} · {count} pemeriksaan berturut-turut",
+      "printed": "Aman, tidak perlu cetak ulang",
+      "body": "Periksa halamannya, atau arahkan kode ke halaman yang berfungsi. Kode cetak langsung membuka alamat baru.",
+      "cta": "Periksa atau ubah tujuan",
+      "secondary": "Sudah diperbaiki? Kami memeriksa lagi dalam 10 menit dan mengirim email kepada Anda saat tautan berfungsi."
+    },
+    "recovered": {
+      "subject": "Diperbaiki: tautan “{name}” berfungsi lagi",
+      "preview": "Tautan mati selama {duration}. Tidak perlu tindakan.",
+      "chip": "Berfungsi lagi",
+      "headline": "Tautan berfungsi lagi",
+      "what": "{dest} berfungsi lagi sejak {time}",
+      "downFor": "{duration} · {from} hingga {to}",
+      "printed": "Berfungsi, tidak ada yang perlu diubah",
+      "body": "Kami telah menutup peringatan. Pindaian selama gangguan tetap dihitung dalam statistik Anda.",
+      "cta": "Lihat kode",
+      "secondary": "Jika ini sering terjadi, tanyakan kepada penyedia hosting web Anda tentang uptime."
+    },
+    "footer": "Anda menerima email ini karena pemantauan tujuan termasuk dalam paket Anda untuk “{name}”, sebuah kode QR Dinamis. HeyQR"
   }
 }

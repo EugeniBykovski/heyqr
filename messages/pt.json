@@ -2671,7 +2671,9 @@
       "foot": "Os impostos são calculados no pagamento. Códigos de site podem ser estáticos ou dinâmicos; códigos de Texto, Wi-Fi e cartão de contato são estáticos.",
       "phoneTest": "Prévia de impressão com teste no seu celular",
       "phoneTestHint": "Grátis, antes de comprar. Os arquivos de impressão seguem as regras do Print Pack.",
-      "phoneTestFree": "Grátis"
+      "phoneTestFree": "Grátis",
+      "monitor": "Monitoramento do destino e alertas por e-mail",
+      "monitorHint": "Verificações básicas para QR codes Dinâmicos ativos compatíveis"
     },
     "errors": {
       "not_offered": "Isto ainda não pode ser comprado na moeda selecionada. Nada foi cobrado.",
@@ -4668,5 +4670,132 @@
         "text": "Gere um novo código de teste na Prévia de impressão no seu computador."
       }
     }
+  },
+  "monitor": {
+    "cardTitle": "Monitoramento do link",
+    "chip": {
+      "pending": "Ainda não verificado",
+      "ok": "Link OK",
+      "failing": "Sem resposta",
+      "down": "Link fora do ar",
+      "recovered": "Restabelecido",
+      "off": "Não monitorado"
+    },
+    "sub": {
+      "pending": "Primeira verificação em até {minutes} min",
+      "ok": "Verificado {ago}",
+      "failing": "Nova verificação em {minutes} min",
+      "down": "Desde {time}",
+      "downEmailed": "Desde {time} · enviamos um e-mail para você",
+      "recovered": "Voltou às {time} · fora do ar por {duration}",
+      "fixed": "Destino alterado · verificado {ago}",
+      "inconclusive": "Não foi possível verificar da última vez",
+      "off_paused": "Códigos pausados não são verificados",
+      "off_plan": "Incluído no Starter e no Studio",
+      "off_inactive": "Verificado quando o código estiver ativo"
+    },
+    "title": {
+      "pending": "A primeira verificação está chegando",
+      "ok": "O link funciona",
+      "failing": "O link não respondeu uma vez",
+      "down": "Quem escaneia não consegue abrir esta página",
+      "recovered": "O link voltou a funcionar",
+      "fixed": "Resolvido sem reimprimir",
+      "off_paused": "O monitoramento está pausado junto com o código",
+      "off_plan": "O monitoramento vem com o Starter e o Studio",
+      "off_inactive": "O monitoramento começa quando o código estiver ativo"
+    },
+    "text": {
+      "pending": "Abrimos o destino a cada {every} minutos e enviamos um e-mail se ele parar de funcionar.",
+      "ok": "Abrimos o destino a cada {every} minutos. Última verificação às {time} · {result} em {seconds} s.",
+      "failing": "Às {time}, a página {what}. Uma falha isolada pode ser passageira, então verificamos de novo antes de avisar você.",
+      "down": "A página {what} em {count} verificações seguidas, desde {time}. Quem escaneia o código impresso vê um erro.",
+      "recovered": "O link ficou fora do ar das {from} às {to} ({duration}). Ele voltou a funcionar, então encerramos o alerta e enviamos um e-mail para você.",
+      "fixed": "Você alterou o destino. O código impresso continuou o mesmo, e a nova página respondeu {result} na primeira verificação.",
+      "off_paused": "Retome o código para verificar o destino de novo. Nada é verificado nem enviado por e-mail enquanto ele está pausado.",
+      "off_plan": "Com o Starter ou o Studio, verificamos o destino deste código a cada {every} minutos e enviamos um e-mail quando ele parar de funcionar.",
+      "off_inactive": "Verificamos o destino de códigos Dinâmicos ativos em um plano."
+    },
+    "reason": {
+      "notFound": "retornou {status} (página não encontrada)",
+      "serverError": "retornou {status} (erro do servidor)",
+      "timeout": "não respondeu em 10 segundos",
+      "dns": "não foi encontrada (o domínio não responde)",
+      "refused": "recusou a conexão",
+      "tls": "tem um problema no certificado de segurança",
+      "too_many_redirects": "redirecionou vezes demais",
+      "reset": "fechou a conexão",
+      "other": "não pôde ser aberta"
+    },
+    "result": {
+      "http": "HTTP {status}",
+      "timeout": "Tempo esgotado",
+      "dns": "Domínio não encontrado",
+      "refused": "Conexão recusada",
+      "tls": "Problema no certificado",
+      "too_many_redirects": "Redirecionamentos demais",
+      "reset": "Conexão encerrada",
+      "blocked": "Verificação bloqueada pelo site",
+      "rate_limited": "Verificação limitada pelo site",
+      "other": "Não foi possível verificar"
+    },
+    "outcome": {
+      "ok": "funciona",
+      "fail": "falhou",
+      "inconclusive": "não contado"
+    },
+    "inconclusive": "A última verificação não foi conclusiva: o site bloqueou ou limitou nosso verificador. Isso não conta como falha.",
+    "changeDestination": "Alterar destino · manter o QR impresso",
+    "failingNote": "Só avisamos você depois de {threshold} verificações com falha seguidas. Próxima verificação em {minutes} min.",
+    "seePlans": "Ver planos",
+    "recent": "Verificações recentes",
+    "lastCheck": "Última verificação: {time}",
+    "notChecked": "Ainda não verificado",
+    "every": "A cada {minutes} minutos",
+    "alertsTo": "Alertas por e-mail para {email}"
+  },
+  "linkAlert": {
+    "unnamed": "Seu QR code",
+    "facts": {
+      "what": "O que aconteceu",
+      "since": "Desde",
+      "downFor": "Fora do ar por",
+      "printed": "QR impresso"
+    },
+    "reason": {
+      "notFound": "{dest} retornou {status} (página não encontrada)",
+      "serverError": "{dest} retornou {status} (erro do servidor)",
+      "timeout": "{dest} não respondeu em 10 segundos",
+      "dns": "Não foi possível encontrar {dest} (o domínio não responde)",
+      "refused": "{dest} recusou a conexão",
+      "tls": "{dest} tem um problema no certificado de segurança",
+      "too_many_redirects": "{dest} redirecionou vezes demais",
+      "reset": "{dest} fechou a conexão",
+      "other": "Não foi possível abrir {dest}"
+    },
+    "down": {
+      "subject": "Ação necessária: o link “{name}” está fora do ar",
+      "preview": "Quem escaneia vê um erro. Altere o destino; o QR impresso continua o mesmo.",
+      "chip": "Link fora do ar",
+      "headline": "Quem escaneia este código vê uma página de erro",
+      "since": "{time} · {count} verificações seguidas",
+      "printed": "Tudo certo, não precisa reimprimir",
+      "body": "Confira a página ou aponte o código para uma página que funcione. Os códigos impressos abrem o novo endereço na hora.",
+      "cta": "Conferir ou alterar o destino",
+      "secondary": "Já resolveu? Verificamos de novo em até 10 minutos e enviamos um e-mail quando funcionar."
+    },
+    "recovered": {
+      "subject": "Resolvido: o link “{name}” voltou a funcionar",
+      "preview": "Ficou fora do ar por {duration}. Nenhuma ação necessária.",
+      "chip": "Restabelecido",
+      "headline": "O link voltou a funcionar",
+      "what": "{dest} funciona de novo desde {time}",
+      "downFor": "{duration} · de {from} a {to}",
+      "printed": "Funcionando, nada a mudar",
+      "body": "Encerramos o alerta. As leituras durante a queda continuam contando nas suas estatísticas.",
+      "cta": "Ver o código",
+      "secondary": "Se isso acontece com frequência, pergunte ao seu provedor de hospedagem sobre a disponibilidade."
+    },
+    "footer": "Você recebe este e-mail porque o monitoramento do destino faz parte do seu plano para “{name}”, um QR code Dinâmico. HeyQR"
   }
 }

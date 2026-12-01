@@ -69,6 +69,13 @@ changing it; its script reports "seen" and its buttons answer (`POST /api/test-s
 destination opens directly, never through `/r/<code>`, so test traffic never reaches `scan_daily`. A retry supersedes
 the waiting attempt; a later edit, size or destination change shows the result as out of date.
 
+**Destination monitoring (HEY-209).** Vercel Cron calls `/api/cron/link-monitor` every 5 minutes. The run claims
+due monitors (`link_monitor`, leased), re-checks eligibility (active Dynamic website code on a plan), probes each
+destination with the SSRF-safe client (`server/monitor/probe.ts`) and writes the result only for the destination
+revision it checked. Two conclusive failures in a row open an incident (`link_incident`) and queue one alert in the
+email outbox (`monitor_email`, Resend idempotency keys). A destination change reschedules the monitor in the same
+transaction. Checks never run in the scan's redirect and never touch `scan_daily`. Policy: `docs/MONITORING_LINKS.md`.
+
 **Dynamic redirect.** `/r/[code]` looks up the code, redirects with 302 + `no-store`, and increments
 `scan_daily` after the response is sent.
 
