@@ -82,12 +82,12 @@
         "clay": "Glina"
       },
       "caption": "Podpis",
-      "captionDefault": "Zeskanuj, aby zobaczyć moje portfolio",
+      "captionDefault": "Zeskanuj mnie",
       "continue": "Projektuj dalej",
       "priceNote": "Projektowanie i podgląd są darmowe. Pobranie plików PNG i SVG kosztuje <b>{price}</b> za kod, jednorazowo.",
       "seePricing": "Zobacz cennik",
       "stageTitle": "{type} · podgląd na żywo",
-      "scans": "Skanuje się",
+      "scanVerified": "Skan sprawdzony",
       "livePreview": "Podgląd na żywo",
       "realCode": "Prawdziwy, skanowalny kod",
       "previewLabel": "Podgląd Twojego kodu QR",
@@ -520,24 +520,46 @@
     },
     "cafeKit": {
       "badge": "Nowość",
-      "title": "Jeden QR z menu na każdym stoliku, szybie i ladzie",
-      "lead": "Café Kit drukuje jeden QR z menu w trzech układach: stojak na stolik, naklejka na szybę i karta na ladę. Użyj linku do menu, który już masz, albo zbuduj menu w HeyQR.",
-      "facts": {
-        "oneQr": {
-          "title": "Jeden QR, trzy układy do druku",
-          "text": "Wszystkie trzy materiały mają ten sam kod i otwierają to samo menu, z dokładnymi rozmiarami, spadem i znacznikami cięcia dla drukarni."
-        },
+      "title": "Od menu po każdy stolik i dalej",
+      "lead": "Little Fern Café dodaje swoje menu, drukuje jeden QR z menu jako stojak na stolik, naklejkę na szybę i kartę na ladę, a po starcie dalej zarządza tym QR.",
+      "plans": {
+        "menuTitle": "Tworzenie menu w HeyQR",
+        "menu": "Tworzenie i podgląd są za darmo. Publikacja wymaga aktywnego planu Dynamicznego: {days}-dniowego okresu próbnego Starter (bez karty) lub planu Starter za {starter}/mies. z {dyn} kodami Dynamicznymi.",
+        "filesTitle": "Pobieranie plików do druku",
+        "files": "PDF-y do druku ze spadem i arkusz specyfikacji wymagają Print Pack: {pack} jednorazowo za każdy QR lub jednego z {packs} wliczonych co miesiąc w Studio. PNG i SVG są w cenie kodu (plan Dynamiczny lub Single QR za {single} dla kodu statycznego)."
+      },
+      "sameQr": "Wszystkie trzy materiały mają ten sam QR i otwierają to samo menu.",
+      "menuPreview": "Menu Little Fern Café oczami gościa (demo)",
+      "example": "Otwórz pełny przykład Little Fern Café",
+      "after": {
+        "title": "Po wydrukowaniu ten sam QR dalej działa",
         "test": {
-          "title": "Przetestuj na telefonie przed zakupem",
-          "text": "Podgląd wydruku pokazuje kod testowy dla każdego materiału w rzeczywistym rozmiarze. Zeskanuj go telefonem i sprawdź, czy menu się otwiera. To nic nie kosztuje i nigdy nie jest liczone jako skan."
+          "title": "Test na telefonie",
+          "text": "Przed drukiem podgląd wydruku pokazuje kod testowy dla dokładnie tego materiału i rozmiaru. Zeskanuj go telefonem i sprawdź, czy menu się otwiera. Skany testowe nigdy nie są liczone.",
+          "chip": "Skan udany",
+          "line": "{piece} · {size}",
+          "avail": "Za darmo w podglądzie wydruku, przed zakupem",
+          "cta": "Wypróbuj przykładowy test"
         },
         "monitor": {
-          "title": "Monitorowanie linku w planach Starter i Studio",
-          "text": "Gdy kod dynamiczny otwiera Twoją własną stronę z menu, sprawdzamy link co 10 minut i wysyłamy Ci e-mail, jeśli goście zobaczyliby błąd. Menu hostowane w HeyQR tego nie potrzebuje."
+          "title": "Monitorowanie linku",
+          "text": "Co 10 minut otwieramy link do menu i wysyłamy Ci e-mail, jeśli goście zobaczyliby błąd, więc naprawisz go bez ponownego druku.",
+          "chip": "Link działa",
+          "line": "sprawdzono 4 min temu",
+          "avail": "Dla aktywnych kodów Dynamicznych, które otwierają stronę internetową, w planach Starter i Studio. Menu hostowane w HeyQR nie ma zewnętrznego linku do sprawdzania.",
+          "cta": "Zobacz, co zawiera każdy plan"
+        },
+        "placements": {
+          "title": "Porównuj skany według lokalizacji",
+          "text": "Trzy układy Café Kit mają jeden QR, więc ich skany liczą się razem. Aby porównać miejsca, dodaj lokalizacje: każda to osobny Dynamiczny link z własną liczbą skanów.",
+          "chart": "Skany według lokalizacji, ostatnie 30 dni (dane demonstracyjne)",
+          "table": "Stolik 01",
+          "window": "Witryna",
+          "packaging": "Opakowanie",
+          "avail": "Każda lokalizacja zajmuje jeden Dynamiczny slot (Starter ma ich {dyn}). Lokalizacje tworzy się z Dynamicznego kodu, który otwiera stronę internetową; menu hostowanego w HeyQR nie można jeszcze podzielić na lokalizacje.",
+          "cta": "Zacznij od linku do menu"
         }
-      },
-      "same": "Niezależnie od tego, który z trzech materiałów zeskanuje gość, na jego telefonie otworzy się to samo menu.",
-      "example": "Zobacz przykład Little Fern Café"
+      }
     }
   },
   "pricing": {

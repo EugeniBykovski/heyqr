@@ -15,8 +15,17 @@ describe("homepage square demo (HEY-187)", () => {
   it("is a 60 × 60 mm square with the scan caption under the code", () => {
     const layout = designToLayout(base);
     expect([layout.preset, layout.unit, layout.width, layout.height, layout.qrSize]).toEqual(["caption", "mm", 60, 60, 44]);
-    expect(layout.caption.text).toBe("Scan to see my portfolio");
+    expect(layout.caption.text).toBe("Scan me");
     expect(layout.caption.weight).toBe(700);
+  });
+
+  it("starts as the violet preset, readable and scannable as drawn (HEY-212)", async () => {
+    const layout = designToLayout(base);
+    expect(layout.colors).toMatchObject({ fg: "#3B22B8", eye: "#24137A", eyeIn: "#24137A", bg: "#F5F3FF", caption: "#3B22B8" });
+    const demo = "https://www.heyqr.me/cafe-kit";
+    const c = composeLayout(layout, demo);
+    expect(c.scan.ok).toBe(true);
+    expect(await decodeSvg(c.svg)).toBe(demo);
   });
 
   it("scans as the visitor types, recolours and rewrites the caption", async () => {

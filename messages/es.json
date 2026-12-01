@@ -82,12 +82,12 @@
         "clay": "Arcilla"
       },
       "caption": "Texto",
-      "captionDefault": "Escanea para ver mi portafolio",
+      "captionDefault": "Escanéame",
       "continue": "Seguir diseñando",
       "priceNote": "Diseñar y previsualizar es gratis. Descargar el PNG y el SVG cuesta <b>{price}</b> por código, una sola vez.",
       "seePricing": "Ver precios",
       "stageTitle": "{type} · vista previa en vivo",
-      "scans": "Escaneos",
+      "scanVerified": "Escaneo verificado",
       "livePreview": "Vista previa en vivo",
       "realCode": "Código real y escaneable",
       "previewLabel": "Vista previa de tu código QR",
@@ -520,24 +520,46 @@
     },
     "cafeKit": {
       "badge": "Nuevo",
-      "title": "Un solo QR de menú en cada mesa, vitrina y mostrador",
-      "lead": "El Café Kit imprime un solo QR de menú en tres diseños: una tarjeta de mesa, un sticker de vitrina y una tarjeta de mostrador. Usa el enlace del menú que ya tienes o crea el menú en HeyQR.",
-      "facts": {
-        "oneQr": {
-          "title": "Un QR, tres diseños para imprimir",
-          "text": "Las tres piezas llevan el mismo código y abren el mismo menú, con tamaños exactos, sangrado y marcas de corte para la imprenta."
-        },
+      "title": "De tu menú a cada mesa, y después",
+      "lead": "Little Fern Café trae su menú, imprime un solo QR de menú como tarjeta de mesa, sticker de vitrina y tarjeta de mostrador, y sigue gestionando el QR después del lanzamiento.",
+      "plans": {
+        "menuTitle": "Crear el menú en HeyQR",
+        "menu": "Crear y previsualizar es gratis. Para publicar necesitas un plan Dinámico activo: la prueba de Starter de {days} días (sin tarjeta) o Starter a {starter}/mes para {dyn} códigos Dinámicos.",
+        "filesTitle": "Descargar los archivos de impresión",
+        "files": "Los PDF de impresión con sangrado y la hoja de especificaciones requieren un Print Pack: {pack} una sola vez por QR, o uno de los {packs} incluidos cada mes con Studio. PNG y SVG vienen con el código (un plan Dinámico, o QR individual por {single} para un código estático)."
+      },
+      "sameQr": "Las tres piezas llevan el mismo QR y abren el mismo menú.",
+      "menuPreview": "Menú de Little Fern Café tal como lo ven los clientes (demo)",
+      "example": "Abrir el ejemplo completo de Little Fern Café",
+      "after": {
+        "title": "Después de imprimir, el mismo QR sigue funcionando",
         "test": {
-          "title": "Pruébalo en tu teléfono antes de comprar",
-          "text": "La vista previa de impresión muestra un código de prueba para cada pieza a su tamaño real. Escanéalo con tu teléfono y confirma que se abre el menú. Es gratis y nunca cuenta como escaneo."
+          "title": "Prueba en tu teléfono",
+          "text": "Antes de imprimir, la vista previa de impresión muestra un código de prueba para la pieza y el tamaño exactos. Escanéalo con tu teléfono y confirma que se abre el menú. Los escaneos de prueba nunca se cuentan.",
+          "chip": "Escaneo correcto",
+          "line": "{piece} · {size}",
+          "avail": "Gratis en la vista previa de impresión, antes de comprar",
+          "cta": "Hacer la prueba de ejemplo"
         },
         "monitor": {
-          "title": "Supervisión del enlace en Starter y Studio",
-          "text": "Si un código Dinámico abre la web de tu propio menú, comprobamos el enlace cada 10 minutos y te enviamos un correo si los clientes fueran a ver un error. Un menú alojado en HeyQR no lo necesita."
+          "title": "Supervisión del enlace",
+          "text": "Abrimos el enlace del menú cada 10 minutos y te enviamos un correo si los clientes fueran a ver un error, para que lo corrijas sin reimprimir.",
+          "chip": "Enlace OK",
+          "line": "comprobado hace 4 min",
+          "avail": "Para códigos Dinámicos activos que abren un sitio web, en Starter y Studio. Un menú alojado en HeyQR no tiene un enlace externo que comprobar.",
+          "cta": "Ver qué incluye cada plan"
+        },
+        "placements": {
+          "title": "Compara escaneos por ubicación",
+          "text": "Los tres diseños del Café Kit comparten un QR, así que sus escaneos se cuentan juntos. Para comparar lugares, añade ubicaciones: cada una es su propio enlace Dinámico con su propio recuento de escaneos.",
+          "chart": "Escaneos por ubicación, últimos 30 días (datos de demostración)",
+          "table": "Mesa 01",
+          "window": "Vitrina",
+          "packaging": "Embalaje",
+          "avail": "Cada ubicación usa un espacio Dinámico (Starter tiene {dyn}). Las ubicaciones parten de un código Dinámico que abre un sitio web; un menú alojado en HeyQR aún no se puede dividir en ubicaciones.",
+          "cta": "Empieza con el enlace de tu menú"
         }
-      },
-      "same": "Escaneen la pieza que escaneen, en el teléfono del cliente se abre el mismo menú.",
-      "example": "Ver el ejemplo de Little Fern Café"
+      }
     }
   },
   "pricing": {

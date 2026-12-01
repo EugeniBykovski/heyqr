@@ -120,7 +120,7 @@ export default async function PlacementsPage({ params, searchParams }: PageProps
           <h2 className="text-h3">{t("noPlan.title")}</h2>
           <p className="text-secondary-foreground">{t("noPlan.text", { starter: PLANS.starter.dyn, studio: PLANS.studio.dyn })}</p>
           <Button asChild variant="primary">
-            <Link href="/pricing#compare">{t("noPlan.action")}</Link>
+            <Link href="/pricing#pr-cmp">{t("noPlan.action")}</Link>
           </Button>
         </section>
       )}

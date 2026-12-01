@@ -10,23 +10,10 @@ import { printSpecSheets } from "@/server/print/print";
 import { downloadFileName, renderExport } from "@/server/qr/export";
 import { deliverPaidFile } from "@/server/qr/paid-delivery";
 import { getQrCode } from "@/server/qr/repository";
-import { zipFiles } from "@/server/qr/zip";
+import { zipEntryNamer, zipFiles } from "@/server/qr/zip";
 
 export const maxDuration = 60;
 
-/** File names inside the ZIP in plain ASCII ("little-fern-cafe-…"): older unzip tools at print shops can't create UTF-8 names. */
-const entryName = (base: string, ext: string) =>
-  downloadFileName(base, ext)
-    .name.normalize("NFKD")
-    .replace(/[^\x20-\x7e]/g, "")
-    .replace(/-+/g, "-");
-
-/**
- * HEY-211 Café Kit "Download all · ZIP" (design HEY-211 · 11 and 14, Handoff §2): the kit's ten files in one ZIP — the
- * print PDF (bleed and crop marks) and editable SVG of each piece, each piece's PNG at 300 dpi, and one specifications
- * sheet for all three. The same renderers, default print settings and entitlement as Print Preview's files and Export
- * (the code unlocked and its Print Pack bought); downloading again never charges or uses an allowance.
- */
 export async function GET(request: NextRequest, ctx: RouteContext<"/api/cafe-kit/[kitId]/zip">) {
   const { kitId } = await ctx.params;
   const session = await getSession();
@@ -62,6 +49,8 @@ export async function GET(request: NextRequest, ctx: RouteContext<"/api/cafe-kit
     },
     async () => {
       const files: { name: string; data: Uint8Array }[] = [];
+      // Plain ASCII and unique after normalization (zipEntryNamer), like every HeyQR ZIP.
+      const entryName = zipEntryNamer();
       const sheets: Awaited<ReturnType<typeof specSheet>>[] = [];
       const pages: Parameters<typeof printSpecSheets>[0] = [];
       for (const l of pieces) {

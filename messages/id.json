@@ -82,12 +82,12 @@
         "clay": "Tanah liat"
       },
       "caption": "Keterangan",
-      "captionDefault": "Pindai untuk melihat portofolio saya",
+      "captionDefault": "Pindai saya",
       "continue": "Lanjutkan mendesain",
       "priceNote": "Desain dan pratinjau gratis. Mengunduh PNG dan SVG dikenai biaya <b>{price}</b> per kode, sekali saja.",
       "seePricing": "Lihat harga",
       "stageTitle": "{type} · pratinjau langsung",
-      "scans": "Bisa dipindai",
+      "scanVerified": "Pindaian terverifikasi",
       "livePreview": "Pratinjau langsung",
       "realCode": "Kode asli yang bisa dipindai",
       "previewLabel": "Pratinjau kode QR Anda",
@@ -520,24 +520,46 @@
     },
     "cafeKit": {
       "badge": "Baru",
-      "title": "Satu QR menu di setiap meja, jendela, dan kasir",
-      "lead": "Café Kit mencetak satu QR menu dalam tiga tata letak: papan meja, stiker jendela, dan kartu kasir. Gunakan tautan menu yang sudah Anda miliki, atau buat menu di HeyQR.",
-      "facts": {
-        "oneQr": {
-          "title": "Satu QR, tiga tata letak cetak",
-          "text": "Ketiga materi membawa kode yang sama dan membuka menu yang sama, dengan ukuran persis, bleed, dan tanda potong untuk percetakan."
-        },
+      "title": "Dari menu Anda ke setiap meja, dan seterusnya",
+      "lead": "Little Fern Café membawa menunya, mencetak satu QR menu sebagai papan meja, stiker jendela, dan kartu kasir, lalu terus mengelola QR tersebut setelah peluncuran.",
+      "plans": {
+        "menuTitle": "Membuat menu di HeyQR",
+        "menu": "Membuat dan melihat pratinjau gratis. Memublikasikan memerlukan paket Dinamis yang aktif: uji coba Starter {days} hari (tanpa kartu) atau Starter seharga {starter}/bulan untuk {dyn} kode Dinamis.",
+        "filesTitle": "Mengunduh file cetak",
+        "files": "PDF cetak dengan bleed dan lembar spesifikasi memerlukan Print Pack: {pack} sekali per QR, atau salah satu dari {packs} yang disertakan setiap bulan di Studio. PNG dan SVG sudah termasuk dengan kode (paket Dinamis, atau Single QR {single} untuk kode statis)."
+      },
+      "sameQr": "Ketiga materi membawa QR yang sama dan membuka menu yang sama.",
+      "menuPreview": "Menu Little Fern Café seperti yang dilihat tamu (demo)",
+      "example": "Buka contoh lengkap Little Fern Café",
+      "after": {
+        "title": "Setelah dicetak, QR yang sama tetap berfungsi",
         "test": {
-          "title": "Uji di ponsel Anda sebelum membeli",
-          "text": "Pratinjau Cetak menampilkan kode uji untuk setiap materi dalam ukuran sebenarnya. Pindai dengan ponsel Anda dan pastikan menu terbuka. Gratis dan tidak pernah dihitung sebagai pindaian."
+          "title": "Uji di ponsel Anda",
+          "text": "Sebelum mencetak, Pratinjau Cetak menampilkan kode uji untuk materi dan ukuran yang persis. Pindai dengan ponsel Anda dan pastikan menu terbuka. Pindaian uji tidak pernah dihitung.",
+          "chip": "Pindaian berhasil",
+          "line": "{piece} · {size}",
+          "avail": "Gratis di Pratinjau Cetak, sebelum Anda membeli",
+          "cta": "Coba uji contoh"
         },
         "monitor": {
-          "title": "Pemantauan tautan di Starter dan Studio",
-          "text": "Untuk kode Dinamis yang membuka situs web menu milik Anda sendiri, kami memeriksa tautan setiap 10 menit dan mengirim email kepada Anda jika tamu akan melihat error. Menu yang di-hosting oleh HeyQR tidak memerlukannya."
+          "title": "Pemantauan tautan",
+          "text": "Kami membuka tautan menu setiap 10 menit dan mengirim email kepada Anda jika tamu akan melihat error, sehingga Anda bisa memperbaikinya tanpa mencetak ulang.",
+          "chip": "Tautan berfungsi",
+          "line": "diperiksa 4 menit lalu",
+          "avail": "Untuk kode Dinamis aktif yang membuka situs web, di Starter dan Studio. Menu yang di-hosting oleh HeyQR tidak memiliki tautan luar untuk diperiksa.",
+          "cta": "Lihat isi setiap paket"
+        },
+        "placements": {
+          "title": "Bandingkan pindaian per penempatan",
+          "text": "Ketiga tata letak Café Kit memakai satu QR, jadi pindaiannya dihitung bersama. Untuk membandingkan tempat, tambahkan penempatan: masing-masing adalah tautan Dinamis tersendiri dengan jumlah pindaiannya sendiri.",
+          "chart": "Pindaian per penempatan, 30 hari terakhir (data demo)",
+          "table": "Meja 01",
+          "window": "Jendela",
+          "packaging": "Kemasan",
+          "avail": "Setiap penempatan menggunakan satu slot Dinamis (Starter memiliki {dyn}). Penempatan dimulai dari kode Dinamis yang membuka situs web; menu yang di-hosting oleh HeyQR belum bisa dibagi menjadi penempatan.",
+          "cta": "Mulai dengan tautan menu Anda"
         }
-      },
-      "same": "Materi mana pun dari ketiganya yang dipindai, menu yang sama terbuka di ponsel tamu.",
-      "example": "Lihat contoh Little Fern Café"
+      }
     }
   },
   "pricing": {

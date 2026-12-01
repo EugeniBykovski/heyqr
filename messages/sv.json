@@ -82,12 +82,12 @@
         "clay": "Lera"
       },
       "caption": "Bildtext",
-      "captionDefault": "Skanna för att se min portfolio",
+      "captionDefault": "Skanna mig",
       "continue": "Fortsätt designa",
       "priceNote": "Gratis att designa och förhandsgranska. Att ladda ner PNG och SVG kostar <b>{price}</b> per kod, en gång.",
       "seePricing": "Se priser",
       "stageTitle": "{type} · liveförhandsvisning",
-      "scans": "Skannar",
+      "scanVerified": "Skanning verifierad",
       "livePreview": "Liveförhandsvisning",
       "realCode": "Riktig, skanningsbar kod",
       "previewLabel": "Förhandsvisning av din QR-kod",
@@ -520,24 +520,46 @@
     },
     "cafeKit": {
       "badge": "Nytt",
-      "title": "En meny-QR på varje bord, fönster och disk",
-      "lead": "Café Kit trycker en meny-QR i tre layouter: ett bordsställ, en fönsterdekal och ett diskkort. Använd menylänken du redan har, eller bygg menyn i HeyQR.",
-      "facts": {
-        "oneQr": {
-          "title": "En QR, tre trycklayouter",
-          "text": "Alla tre delarna har samma kod och öppnar samma meny, med exakta mått, utfall och skärmärken för tryckeriet."
-        },
+      "title": "Från menyn till varje bord, och efteråt",
+      "lead": "Little Fern Café tar med sin meny, trycker en meny-QR som bordsställ, fönsterdekal och diskkort, och fortsätter att hantera QR-koden efter lanseringen.",
+      "plans": {
+        "menuTitle": "Skapa menyn i HeyQR",
+        "menu": "Att bygga och förhandsvisa är gratis. För att publicera krävs en aktiv dynamisk plan: Starter-provperioden på {days} dagar (inget kort) eller Starter för {starter}/månad med {dyn} dynamiska koder.",
+        "filesTitle": "Ladda ner tryckfilerna",
+        "files": "Tryck-PDF:erna med utfall och specifikationsbladet kräver ett Print Pack: {pack} en gång per QR, eller ett av de {packs} som ingår varje månad i Studio. PNG och SVG ingår med koden (en dynamisk plan, eller Single QR för {single} till en statisk kod)."
+      },
+      "sameQr": "Alla tre delarna har samma QR och öppnar samma meny.",
+      "menuPreview": "Little Fern Cafés meny så som gästerna ser den (demo)",
+      "example": "Öppna hela exemplet Little Fern Café",
+      "after": {
+        "title": "Efter tryck fortsätter samma QR att fungera",
         "test": {
-          "title": "Testa i mobilen innan du köper",
-          "text": "Tryckförhandsvisningen visar en testkod för varje del i verklig storlek. Skanna den med mobilen och bekräfta att menyn öppnas. Det är gratis och räknas aldrig som en skanning."
+          "title": "Testa i mobilen",
+          "text": "Innan du trycker visar tryckförhandsvisningen en testkod för exakt den delen och storleken. Skanna den med mobilen och bekräfta att menyn öppnas. Testskanningar räknas aldrig.",
+          "chip": "Skanningen lyckades",
+          "line": "{piece} · {size}",
+          "avail": "Gratis i tryckförhandsvisningen, innan du köper",
+          "cta": "Prova exempeltestet"
         },
         "monitor": {
-          "title": "Länkövervakning i Starter och Studio",
-          "text": "För en dynamisk kod som öppnar din egen menywebbplats kontrollerar vi länken var tionde minut och mejlar dig om gästerna skulle få ett fel. En meny som HeyQR hostar behöver det inte."
+          "title": "Länkövervakning",
+          "text": "Vi öppnar menylänken var tionde minut och mejlar dig om gästerna skulle få ett fel, så att du kan åtgärda det utan att trycka om.",
+          "chip": "Länken fungerar",
+          "line": "kontrollerad för 4 min sedan",
+          "avail": "För aktiva dynamiska koder som öppnar en webbplats, i Starter och Studio. En meny som HeyQR hostar har ingen extern länk att kontrollera.",
+          "cta": "Se vad varje plan innehåller"
+        },
+        "placements": {
+          "title": "Jämför skanningar per placering",
+          "text": "De tre Café Kit-layouterna delar en QR, så deras skanningar räknas tillsammans. Lägg till placeringar för att jämföra ställen: varje placering är en egen dynamisk länk med ett eget antal skanningar.",
+          "chart": "Skanningar per placering, senaste 30 dagarna (demodata)",
+          "table": "Bord 01",
+          "window": "Fönster",
+          "packaging": "Förpackning",
+          "avail": "Varje placering använder en dynamisk plats (Starter har {dyn}). Placeringar utgår från en dynamisk kod som öppnar en webbplats; en meny som HeyQR hostar kan inte delas upp i placeringar än.",
+          "cta": "Börja med din menylänk"
         }
-      },
-      "same": "Oavsett vilken av de tre delarna gästen skannar öppnas samma meny i mobilen.",
-      "example": "Se exemplet Little Fern Café"
+      }
     }
   },
   "pricing": {

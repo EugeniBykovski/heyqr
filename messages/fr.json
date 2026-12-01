@@ -82,12 +82,12 @@
         "clay": "Argile"
       },
       "caption": "Légende",
-      "captionDefault": "Scannez pour voir mon portfolio",
+      "captionDefault": "Scannez-moi",
       "continue": "Continuer la création",
       "priceNote": "Création et aperçu gratuits. Le téléchargement du PNG et du SVG coûte <b>{price}</b> par code, une seule fois.",
       "seePricing": "Voir les tarifs",
       "stageTitle": "{type} · aperçu en direct",
-      "scans": "Scans",
+      "scanVerified": "Scan vérifié",
       "livePreview": "Aperçu en direct",
       "realCode": "Un vrai code, scannable",
       "previewLabel": "Aperçu de votre QR code",
@@ -520,24 +520,46 @@
     },
     "cafeKit": {
       "badge": "Nouveau",
-      "title": "Un seul QR de menu sur chaque table, vitrine et comptoir",
-      "lead": "Le Café Kit imprime un seul QR de menu en trois mises en page : un chevalet de table, une vitrophanie et une carte de comptoir. Utilisez le lien de menu que vous avez déjà, ou créez le menu dans HeyQR.",
-      "facts": {
-        "oneQr": {
-          "title": "Un QR, trois mises en page à imprimer",
-          "text": "Les trois supports portent le même code et ouvrent le même menu, avec les dimensions exactes, le fond perdu et les traits de coupe pour l’imprimeur."
-        },
+      "title": "De votre menu à chaque table, et au-delà",
+      "lead": "Little Fern Café apporte son menu, imprime un seul QR de menu en chevalet de table, vitrophanie et carte de comptoir, puis continue de gérer ce QR après le lancement.",
+      "plans": {
+        "menuTitle": "Créer le menu dans HeyQR",
+        "menu": "La création et l’aperçu sont gratuits. La publication nécessite un forfait Dynamique actif : l’essai Starter de {days} jours (sans carte) ou Starter à {starter}/mois pour {dyn} codes Dynamiques.",
+        "filesTitle": "Télécharger les fichiers d’impression",
+        "files": "Les PDF d’impression avec fond perdu et la fiche de spécifications nécessitent un Print Pack : {pack} une seule fois par QR, ou l’un des {packs} inclus chaque mois avec Studio. Le PNG et le SVG sont fournis avec le code (un forfait Dynamique, ou un QR unique à {single} pour un code statique)."
+      },
+      "sameQr": "Les trois supports portent le même QR et ouvrent le même menu.",
+      "menuPreview": "Le menu de Little Fern Café tel que les clients le voient (démo)",
+      "example": "Ouvrir l’exemple complet de Little Fern Café",
+      "after": {
+        "title": "Après l’impression, le même QR continue de fonctionner",
         "test": {
-          "title": "Testez sur votre téléphone avant d’acheter",
-          "text": "L’aperçu avant impression affiche un code de test pour chaque support à sa taille réelle. Scannez-le avec votre téléphone et vérifiez que le menu s’ouvre. C’est gratuit et ce n’est jamais compté comme un scan."
+          "title": "Tester sur votre téléphone",
+          "text": "Avant d’imprimer, l’aperçu avant impression affiche un code de test pour le support et la taille exacts. Scannez-le avec votre téléphone et vérifiez que le menu s’ouvre. Les scans de test ne sont jamais comptés.",
+          "chip": "Scan réussi",
+          "line": "{piece} · {size}",
+          "avail": "Gratuit dans l’aperçu avant impression, avant l’achat",
+          "cta": "Essayer le test d’exemple"
         },
         "monitor": {
-          "title": "Surveillance du lien dans Starter et Studio",
-          "text": "Pour un code Dynamique qui ouvre le site de votre propre menu, nous vérifions le lien toutes les 10 minutes et vous envoyons un e-mail si les clients risquent de voir une erreur. Un menu hébergé par HeyQR n’en a pas besoin."
+          "title": "Surveillance du lien",
+          "text": "Nous ouvrons le lien du menu toutes les 10 minutes et vous envoyons un e-mail si les clients risquent de voir une erreur, pour que vous puissiez la corriger sans réimprimer.",
+          "chip": "Lien OK",
+          "line": "vérifié il y a 4 min",
+          "avail": "Pour les codes Dynamiques actifs qui ouvrent un site web, avec Starter et Studio. Un menu hébergé par HeyQR n’a pas de lien externe à vérifier.",
+          "cta": "Voir ce que comprend chaque forfait"
+        },
+        "placements": {
+          "title": "Comparez les scans par placement",
+          "text": "Les trois mises en page du Café Kit partagent un seul QR, donc leurs scans sont comptés ensemble. Pour comparer les endroits, ajoutez des placements : chacun est un lien Dynamique distinct avec son propre nombre de scans.",
+          "chart": "Scans par placement, 30 derniers jours (données de démonstration)",
+          "table": "Table 01",
+          "window": "Vitrine",
+          "packaging": "Emballage",
+          "avail": "Chaque placement utilise un emplacement Dynamique (Starter en compte {dyn}). Les placements partent d’un code Dynamique qui ouvre un site web ; un menu hébergé par HeyQR ne peut pas encore être divisé en placements.",
+          "cta": "Commencer avec le lien de votre menu"
         }
-      },
-      "same": "Quel que soit le support scanné, le même menu s’ouvre sur le téléphone du client.",
-      "example": "Voir l’exemple de Little Fern Café"
+      }
     }
   },
   "pricing": {

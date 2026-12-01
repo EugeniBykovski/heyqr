@@ -65,3 +65,41 @@ export function zipFiles(files: { name: string; data: Uint8Array }[], now = new 
   end.writeUInt32LE(offset, 16);
   return Buffer.concat([...locals, dir, end]);
 }
+
+/**
+ * A ZIP entry's file name in plain ASCII ("Little Fern Café Table tent" → "little-fern-cafe-table-tent.png"). The UTF-8
+ * flag is right, but command-line extractors at print shops and on macOS (Info-ZIP unzip 6.00) ignore it and fail to
+ * create non-ASCII names, so those files never come out. Accents are dropped, other characters become dashes, the
+ * extension is kept, and a name with nothing left (all Cyrillic or CJK, say) becomes `fallback`.
+ */
+export function asciiEntryName(base: string, ext: string, fallback = "qr-code"): string {
+  const stem = base
+    .normalize("NFKD")
+    .replace(/\p{M}+/gu, "")
+    .replace(/[^A-Za-z0-9.]+/g, "-")
+    // A dot stays only between digits (145.8x145.8mm); any other dot would read as an extension.
+    .replace(/(?<![0-9])\.|\.(?![0-9])/g, "-")
+    .replace(/-+/g, "-")
+    .replace(/^-|-$/g, "")
+    .toLowerCase()
+    .slice(0, 120)
+    .replace(/-$/, "");
+  return `${stem || fallback}.${ext.replace(/[^A-Za-z0-9]/g, "").toLowerCase() || "bin"}`;
+}
+
+/**
+ * Names for the entries of one ZIP: ASCII (asciiEntryName) and unique after that normalization ("Café menu" and
+ * "Cafe menu" are both "cafe-menu" → the second is "cafe-menu-2"), compared without case, so no file overwrites
+ * another when it's extracted on a case-insensitive disk.
+ */
+export function zipEntryNamer(fallback = "qr-code") {
+  const used = new Set<string>();
+  return (base: string, ext: string) => {
+    const first = asciiEntryName(base, ext, fallback);
+    const dot = first.lastIndexOf(".");
+    let name = first;
+    for (let i = 2; used.has(name.toLowerCase()); i++) name = `${first.slice(0, dot)}-${i}${first.slice(dot)}`;
+    used.add(name.toLowerCase());
+    return name;
+  };
+}

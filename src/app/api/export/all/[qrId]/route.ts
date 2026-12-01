@@ -7,7 +7,7 @@ import { downloadFileName, encodedValue, renderExport } from "@/server/qr/export
 import { reportAndRethrow, requestIdOf } from "@/server/monitoring";
 import { deliverPaidFile } from "@/server/qr/paid-delivery";
 import { getQrCode } from "@/server/qr/repository";
-import { zipFiles } from "@/server/qr/zip";
+import { zipEntryNamer, zipFiles } from "@/server/qr/zip";
 
 const query = z.object({ format: z.enum(["png", "svg"]).default("png"), prepare: z.enum(["1"]).optional() });
 
@@ -50,11 +50,13 @@ export async function GET(request: NextRequest, ctx: RouteContext<"/api/export/a
         design: qr.layouts.map((l) => l.design),
         value,
         name: qr.name,
+        // ASCII entry names (zipEntryNamer): a ZIP stored with the earlier UTF-8 names is never served again.
+        names: 2,
       },
     },
     async () => {
       const files: { name: string; data: Uint8Array }[] = [];
-      const used = new Set<string>();
+      const entryName = zipEntryNamer();
       for (const layout of qr.layouts) {
         const L = layout.design.layout;
         if (!layoutCapacity(L, value).ok) continue;
@@ -65,10 +67,7 @@ export async function GET(request: NextRequest, ctx: RouteContext<"/api/export/a
           L.unit === "mm" ? { dpi: PNG_DEFAULTS.dpi } : { scale: PNG_DEFAULTS.scale },
         );
         if (!file.scan.ok) continue;
-        let name = downloadFileName(`${qr.name} ${layout.name}`, q.data.format).name;
-        for (let i = 2; used.has(name); i++) name = name.replace(/(\.[a-z]+)$/, `-${i}$1`);
-        used.add(name);
-        files.push({ name, data: new Uint8Array(file.body) });
+        files.push({ name: entryName(`${qr.name} ${layout.name}`, q.data.format), data: new Uint8Array(file.body) });
       }
       if (!files.length) return NextResponse.json({ error: "nothing_to_download" }, { status: 422 });
       return new NextResponse(new Uint8Array(zipFiles(files)), {
