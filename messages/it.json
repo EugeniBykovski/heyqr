@@ -2089,7 +2089,8 @@
       "failed": "Impossibile pubblicare. Riprova.",
       "open": "Apri la pagina",
       "takenDown": "Abbiamo rimosso questa pagina dopo una segnalazione, quindi il suo link breve mostra “Questa pagina non è disponibile”. Contenuti e scansioni vengono conservati. Scrivi all’assistenza se pensi che sia un errore.",
-      "availability": "Esaurito"
+      "availability": "Esaurito",
+      "languages": "Lingue e allergeni"
     },
     "hostedEditor": {
       "title": "Modifica pagina",
@@ -2130,6 +2131,66 @@
       "note": "Qui compare solo il menu che vedono i clienti. Modifiche e nuovi piatti vanno online quando li pubblichi da Modifica pagina; un piatto resta esaurito quando pubblichi di nuovo.",
       "notPublished": "Pubblica prima il menu, poi segna qui i piatti esauriti.",
       "backDish": "Rimetti nel menu"
+    },
+    "menuLanguages": {
+      "title": "Lingue e allergeni",
+      "back": "Dettagli del QR",
+      "lead": "I clienti vedono “{name}” nella lingua del loro telefono, se l’hai pubblicata. Altrimenti vedono la tua lingua predefinita, con un selettore in cima al menu.",
+      "unpublished": "Hai modifiche che i clienti non vedono ancora. Pubblicale per metterle online sullo stesso QR.",
+      "upToDate": "I clienti vedono tutto ciò che è qui sotto.",
+      "openLive": "Apri il menu online",
+      "defaultTitle": "Lingua predefinita",
+      "defaultLead": "La lingua in cui è scritto il tuo menu. I clienti la cui lingua non è pubblicata vedono questa.",
+      "chooseDefault": "Scegli una lingua",
+      "languagesTitle": "Lingue",
+      "languagesCount": "{published} su {total} pubblicate · predefinita: {lang}",
+      "languagesLead": "Inserisci tu ogni traduzione; HeyQR non traduce i menu automaticamente.",
+      "needDefault": "Scegli prima la lingua predefinita, poi aggiungi le traduzioni.",
+      "status": {
+        "published": "Pubblicata",
+        "draft": "Bozza",
+        "notStarted": "Non iniziata"
+      },
+      "offer": "Offri {language} ai clienti quando pubblichi",
+      "fallbackNote": "Se lasci un campo vuoto, i clienti vedono il testo della lingua predefinita.",
+      "field": {
+        "name": "Nome del menu",
+        "note": "Nota",
+        "mainName": "Menu principale",
+        "menu": "Menu programmato",
+        "section": "Sezione",
+        "dishName": "Piatto",
+        "dishDesc": "Descrizione"
+      },
+      "placeholder": "Non ancora tradotto",
+      "saveLanguage": "Salva {language}",
+      "saving": "Salvataggio…",
+      "saved": "Salvato nella bozza",
+      "error": "Impossibile salvare. Riprova.",
+      "allergensTitle": "Ingredienti e allergeni",
+      "allergensCount": "{done} piatti su {total} hanno informazioni sugli allergeni",
+      "allergensLead": "I clienti possono nascondere i piatti che contengono un allergene. I piatti senza informazioni sufficienti restano fuori dai risultati filtrati e non definiamo mai un piatto sicuro.",
+      "allergenUnknown": "Non fornite · nascosto quando i clienti filtrano",
+      "allergenNone": "Nessun allergene indicato",
+      "allergenContains": "Contiene: {list}",
+      "allergenPartial": "Contiene: {list} · elenco incompleto",
+      "verifiedShort": "Verificato dal locale",
+      "unnamed": "Piatto senza nome",
+      "addInfo": "Aggiungi info",
+      "editInfo": "Modifica",
+      "addInfoLabel": "Aggiungi le informazioni sugli allergeni per {dish}",
+      "editInfoLabel": "Modifica le informazioni sugli allergeni per {dish}",
+      "infoKind": "Cosa sai",
+      "kind": {
+        "none": "Non fornite",
+        "complete": "Elenco completo: contiene solo ciò che è selezionato",
+        "partial": "Parziale: contiene almeno ciò che è selezionato"
+      },
+      "contains": "Contiene",
+      "noneListedHint": "Se non selezioni nulla, i clienti vedono “Nessun allergene indicato”.",
+      "verify": "Ho controllato queste informazioni (i clienti vedono “Verificato dal locale”)",
+      "unknownHint": "I clienti vedono “Informazioni sugli allergeni non fornite” e il piatto resta nascosto mentre filtrano.",
+      "saveAllergens": "Salva le informazioni sugli allergeni"
     }
   },
   "billing": {
@@ -2803,7 +2864,11 @@
       "monitor": "Monitoraggio della destinazione e avvisi via email",
       "monitorHint": "Controlli di base per i codici QR Dinamici attivi supportati",
       "menuSchedule": "Strumenti per menu ospitati",
-      "menuScheduleHint": "Menu programmati ed “Esaurito” con un tocco, sullo stesso QR"
+      "menuScheduleHint": "Menu programmati ed “Esaurito” con un tocco, sullo stesso QR",
+      "menuLanguages": "Versioni linguistiche pubblicate",
+      "menuLanguagesHint": "Le lingue che aggiungi e pubblichi. I menu non vengono tradotti automaticamente.",
+      "menuAllergens": "Filtri allergeni per i clienti",
+      "menuAllergensHint": "In base alle informazioni su ingredienti e allergeni che fornisci"
     },
     "errors": {
       "not_offered": "Non è ancora acquistabile nella valuta selezionata. Non è stato addebitato nulla.",
@@ -2853,7 +2918,37 @@
       "sections": "Sezioni del menu",
       "now": "Menu ora",
       "nowDraft": "Bozza · menu a quest’ora",
-      "until": "fino alle {time}"
+      "until": "fino alle {time}",
+      "fallback": "{wanted} non è ancora disponibile. Lingua mostrata: {shown}.",
+      "language": "Lingua",
+      "languageLabel": "Cambia la lingua del menu",
+      "languagesNote": "{venue} pubblica il menu {count, plural, one {in questa lingua} many {in queste # lingue} other {in queste # lingue}}.",
+      "allergensButton": "Allergeni",
+      "filterTitle": "Nascondi i piatti che contengono",
+      "clearFilters": "Cancella filtri",
+      "without": "Senza",
+      "removeFilter": "Rimuovi il filtro {allergen}",
+      "resultCount": "{shown} piatti mostrati su {total}",
+      "noMatch": "Nessun piatto corrisponde a tutti i tuoi filtri",
+      "noMatchHint": "Prova a rimuovere un filtro.",
+      "removeLast": "Rimuovi l’ultimo filtro",
+      "omitted": "{count, plural, one {# piatto è nascosto} many {# piatti sono nascosti} other {# piatti sono nascosti}} perché {venue} non ha indicato abbastanza informazioni sugli allergeni per i tuoi filtri.",
+      "disclaimer": "Le informazioni sugli allergeni sono fornite da {venue}. Se hai un’allergia grave, chiedi al personale prima di ordinare.",
+      "statusUnknown": "Informazioni sugli allergeni non fornite",
+      "statusNone": "Nessun allergene indicato",
+      "statusContains": "Contiene: {list}",
+      "statusContainsPartial": "Contiene: {list} · altri allergeni non indicati",
+      "verified": "Verificato dal locale",
+      "allergens": {
+        "gluten": "Glutine",
+        "milk": "Latte",
+        "eggs": "Uova",
+        "treeNuts": "Frutta a guscio",
+        "soy": "Soia",
+        "sesame": "Sesamo",
+        "mustard": "Senape",
+        "sulphites": "Solfiti"
+      }
     },
     "coupon": {
       "kicker": "Coupon",
@@ -5351,7 +5446,8 @@
       "library": "I miei codici QR",
       "placements": "Aggiungi collocazioni",
       "test": "Prova sul tuo telefono",
-      "availability": "Piatti esauriti"
+      "availability": "Piatti esauriti",
+      "languages": "Lingue e allergeni"
     },
     "empty": {
       "title": "Nessun Café Kit per ora",

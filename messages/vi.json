@@ -2089,7 +2089,8 @@
       "failed": "Không xuất bản được. Hãy thử lại.",
       "open": "Mở trang",
       "takenDown": "Chúng tôi đã gỡ trang này sau một báo cáo, nên liên kết rút gọn hiển thị “Trang này không khả dụng”. Nội dung và lượt quét của bạn vẫn được giữ. Hãy liên hệ bộ phận hỗ trợ nếu bạn cho rằng đây là nhầm lẫn.",
-      "availability": "Hết món"
+      "availability": "Hết món",
+      "languages": "Ngôn ngữ & chất gây dị ứng"
     },
     "hostedEditor": {
       "title": "Sửa trang",
@@ -2130,6 +2131,66 @@
       "note": "Chỉ thực đơn khách đang xem mới được liệt kê. Chỉnh sửa và món mới sẽ hiển thị khi bạn xuất bản chúng ở Sửa trang; món vẫn giữ trạng thái Hết món khi bạn xuất bản lại.",
       "notPublished": "Hãy xuất bản thực đơn trước, rồi đánh dấu món hết ở đây.",
       "backDish": "Mở bán lại"
+    },
+    "menuLanguages": {
+      "title": "Ngôn ngữ & chất gây dị ứng",
+      "back": "Chi tiết QR",
+      "lead": "Khách sẽ thấy “{name}” bằng ngôn ngữ trên điện thoại của họ nếu bạn đã xuất bản ngôn ngữ đó. Nếu không, họ thấy ngôn ngữ mặc định của bạn, với nút chuyển ngôn ngữ ở đầu thực đơn.",
+      "unpublished": "Bạn có thay đổi mà khách chưa thấy. Hãy xuất bản để đưa chúng lên cùng mã QR.",
+      "upToDate": "Khách thấy mọi thứ bên dưới.",
+      "openLive": "Mở thực đơn đang hiển thị",
+      "defaultTitle": "Ngôn ngữ mặc định",
+      "defaultLead": "Ngôn ngữ dùng để viết thực đơn của bạn. Khách có ngôn ngữ chưa được xuất bản sẽ thấy ngôn ngữ này.",
+      "chooseDefault": "Chọn ngôn ngữ",
+      "languagesTitle": "Ngôn ngữ",
+      "languagesCount": "Đã xuất bản {published}/{total} · mặc định {lang}",
+      "languagesLead": "Bạn tự nhập từng bản dịch; HeyQR không tự động dịch thực đơn.",
+      "needDefault": "Hãy chọn ngôn ngữ mặc định trước, rồi thêm bản dịch.",
+      "status": {
+        "published": "Đã xuất bản",
+        "draft": "Bản nháp",
+        "notStarted": "Chưa bắt đầu"
+      },
+      "offer": "Cung cấp {language} cho khách khi bạn xuất bản",
+      "fallbackNote": "Nếu để trống một trường, khách sẽ thấy văn bản của ngôn ngữ mặc định ở đó.",
+      "field": {
+        "name": "Tên thực đơn",
+        "note": "Ghi chú",
+        "mainName": "Thực đơn chính",
+        "menu": "Thực đơn theo lịch",
+        "section": "Mục",
+        "dishName": "Món",
+        "dishDesc": "Mô tả"
+      },
+      "placeholder": "Chưa dịch",
+      "saveLanguage": "Lưu {language}",
+      "saving": "Đang lưu…",
+      "saved": "Đã lưu vào bản nháp",
+      "error": "Không lưu được. Hãy thử lại.",
+      "allergensTitle": "Thành phần và chất gây dị ứng",
+      "allergensCount": "{done}/{total} món có thông tin về chất gây dị ứng",
+      "allergensLead": "Khách có thể ẩn các món có chứa một chất gây dị ứng. Món không đủ thông tin sẽ không xuất hiện trong kết quả đã lọc, và chúng tôi không bao giờ gọi một món là an toàn.",
+      "allergenUnknown": "Chưa cung cấp · bị ẩn khi khách lọc",
+      "allergenNone": "Không có chất gây dị ứng được liệt kê",
+      "allergenContains": "Có chứa: {list}",
+      "allergenPartial": "Có chứa: {list} · danh sách chưa đầy đủ",
+      "verifiedShort": "Đã được quán kiểm tra",
+      "unnamed": "Món chưa đặt tên",
+      "addInfo": "Thêm thông tin",
+      "editInfo": "Sửa",
+      "addInfoLabel": "Thêm thông tin chất gây dị ứng cho {dish}",
+      "editInfoLabel": "Sửa thông tin chất gây dị ứng cho {dish}",
+      "infoKind": "Thông tin bạn biết",
+      "kind": {
+        "none": "Chưa cung cấp",
+        "complete": "Danh sách đầy đủ: chỉ chứa những gì đã chọn",
+        "partial": "Một phần: chứa ít nhất những gì đã chọn"
+      },
+      "contains": "Có chứa",
+      "noneListedHint": "Nếu không chọn gì, khách sẽ thấy “Không có chất gây dị ứng được liệt kê”.",
+      "verify": "Tôi đã kiểm tra thông tin này (khách sẽ thấy “Đã được quán kiểm tra”)",
+      "unknownHint": "Khách sẽ thấy “Chưa có thông tin về chất gây dị ứng”, và món bị ẩn khi họ lọc.",
+      "saveAllergens": "Lưu thông tin chất gây dị ứng"
     }
   },
   "billing": {
@@ -2803,7 +2864,11 @@
       "monitor": "Giám sát đích đến và cảnh báo qua email",
       "monitorHint": "Kiểm tra cơ bản cho các mã QR Động đang hoạt động được hỗ trợ",
       "menuSchedule": "Công cụ thực đơn lưu trữ",
-      "menuScheduleHint": "Thực đơn theo lịch và Hết món chỉ một chạm, trên cùng mã QR"
+      "menuScheduleHint": "Thực đơn theo lịch và Hết món chỉ một chạm, trên cùng mã QR",
+      "menuLanguages": "Phiên bản ngôn ngữ đã xuất bản",
+      "menuLanguagesHint": "Các ngôn ngữ bạn thêm và xuất bản. Thực đơn không được dịch tự động.",
+      "menuAllergens": "Bộ lọc chất gây dị ứng cho khách",
+      "menuAllergensHint": "Dựa trên thông tin thành phần và chất gây dị ứng bạn cung cấp"
     },
     "errors": {
       "not_offered": "Hiện chưa thể mua mục này bằng loại tiền tệ đã chọn. Bạn chưa bị trừ tiền.",
@@ -2853,7 +2918,37 @@
       "sections": "Các mục thực đơn",
       "now": "Thực đơn hiện tại",
       "nowDraft": "Bản nháp · thực đơn vào giờ này",
-      "until": "đến {time}"
+      "until": "đến {time}",
+      "fallback": "Chưa có {wanted}. Đang hiển thị {shown}.",
+      "language": "Ngôn ngữ",
+      "languageLabel": "Đổi ngôn ngữ thực đơn",
+      "languagesNote": "{venue} xuất bản thực đơn bằng {count, plural, other {# ngôn ngữ này}}.",
+      "allergensButton": "Chất gây dị ứng",
+      "filterTitle": "Ẩn món có chứa",
+      "clearFilters": "Xóa bộ lọc",
+      "without": "Không có",
+      "removeFilter": "Bỏ bộ lọc {allergen}",
+      "resultCount": "Đang hiển thị {shown}/{total} món",
+      "noMatch": "Không có món nào khớp với tất cả bộ lọc của bạn",
+      "noMatchHint": "Hãy thử bỏ một bộ lọc.",
+      "removeLast": "Bỏ bộ lọc cuối cùng",
+      "omitted": "{count, plural, other {# món bị ẩn}} vì {venue} chưa cung cấp đủ thông tin về chất gây dị ứng cho các bộ lọc của bạn.",
+      "disclaimer": "Thông tin về chất gây dị ứng do {venue} cung cấp. Nếu bạn bị dị ứng nặng, hãy hỏi nhân viên trước khi gọi món.",
+      "statusUnknown": "Chưa có thông tin về chất gây dị ứng",
+      "statusNone": "Không có chất gây dị ứng được liệt kê",
+      "statusContains": "Có chứa: {list}",
+      "statusContainsPartial": "Có chứa: {list} · chưa liệt kê các chất gây dị ứng khác",
+      "verified": "Đã được quán kiểm tra",
+      "allergens": {
+        "gluten": "Gluten",
+        "milk": "Sữa",
+        "eggs": "Trứng",
+        "treeNuts": "Các loại hạt",
+        "soy": "Đậu nành",
+        "sesame": "Mè",
+        "mustard": "Mù tạt",
+        "sulphites": "Sulfit"
+      }
     },
     "coupon": {
       "kicker": "Phiếu giảm giá",
@@ -5348,7 +5443,8 @@
       "library": "Mã QR của tôi",
       "placements": "Thêm vị trí đặt",
       "test": "Thử trên điện thoại",
-      "availability": "Món đã hết"
+      "availability": "Món đã hết",
+      "languages": "Ngôn ngữ & chất gây dị ứng"
     },
     "empty": {
       "title": "Chưa có Café Kit",

@@ -2081,7 +2081,8 @@
       "failed": "게시하지 못했어요. 다시 시도해 주세요.",
       "open": "페이지 열기",
       "takenDown": "신고에 따라 이 페이지를 내렸으며, 단축 링크에는 ‘이 페이지를 사용할 수 없어요’가 표시돼요. 콘텐츠와 스캔 기록은 보관돼요. 잘못된 조치라고 생각되면 고객 지원팀에 문의해 주세요.",
-      "availability": "품절"
+      "availability": "품절",
+      "languages": "언어 및 알레르기 정보"
     },
     "hostedEditor": {
       "title": "페이지 편집",
@@ -2122,6 +2123,66 @@
       "note": "손님에게 보이는 메뉴만 표시돼요. 수정한 내용과 새 요리는 페이지 편집에서 게시하면 반영돼요. 다시 게시해도 품절 상태는 유지돼요.",
       "notPublished": "먼저 메뉴를 게시한 뒤 여기서 품절 요리를 표시하세요.",
       "backDish": "판매 재개"
+    },
+    "menuLanguages": {
+      "title": "언어 및 알레르기 정보",
+      "back": "QR 세부 정보",
+      "lead": "손님 휴대폰의 언어를 게시했다면 “{name}”이(가) 그 언어로 표시돼요. 그렇지 않으면 기본 언어로 표시되고, 메뉴 상단에 언어 전환 버튼이 나타나요.",
+      "unpublished": "손님에게 아직 보이지 않는 변경 사항이 있어요. 게시하면 같은 QR에 반영돼요.",
+      "upToDate": "아래 내용이 모두 손님에게 보이고 있어요.",
+      "openLive": "게시 중인 메뉴 열기",
+      "defaultTitle": "기본 언어",
+      "defaultLead": "메뉴를 작성한 언어예요. 자신의 언어가 게시되지 않은 손님은 이 언어로 보게 돼요.",
+      "chooseDefault": "언어 선택",
+      "languagesTitle": "언어",
+      "languagesCount": "{total}개 중 {published}개 게시됨 · 기본 {lang}",
+      "languagesLead": "번역은 직접 입력해요. HeyQR은 메뉴를 자동으로 번역하지 않아요.",
+      "needDefault": "먼저 기본 언어를 선택한 뒤 번역을 추가하세요.",
+      "status": {
+        "published": "게시됨",
+        "draft": "초안",
+        "notStarted": "시작 전"
+      },
+      "offer": "게시할 때 손님에게 {language} 제공",
+      "fallbackNote": "칸을 비워 두면 손님에게는 그 칸이 기본 언어 텍스트로 표시돼요.",
+      "field": {
+        "name": "메뉴 이름",
+        "note": "메모",
+        "mainName": "기본 메뉴",
+        "menu": "시간대별 메뉴",
+        "section": "섹션",
+        "dishName": "요리",
+        "dishDesc": "설명"
+      },
+      "placeholder": "아직 번역되지 않음",
+      "saveLanguage": "{language} 저장",
+      "saving": "저장 중…",
+      "saved": "초안에 저장했어요",
+      "error": "저장하지 못했어요. 다시 시도해 주세요.",
+      "allergensTitle": "재료 및 알레르기 정보",
+      "allergensCount": "요리 {total}개 중 {done}개에 알레르기 정보 있음",
+      "allergensLead": "손님은 특정 알레르기 유발 성분이 들어간 요리를 숨길 수 있어요. 정보가 충분하지 않은 요리는 필터 결과에서 제외되며, 저희는 어떤 요리도 안전하다고 표시하지 않아요.",
+      "allergenUnknown": "정보 없음 · 손님이 필터를 쓰면 숨겨짐",
+      "allergenNone": "표시된 알레르기 유발 성분 없음",
+      "allergenContains": "함유: {list}",
+      "allergenPartial": "함유: {list} · 목록이 완전하지 않음",
+      "verifiedShort": "매장에서 확인함",
+      "unnamed": "이름 없는 요리",
+      "addInfo": "정보 추가",
+      "editInfo": "편집",
+      "addInfoLabel": "{dish}의 알레르기 정보 추가",
+      "editInfoLabel": "{dish}의 알레르기 정보 편집",
+      "infoKind": "알고 있는 정보",
+      "kind": {
+        "none": "정보 없음",
+        "complete": "전체 목록: 선택한 성분만 들어 있음",
+        "partial": "일부: 최소한 선택한 성분이 들어 있음"
+      },
+      "contains": "함유 성분",
+      "noneListedHint": "아무것도 선택하지 않으면 손님에게 “표시된 알레르기 유발 성분 없음”이 보여요.",
+      "verify": "이 정보를 확인했어요(손님에게 “매장에서 확인함”이 보여요)",
+      "unknownHint": "손님에게 “알레르기 정보 없음”이 보이고, 필터를 쓰는 동안 이 요리는 숨겨져요.",
+      "saveAllergens": "알레르기 정보 저장"
     }
   },
   "billing": {
@@ -2795,7 +2856,11 @@
       "monitor": "연결 주소 모니터링 및 이메일 알림",
       "monitorHint": "지원되는 활성 동적 QR 코드 기본 확인",
       "menuSchedule": "호스팅 메뉴 도구",
-      "menuScheduleHint": "일정 메뉴와 원탭 품절을 같은 QR에서"
+      "menuScheduleHint": "일정 메뉴와 원탭 품절을 같은 QR에서",
+      "menuLanguages": "게시된 언어 버전",
+      "menuLanguagesHint": "직접 추가하고 게시한 언어예요. 메뉴는 자동으로 번역되지 않아요.",
+      "menuAllergens": "손님용 알레르기 필터",
+      "menuAllergensHint": "직접 입력한 재료 및 알레르기 정보를 기준으로 해요"
     },
     "errors": {
       "not_offered": "선택한 통화로는 아직 구매할 수 없어요. 청구된 요금은 없어요.",
@@ -2845,7 +2910,37 @@
       "sections": "메뉴 섹션",
       "now": "지금 메뉴",
       "nowDraft": "초안 · 이 시간의 메뉴",
-      "until": "{time}까지"
+      "until": "{time}까지",
+      "fallback": "{wanted}은(는) 아직 준비되지 않았어요. {shown}(으)로 표시해요.",
+      "language": "언어",
+      "languageLabel": "메뉴 언어 변경",
+      "languagesNote": "{venue}에서 {count, plural, other {#개 언어}}로 메뉴를 게시하고 있어요.",
+      "allergensButton": "알레르기 유발 성분",
+      "filterTitle": "다음 성분이 들어간 요리 숨기기",
+      "clearFilters": "필터 지우기",
+      "without": "제외",
+      "removeFilter": "{allergen} 필터 삭제",
+      "resultCount": "요리 {total}개 중 {shown}개 표시",
+      "noMatch": "모든 필터에 맞는 요리가 없어요",
+      "noMatchHint": "필터를 하나 삭제해 보세요.",
+      "removeLast": "마지막 필터 삭제",
+      "omitted": "{venue}에서 필터에 필요한 알레르기 정보를 충분히 제공하지 않아 {count, plural, other {요리 #개}}를 숨겼어요.",
+      "disclaimer": "알레르기 정보는 {venue}에서 제공해요. 심한 알레르기가 있다면 주문 전에 직원에게 확인하세요.",
+      "statusUnknown": "알레르기 정보 없음",
+      "statusNone": "표시된 알레르기 유발 성분 없음",
+      "statusContains": "함유: {list}",
+      "statusContainsPartial": "함유: {list} · 다른 성분은 표시되지 않음",
+      "verified": "매장에서 확인함",
+      "allergens": {
+        "gluten": "글루텐",
+        "milk": "우유",
+        "eggs": "달걀",
+        "treeNuts": "견과류",
+        "soy": "대두",
+        "sesame": "참깨",
+        "mustard": "겨자",
+        "sulphites": "아황산류"
+      }
     },
     "coupon": {
       "kicker": "쿠폰",
@@ -5332,7 +5427,8 @@
       "library": "내 QR 코드",
       "placements": "설치 위치 추가",
       "test": "휴대폰으로 테스트",
-      "availability": "품절 요리"
+      "availability": "품절 요리",
+      "languages": "언어 및 알레르기 정보"
     },
     "empty": {
       "title": "아직 Café Kit가 없어요",

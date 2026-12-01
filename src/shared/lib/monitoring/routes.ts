@@ -24,6 +24,8 @@ export const STATIC_SEGMENTS = new Set(
     "availability " +
     // Permanent QR cleanup cron.
     "qr-purge " +
+    // HEY-216: menu languages and allergens.
+    "languages " +
     // HEY-212: the homepage example's piece images.
     "demo"
   ).split(" "),

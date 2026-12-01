@@ -2093,7 +2093,8 @@
       "failed": "Não foi possível publicar. Tente novamente.",
       "open": "Abrir a página",
       "takenDown": "Retiramos esta página do ar após uma denúncia, então o link curto mostra “Esta página não está disponível”. Seu conteúdo e suas leituras são mantidos. Escreva para o suporte se achar que isso é um erro.",
-      "availability": "Esgotado"
+      "availability": "Esgotado",
+      "languages": "Idiomas e alergênicos"
     },
     "hostedEditor": {
       "title": "Editar página",
@@ -2134,6 +2135,66 @@
       "note": "Só aparece o cardápio que os clientes veem. Edições e pratos novos entram no ar quando você os publica em Editar página; um prato mantém o estado Esgotado quando você publica de novo.",
       "notPublished": "Publique o cardápio primeiro e depois marque aqui os pratos esgotados.",
       "backDish": "Devolver ao cardápio"
+    },
+    "menuLanguages": {
+      "title": "Idiomas e alergênicos",
+      "back": "Detalhes do QR",
+      "lead": "Os clientes veem “{name}” no idioma do celular deles quando você o publica. Caso contrário, veem o seu idioma padrão, com um seletor no topo do cardápio.",
+      "unpublished": "Você tem alterações que os clientes ainda não veem. Publique para colocá-las no ar no mesmo QR.",
+      "upToDate": "Os clientes veem tudo o que está abaixo.",
+      "openLive": "Abrir o cardápio no ar",
+      "defaultTitle": "Idioma padrão",
+      "defaultLead": "O idioma em que o seu cardápio está escrito. Clientes cujo idioma não está publicado veem este.",
+      "chooseDefault": "Escolha um idioma",
+      "languagesTitle": "Idiomas",
+      "languagesCount": "{published} de {total} publicados · padrão: {lang}",
+      "languagesLead": "Você digita cada tradução; o HeyQR não traduz cardápios automaticamente.",
+      "needDefault": "Escolha primeiro o idioma padrão e depois adicione traduções.",
+      "status": {
+        "published": "Publicado",
+        "draft": "Rascunho",
+        "notStarted": "Não iniciado"
+      },
+      "offer": "Oferecer {language} aos clientes ao publicar",
+      "fallbackNote": "Se você deixar um campo vazio, os clientes veem o texto do idioma padrão.",
+      "field": {
+        "name": "Nome do cardápio",
+        "note": "Observação",
+        "mainName": "Cardápio principal",
+        "menu": "Cardápio programado",
+        "section": "Seção",
+        "dishName": "Prato",
+        "dishDesc": "Descrição"
+      },
+      "placeholder": "Ainda não traduzido",
+      "saveLanguage": "Salvar {language}",
+      "saving": "Salvando…",
+      "saved": "Salvo no seu rascunho",
+      "error": "Não foi possível salvar. Tente de novo.",
+      "allergensTitle": "Ingredientes e alergênicos",
+      "allergensCount": "{done} de {total} pratos têm informações sobre alergênicos",
+      "allergensLead": "Os clientes podem ocultar pratos que contêm um alergênico. Pratos sem informações suficientes ficam fora dos resultados filtrados, e nunca chamamos um prato de seguro.",
+      "allergenUnknown": "Não fornecido · oculto quando os clientes filtram",
+      "allergenNone": "Nenhum alergênico informado",
+      "allergenContains": "Contém: {list}",
+      "allergenPartial": "Contém: {list} · lista incompleta",
+      "verifiedShort": "Verificado pelo estabelecimento",
+      "unnamed": "Prato sem nome",
+      "addInfo": "Adicionar informações",
+      "editInfo": "Editar",
+      "addInfoLabel": "Adicionar informações sobre alergênicos de {dish}",
+      "editInfoLabel": "Editar informações sobre alergênicos de {dish}",
+      "infoKind": "O que você sabe",
+      "kind": {
+        "none": "Não fornecido",
+        "complete": "Lista completa: contém apenas o que está selecionado",
+        "partial": "Parcial: contém pelo menos o que está selecionado"
+      },
+      "contains": "Contém",
+      "noneListedHint": "Sem nada selecionado, os clientes veem “Nenhum alergênico informado”.",
+      "verify": "Conferi estas informações (os clientes veem “Verificado pelo estabelecimento”)",
+      "unknownHint": "Os clientes veem “Informações sobre alergênicos não fornecidas”, e o prato fica oculto enquanto eles filtram.",
+      "saveAllergens": "Salvar informações sobre alergênicos"
     }
   },
   "billing": {
@@ -2807,7 +2868,11 @@
       "monitor": "Monitoramento do destino e alertas por e-mail",
       "monitorHint": "Verificações básicas para QR codes Dinâmicos ativos compatíveis",
       "menuSchedule": "Ferramentas do cardápio hospedado",
-      "menuScheduleHint": "Cardápios programados e Esgotado com um toque, no mesmo QR"
+      "menuScheduleHint": "Cardápios programados e Esgotado com um toque, no mesmo QR",
+      "menuLanguages": "Versões de idioma publicadas",
+      "menuLanguagesHint": "Idiomas que você adiciona e publica. Os cardápios não são traduzidos automaticamente.",
+      "menuAllergens": "Filtros de alergênicos para clientes",
+      "menuAllergensHint": "Com base nas informações de ingredientes e alergênicos que você fornece"
     },
     "errors": {
       "not_offered": "Isto ainda não pode ser comprado na moeda selecionada. Nada foi cobrado.",
@@ -2857,7 +2922,37 @@
       "sections": "Seções do cardápio",
       "now": "Cardápio agora",
       "nowDraft": "Rascunho · cardápio neste horário",
-      "until": "até {time}"
+      "until": "até {time}",
+      "fallback": "{wanted} ainda não está disponível. Mostrando em {shown}.",
+      "language": "Idioma",
+      "languageLabel": "Mudar o idioma do cardápio",
+      "languagesNote": "{venue} publica o cardápio {count, plural, one {neste idioma} many {nestes # de idiomas} other {nestes # idiomas}}.",
+      "allergensButton": "Alergênicos",
+      "filterTitle": "Ocultar pratos que contêm",
+      "clearFilters": "Limpar filtros",
+      "without": "Sem",
+      "removeFilter": "Remover o filtro {allergen}",
+      "resultCount": "{shown} de {total} pratos exibidos",
+      "noMatch": "Nenhum prato atende a todos os seus filtros",
+      "noMatchHint": "Tente remover um filtro.",
+      "removeLast": "Remover o último filtro",
+      "omitted": "{count, plural, one {# prato está oculto} many {# de pratos estão ocultos} other {# pratos estão ocultos}} porque {venue} não informou dados suficientes sobre alergênicos para os seus filtros.",
+      "disclaimer": "As informações sobre alergênicos são fornecidas por {venue}. Se você tem uma alergia grave, pergunte à equipe antes de pedir.",
+      "statusUnknown": "Informações sobre alergênicos não fornecidas",
+      "statusNone": "Nenhum alergênico informado",
+      "statusContains": "Contém: {list}",
+      "statusContainsPartial": "Contém: {list} · outros alergênicos não informados",
+      "verified": "Verificado pelo estabelecimento",
+      "allergens": {
+        "gluten": "Glúten",
+        "milk": "Leite",
+        "eggs": "Ovos",
+        "treeNuts": "Castanhas",
+        "soy": "Soja",
+        "sesame": "Gergelim",
+        "mustard": "Mostarda",
+        "sulphites": "Sulfitos"
+      }
     },
     "coupon": {
       "kicker": "Cupom",
@@ -5352,7 +5447,8 @@
       "library": "Meus QR codes",
       "placements": "Adicionar locais",
       "test": "Testar no seu celular",
-      "availability": "Pratos esgotados"
+      "availability": "Pratos esgotados",
+      "languages": "Idiomas e alergênicos"
     },
     "empty": {
       "title": "Nenhum Café Kit ainda",

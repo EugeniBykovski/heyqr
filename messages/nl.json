@@ -2089,7 +2089,8 @@
       "failed": "Publiceren mislukt. Probeer het opnieuw.",
       "open": "Pagina openen",
       "takenDown": "We hebben deze pagina na een melding offline gehaald, dus de korte link toont “Deze pagina is niet beschikbaar”. Je inhoud en scans blijven bewaard. Schrijf naar support als je denkt dat dit een vergissing is.",
-      "availability": "Uitverkocht"
+      "availability": "Uitverkocht",
+      "languages": "Talen & allergenen"
     },
     "hostedEditor": {
       "title": "Pagina bewerken",
@@ -2130,6 +2131,66 @@
       "note": "Alleen de menukaart die gasten zien, staat hier. Wijzigingen en nieuwe gerechten gaan live als je ze publiceert via Pagina bewerken; een gerecht blijft uitverkocht als je opnieuw publiceert.",
       "notPublished": "Publiceer eerst de menukaart en markeer hier daarna uitverkochte gerechten.",
       "backDish": "Terug op de kaart"
+    },
+    "menuLanguages": {
+      "title": "Talen & allergenen",
+      "back": "QR-details",
+      "lead": "Gasten zien “{name}” in de taal van hun telefoon als je die hebt gepubliceerd. Anders zien ze je standaardtaal, met een taalkeuze boven aan de menukaart.",
+      "unpublished": "Je hebt wijzigingen die gasten nog niet zien. Publiceer ze om ze live te zetten op dezelfde QR-code.",
+      "upToDate": "Gasten zien alles hieronder.",
+      "openLive": "Live menukaart openen",
+      "defaultTitle": "Standaardtaal",
+      "defaultLead": "De taal waarin je menukaart is geschreven. Gasten van wie de taal niet is gepubliceerd, zien deze.",
+      "chooseDefault": "Kies een taal",
+      "languagesTitle": "Talen",
+      "languagesCount": "{published} van {total} gepubliceerd · standaard {lang}",
+      "languagesLead": "Je voert elke vertaling zelf in; HeyQR vertaalt menukaarten niet automatisch.",
+      "needDefault": "Kies eerst de standaardtaal en voeg daarna vertalingen toe.",
+      "status": {
+        "published": "Gepubliceerd",
+        "draft": "Concept",
+        "notStarted": "Niet begonnen"
+      },
+      "offer": "{language} aanbieden aan gasten bij publiceren",
+      "fallbackNote": "Laat je een veld leeg, dan zien gasten daar de tekst in de standaardtaal.",
+      "field": {
+        "name": "Naam van de menukaart",
+        "note": "Opmerking",
+        "mainName": "Hoofdmenukaart",
+        "menu": "Geplande menukaart",
+        "section": "Onderdeel",
+        "dishName": "Gerecht",
+        "dishDesc": "Beschrijving"
+      },
+      "placeholder": "Nog niet vertaald",
+      "saveLanguage": "{language} opslaan",
+      "saving": "Opslaan…",
+      "saved": "Opgeslagen in je concept",
+      "error": "Opslaan mislukt. Probeer het opnieuw.",
+      "allergensTitle": "Ingrediënten en allergenen",
+      "allergensCount": "{done} van {total} gerechten hebben allergeneninformatie",
+      "allergensLead": "Gasten kunnen gerechten met een allergeen verbergen. Gerechten zonder voldoende informatie blijven buiten gefilterde resultaten, en we noemen een gerecht nooit veilig.",
+      "allergenUnknown": "Niet opgegeven · verborgen als gasten filteren",
+      "allergenNone": "Geen allergenen opgegeven",
+      "allergenContains": "Bevat: {list}",
+      "allergenPartial": "Bevat: {list} · lijst niet volledig",
+      "verifiedShort": "Gecontroleerd door de zaak",
+      "unnamed": "Naamloos gerecht",
+      "addInfo": "Info toevoegen",
+      "editInfo": "Bewerken",
+      "addInfoLabel": "Allergeneninformatie toevoegen voor {dish}",
+      "editInfoLabel": "Allergeneninformatie bewerken voor {dish}",
+      "infoKind": "Wat je weet",
+      "kind": {
+        "none": "Niet opgegeven",
+        "complete": "Volledige lijst: bevat alleen wat is geselecteerd",
+        "partial": "Gedeeltelijk: bevat minstens wat is geselecteerd"
+      },
+      "contains": "Bevat",
+      "noneListedHint": "Als niets is geselecteerd, zien gasten “Geen allergenen opgegeven”.",
+      "verify": "Ik heb deze informatie gecontroleerd (gasten zien “Gecontroleerd door de zaak”)",
+      "unknownHint": "Gasten zien “Geen allergeneninformatie opgegeven” en het gerecht is verborgen terwijl ze filteren.",
+      "saveAllergens": "Allergeneninformatie opslaan"
     }
   },
   "billing": {
@@ -2803,7 +2864,11 @@
       "monitor": "Bewaking van de bestemming en e-mailmeldingen",
       "monitorHint": "Basiscontroles voor ondersteunde actieve Dynamische QR-codes",
       "menuSchedule": "Tools voor gehoste menukaarten",
-      "menuScheduleHint": "Geplande menukaarten en “Uitverkocht” met één tik, op dezelfde QR"
+      "menuScheduleHint": "Geplande menukaarten en “Uitverkocht” met één tik, op dezelfde QR",
+      "menuLanguages": "Gepubliceerde taalversies",
+      "menuLanguagesHint": "Talen die je toevoegt en publiceert. Menukaarten worden niet automatisch vertaald.",
+      "menuAllergens": "Allergenenfilters voor gasten",
+      "menuAllergensHint": "Op basis van de informatie over ingrediënten en allergenen die jij opgeeft"
     },
     "errors": {
       "not_offered": "Dit kan nog niet in de gekozen valuta worden gekocht. Er is niets afgeschreven.",
@@ -2853,7 +2918,37 @@
       "sections": "Onderdelen van de menukaart",
       "now": "Menukaart nu",
       "nowDraft": "Concept · menukaart op dit moment",
-      "until": "tot {time}"
+      "until": "tot {time}",
+      "fallback": "{wanted} is nog niet beschikbaar. Je ziet {shown}.",
+      "language": "Taal",
+      "languageLabel": "Taal van de menukaart wijzigen",
+      "languagesNote": "{venue} publiceert {count, plural, one {deze taal} other {deze # talen}}.",
+      "allergensButton": "Allergenen",
+      "filterTitle": "Gerechten verbergen met",
+      "clearFilters": "Filters wissen",
+      "without": "Zonder",
+      "removeFilter": "Filter {allergen} verwijderen",
+      "resultCount": "{shown} van {total} gerechten getoond",
+      "noMatch": "Geen gerechten die aan al je filters voldoen",
+      "noMatchHint": "Probeer een filter te verwijderen.",
+      "removeLast": "Laatste filter verwijderen",
+      "omitted": "{count, plural, one {# gerecht is} other {# gerechten zijn}} verborgen omdat {venue} niet genoeg allergeneninformatie voor je filters heeft opgegeven.",
+      "disclaimer": "De allergeneninformatie komt van {venue}. Heb je een ernstige allergie, vraag het dan aan het personeel voordat je bestelt.",
+      "statusUnknown": "Geen allergeneninformatie opgegeven",
+      "statusNone": "Geen allergenen opgegeven",
+      "statusContains": "Bevat: {list}",
+      "statusContainsPartial": "Bevat: {list} · andere allergenen niet opgegeven",
+      "verified": "Gecontroleerd door de zaak",
+      "allergens": {
+        "gluten": "Gluten",
+        "milk": "Melk",
+        "eggs": "Eieren",
+        "treeNuts": "Noten",
+        "soy": "Soja",
+        "sesame": "Sesamzaad",
+        "mustard": "Mosterd",
+        "sulphites": "Sulfiet"
+      }
     },
     "coupon": {
       "kicker": "Coupon",
@@ -5351,7 +5446,8 @@
       "library": "Mijn QR-codes",
       "placements": "Plaatsingen toevoegen",
       "test": "Test op je telefoon",
-      "availability": "Uitverkochte gerechten"
+      "availability": "Uitverkochte gerechten",
+      "languages": "Talen & allergenen"
     },
     "empty": {
       "title": "Nog geen Café Kit",

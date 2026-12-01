@@ -2093,7 +2093,8 @@
       "failed": "Tidak dapat memublikasikan. Coba lagi.",
       "open": "Buka halaman",
       "takenDown": "Kami menurunkan halaman ini setelah ada laporan, sehingga tautan pendeknya menampilkan “Halaman ini tidak tersedia”. Konten dan pindaian Anda tetap tersimpan. Hubungi dukungan jika menurut Anda ini sebuah kesalahan.",
-      "availability": "Habis"
+      "availability": "Habis",
+      "languages": "Bahasa & alergen"
     },
     "hostedEditor": {
       "title": "Edit halaman",
@@ -2134,6 +2135,66 @@
       "note": "Hanya menu yang dilihat tamu yang ditampilkan. Perubahan dan hidangan baru tayang saat Anda memublikasikannya di Edit halaman; hidangan tetap berstatus Habis saat Anda memublikasikan lagi.",
       "notPublished": "Publikasikan menu terlebih dahulu, lalu tandai hidangan yang habis di sini.",
       "backDish": "Kembalikan ke menu"
+    },
+    "menuLanguages": {
+      "title": "Bahasa & alergen",
+      "back": "Detail QR",
+      "lead": "Tamu melihat “{name}” dalam bahasa ponsel mereka jika Anda sudah memublikasikannya. Jika tidak, mereka melihat bahasa default Anda, dengan pengalih bahasa di bagian atas menu.",
+      "unpublished": "Ada perubahan yang belum dilihat tamu. Publikasikan agar tayang di kode QR yang sama.",
+      "upToDate": "Tamu melihat semua yang ada di bawah ini.",
+      "openLive": "Buka menu yang tayang",
+      "defaultTitle": "Bahasa default",
+      "defaultLead": "Bahasa yang digunakan untuk menulis menu Anda. Tamu yang bahasanya belum dipublikasikan akan melihat bahasa ini.",
+      "chooseDefault": "Pilih bahasa",
+      "languagesTitle": "Bahasa",
+      "languagesCount": "{published} dari {total} dipublikasikan · default {lang}",
+      "languagesLead": "Anda memasukkan setiap terjemahan sendiri; HeyQR tidak menerjemahkan menu secara otomatis.",
+      "needDefault": "Pilih bahasa default terlebih dahulu, lalu tambahkan terjemahan.",
+      "status": {
+        "published": "Dipublikasikan",
+        "draft": "Draf",
+        "notStarted": "Belum dimulai"
+      },
+      "offer": "Tawarkan {language} kepada tamu saat Anda memublikasikan",
+      "fallbackNote": "Jika kolom dibiarkan kosong, tamu akan melihat teks dalam bahasa default untuk kolom itu.",
+      "field": {
+        "name": "Nama menu",
+        "note": "Catatan",
+        "mainName": "Menu utama",
+        "menu": "Menu terjadwal",
+        "section": "Bagian",
+        "dishName": "Hidangan",
+        "dishDesc": "Deskripsi"
+      },
+      "placeholder": "Belum diterjemahkan",
+      "saveLanguage": "Simpan {language}",
+      "saving": "Menyimpan…",
+      "saved": "Disimpan ke draf Anda",
+      "error": "Tidak dapat menyimpan. Coba lagi.",
+      "allergensTitle": "Bahan dan alergen",
+      "allergensCount": "{done} dari {total} hidangan memiliki info alergen",
+      "allergensLead": "Tamu dapat menyembunyikan hidangan yang mengandung alergen. Hidangan tanpa informasi yang cukup tidak masuk ke hasil filter, dan kami tidak pernah menyebut hidangan aman.",
+      "allergenUnknown": "Tidak tersedia · disembunyikan saat tamu memfilter",
+      "allergenNone": "Tidak ada alergen yang dicantumkan",
+      "allergenContains": "Mengandung: {list}",
+      "allergenPartial": "Mengandung: {list} · daftar belum lengkap",
+      "verifiedShort": "Diperiksa oleh tempat makan",
+      "unnamed": "Hidangan tanpa nama",
+      "addInfo": "Tambah info",
+      "editInfo": "Edit",
+      "addInfoLabel": "Tambahkan info alergen untuk {dish}",
+      "editInfoLabel": "Edit info alergen untuk {dish}",
+      "infoKind": "Yang Anda ketahui",
+      "kind": {
+        "none": "Tidak tersedia",
+        "complete": "Daftar lengkap: hanya mengandung yang dipilih",
+        "partial": "Sebagian: setidaknya mengandung yang dipilih"
+      },
+      "contains": "Mengandung",
+      "noneListedHint": "Jika tidak ada yang dipilih, tamu melihat “Tidak ada alergen yang dicantumkan”.",
+      "verify": "Saya sudah memeriksa informasi ini (tamu melihat “Diperiksa oleh tempat makan”)",
+      "unknownHint": "Tamu melihat “Info alergen tidak tersedia”, dan hidangan disembunyikan saat mereka memfilter.",
+      "saveAllergens": "Simpan info alergen"
     }
   },
   "billing": {
@@ -2807,7 +2868,11 @@
       "monitor": "Pemantauan tujuan dan peringatan email",
       "monitorHint": "Pemeriksaan dasar untuk kode QR Dinamis aktif yang didukung",
       "menuSchedule": "Alat Menu di-hosting",
-      "menuScheduleHint": "Menu terjadwal dan Habis sekali ketuk, di QR yang sama"
+      "menuScheduleHint": "Menu terjadwal dan Habis sekali ketuk, di QR yang sama",
+      "menuLanguages": "Versi bahasa yang dipublikasikan",
+      "menuLanguagesHint": "Bahasa yang Anda tambahkan dan publikasikan. Menu tidak diterjemahkan secara otomatis.",
+      "menuAllergens": "Filter alergen untuk tamu",
+      "menuAllergensHint": "Berdasarkan informasi bahan dan alergen yang Anda berikan"
     },
     "errors": {
       "not_offered": "Ini belum dapat dibeli dalam mata uang yang dipilih. Tidak ada biaya yang ditagih.",
@@ -2857,7 +2922,37 @@
       "sections": "Bagian menu",
       "now": "Menu saat ini",
       "nowDraft": "Draf · menu pada waktu ini",
-      "until": "sampai {time}"
+      "until": "sampai {time}",
+      "fallback": "{wanted} belum tersedia. Menampilkan {shown}.",
+      "language": "Bahasa",
+      "languageLabel": "Ganti bahasa menu",
+      "languagesNote": "{venue} memublikasikan menu dalam {count, plural, other {# bahasa ini}}.",
+      "allergensButton": "Alergen",
+      "filterTitle": "Sembunyikan hidangan yang mengandung",
+      "clearFilters": "Hapus filter",
+      "without": "Tanpa",
+      "removeFilter": "Hapus filter {allergen}",
+      "resultCount": "Menampilkan {shown} dari {total} hidangan",
+      "noMatch": "Tidak ada hidangan yang cocok dengan semua filter Anda",
+      "noMatchHint": "Coba hapus salah satu filter.",
+      "removeLast": "Hapus filter terakhir",
+      "omitted": "{count, plural, other {# hidangan disembunyikan}} karena {venue} belum mencantumkan cukup informasi alergen untuk filter Anda.",
+      "disclaimer": "Informasi alergen berasal dari {venue}. Jika Anda memiliki alergi berat, tanyakan kepada staf sebelum memesan.",
+      "statusUnknown": "Info alergen tidak tersedia",
+      "statusNone": "Tidak ada alergen yang dicantumkan",
+      "statusContains": "Mengandung: {list}",
+      "statusContainsPartial": "Mengandung: {list} · alergen lain tidak dicantumkan",
+      "verified": "Diperiksa oleh tempat makan",
+      "allergens": {
+        "gluten": "Gluten",
+        "milk": "Susu",
+        "eggs": "Telur",
+        "treeNuts": "Kacang pohon",
+        "soy": "Kedelai",
+        "sesame": "Wijen",
+        "mustard": "Mustard",
+        "sulphites": "Sulfit"
+      }
     },
     "coupon": {
       "kicker": "Kupon",
@@ -5352,7 +5447,8 @@
       "library": "Kode QR saya",
       "placements": "Tambahkan penempatan",
       "test": "Uji di ponsel Anda",
-      "availability": "Hidangan habis"
+      "availability": "Hidangan habis",
+      "languages": "Bahasa & alergen"
     },
     "empty": {
       "title": "Belum ada Café Kit",

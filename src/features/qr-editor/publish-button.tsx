@@ -9,7 +9,16 @@ import { publishHostedPage } from "@/server/actions/hosted";
 import { Button } from "@/shared/ui/button";
 
 /** QR details "Publish": the saved draft becomes the live page (same QR, same short link, same scans). */
-export function PublishButton({ qrCodeId, variant = "primary" }: { qrCodeId: string; variant?: "primary" | "secondary" }) {
+export function PublishButton({
+  qrCodeId,
+  variant = "primary",
+  size = "sm",
+}: {
+  qrCodeId: string;
+  variant?: "primary" | "secondary";
+  /** HEY-216: "md" (44 px) where the button is a phone's main action. */
+  size?: "sm" | "md";
+}) {
   const t = useTranslations("qr.hostedPage");
   const router = useRouter();
   const [pending, start] = useTransition();
@@ -21,7 +30,7 @@ export function PublishButton({ qrCodeId, variant = "primary" }: { qrCodeId: str
       router.refresh();
     });
   return (
-    <Button size="sm" variant={variant} onClick={run} loading={pending}>
+    <Button size={size} variant={variant} onClick={run} loading={pending}>
       {pending ? null : <SendIcon aria-hidden />}
       {pending ? t("publishing") : t("publish")}
     </Button>

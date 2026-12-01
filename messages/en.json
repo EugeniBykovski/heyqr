@@ -2085,7 +2085,8 @@
       "failed": "Couldn’t publish. Try again.",
       "open": "Open the page",
       "takenDown": "We took this page down after a report, so its short link shows “This page isn’t available”. Your content and scans are kept. Write to support if you think this is a mistake.",
-      "availability": "Sold out"
+      "availability": "Sold out",
+      "languages": "Languages & allergens"
     },
     "hostedEditor": {
       "title": "Edit page",
@@ -2126,6 +2127,66 @@
       "note": "Only the menu guests see is listed. Edits and new dishes go live when you publish them on the Edit page; a dish keeps its Sold out state when you publish again.",
       "notPublished": "Publish the menu first, then mark dishes as sold out here.",
       "backDish": "Return to menu"
+    },
+    "menuLanguages": {
+      "title": "Languages & allergens",
+      "back": "QR details",
+      "lead": "Guests see “{name}” in the language their phone uses when you’ve published it. Otherwise they see your default language, with a switcher at the top of the menu.",
+      "unpublished": "You have changes guests don’t see yet. Publish to put them live on the same QR.",
+      "upToDate": "Guests see everything below.",
+      "openLive": "Open the live menu",
+      "defaultTitle": "Default language",
+      "defaultLead": "The language your menu is written in. Guests whose language isn’t published see this one.",
+      "chooseDefault": "Choose a language",
+      "languagesTitle": "Languages",
+      "languagesCount": "{published} of {total} published · default {lang}",
+      "languagesLead": "You enter each translation; HeyQR doesn’t translate menus automatically.",
+      "needDefault": "Choose the default language first, then add translations.",
+      "status": {
+        "published": "Published",
+        "draft": "Draft",
+        "notStarted": "Not started"
+      },
+      "offer": "Offer {language} to guests when you publish",
+      "fallbackNote": "Leave a field empty and guests see the default language’s text for it.",
+      "field": {
+        "name": "Menu name",
+        "note": "Note",
+        "mainName": "Main menu",
+        "menu": "Scheduled menu",
+        "section": "Section",
+        "dishName": "Dish",
+        "dishDesc": "Description"
+      },
+      "placeholder": "Not translated yet",
+      "saveLanguage": "Save {language}",
+      "saving": "Saving…",
+      "saved": "Saved to your draft",
+      "error": "Couldn’t save. Try again.",
+      "allergensTitle": "Ingredients and allergens",
+      "allergensCount": "{done} of {total} dishes have allergen info",
+      "allergensLead": "Guests can hide dishes that contain an allergen. Dishes without enough information are kept out of filtered results, and we never call a dish safe.",
+      "allergenUnknown": "Not provided · hidden when guests filter",
+      "allergenNone": "No listed allergens",
+      "allergenContains": "Contains: {list}",
+      "allergenPartial": "Contains: {list} · list not complete",
+      "verifiedShort": "Verified by the venue",
+      "unnamed": "Untitled dish",
+      "addInfo": "Add info",
+      "editInfo": "Edit",
+      "addInfoLabel": "Add allergen info for {dish}",
+      "editInfoLabel": "Edit allergen info for {dish}",
+      "infoKind": "What you know",
+      "kind": {
+        "none": "Not provided",
+        "complete": "Complete list: it contains only what’s selected",
+        "partial": "Partial: it contains at least what’s selected"
+      },
+      "contains": "Contains",
+      "noneListedHint": "With nothing selected, guests see “No listed allergens”.",
+      "verify": "I’ve checked this information (guests see “Verified by the venue”)",
+      "unknownHint": "Guests see “Allergen info not provided”, and the dish is hidden while they filter.",
+      "saveAllergens": "Save allergen info"
     }
   },
   "billing": {
@@ -2799,7 +2860,11 @@
       "monitor": "Destination monitoring and email alerts",
       "monitorHint": "Basic checks for supported active Dynamic QR codes",
       "menuSchedule": "Hosted Menu tools",
-      "menuScheduleHint": "Scheduled menus and one-tap Sold out, on the same QR"
+      "menuScheduleHint": "Scheduled menus and one-tap Sold out, on the same QR",
+      "menuLanguages": "Published language versions",
+      "menuLanguagesHint": "Languages you add and publish. Menus aren’t translated automatically.",
+      "menuAllergens": "Guest allergen filters",
+      "menuAllergensHint": "Based on the ingredient and allergen information you provide"
     },
     "errors": {
       "not_offered": "This can’t be bought in the selected currency yet. Nothing was charged.",
@@ -2849,7 +2914,37 @@
       "sections": "Menu sections",
       "now": "Menu now",
       "nowDraft": "Draft · menu at this time",
-      "until": "until {time}"
+      "until": "until {time}",
+      "fallback": "{wanted} isn’t available yet. Showing {shown}.",
+      "language": "Language",
+      "languageLabel": "Change the menu’s language",
+      "languagesNote": "{venue} publishes {count, plural, one {this language} other {these # languages}}.",
+      "allergensButton": "Allergens",
+      "filterTitle": "Hide dishes that contain",
+      "clearFilters": "Clear filters",
+      "without": "Without",
+      "removeFilter": "Remove the {allergen} filter",
+      "resultCount": "{shown} of {total} dishes shown",
+      "noMatch": "No dishes match all your filters",
+      "noMatchHint": "Try removing a filter.",
+      "removeLast": "Remove last filter",
+      "omitted": "{count, plural, one {# dish is} other {# dishes are}} hidden because {venue} hasn’t listed enough allergen information for your filters.",
+      "disclaimer": "Allergen details come from {venue}. If you have a severe allergy, ask staff before ordering.",
+      "statusUnknown": "Allergen info not provided",
+      "statusNone": "No listed allergens",
+      "statusContains": "Contains: {list}",
+      "statusContainsPartial": "Contains: {list} · other allergens not listed",
+      "verified": "Verified by the venue",
+      "allergens": {
+        "gluten": "Gluten",
+        "milk": "Milk",
+        "eggs": "Eggs",
+        "treeNuts": "Tree nuts",
+        "soy": "Soy",
+        "sesame": "Sesame",
+        "mustard": "Mustard",
+        "sulphites": "Sulphites"
+      }
     },
     "coupon": {
       "kicker": "Coupon",
@@ -5332,7 +5427,8 @@
       "library": "My QR codes",
       "placements": "Add placements",
       "test": "Test on your phone",
-      "availability": "Sold out dishes"
+      "availability": "Sold out dishes",
+      "languages": "Languages & allergens"
     },
     "empty": {
       "title": "No Café Kit yet",

@@ -9,10 +9,13 @@ import {
   readHostedContent,
   scheduledMenuAt,
   withoutSoldOut,
+  type MenuContent,
   type HostedContent,
   type HostedErrors,
 } from "../../entities/qr/model/hosted";
+import { localizeMenu, type MenuLanguage } from "../../entities/qr/model/menu-languages";
 import * as schema from "../db/schema";
+import { usesMenuTools } from "./menu-languages";
 import { contentAssetsOwned, storeHostedContent } from "./hosted-assets";
 import type { LogoStore } from "./logo-assets";
 
@@ -154,7 +157,8 @@ async function publishInTransaction(
   if (Object.keys(errors).length) return { ok: false, error: "invalid", errors } as const;
   // HEY-214: scheduling is part of the Dynamic plans (Starter, Studio, and the Starter trial's code). A code that isn't
   // live yet may store it: nothing is public until the code goes live, which needs the plan or trial.
-  if (content.type === "menu" && content.schedule && qr.status === "active" && !(await (scheduleAccess ?? (async () => false))(qr)))
+  // HEY-216: so are published languages and allergen filters (the Hosted Menu tools).
+  if (content.type === "menu" && usesMenuTools(content) && qr.status === "active" && !(await (scheduleAccess ?? (async () => false))(qr)))
     return { ok: false, error: "plan_required" } as const;
   // Every file must already be stored (no inline data) and be the owner's, of the right kind.
   if (hostedImages(content).some((i) => !i.startsWith("asset:")) || !(await contentAssetsOwned(tx, userId, content)))
@@ -190,6 +194,15 @@ export async function hostedStatus(db: Db, qr: { id: string; content: unknown })
 }
 
 /**
+ * HEY-216 with HEY-214 and HEY-215: the menu a guest gets. The schedule picks the menu that's on now, sold-out dishes
+ * are left out (by id, in every language), and the guest's published language replaces the texts it translates (by
+ * id, the default's text where a field isn't translated). The schedule and every translation stay private.
+ */
+export function guestMenuAt(content: MenuContent, now: Date, soldOut: ReadonlySet<string>, lang: MenuLanguage | null) {
+  return scheduledMenuAt(withoutSoldOut(localizeMenu(content, lang), soldOut), now);
+}
+
+/**
  * The public copy of a published version: what a visitor's page (and its JSON) may contain. An expired coupon loses
  * its promo code and redemption link (design 11.2: "hides the code"), so they never reach an anonymous visitor.
  * Stored files become URLs under the code's public asset route.
@@ -200,6 +213,8 @@ export function publicHostedContent(
   now: Date = new Date(),
   /** HEY-215: dishes marked sold out (by stable dish id), left out of the guest's menu. */
   soldOut: ReadonlySet<string> = new Set(),
+  /** HEY-216: the guest's published language (null: a single-language menu, shown as written). */
+  lang: MenuLanguage | null = null,
 ): HostedContent {
   const url = (ref: string) => (ref.startsWith("asset:") ? `/p/${shortCode}/a/${ref.slice(6)}` : "");
   switch (content.type) {
@@ -207,7 +222,7 @@ export function publicHostedContent(
       return couponExpired(content, now) ? { ...content, code: "", link: "" } : content;
     case "menu": {
       // HEY-214: guests get only the menu that applies now (venue time zone, server clock); the schedule stays private.
-      const shown = scheduledMenuAt(withoutSoldOut(content, soldOut), now).content;
+      const shown = guestMenuAt(content, now, soldOut, lang).content;
       return {
         ...shown,
         sections: shown.sections.map((s) => ({ ...s, dishes: s.dishes.map((d) => ({ ...d, photo: d.photo ? url(d.photo) : null })) })),

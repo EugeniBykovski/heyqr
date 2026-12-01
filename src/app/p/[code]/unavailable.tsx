@@ -1,11 +1,9 @@
 import { CircleSlashIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
-import { applyVisitorLocale } from "../locale";
 import { HostedShell } from "./shell";
 
 /** Design 11.0 "Unavailable": the same neutral answer for unknown, paused, unpublished or deleted pages. */
 export async function Unavailable() {
-  await applyVisitorLocale();
   const t = await getTranslations("hosted");
   return (
     <HostedShell>

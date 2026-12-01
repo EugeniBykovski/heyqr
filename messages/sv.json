@@ -2089,7 +2089,8 @@
       "failed": "Det gick inte att publicera. Försök igen.",
       "open": "Öppna sidan",
       "takenDown": "Vi tog ner sidan efter en anmälan, så kortlänken visar ”Sidan är inte tillgänglig”. Ditt innehåll och dina skanningar behålls. Skriv till supporten om du tror att det är ett misstag.",
-      "availability": "Slutsålt"
+      "availability": "Slutsålt",
+      "languages": "Språk & allergener"
     },
     "hostedEditor": {
       "title": "Redigera sida",
@@ -2130,6 +2131,66 @@
       "note": "Bara menyn som gästerna ser visas här. Ändringar och nya rätter går live när du publicerar dem under Redigera sida; en rätt förblir slutsåld när du publicerar igen.",
       "notPublished": "Publicera menyn först och markera sedan slutsålda rätter här.",
       "backDish": "Tillbaka på menyn"
+    },
+    "menuLanguages": {
+      "title": "Språk & allergener",
+      "back": "QR-detaljer",
+      "lead": "Gästerna ser ”{name}” på telefonens språk när du har publicerat det. Annars ser de ditt standardspråk, med en språkväljare högst upp på menyn.",
+      "unpublished": "Du har ändringar som gästerna inte ser än. Publicera för att göra dem live på samma QR-kod.",
+      "upToDate": "Gästerna ser allt nedan.",
+      "openLive": "Öppna livemenyn",
+      "defaultTitle": "Standardspråk",
+      "defaultLead": "Språket som din meny är skriven på. Gäster vars språk inte är publicerat ser det här.",
+      "chooseDefault": "Välj ett språk",
+      "languagesTitle": "Språk",
+      "languagesCount": "{published} av {total} publicerade · standard {lang}",
+      "languagesLead": "Du skriver in varje översättning själv; HeyQR översätter inte menyer automatiskt.",
+      "needDefault": "Välj standardspråk först och lägg sedan till översättningar.",
+      "status": {
+        "published": "Publicerat",
+        "draft": "Utkast",
+        "notStarted": "Inte påbörjat"
+      },
+      "offer": "Erbjud gästerna {language} när du publicerar",
+      "fallbackNote": "Lämnar du ett fält tomt ser gästerna standardspråkets text där.",
+      "field": {
+        "name": "Menyns namn",
+        "note": "Anteckning",
+        "mainName": "Huvudmeny",
+        "menu": "Schemalagd meny",
+        "section": "Avsnitt",
+        "dishName": "Rätt",
+        "dishDesc": "Beskrivning"
+      },
+      "placeholder": "Inte översatt än",
+      "saveLanguage": "Spara {language}",
+      "saving": "Sparar…",
+      "saved": "Sparat i ditt utkast",
+      "error": "Det gick inte att spara. Försök igen.",
+      "allergensTitle": "Ingredienser och allergener",
+      "allergensCount": "{done} av {total} rätter har allergeninformation",
+      "allergensLead": "Gästerna kan dölja rätter som innehåller en allergen. Rätter utan tillräcklig information hålls utanför filtrerade resultat, och vi kallar aldrig en rätt säker.",
+      "allergenUnknown": "Inte angivet · döljs när gästerna filtrerar",
+      "allergenNone": "Inga angivna allergener",
+      "allergenContains": "Innehåller: {list}",
+      "allergenPartial": "Innehåller: {list} · listan är inte komplett",
+      "verifiedShort": "Kontrollerat av restaurangen",
+      "unnamed": "Namnlös rätt",
+      "addInfo": "Lägg till info",
+      "editInfo": "Redigera",
+      "addInfoLabel": "Lägg till allergeninformation för {dish}",
+      "editInfoLabel": "Redigera allergeninformation för {dish}",
+      "infoKind": "Det du vet",
+      "kind": {
+        "none": "Inte angivet",
+        "complete": "Komplett lista: innehåller bara det som är markerat",
+        "partial": "Delvis: innehåller minst det som är markerat"
+      },
+      "contains": "Innehåller",
+      "noneListedHint": "Om inget är markerat ser gästerna ”Inga angivna allergener”.",
+      "verify": "Jag har kontrollerat informationen (gästerna ser ”Kontrollerat av restaurangen”)",
+      "unknownHint": "Gästerna ser ”Allergeninformation saknas” och rätten döljs medan de filtrerar.",
+      "saveAllergens": "Spara allergeninformation"
     }
   },
   "billing": {
@@ -2803,7 +2864,11 @@
       "monitor": "Destinationsövervakning och varningar via e-post",
       "monitorHint": "Grundläggande kontroller för aktiva dynamiska QR-koder som stöds",
       "menuSchedule": "Verktyg för hostade menyer",
-      "menuScheduleHint": "Schemalagda menyer och Slutsåld med ett tryck, på samma QR"
+      "menuScheduleHint": "Schemalagda menyer och Slutsåld med ett tryck, på samma QR",
+      "menuLanguages": "Publicerade språkversioner",
+      "menuLanguagesHint": "Språk som du lägger till och publicerar. Menyer översätts inte automatiskt.",
+      "menuAllergens": "Allergenfilter för gäster",
+      "menuAllergensHint": "Baserat på den ingrediens- och allergeninformation du anger"
     },
     "errors": {
       "not_offered": "Det här kan inte köpas i den valda valutan än. Inget har debiterats.",
@@ -2853,7 +2918,37 @@
       "sections": "Menyavsnitt",
       "now": "Meny nu",
       "nowDraft": "Utkast · meny vid den här tiden",
-      "until": "till {time}"
+      "until": "till {time}",
+      "fallback": "{wanted} finns inte än. Visar {shown}.",
+      "language": "Språk",
+      "languageLabel": "Byt språk på menyn",
+      "languagesNote": "{venue} publicerar {count, plural, one {det här språket} other {de här # språken}}.",
+      "allergensButton": "Allergener",
+      "filterTitle": "Dölj rätter som innehåller",
+      "clearFilters": "Rensa filter",
+      "without": "Utan",
+      "removeFilter": "Ta bort filtret {allergen}",
+      "resultCount": "{shown} av {total} rätter visas",
+      "noMatch": "Inga rätter matchar alla dina filter",
+      "noMatchHint": "Prova att ta bort ett filter.",
+      "removeLast": "Ta bort senaste filtret",
+      "omitted": "{count, plural, one {# rätt är dold} other {# rätter är dolda}} eftersom {venue} inte har angett tillräckligt med allergeninformation för dina filter.",
+      "disclaimer": "Allergeninformationen kommer från {venue}. Om du har en svår allergi, fråga personalen innan du beställer.",
+      "statusUnknown": "Allergeninformation saknas",
+      "statusNone": "Inga angivna allergener",
+      "statusContains": "Innehåller: {list}",
+      "statusContainsPartial": "Innehåller: {list} · andra allergener inte angivna",
+      "verified": "Kontrollerat av restaurangen",
+      "allergens": {
+        "gluten": "Gluten",
+        "milk": "Mjölk",
+        "eggs": "Ägg",
+        "treeNuts": "Nötter",
+        "soy": "Soja",
+        "sesame": "Sesam",
+        "mustard": "Senap",
+        "sulphites": "Sulfiter"
+      }
     },
     "coupon": {
       "kicker": "Kupong",
@@ -5344,7 +5439,8 @@
       "library": "Mina QR-koder",
       "placements": "Lägg till placeringar",
       "test": "Testa i mobilen",
-      "availability": "Slutsålda rätter"
+      "availability": "Slutsålda rätter",
+      "languages": "Språk & allergener"
     },
     "empty": {
       "title": "Inget Café Kit än",
