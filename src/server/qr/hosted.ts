@@ -8,6 +8,7 @@ import {
   isHostedContent,
   readHostedContent,
   scheduledMenuAt,
+  withoutSoldOut,
   type HostedContent,
   type HostedErrors,
 } from "../../entities/qr/model/hosted";
@@ -193,14 +194,20 @@ export async function hostedStatus(db: Db, qr: { id: string; content: unknown })
  * its promo code and redemption link (design 11.2: "hides the code"), so they never reach an anonymous visitor.
  * Stored files become URLs under the code's public asset route.
  */
-export function publicHostedContent(content: HostedContent, shortCode: string, now: Date = new Date()): HostedContent {
+export function publicHostedContent(
+  content: HostedContent,
+  shortCode: string,
+  now: Date = new Date(),
+  /** HEY-215: dishes marked sold out (by stable dish id), left out of the guest's menu. */
+  soldOut: ReadonlySet<string> = new Set(),
+): HostedContent {
   const url = (ref: string) => (ref.startsWith("asset:") ? `/p/${shortCode}/a/${ref.slice(6)}` : "");
   switch (content.type) {
     case "coupon":
       return couponExpired(content, now) ? { ...content, code: "", link: "" } : content;
     case "menu": {
       // HEY-214: guests get only the menu that applies now (venue time zone, server clock); the schedule stays private.
-      const shown = scheduledMenuAt(content, now).content;
+      const shown = scheduledMenuAt(withoutSoldOut(content, soldOut), now).content;
       return {
         ...shown,
         sections: shown.sections.map((s) => ({ ...s, dishes: s.dishes.map((d) => ({ ...d, photo: d.photo ? url(d.photo) : null })) })),

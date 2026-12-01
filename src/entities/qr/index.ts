@@ -183,6 +183,8 @@ export {
   type SocialContent,
   type SocialLink,
   scheduledMenuAt,
+  menuDishes,
+  withoutSoldOut,
 } from "./model/hosted";
 export { contentErrors, urlProblem } from "./model/content-validation";
 export {

@@ -2084,7 +2084,8 @@
       "rules": "Some details need attention before publishing. Edit the page to fix them.",
       "failed": "Couldn’t publish. Try again.",
       "open": "Open the page",
-      "takenDown": "We took this page down after a report, so its short link shows “This page isn’t available”. Your content and scans are kept. Write to support if you think this is a mistake."
+      "takenDown": "We took this page down after a report, so its short link shows “This page isn’t available”. Your content and scans are kept. Write to support if you think this is a mistake.",
+      "availability": "Sold out"
     },
     "hostedEditor": {
       "title": "Edit page",
@@ -2098,6 +2099,33 @@
       "unsaved": "Unsaved changes",
       "loading": "Loading the page editor",
       "planRequired": "Scheduled menus need an active Dynamic plan. Start Starter or Studio, or use your Starter trial, then publish again. The live menu hasn’t changed."
+    },
+    "availability": {
+      "title": "Sold out",
+      "back": "QR details",
+      "lead": "Tap a dish when the kitchen runs out of it. “{name}” changes on the next scan; there’s nothing to publish.",
+      "soldNow": "Sold out now",
+      "noneSold": "Every dish is on the menu.",
+      "unnamed": "Untitled dish",
+      "soldOut": "Sold out",
+      "saving": "Saving…",
+      "soldOutLabel": "Mark {dish} as sold out",
+      "backLabel": "Return {dish} to the menu",
+      "savedSoldOut": "Hidden from the menu.",
+      "savedBack": "Back on the menu.",
+      "doneSoldOut": "{dish} is sold out and hidden from the menu.",
+      "doneBack": "{dish} is back on the menu.",
+      "failed": "{dish} couldn’t be saved.",
+      "error": "Couldn’t save. The saved state is shown: {state}.",
+      "stateSoldOut": "sold out",
+      "stateOn": "on the menu",
+      "retrySoldOut": "Retry Sold out",
+      "retryBack": "Retry Return to menu",
+      "planRequired": "Changing dishes on a live menu needs an active Dynamic plan (Starter, Studio or your Starter trial).",
+      "openLive": "Open the live menu",
+      "note": "Only the menu guests see is listed. Edits and new dishes go live when you publish them on the Edit page; a dish keeps its Sold out state when you publish again.",
+      "notPublished": "Publish the menu first, then mark dishes as sold out here.",
+      "backDish": "Return to menu"
     }
   },
   "billing": {
@@ -2770,8 +2798,8 @@
       "phoneTestFree": "Free",
       "monitor": "Destination monitoring and email alerts",
       "monitorHint": "Basic checks for supported active Dynamic QR codes",
-      "menuSchedule": "Scheduled Hosted Menus",
-      "menuScheduleHint": "The menu changes by weekday and time on the same QR"
+      "menuSchedule": "Hosted Menu tools",
+      "menuScheduleHint": "Scheduled menus and one-tap Sold out, on the same QR"
     },
     "errors": {
       "not_offered": "This can’t be bought in the selected currency yet. Nothing was charged.",
@@ -5303,7 +5331,8 @@
       "details": "Open QR details",
       "library": "My QR codes",
       "placements": "Add placements",
-      "test": "Test on your phone"
+      "test": "Test on your phone",
+      "availability": "Sold out dishes"
     },
     "empty": {
       "title": "No Café Kit yet",

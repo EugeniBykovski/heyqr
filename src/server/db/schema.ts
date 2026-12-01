@@ -932,6 +932,25 @@ export const batchRow = pgTable(
   ],
 );
 
+/*
+ * HEY-215 dish availability of a Hosted Menu: one row per dish the owner has marked, keyed by the code and the dish's
+ * stable id (never its name or position), so a dish is the same across a schedule's menus and language versions that
+ * keep its id, and two dishes with the same name stay distinct. It lives outside the menu's content: a quick "Sold
+ * out" never publishes draft edits, and publishing a new version never resets it. No row means available.
+ */
+export const menuDishAvailability = pgTable(
+  "menu_dish_availability",
+  {
+    qrCodeId: text("qr_code_id")
+      .notNull()
+      .references(() => qrCode.id, { onDelete: "cascade" }),
+    dishId: text("dish_id").notNull(),
+    soldOut: boolean("sold_out").notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [primaryKey({ columns: [t.qrCodeId, t.dishId] })],
+);
+
 /* ───────────── Relations ───────────── */
 
 export const userRelations = relations(user, ({ many }) => ({

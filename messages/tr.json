@@ -2092,7 +2092,8 @@
       "rules": "Yayınlamadan önce bazı ayrıntılara dikkat edilmesi gerekiyor. Düzeltmek için sayfayı düzenleyin.",
       "failed": "Yayınlanamadı. Tekrar deneyin.",
       "open": "Sayfayı aç",
-      "takenDown": "Bir şikâyet üzerine bu sayfayı kaldırdık, bu yüzden kısa bağlantısı “Bu sayfa kullanılamıyor” gösteriyor. İçeriğiniz ve taramalarınız korunur. Bunun bir hata olduğunu düşünüyorsanız destek ekibine yazın."
+      "takenDown": "Bir şikâyet üzerine bu sayfayı kaldırdık, bu yüzden kısa bağlantısı “Bu sayfa kullanılamıyor” gösteriyor. İçeriğiniz ve taramalarınız korunur. Bunun bir hata olduğunu düşünüyorsanız destek ekibine yazın.",
+      "availability": "Tükendi"
     },
     "hostedEditor": {
       "title": "Sayfayı düzenle",
@@ -2106,6 +2107,33 @@
       "unsaved": "Kaydedilmemiş değişiklikler",
       "loading": "Sayfa düzenleyicisi yükleniyor",
       "planRequired": "Zamanlanmış menüler için etkin bir Dinamik plan gerekir. Starter veya Studio’yu başlatın ya da Starter denemenizi kullanın, ardından yeniden yayınlayın. Yayındaki menü değişmedi."
+    },
+    "availability": {
+      "title": "Tükendi",
+      "back": "QR ayrıntıları",
+      "lead": "Mutfakta biten yemeğe dokunun. “{name}” bir sonraki taramada değişir; yayınlanacak bir şey yok.",
+      "soldNow": "Şu an tükenenler",
+      "noneSold": "Tüm yemekler menüde.",
+      "unnamed": "Adsız yemek",
+      "soldOut": "Tükendi",
+      "saving": "Kaydediliyor…",
+      "soldOutLabel": "{dish}: tükendi olarak işaretle",
+      "backLabel": "{dish}: menüye geri al",
+      "savedSoldOut": "Menüden gizlendi.",
+      "savedBack": "Yeniden menüde.",
+      "doneSoldOut": "{dish} tükendi ve menüden gizlendi.",
+      "doneBack": "{dish} yeniden menüde.",
+      "failed": "{dish} kaydedilemedi.",
+      "error": "Kaydedilemedi. Kayıtlı durum gösteriliyor: {state}.",
+      "stateSoldOut": "tükendi",
+      "stateOn": "menüde",
+      "retrySoldOut": "Yeniden dene: Tükendi",
+      "retryBack": "Yeniden dene: Menüye geri al",
+      "planRequired": "Yayındaki bir menüde yemekleri değiştirmek için etkin bir Dinamik plan gerekir (Starter, Studio veya Starter denemeniz).",
+      "openLive": "Yayındaki menüyü aç",
+      "note": "Burada yalnızca misafirlerin gördüğü menü listelenir. Düzenlemeler ve yeni yemekler, Sayfayı düzenle’de yayınladığınızda yayına girer; yeniden yayınladığınızda yemek Tükendi durumunu korur.",
+      "notPublished": "Önce menüyü yayınlayın, sonra tükenen yemekleri burada işaretleyin.",
+      "backDish": "Menüye geri al"
     }
   },
   "billing": {
@@ -2778,8 +2806,8 @@
       "phoneTestFree": "Ücretsiz",
       "monitor": "Hedef izleme ve e-posta uyarıları",
       "monitorHint": "Desteklenen etkin Dinamik QR kodları için temel kontroller",
-      "menuSchedule": "Zamanlanmış barındırılan menüler",
-      "menuScheduleHint": "Menü, aynı QR’da haftanın gününe ve saate göre değişir"
+      "menuSchedule": "Barındırılan menü araçları",
+      "menuScheduleHint": "Zamanlanmış menüler ve tek dokunuşla Tükendi, aynı QR’da"
     },
     "errors": {
       "not_offered": "Bu, seçili para biriminde henüz satın alınamıyor. Ücret alınmadı.",
@@ -5326,7 +5354,8 @@
       "details": "QR ayrıntılarını aç",
       "library": "QR kodlarım",
       "placements": "Konum ekle",
-      "test": "Telefonunuzda test edin"
+      "test": "Telefonunuzda test edin",
+      "availability": "Tükenen yemekler"
     },
     "empty": {
       "title": "Henüz Café Kit yok",

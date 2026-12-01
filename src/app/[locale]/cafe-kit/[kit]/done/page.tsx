@@ -1,4 +1,4 @@
-import { DownloadIcon, LoaderCircleIcon, MapPinIcon, SmartphoneIcon } from "lucide-react";
+import { DownloadIcon, LoaderCircleIcon, MapPinIcon, SmartphoneIcon, UtensilsCrossedIcon } from "lucide-react";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { DEFAULT_PRINT_SETTINGS, printSettingsQuery } from "@/entities/qr";
@@ -166,6 +166,15 @@ export default async function KitDonePage({ params, searchParams }: PageProps<"/
                 <Link href={`/print?qr=${qr.id}&layout=${pieces[0].layoutId}&from=cafe-kit&kit=${kit.id}#phone-test`}>
                   <SmartphoneIcon aria-hidden />
                   {t("test")}
+                </Link>
+              </Button>
+            ) : null}
+            {/* HEY-215: a menu built in HeyQR gets one-tap Sold out from here too. */}
+            {hosted ? (
+              <Button asChild size="sm" variant="ghost">
+                <Link href={`/dashboard/qr/${qr.id}/availability`}>
+                  <UtensilsCrossedIcon aria-hidden />
+                  {t("availability")}
                 </Link>
               </Button>
             ) : null}

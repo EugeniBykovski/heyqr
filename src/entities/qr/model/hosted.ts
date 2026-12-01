@@ -673,3 +673,30 @@ export function scheduledMenuAt(
     current: { menu, name: menuName(schedule, menu), until: nextChange(schedule, now)?.at ?? null, timeZone: schedule.timeZone },
   };
 }
+
+/** HEY-215: every dish of a menu with the menu and section it's in (the main menu first, then its scheduled menus). */
+export function menuDishes(content: MenuContent): { menu: string; menuName: string; section: string; dish: MenuDish }[] {
+  const of = (menu: string, menuName: string, sections: MenuSection[]) =>
+    sections.flatMap((s) => s.dishes.map((dish) => ({ menu, menuName, section: s.name, dish })));
+  return [
+    ...of(MAIN_MENU, content.schedule?.mainName ?? content.name, content.sections),
+    ...(content.schedule?.variants.flatMap((v) => of(v.id, v.name, v.sections)) ?? []),
+  ];
+}
+
+/**
+ * HEY-215: the menu without its sold-out dishes, matched by the dish's stable id (never its name or position), in the
+ * main menu and every scheduled menu. A section left empty is left out. Everything else stays exactly as it is.
+ */
+export function withoutSoldOut(content: MenuContent, soldOut: ReadonlySet<string>): MenuContent {
+  if (!soldOut.size) return content;
+  const keep = (sections: MenuSection[]) =>
+    sections.map((s) => ({ ...s, dishes: s.dishes.filter((d) => !soldOut.has(d.id)) })).filter((s) => s.dishes.length > 0);
+  return {
+    ...content,
+    sections: keep(content.sections),
+    ...(content.schedule
+      ? { schedule: { ...content.schedule, variants: content.schedule.variants.map((v) => ({ ...v, sections: keep(v.sections) })) } }
+      : {}),
+  };
+}

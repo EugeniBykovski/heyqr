@@ -2092,7 +2092,8 @@
       "rules": "Algunos datos necesitan atención antes de publicar. Edita la página para corregirlos.",
       "failed": "No se pudo publicar. Inténtalo de nuevo.",
       "open": "Abrir la página",
-      "takenDown": "Retiramos esta página tras una denuncia, así que su enlace corto muestra “Esta página no está disponible”. Tu contenido y tus escaneos se conservan. Escribe a soporte si crees que es un error."
+      "takenDown": "Retiramos esta página tras una denuncia, así que su enlace corto muestra “Esta página no está disponible”. Tu contenido y tus escaneos se conservan. Escribe a soporte si crees que es un error.",
+      "availability": "Agotado"
     },
     "hostedEditor": {
       "title": "Editar página",
@@ -2106,6 +2107,33 @@
       "unsaved": "Cambios sin guardar",
       "loading": "Cargando el editor de la página",
       "planRequired": "Los menús programados requieren un plan Dinámico activo. Activa Starter o Studio, o usa tu prueba de Starter, y vuelve a publicar. El menú en línea no ha cambiado."
+    },
+    "availability": {
+      "title": "Agotado",
+      "back": "Detalles del QR",
+      "lead": "Toca un plato cuando se acabe en la cocina. “{name}” cambia en el próximo escaneo; no hay nada que publicar.",
+      "soldNow": "Agotados ahora",
+      "noneSold": "Todos los platos están en el menú.",
+      "unnamed": "Plato sin nombre",
+      "soldOut": "Agotado",
+      "saving": "Guardando…",
+      "soldOutLabel": "Marcar {dish} como agotado",
+      "backLabel": "Devolver {dish} al menú",
+      "savedSoldOut": "Oculto del menú.",
+      "savedBack": "De vuelta en el menú.",
+      "doneSoldOut": "{dish} está agotado y oculto del menú.",
+      "doneBack": "{dish} está de vuelta en el menú.",
+      "failed": "No se pudo guardar {dish}.",
+      "error": "No se pudo guardar. Se muestra el estado guardado: {state}.",
+      "stateSoldOut": "agotado",
+      "stateOn": "en el menú",
+      "retrySoldOut": "Reintentar “Agotado”",
+      "retryBack": "Reintentar “Devolver al menú”",
+      "planRequired": "Cambiar platos en un menú en línea requiere un plan Dinámico activo (Starter, Studio o tu prueba de Starter).",
+      "openLive": "Abrir el menú en línea",
+      "note": "Solo aparece el menú que ven los clientes. Los cambios y los platos nuevos se activan cuando los publicas en Editar página; un plato conserva su estado Agotado al volver a publicar.",
+      "notPublished": "Primero publica el menú y luego marca aquí los platos agotados.",
+      "backDish": "Devolver al menú"
     }
   },
   "billing": {
@@ -2778,8 +2806,8 @@
       "phoneTestFree": "Gratis",
       "monitor": "Supervisión del destino y avisos por correo",
       "monitorHint": "Comprobaciones básicas para códigos QR Dinámicos activos compatibles",
-      "menuSchedule": "Menús alojados programados",
-      "menuScheduleHint": "El menú cambia según el día de la semana y la hora en el mismo QR"
+      "menuSchedule": "Herramientas del menú alojado",
+      "menuScheduleHint": "Menús programados y “Agotado” con un toque, en el mismo QR"
     },
     "errors": {
       "not_offered": "Esto aún no se puede comprar en la moneda seleccionada. No se cobró nada.",
@@ -5327,7 +5355,8 @@
       "details": "Abrir los detalles del QR",
       "library": "Mis códigos QR",
       "placements": "Añadir ubicaciones",
-      "test": "Probar en tu teléfono"
+      "test": "Probar en tu teléfono",
+      "availability": "Platos agotados"
     },
     "empty": {
       "title": "Todavía no tienes un Café Kit",

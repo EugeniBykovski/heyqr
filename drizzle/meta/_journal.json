@@ -190,6 +190,13 @@
       "when": 1796149376388,
       "tag": "0026_batch_studio",
       "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "7",
+      "when": 1796160419203,
+      "tag": "0027_menu_availability",
+      "breakpoints": true
     }
   ]
 }

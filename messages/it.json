@@ -2088,7 +2088,8 @@
       "rules": "Alcuni dettagli vanno sistemati prima di pubblicare. Modifica la pagina per correggerli.",
       "failed": "Impossibile pubblicare. Riprova.",
       "open": "Apri la pagina",
-      "takenDown": "Abbiamo rimosso questa pagina dopo una segnalazione, quindi il suo link breve mostra “Questa pagina non è disponibile”. Contenuti e scansioni vengono conservati. Scrivi all’assistenza se pensi che sia un errore."
+      "takenDown": "Abbiamo rimosso questa pagina dopo una segnalazione, quindi il suo link breve mostra “Questa pagina non è disponibile”. Contenuti e scansioni vengono conservati. Scrivi all’assistenza se pensi che sia un errore.",
+      "availability": "Esaurito"
     },
     "hostedEditor": {
       "title": "Modifica pagina",
@@ -2102,6 +2103,33 @@
       "unsaved": "Modifiche non salvate",
       "loading": "Caricamento dell’editor della pagina",
       "planRequired": "I menu programmati richiedono un piano Dinamico attivo. Attiva Starter o Studio, oppure usa la tua prova Starter, poi pubblica di nuovo. Il menu online non è cambiato."
+    },
+    "availability": {
+      "title": "Esaurito",
+      "back": "Dettagli del QR",
+      "lead": "Tocca un piatto quando in cucina finisce. “{name}” cambia alla prossima scansione; non c’è niente da pubblicare.",
+      "soldNow": "Esauriti ora",
+      "noneSold": "Tutti i piatti sono nel menu.",
+      "unnamed": "Piatto senza nome",
+      "soldOut": "Esaurito",
+      "saving": "Salvataggio…",
+      "soldOutLabel": "Segna {dish} come esaurito",
+      "backLabel": "Rimetti {dish} nel menu",
+      "savedSoldOut": "Nascosto dal menu.",
+      "savedBack": "Di nuovo nel menu.",
+      "doneSoldOut": "{dish} è esaurito e nascosto dal menu.",
+      "doneBack": "{dish} è di nuovo nel menu.",
+      "failed": "Impossibile salvare {dish}.",
+      "error": "Impossibile salvare. Viene mostrato lo stato salvato: {state}.",
+      "stateSoldOut": "esaurito",
+      "stateOn": "nel menu",
+      "retrySoldOut": "Riprova “Esaurito”",
+      "retryBack": "Riprova “Rimetti nel menu”",
+      "planRequired": "Per cambiare i piatti di un menu online serve un piano Dinamico attivo (Starter, Studio o la tua prova Starter).",
+      "openLive": "Apri il menu online",
+      "note": "Qui compare solo il menu che vedono i clienti. Modifiche e nuovi piatti vanno online quando li pubblichi da Modifica pagina; un piatto resta esaurito quando pubblichi di nuovo.",
+      "notPublished": "Pubblica prima il menu, poi segna qui i piatti esauriti.",
+      "backDish": "Rimetti nel menu"
     }
   },
   "billing": {
@@ -2774,8 +2802,8 @@
       "phoneTestFree": "Gratis",
       "monitor": "Monitoraggio della destinazione e avvisi via email",
       "monitorHint": "Controlli di base per i codici QR Dinamici attivi supportati",
-      "menuSchedule": "Menu ospitati programmati",
-      "menuScheduleHint": "Il menu cambia in base al giorno e all’ora sullo stesso QR"
+      "menuSchedule": "Strumenti per menu ospitati",
+      "menuScheduleHint": "Menu programmati ed “Esaurito” con un tocco, sullo stesso QR"
     },
     "errors": {
       "not_offered": "Non è ancora acquistabile nella valuta selezionata. Non è stato addebitato nulla.",
@@ -5322,7 +5350,8 @@
       "details": "Apri i dettagli del QR",
       "library": "I miei codici QR",
       "placements": "Aggiungi collocazioni",
-      "test": "Prova sul tuo telefono"
+      "test": "Prova sul tuo telefono",
+      "availability": "Piatti esauriti"
     },
     "empty": {
       "title": "Nessun Café Kit per ora",

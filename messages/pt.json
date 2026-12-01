@@ -2092,7 +2092,8 @@
       "rules": "Alguns detalhes precisam de atenção antes de publicar. Edite a página para corrigi-los.",
       "failed": "Não foi possível publicar. Tente novamente.",
       "open": "Abrir a página",
-      "takenDown": "Retiramos esta página do ar após uma denúncia, então o link curto mostra “Esta página não está disponível”. Seu conteúdo e suas leituras são mantidos. Escreva para o suporte se achar que isso é um erro."
+      "takenDown": "Retiramos esta página do ar após uma denúncia, então o link curto mostra “Esta página não está disponível”. Seu conteúdo e suas leituras são mantidos. Escreva para o suporte se achar que isso é um erro.",
+      "availability": "Esgotado"
     },
     "hostedEditor": {
       "title": "Editar página",
@@ -2106,6 +2107,33 @@
       "unsaved": "Alterações não salvas",
       "loading": "Carregando o editor de página",
       "planRequired": "Cardápios programados exigem um plano Dinâmico ativo. Assine o Starter ou o Studio, ou use seu teste do Starter, e publique de novo. O cardápio no ar não mudou."
+    },
+    "availability": {
+      "title": "Esgotado",
+      "back": "Detalhes do QR",
+      "lead": "Toque em um prato quando ele acabar na cozinha. “{name}” muda na próxima leitura; não há nada para publicar.",
+      "soldNow": "Esgotados agora",
+      "noneSold": "Todos os pratos estão no cardápio.",
+      "unnamed": "Prato sem nome",
+      "soldOut": "Esgotado",
+      "saving": "Salvando…",
+      "soldOutLabel": "Marcar {dish} como esgotado",
+      "backLabel": "Devolver {dish} ao cardápio",
+      "savedSoldOut": "Oculto do cardápio.",
+      "savedBack": "De volta ao cardápio.",
+      "doneSoldOut": "{dish} está esgotado e oculto do cardápio.",
+      "doneBack": "{dish} está de volta ao cardápio.",
+      "failed": "Não foi possível salvar {dish}.",
+      "error": "Não foi possível salvar. O estado salvo está sendo exibido: {state}.",
+      "stateSoldOut": "esgotado",
+      "stateOn": "no cardápio",
+      "retrySoldOut": "Tentar de novo: Esgotado",
+      "retryBack": "Tentar de novo: Devolver ao cardápio",
+      "planRequired": "Alterar pratos em um cardápio no ar exige um plano Dinâmico ativo (Starter, Studio ou seu teste do Starter).",
+      "openLive": "Abrir o cardápio no ar",
+      "note": "Só aparece o cardápio que os clientes veem. Edições e pratos novos entram no ar quando você os publica em Editar página; um prato mantém o estado Esgotado quando você publica de novo.",
+      "notPublished": "Publique o cardápio primeiro e depois marque aqui os pratos esgotados.",
+      "backDish": "Devolver ao cardápio"
     }
   },
   "billing": {
@@ -2778,8 +2806,8 @@
       "phoneTestFree": "Grátis",
       "monitor": "Monitoramento do destino e alertas por e-mail",
       "monitorHint": "Verificações básicas para QR codes Dinâmicos ativos compatíveis",
-      "menuSchedule": "Cardápios hospedados programados",
-      "menuScheduleHint": "O cardápio muda por dia da semana e horário no mesmo QR"
+      "menuSchedule": "Ferramentas do cardápio hospedado",
+      "menuScheduleHint": "Cardápios programados e Esgotado com um toque, no mesmo QR"
     },
     "errors": {
       "not_offered": "Isto ainda não pode ser comprado na moeda selecionada. Nada foi cobrado.",
@@ -5323,7 +5351,8 @@
       "details": "Abrir detalhes do QR",
       "library": "Meus QR codes",
       "placements": "Adicionar locais",
-      "test": "Testar no seu celular"
+      "test": "Testar no seu celular",
+      "availability": "Pratos esgotados"
     },
     "empty": {
       "title": "Nenhum Café Kit ainda",

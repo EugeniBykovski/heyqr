@@ -2080,7 +2080,8 @@
       "rules": "发布前有些信息需要处理。请编辑页面进行修正。",
       "failed": "发布失败，请重试。",
       "open": "打开页面",
-      "takenDown": "由于收到举报，我们已下架此页面，因此其短链接显示“此页面不可用”。你的内容和扫描记录都会保留。如果你认为这是误判，请联系客服。"
+      "takenDown": "由于收到举报，我们已下架此页面，因此其短链接显示“此页面不可用”。你的内容和扫描记录都会保留。如果你认为这是误判，请联系客服。",
+      "availability": "售罄"
     },
     "hostedEditor": {
       "title": "编辑页面",
@@ -2094,6 +2095,33 @@
       "unsaved": "有未保存的更改",
       "loading": "正在加载页面编辑器",
       "planRequired": "定时菜单需要有效的动态套餐。请开通 Starter 或 Studio，或使用你的 Starter 试用，然后重新发布。线上菜单未改变。"
+    },
+    "availability": {
+      "title": "售罄",
+      "back": "二维码详情",
+      "lead": "厨房卖完某道菜时，点一下它即可。“{name}”在下次扫码时就会更新，无需发布。",
+      "soldNow": "当前售罄",
+      "noneSold": "所有菜品都在菜单上。",
+      "unnamed": "未命名菜品",
+      "soldOut": "售罄",
+      "saving": "正在保存…",
+      "soldOutLabel": "将{dish}标记为售罄",
+      "backLabel": "将{dish}恢复供应",
+      "savedSoldOut": "已从菜单隐藏。",
+      "savedBack": "已恢复供应。",
+      "doneSoldOut": "{dish}已售罄，已从菜单隐藏。",
+      "doneBack": "{dish}已恢复供应。",
+      "failed": "无法保存{dish}。",
+      "error": "无法保存。当前显示的是已保存的状态：{state}。",
+      "stateSoldOut": "已售罄",
+      "stateOn": "供应中",
+      "retrySoldOut": "重试：售罄",
+      "retryBack": "重试：恢复供应",
+      "planRequired": "要在线上菜单中更改菜品，需要有效的动态套餐（Starter、Studio 或你的 Starter 试用）。",
+      "openLive": "打开线上菜单",
+      "note": "这里只列出顾客看到的菜单。修改和新菜品要在“编辑页面”发布后才会上线；重新发布时，菜品会保持售罄状态。",
+      "notPublished": "请先发布菜单，再在这里将菜品标记为售罄。",
+      "backDish": "恢复供应"
     }
   },
   "billing": {
@@ -2761,8 +2789,8 @@
       "phoneTestFree": "免费",
       "monitor": "目标链接监控和邮件警报",
       "monitorHint": "对支持的生效中动态二维码进行基础检查",
-      "menuSchedule": "定时切换的托管菜单",
-      "menuScheduleHint": "同一个二维码按星期和时间切换菜单"
+      "menuSchedule": "托管菜单工具",
+      "menuScheduleHint": "定时菜单与一键售罄，同一个二维码"
     },
     "errors": {
       "not_offered": "暂不支持以所选币种购买。未收取任何费用。",
@@ -5271,7 +5299,8 @@
       "details": "打开二维码详情",
       "library": "我的二维码",
       "placements": "添加投放位置",
-      "test": "用手机测试"
+      "test": "用手机测试",
+      "availability": "售罄菜品"
     },
     "empty": {
       "title": "还没有 Café Kit",

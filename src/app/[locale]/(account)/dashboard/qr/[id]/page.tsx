@@ -252,6 +252,7 @@ export default async function QrDetailPage({ params, searchParams }: PageProps<"
                       qrCodeId={qr.id}
                       status={hosted}
                       takenDown={Boolean(qr.takenDownAt)}
+                      menu={(qr.content as { type?: string }).type === "menu"}
                       live={live && Boolean(shortLink)}
                       publicHref={qr.shortCode ? `/p/${qr.shortCode}` : null}
                       date={

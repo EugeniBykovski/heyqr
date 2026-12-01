@@ -2092,7 +2092,8 @@
       "rules": "Przed publikacją trzeba poprawić kilka szczegółów. Edytuj stronę, aby je poprawić.",
       "failed": "Nie udało się opublikować. Spróbuj ponownie.",
       "open": "Otwórz stronę",
-      "takenDown": "Usunęliśmy tę stronę po zgłoszeniu, więc jej krótki link pokazuje „Ta strona jest niedostępna”. Twoja treść i skany są zachowane. Jeśli uważasz, że to pomyłka, napisz do pomocy technicznej."
+      "takenDown": "Usunęliśmy tę stronę po zgłoszeniu, więc jej krótki link pokazuje „Ta strona jest niedostępna”. Twoja treść i skany są zachowane. Jeśli uważasz, że to pomyłka, napisz do pomocy technicznej.",
+      "availability": "Wyprzedane"
     },
     "hostedEditor": {
       "title": "Edytuj stronę",
@@ -2106,6 +2107,33 @@
       "unsaved": "Niezapisane zmiany",
       "loading": "Ładowanie edytora strony",
       "planRequired": "Menu według harmonogramu wymagają aktywnego planu Dynamicznego. Uruchom Starter lub Studio albo skorzystaj z okresu próbnego Starter, a potem opublikuj ponownie. Aktualne menu się nie zmieniło."
+    },
+    "availability": {
+      "title": "Wyprzedane",
+      "back": "Szczegóły kodu QR",
+      "lead": "Stuknij danie, gdy w kuchni go zabraknie. „{name}” zmieni się przy następnym skanowaniu; nie trzeba niczego publikować.",
+      "soldNow": "Teraz wyprzedane",
+      "noneSold": "Wszystkie dania są w menu.",
+      "unnamed": "Danie bez nazwy",
+      "soldOut": "Wyprzedane",
+      "saving": "Zapisywanie…",
+      "soldOutLabel": "Oznacz {dish} jako wyprzedane",
+      "backLabel": "Przywróć {dish} do menu",
+      "savedSoldOut": "Zniknęło z menu.",
+      "savedBack": "Znów w menu.",
+      "doneSoldOut": "{dish}: wyprzedane, zniknęło z menu.",
+      "doneBack": "{dish}: znów w menu.",
+      "failed": "Nie udało się zapisać: {dish}.",
+      "error": "Nie udało się zapisać. Widzisz zapisany stan: {state}.",
+      "stateSoldOut": "wyprzedane",
+      "stateOn": "w menu",
+      "retrySoldOut": "Ponów „Wyprzedane”",
+      "retryBack": "Ponów „Przywróć do menu”",
+      "planRequired": "Zmiana dań w opublikowanym menu wymaga aktywnego planu Dynamicznego (Starter, Studio lub Twój okres próbny Starter).",
+      "openLive": "Otwórz aktualne menu",
+      "note": "Widać tu tylko menu, które widzą goście. Zmiany i nowe dania pojawią się po opublikowaniu ich na stronie „Edytuj stronę”; przy ponownej publikacji danie zachowuje status „Wyprzedane”.",
+      "notPublished": "Najpierw opublikuj menu, a potem oznaczaj tu wyprzedane dania.",
+      "backDish": "Przywróć do menu"
     }
   },
   "billing": {
@@ -2778,8 +2806,8 @@
       "phoneTestFree": "Za darmo",
       "monitor": "Monitorowanie adresu docelowego i alerty e-mail",
       "monitorHint": "Podstawowe sprawdzanie obsługiwanych aktywnych Dynamicznych kodów QR",
-      "menuSchedule": "Hostowane menu według harmonogramu",
-      "menuScheduleHint": "Menu zmienia się według dnia tygodnia i godziny na tym samym kodzie QR"
+      "menuSchedule": "Narzędzia hostowanego menu",
+      "menuScheduleHint": "Menu według harmonogramu i „Wyprzedane” jednym stuknięciem na tym samym kodzie QR"
     },
     "errors": {
       "not_offered": "Tego nie można jeszcze kupić w wybranej walucie. Nie pobrano opłaty.",
@@ -5319,7 +5347,8 @@
       "details": "Otwórz szczegóły QR",
       "library": "Moje kody QR",
       "placements": "Dodaj lokalizacje",
-      "test": "Przetestuj na telefonie"
+      "test": "Przetestuj na telefonie",
+      "availability": "Wyprzedane dania"
     },
     "empty": {
       "title": "Nie masz jeszcze Café Kit",

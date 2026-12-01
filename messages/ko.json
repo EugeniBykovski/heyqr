@@ -2080,7 +2080,8 @@
       "rules": "게시하기 전에 확인이 필요한 항목이 있어요. 페이지를 편집해 수정하세요.",
       "failed": "게시하지 못했어요. 다시 시도해 주세요.",
       "open": "페이지 열기",
-      "takenDown": "신고에 따라 이 페이지를 내렸으며, 단축 링크에는 ‘이 페이지를 사용할 수 없어요’가 표시돼요. 콘텐츠와 스캔 기록은 보관돼요. 잘못된 조치라고 생각되면 고객 지원팀에 문의해 주세요."
+      "takenDown": "신고에 따라 이 페이지를 내렸으며, 단축 링크에는 ‘이 페이지를 사용할 수 없어요’가 표시돼요. 콘텐츠와 스캔 기록은 보관돼요. 잘못된 조치라고 생각되면 고객 지원팀에 문의해 주세요.",
+      "availability": "품절"
     },
     "hostedEditor": {
       "title": "페이지 편집",
@@ -2094,6 +2095,33 @@
       "unsaved": "저장되지 않은 변경 사항",
       "loading": "페이지 편집기를 불러오는 중",
       "planRequired": "일정 메뉴에는 활성 동적 요금제가 필요해요. Starter나 Studio를 시작하거나 Starter 체험을 이용한 뒤 다시 게시하세요. 게시 중인 메뉴는 바뀌지 않았어요."
+    },
+    "availability": {
+      "title": "품절",
+      "back": "QR 세부 정보",
+      "lead": "주방에서 다 떨어진 요리를 탭하세요. 다음 스캔부터 “{name}”에 반영되며, 따로 게시할 필요는 없어요.",
+      "soldNow": "지금 품절",
+      "noneSold": "모든 요리가 메뉴에 있어요.",
+      "unnamed": "이름 없는 요리",
+      "soldOut": "품절",
+      "saving": "저장 중…",
+      "soldOutLabel": "{dish} 품절 처리",
+      "backLabel": "{dish} 판매 재개",
+      "savedSoldOut": "메뉴에서 숨겼어요.",
+      "savedBack": "다시 메뉴에 올렸어요.",
+      "doneSoldOut": "{dish}: 품절 처리되어 메뉴에서 숨겼어요.",
+      "doneBack": "{dish}: 다시 메뉴에 올렸어요.",
+      "failed": "{dish}: 저장하지 못했어요.",
+      "error": "저장하지 못했어요. 저장된 상태를 표시하고 있어요: {state}.",
+      "stateSoldOut": "품절",
+      "stateOn": "메뉴에 있음",
+      "retrySoldOut": "다시 시도: 품절",
+      "retryBack": "다시 시도: 판매 재개",
+      "planRequired": "게시 중인 메뉴의 요리를 바꾸려면 활성 동적 요금제(Starter, Studio 또는 Starter 체험)가 필요해요.",
+      "openLive": "게시 중인 메뉴 열기",
+      "note": "손님에게 보이는 메뉴만 표시돼요. 수정한 내용과 새 요리는 페이지 편집에서 게시하면 반영돼요. 다시 게시해도 품절 상태는 유지돼요.",
+      "notPublished": "먼저 메뉴를 게시한 뒤 여기서 품절 요리를 표시하세요.",
+      "backDish": "판매 재개"
     }
   },
   "billing": {
@@ -2766,8 +2794,8 @@
       "phoneTestFree": "무료",
       "monitor": "연결 주소 모니터링 및 이메일 알림",
       "monitorHint": "지원되는 활성 동적 QR 코드 기본 확인",
-      "menuSchedule": "일정 기반 호스팅 메뉴",
-      "menuScheduleHint": "같은 QR에서 요일과 시간에 따라 메뉴가 바뀌어요"
+      "menuSchedule": "호스팅 메뉴 도구",
+      "menuScheduleHint": "일정 메뉴와 원탭 품절을 같은 QR에서"
     },
     "errors": {
       "not_offered": "선택한 통화로는 아직 구매할 수 없어요. 청구된 요금은 없어요.",
@@ -5303,7 +5331,8 @@
       "details": "QR 세부 정보 열기",
       "library": "내 QR 코드",
       "placements": "설치 위치 추가",
-      "test": "휴대폰으로 테스트"
+      "test": "휴대폰으로 테스트",
+      "availability": "품절 요리"
     },
     "empty": {
       "title": "아직 Café Kit가 없어요",
