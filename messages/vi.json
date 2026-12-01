@@ -5292,7 +5292,17 @@
       "verified": "{n} đã xác minh",
       "failed": "{n} thất bại",
       "zip": "ZIP",
-      "open": "Mở"
+      "open": "Mở",
+      "cols": {
+        "batch": "Lô",
+        "template": "Mẫu",
+        "started": "Bắt đầu",
+        "progress": "Tiến độ",
+        "result": "Kết quả"
+      },
+      "rows": "{n} hàng",
+      "progressLabel": "Tiến độ của {batch}",
+      "runningChip": "Đang chạy"
     },
     "template": {
       "defaultName": "Nhãn sản phẩm",
@@ -5359,7 +5369,8 @@
         "import": "Nhập",
         "map": "Cột",
         "check": "Kiểm tra",
-        "review": "Xem lại"
+        "review": "Xem lại",
+        "generate": "Tạo"
       },
       "template": {
         "title": "Chọn mẫu",
@@ -5412,7 +5423,6 @@
         "title": "Kiểm tra các hàng",
         "summary": "{rows} hàng · {valid} sẵn sàng{invalid, plural, =0 {} other { · {invalidN} cần xử lý}}{skipped, plural, =0 {} other { · {skippedN} đã bỏ qua}}",
         "filter": "Lọc theo vấn đề",
-        "skipAll": "Bỏ qua tất cả các hàng cần xử lý",
         "allReady": "Cả {valid} hàng đều sẵn sàng.",
         "fixSummary": "Đã bỏ qua {skipped, plural, other {# hàng}}, đã sửa {fixed}.",
         "allRows": "Tất cả các hàng",
@@ -5427,7 +5437,11 @@
         "skippedTitle": "{count, plural, other {Đã bỏ qua # hàng}}",
         "undoSkip": "Hoàn tác",
         "next": "Xem lại {valid} mã",
-        "blocked": "Sửa hoặc bỏ qua các hàng ở trên để tiếp tục."
+        "blocked": "Sửa hoặc bỏ qua các hàng ở trên để tiếp tục.",
+        "applyAll": "Áp dụng tất cả các bản sửa được đề xuất",
+        "suggestSuffix": "Thêm -{n} vào tên tệp này",
+        "suggestId": "Xóa các ký tự không được dùng trong tên tệp → {id}",
+        "suggestKeep": "Giữ hàng {row}, bỏ qua hàng này"
       },
       "review": {
         "title": "Xem lại và tạo",
@@ -5543,7 +5557,20 @@
       "downloadZip": "Tải ZIP · {files} tệp",
       "zipPreparing": "Đang chuẩn bị tệp ZIP.",
       "runAgain": "Chạy lô khác với mẫu này",
-      "newerRevision": "Mẫu đã có phiên bản mới hơn (rev {revision}); lô mới sẽ dùng phiên bản đó."
+      "newerRevision": "Mẫu đã có phiên bản mới hơn (rev {revision}); lô mới sẽ dùng phiên bản đó.",
+      "manifestTitle": "manifest.csv",
+      "manifestCaption": "Các hàng của manifest.csv: hàng đã xác minh trước, sau đó là mọi hàng thất bại",
+      "manifestCols": {
+        "id": "id",
+        "payload": "payload",
+        "filename": "filename",
+        "verification": "verification"
+      },
+      "manifestVerified": "đã xác minh",
+      "manifestRetried": "đã xác minh · thử lại {n}",
+      "manifestFailed": "thất bại",
+      "manifestNote": "Tệp manifest.csv đầy đủ trong ZIP liệt kê cả {total} hàng.",
+      "stepsLabel": "Các bước tạo lô"
     },
     "rowErrors": {
       "decode_mismatch": "Văn bản giải mã không khớp với nội dung mong đợi",

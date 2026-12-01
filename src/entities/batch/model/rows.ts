@@ -42,6 +42,8 @@ export type CheckedRow = {
   caption: string;
   /** The file's name in the ZIP (normalized like every HeyQR ZIP). */
   filename: string;
+  /** An accepted collision fix ("-2"), when there is one. */
+  suffix?: number;
   issue: RowIssue | null;
   /** For duplicate IDs and colliding names: the sheet row that keeps the value. For missing values: the variable. */
   ref?: { sheetRow?: number; variable?: string; bytes?: number; maxBytes?: number };
@@ -92,6 +94,8 @@ export function checkRows(input: {
   rows: string[][];
   mapping: ColumnMapping;
   sheetRows?: number[];
+  /** Per row (same order as `rows`): an accepted filename suffix (2, 3, …) or nothing. */
+  suffixes?: (number | null | undefined)[];
 }): CheckResult {
   const { patterns, layout, format, header, rows, mapping } = input;
   const unmapped = unmappedVariables(patterns, header, mapping);
@@ -107,7 +111,8 @@ export function checkRows(input: {
     const values = Object.fromEntries(vars.map((v) => [v, cells[colOf[v] ?? -1] ?? ""]));
     const id = values[ID_VARIABLE] ?? "";
     const caption = fill(patterns.caption, values);
-    const file = rowFilename(patterns.filename, values);
+    const suffix = input.suffixes?.[i] ?? undefined;
+    const file = rowFilename(patterns.filename, values, suffix);
     const filename = file.ok ? entryName(file.raw, format) : fill(patterns.filename, values);
     const payload = rowPayload(patterns, values);
     const row: CheckedRow = {
@@ -148,4 +153,21 @@ export function checkRows(input: {
   });
   const invalid = out.filter((r) => r.issue).length;
   return { ok: true, rows: out, valid: out.length - invalid, invalid, counts };
+}
+
+/**
+ * BT-12 "Add -2 to this filename": the smallest suffix (2, 3, …) that gives this row a name no other row of the check
+ * has (compared after the ZIP's normalization, without case). Deterministic: the same rows give the same suggestion.
+ * The wizard applies it only when the owner accepts, and the rows are checked again with it.
+ */
+export function suggestSuffix(rows: CheckedRow[], index: number, patterns: BatchPatterns, format: BatchFormat): number | null {
+  const row = rows[index];
+  if (!row) return null;
+  const taken = new Set(rows.flatMap((r, i) => (i === index ? [] : [r.filename.toLowerCase()])));
+  for (let n = 2; n < 1000; n++) {
+    const file = rowFilename(patterns.filename, row.values, n);
+    if (!file.ok) return null;
+    if (!taken.has(entryName(file.raw, format).toLowerCase())) return n;
+  }
+  return null;
 }

@@ -5296,7 +5296,17 @@
       "verified": "{n} verificados",
       "failed": "{n} com falha",
       "zip": "ZIP",
-      "open": "Abrir"
+      "open": "Abrir",
+      "cols": {
+        "batch": "Lote",
+        "template": "Modelo",
+        "started": "Início",
+        "progress": "Progresso",
+        "result": "Resultado"
+      },
+      "rows": "{n} linhas",
+      "progressLabel": "Progresso de {batch}",
+      "runningChip": "Em execução"
     },
     "template": {
       "defaultName": "Etiqueta de produto",
@@ -5363,7 +5373,8 @@
         "import": "Importar",
         "map": "Colunas",
         "check": "Conferir",
-        "review": "Revisar"
+        "review": "Revisar",
+        "generate": "Gerar"
       },
       "template": {
         "title": "Escolha um modelo",
@@ -5416,7 +5427,6 @@
         "title": "Conferir linhas",
         "summary": "{rows} linhas · {valid} prontas{invalid, plural, =0 {} other { · {invalidN} precisam de atenção}}{skipped, plural, =0 {} other { · {skippedN} ignoradas}}",
         "filter": "Filtrar por problema",
-        "skipAll": "Ignorar todas as linhas que precisam de atenção",
         "allReady": "Todas as {valid} linhas estão prontas.",
         "fixSummary": "{skipped, plural, one {# linha ignorada} many {# linhas ignoradas} other {# linhas ignoradas}}, {fixed} corrigidas.",
         "allRows": "Todas as linhas",
@@ -5431,7 +5441,11 @@
         "skippedTitle": "{count, plural, one {# linha ignorada} many {# linhas ignoradas} other {# linhas ignoradas}}",
         "undoSkip": "Desfazer",
         "next": "Revisar {valid} códigos",
-        "blocked": "Corrija ou ignore as linhas acima para continuar."
+        "blocked": "Corrija ou ignore as linhas acima para continuar.",
+        "applyAll": "Aplicar todas as correções sugeridas",
+        "suggestSuffix": "Adicionar -{n} a este nome de arquivo",
+        "suggestId": "Remover os caracteres não permitidos em nome de arquivo → {id}",
+        "suggestKeep": "Manter a linha {row} e ignorar esta"
       },
       "review": {
         "title": "Revisar e gerar",
@@ -5547,7 +5561,20 @@
       "downloadZip": "Baixar ZIP · {files} arquivos",
       "zipPreparing": "O ZIP está sendo preparado.",
       "runAgain": "Executar outro lote com este modelo",
-      "newerRevision": "O modelo tem uma revisão mais recente (rev. {revision}); um novo lote vai usá-la."
+      "newerRevision": "O modelo tem uma revisão mais recente (rev. {revision}); um novo lote vai usá-la.",
+      "manifestTitle": "manifest.csv",
+      "manifestCaption": "Linhas do manifest.csv: primeiro as verificadas, depois todas as linhas com falha",
+      "manifestCols": {
+        "id": "id",
+        "payload": "payload",
+        "filename": "filename",
+        "verification": "verification"
+      },
+      "manifestVerified": "verificado",
+      "manifestRetried": "verificado · nova tentativa {n}",
+      "manifestFailed": "com falha",
+      "manifestNote": "O manifest.csv completo no ZIP lista todas as {total} linhas.",
+      "stepsLabel": "Etapas do lote"
     },
     "rowErrors": {
       "decode_mismatch": "O texto decodificado não correspondeu ao conteúdo esperado",

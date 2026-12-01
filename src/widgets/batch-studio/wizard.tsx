@@ -13,6 +13,10 @@ import {
   ID_VARIABLE,
   parseTable,
   ROW_ISSUES,
+  entryName,
+  rowFilename,
+  suggestSuffix,
+  withoutIllegal,
   templateVariables,
   type BatchFormat,
   type BatchPatterns,
@@ -73,6 +77,8 @@ export function BatchWizard({ templates, initialTemplate }: { templates: WizardT
   const [mapping, setMapping] = useState<ColumnMapping>({});
   const [skip, setSkip] = useState<Set<number>>(new Set());
   const [edits, setEdits] = useState<Record<number, string>>({});
+  // BT-12: accepted collision fixes, by sheet row index: the file name gets "-2", "-3", …
+  const [suffixes, setSuffixes] = useState<Record<number, number>>({});
   const [filter, setFilter] = useState<RowIssue | "skipped" | "all">("all");
   const [selected, setSelected] = useState<number | null>(null);
   const [draftId, setDraftId] = useState("");
@@ -95,18 +101,20 @@ export function BatchWizard({ templates, initialTemplate }: { templates: WizardT
 
   // The rows as they'll be generated: edits applied, skipped rows left out (their sheet row numbers kept).
   const included = useMemo(() => {
-    if (!table) return { rows: [] as string[][], sheetRows: [] as number[], index: [] as number[] };
+    if (!table) return { rows: [] as string[][], sheetRows: [] as number[], index: [] as number[], suffixes: [] as (number | null)[] };
     const rows: string[][] = [];
     const sheetRows: number[] = [];
     const index: number[] = [];
+    const sfx: (number | null)[] = [];
     table.rows.forEach((r, i) => {
       if (skip.has(i)) return;
       rows.push(idIndex >= 0 && edits[i] !== undefined ? r.map((c, j) => (j === idIndex ? (edits[i] ?? c) : c)) : r);
       sheetRows.push(i + 2);
       index.push(i);
+      sfx.push(suffixes[i] ?? null);
     });
-    return { rows, sheetRows, index };
-  }, [table, skip, edits, idIndex]);
+    return { rows, sheetRows, index, suffixes: sfx };
+  }, [table, skip, edits, idIndex, suffixes]);
 
   // Every row checked with the template's rules (the server runs the same check at launch).
   const result = useMemo(() => {
@@ -120,10 +128,13 @@ export function BatchWizard({ templates, initialTemplate }: { templates: WizardT
       rows: included.rows,
       mapping,
       sheetRows: included.sheetRows,
+      suffixes: included.suffixes,
     });
   }, [templates, templateId, table, included, mapping, fmt]);
   const checked = result?.ok ? result : null;
-  const problems = checked ? checked.rows.map((r, i) => ({ row: r, index: included.index[i] ?? 0 })).filter((x) => x.row.issue) : [];
+  const problems = checked
+    ? checked.rows.map((r, i) => ({ row: r, index: included.index[i] ?? 0, pos: i })).filter((x) => x.row.issue)
+    : [];
   const skippedRows = table ? [...skip].sort((a, b) => a - b) : [];
   const shown = filter === "skipped" ? [] : problems.filter((p) => filter === "all" || p.row.issue === filter);
   const sel = selected === null ? null : (problems.find((p) => p.index === selected) ?? null);
@@ -149,6 +160,7 @@ export function BatchWizard({ templates, initialTemplate }: { templates: WizardT
     setMapping(tpl ? guessMapping(tpl.patterns, parsed.table.header) : {});
     setSkip(new Set());
     setEdits({});
+    setSuffixes({});
     go("map");
   };
 
@@ -173,8 +185,46 @@ export function BatchWizard({ templates, initialTemplate }: { templates: WizardT
         })
       : "";
 
-  const skipAll = () => {
-    setSkip((cur) => new Set([...cur, ...problems.map((p) => p.index)]));
+  type Problem = (typeof problems)[number];
+  type Suggestion = { kind: "suffix"; n: number } | { kind: "id"; value: string } | { kind: "keep"; row: number } | { kind: "skip" };
+  /** The suggested fix for a row (BT-11/BT-12), computed from the current check; nothing changes until it's accepted. */
+  const suggestionFor = (p: Problem, rows: CheckedRow[] = checked?.rows ?? []): Suggestion => {
+    if (p.row.issue === "filename_collision" && tpl) {
+      const n = suggestSuffix(rows, p.pos, tpl.patterns, fmt);
+      if (n) return { kind: "suffix", n };
+    }
+    if (p.row.issue === "invalid_filename") {
+      const value = withoutIllegal(p.row.id);
+      if (value && value !== p.row.id) return { kind: "id", value };
+    }
+    if (p.row.issue === "duplicate_id" && p.row.ref?.sheetRow) return { kind: "keep", row: p.row.ref.sheetRow };
+    return { kind: "skip" };
+  };
+  const accept = (p: Problem, s2: Suggestion) => {
+    if (s2.kind === "suffix") setSuffixes((m) => ({ ...m, [p.index]: s2.n }));
+    else if (s2.kind === "id") setEdits((m) => ({ ...m, [p.index]: s2.value }));
+    else setSkip((cur) => new Set([...cur, p.index]));
+  };
+  /** "Apply all suggested fixes": every row's suggestion at once (suffixes chosen so they don't collide with each other). */
+  const applyAll = () => {
+    if (!checked || !tpl) return;
+    const rows = checked.rows.map((r) => ({ ...r }));
+    const sfx: Record<number, number> = {};
+    const ids: Record<number, string> = {};
+    const skips: number[] = [];
+    for (const p of problems) {
+      const sug = suggestionFor(p, rows);
+      if (sug.kind === "suffix") {
+        sfx[p.index] = sug.n;
+        const file = rowFilename(tpl.patterns.filename, p.row.values, sug.n);
+        const row = rows[p.pos];
+        if (file.ok && row) row.filename = entryName(file.raw, fmt);
+      } else if (sug.kind === "id") ids[p.index] = sug.value;
+      else skips.push(p.index);
+    }
+    setSuffixes((m) => ({ ...m, ...sfx }));
+    setEdits((m) => ({ ...m, ...ids }));
+    setSkip((cur) => new Set([...cur, ...skips]));
     setSelected(null);
     setFilter("all");
   };
@@ -195,6 +245,7 @@ export function BatchWizard({ templates, initialTemplate }: { templates: WizardT
       header,
       rows: included.rows.map((r) => cols.map((c) => r[c] ?? "")),
       sheetRows: included.sheetRows,
+      suffixes: included.suffixes,
       mapping: Object.fromEntries(vars.map((v) => [v, mapping[v] ?? ""])),
       skipped: skip.size,
     };
@@ -507,8 +558,8 @@ export function BatchWizard({ templates, initialTemplate }: { templates: WizardT
                   </button>
                 ))}
               </div>
-              <Button size="sm" variant="secondary" onClick={skipAll}>
-                {t("check.skipAll")}
+              <Button size="sm" variant="secondary" onClick={applyAll}>
+                {t("check.applyAll")}
               </Button>
             </div>
           ) : (
@@ -516,8 +567,8 @@ export function BatchWizard({ templates, initialTemplate }: { templates: WizardT
               <CheckIcon aria-hidden className="mt-0.5 size-4 shrink-0 text-success" />
               <span>
                 <b>{t("check.allReady", { valid: n(checked.valid) })}</b>{" "}
-                {skip.size || Object.keys(edits).length
-                  ? t("check.fixSummary", { skipped: skip.size, fixed: Object.keys(edits).length })
+                {skip.size || Object.keys(edits).length || Object.keys(suffixes).length
+                  ? t("check.fixSummary", { skipped: skip.size, fixed: Object.keys(edits).length + Object.keys(suffixes).length })
                   : null}
               </span>
             </div>
@@ -572,16 +623,31 @@ export function BatchWizard({ templates, initialTemplate }: { templates: WizardT
                     </Field>
                   </form>
                 ) : null}
-                <Button
-                  variant="secondary"
-                  className="self-start"
-                  onClick={() => {
-                    setSkip((cur) => new Set([...cur, sel.index]));
-                    setSelected(null);
-                  }}
-                >
-                  {t("check.skip")}
-                </Button>
+                <div className="flex flex-wrap gap-2">
+                  {(() => {
+                    const sug = suggestionFor(sel);
+                    if (sug.kind === "skip") return null;
+                    return (
+                      <Button variant="primary" size="sm" onClick={() => accept(sel, sug)}>
+                        {sug.kind === "suffix"
+                          ? t("check.suggestSuffix", { n: sug.n })
+                          : sug.kind === "id"
+                            ? t("check.suggestId", { id: sug.value })
+                            : t("check.suggestKeep", { row: sug.row })}
+                      </Button>
+                    );
+                  })()}
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    onClick={() => {
+                      setSkip((cur) => new Set([...cur, sel.index]));
+                      setSelected(null);
+                    }}
+                  >
+                    {t("check.skip")}
+                  </Button>
+                </div>
               </aside>
             ) : null}
             <div className="flex min-w-0 flex-col gap-2">

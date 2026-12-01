@@ -143,46 +143,79 @@ export async function BatchDashboard({ templates, jobs }: { templates: Dashboard
           <h2 id="batch-history" className="text-h2">
             {t("history.title")}
           </h2>
+          {/* BT-01: a table on wide screens (Batch · Template · Started · Progress · Result), stacked rows on phones. */}
+          <div
+            aria-hidden
+            className="hidden grid-cols-[8rem_minmax(0,1.4fr)_10rem_minmax(0,1.2fr)_minmax(0,1.2fr)_10.5rem] gap-x-4 border-b border-border pb-2 text-micro font-semibold tracking-wide text-muted-foreground uppercase lg:grid"
+          >
+            <span>{t("history.cols.batch")}</span>
+            <span>{t("history.cols.template")}</span>
+            <span>{t("history.cols.started")}</span>
+            <span>{t("history.cols.progress")}</span>
+            <span>{t("history.cols.result")}</span>
+            <span />
+          </div>
           <ul className="flex flex-col divide-y divide-border">
-            {jobs.map((j) => (
-              <li key={j.id} className="flex flex-wrap items-center gap-x-6 gap-y-2 py-3">
-                <span className="flex min-w-40 flex-col gap-0.5">
-                  <b>{t("history.number", { number: j.number })}</b>
-                  <span className="text-caption text-secondary-foreground">
+            {jobs.map((j) => {
+              const pct = Math.round((j.processed / Math.max(1, j.total)) * 100);
+              return (
+                <li
+                  key={j.id}
+                  className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 py-3 lg:grid-cols-[8rem_minmax(0,1.4fr)_10rem_minmax(0,1.2fr)_minmax(0,1.2fr)_10.5rem]"
+                >
+                  <b className="font-mono">{t("history.number", { number: j.number })}</b>
+                  <span className="text-caption text-secondary-foreground max-lg:col-span-2 max-lg:row-start-2">
                     {t("history.template", { name: j.templateName, revision: j.revision })}
                   </span>
-                </span>
-                <span className="min-w-36 text-caption text-secondary-foreground">{date(j.createdAt)}</span>
-                <span className="flex min-w-48 grow flex-wrap items-center gap-1.5">
-                  {j.status === "running" ? (
-                    <Badge variant="warning">{t("history.running", { processed: n(j.processed), total: n(j.total) })}</Badge>
-                  ) : (
-                    <>
-                      <Badge variant="success">{t("history.verified", { count: j.verified, n: n(j.verified) })}</Badge>
-                      {j.failed ? <Badge variant="danger">{t("history.failed", { count: j.failed, n: n(j.failed) })}</Badge> : null}
-                    </>
-                  )}
-                </span>
-                <span className="flex flex-wrap gap-2">
-                  {j.zipReady ? (
-                    <Button asChild variant="secondary" size="sm">
-                      <a href={`/api/batch/jobs/${j.id}/zip`} download>
+                  <span className="text-caption text-secondary-foreground max-lg:col-span-2">{date(j.createdAt)}</span>
+                  <span className="flex flex-col gap-1 max-lg:col-span-2">
+                    <span
+                      role="progressbar"
+                      aria-label={t("history.progressLabel", { batch: t("history.number", { number: j.number }) })}
+                      aria-valuemin={0}
+                      aria-valuemax={100}
+                      aria-valuenow={pct}
+                      className="block h-1.5 overflow-hidden rounded-full bg-skeleton"
+                    >
+                      <span className="block h-full rounded-full bg-action-primary" style={{ width: `${pct}%` }} />
+                    </span>
+                    <span className="text-micro text-muted-foreground">
+                      {j.status === "running"
+                        ? t("history.running", { processed: n(j.processed), total: n(j.total) })
+                        : t("history.rows", { n: n(j.total) })}
+                    </span>
+                  </span>
+                  <span className="flex flex-wrap items-center gap-1.5 max-lg:col-span-2">
+                    {j.status === "running" ? (
+                      <Badge variant="warning">{t("history.runningChip")}</Badge>
+                    ) : (
+                      <>
+                        <Badge variant="success">{t("history.verified", { count: j.verified, n: n(j.verified) })}</Badge>
+                        {j.failed ? <Badge variant="danger">{t("history.failed", { count: j.failed, n: n(j.failed) })}</Badge> : null}
+                      </>
+                    )}
+                  </span>
+                  <span className="col-start-2 row-start-1 flex flex-wrap justify-end gap-2 lg:col-start-auto lg:row-start-auto">
+                    {j.zipReady ? (
+                      <Button asChild variant="secondary" size="sm">
+                        <a href={`/api/batch/jobs/${j.id}/zip`} download>
+                          <DownloadIcon aria-hidden />
+                          {t("history.zip")}
+                        </a>
+                      </Button>
+                    ) : (
+                      <Button variant="secondary" size="sm" disabled>
                         <DownloadIcon aria-hidden />
                         {t("history.zip")}
-                      </a>
+                      </Button>
+                    )}
+                    <Button asChild variant="ghost" size="sm">
+                      <Link href={`/batch/${j.id}`}>{t("history.open")}</Link>
                     </Button>
-                  ) : (
-                    <Button variant="secondary" size="sm" disabled>
-                      <DownloadIcon aria-hidden />
-                      {t("history.zip")}
-                    </Button>
-                  )}
-                  <Button asChild variant="ghost" size="sm">
-                    <Link href={`/batch/${j.id}`}>{t("history.open")}</Link>
-                  </Button>
-                </span>
-              </li>
-            ))}
+                  </span>
+                </li>
+              );
+            })}
           </ul>
         </section>
       ) : null}

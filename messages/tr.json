@@ -5299,7 +5299,17 @@
       "verified": "{n} doğrulandı",
       "failed": "{n} başarısız",
       "zip": "ZIP",
-      "open": "Aç"
+      "open": "Aç",
+      "cols": {
+        "batch": "Toplu işlem",
+        "template": "Şablon",
+        "started": "Başlangıç",
+        "progress": "İlerleme",
+        "result": "Sonuç"
+      },
+      "rows": "{n} satır",
+      "progressLabel": "{batch} ilerlemesi",
+      "runningChip": "Çalışıyor"
     },
     "template": {
       "defaultName": "Ürün etiketi",
@@ -5366,7 +5376,8 @@
         "import": "İçe aktar",
         "map": "Sütunlar",
         "check": "Kontrol",
-        "review": "İnceleme"
+        "review": "İnceleme",
+        "generate": "Oluştur"
       },
       "template": {
         "title": "Bir şablon seçin",
@@ -5419,7 +5430,6 @@
         "title": "Satırları kontrol et",
         "summary": "{rows} satır · {valid} hazır{invalid, plural, =0 {} other { · {invalidN} satır ilgi gerektiriyor}}{skipped, plural, =0 {} other { · {skippedN} atlandı}}",
         "filter": "Soruna göre filtrele",
-        "skipAll": "İlgi gerektiren tüm satırları atla",
         "allReady": "{valid} satırın tamamı hazır.",
         "fixSummary": "{skipped, plural, one {# satır} other {# satır}} atlandı, {fixed} düzeltildi.",
         "allRows": "Tüm satırlar",
@@ -5434,7 +5444,11 @@
         "skippedTitle": "{count, plural, one {# satır atlandı} other {# satır atlandı}}",
         "undoSkip": "Geri al",
         "next": "{valid} kodu incele",
-        "blocked": "Devam etmek için yukarıdaki satırları düzeltin veya atlayın."
+        "blocked": "Devam etmek için yukarıdaki satırları düzeltin veya atlayın.",
+        "applyAll": "Önerilen tüm düzeltmeleri uygula",
+        "suggestSuffix": "Bu dosya adına -{n} ekle",
+        "suggestId": "Dosya adında kullanılamayan karakterleri kaldır → {id}",
+        "suggestKeep": "{row}. satırı tut, bunu atla"
       },
       "review": {
         "title": "İncele ve oluştur",
@@ -5550,7 +5564,20 @@
       "downloadZip": "ZIP indir · {files} dosya",
       "zipPreparing": "ZIP hazırlanıyor.",
       "runAgain": "Bu şablonla başka bir toplu işlem çalıştır",
-      "newerRevision": "Şablonun daha yeni bir revizyonu var (rev. {revision}); yeni bir toplu işlem onu kullanır."
+      "newerRevision": "Şablonun daha yeni bir revizyonu var (rev. {revision}); yeni bir toplu işlem onu kullanır.",
+      "manifestTitle": "manifest.csv",
+      "manifestCaption": "manifest.csv satırları: önce doğrulanan satırlar, sonra başarısız olan tüm satırlar",
+      "manifestCols": {
+        "id": "id",
+        "payload": "payload",
+        "filename": "filename",
+        "verification": "verification"
+      },
+      "manifestVerified": "doğrulandı",
+      "manifestRetried": "doğrulandı · yeniden deneme {n}",
+      "manifestFailed": "başarısız",
+      "manifestNote": "ZIP içindeki tam manifest.csv, {total} satırın tamamını listeler.",
+      "stepsLabel": "Toplu işlem adımları"
     },
     "rowErrors": {
       "decode_mismatch": "Çözümlenen metin beklenen içerikle eşleşmedi",

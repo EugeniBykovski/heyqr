@@ -5288,7 +5288,17 @@
       "verified": "{n} verifierade",
       "failed": "{n} misslyckades",
       "zip": "ZIP",
-      "open": "Öppna"
+      "open": "Öppna",
+      "cols": {
+        "batch": "Batch",
+        "template": "Mall",
+        "started": "Startad",
+        "progress": "Förlopp",
+        "result": "Resultat"
+      },
+      "rows": "{n} rader",
+      "progressLabel": "Förlopp för {batch}",
+      "runningChip": "Körs"
     },
     "template": {
       "defaultName": "Produktetikett",
@@ -5355,7 +5365,8 @@
         "import": "Import",
         "map": "Kolumner",
         "check": "Kontroll",
-        "review": "Granskning"
+        "review": "Granskning",
+        "generate": "Generera"
       },
       "template": {
         "title": "Välj en mall",
@@ -5408,7 +5419,6 @@
         "title": "Kontrollera rader",
         "summary": "{rows} rader · {valid} klara{invalid, plural, =0 {} other { · {invalidN} behöver åtgärdas}}{skipped, plural, =0 {} other { · {skippedN} hoppades över}}",
         "filter": "Filtrera efter problem",
-        "skipAll": "Hoppa över alla rader som behöver åtgärdas",
         "allReady": "Alla {valid} rader är klara.",
         "fixSummary": "{skipped, plural, one {# rad} other {# rader}} överhoppade, {fixed} åtgärdade.",
         "allRows": "Alla rader",
@@ -5423,7 +5433,11 @@
         "skippedTitle": "{count, plural, one {# rad överhoppad} other {# rader överhoppade}}",
         "undoSkip": "Ångra",
         "next": "Granska {valid} koder",
-        "blocked": "Åtgärda eller hoppa över raderna ovan för att fortsätta."
+        "blocked": "Åtgärda eller hoppa över raderna ovan för att fortsätta.",
+        "applyAll": "Tillämpa alla föreslagna åtgärder",
+        "suggestSuffix": "Lägg till -{n} i det här filnamnet",
+        "suggestId": "Ta bort tecken som inte får finnas i ett filnamn → {id}",
+        "suggestKeep": "Behåll rad {row}, hoppa över den här"
       },
       "review": {
         "title": "Granska och generera",
@@ -5539,7 +5553,20 @@
       "downloadZip": "Ladda ner ZIP · {files} filer",
       "zipPreparing": "ZIP-filen förbereds.",
       "runAgain": "Kör en batch till med den här mallen",
-      "newerRevision": "Mallen har en nyare revision (rev {revision}); en ny batch använder den."
+      "newerRevision": "Mallen har en nyare revision (rev {revision}); en ny batch använder den.",
+      "manifestTitle": "manifest.csv",
+      "manifestCaption": "Rader i manifest.csv: verifierade rader först, sedan alla misslyckade rader",
+      "manifestCols": {
+        "id": "id",
+        "payload": "payload",
+        "filename": "filename",
+        "verification": "verification"
+      },
+      "manifestVerified": "verifierad",
+      "manifestRetried": "verifierad · nytt försök {n}",
+      "manifestFailed": "misslyckad",
+      "manifestNote": "Den fullständiga manifest.csv i ZIP-filen listar alla {total} rader.",
+      "stepsLabel": "Batchsteg"
     },
     "rowErrors": {
       "decode_mismatch": "Den avkodade texten stämde inte med det förväntade innehållet",

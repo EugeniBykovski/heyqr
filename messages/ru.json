@@ -5288,7 +5288,17 @@
       "verified": "Проверено: {n}",
       "failed": "С ошибкой: {n}",
       "zip": "ZIP",
-      "open": "Открыть"
+      "open": "Открыть",
+      "cols": {
+        "batch": "Пакет",
+        "template": "Шаблон",
+        "started": "Запущен",
+        "progress": "Прогресс",
+        "result": "Результат"
+      },
+      "rows": "Строк: {n}",
+      "progressLabel": "Прогресс пакета {batch}",
+      "runningChip": "Выполняется"
     },
     "template": {
       "defaultName": "Этикетка товара",
@@ -5355,7 +5365,8 @@
         "import": "Импорт",
         "map": "Столбцы",
         "check": "Проверка",
-        "review": "Обзор"
+        "review": "Обзор",
+        "generate": "Генерация"
       },
       "template": {
         "title": "Выберите шаблон",
@@ -5408,7 +5419,6 @@
         "title": "Проверка строк",
         "summary": "Строк: {rows} · готово: {valid}{invalid, plural, =0 {} other { · требуют внимания: {invalidN}}}{skipped, plural, =0 {} other { · пропущено: {skippedN}}}",
         "filter": "Фильтр по проблеме",
-        "skipAll": "Пропустить все строки, требующие внимания",
         "allReady": "Все строки готовы: {valid}.",
         "fixSummary": "{skipped, plural, one {Пропущена # строка} few {Пропущено # строки} many {Пропущено # строк} other {Пропущено # строки}}, исправлено: {fixed}.",
         "allRows": "Все строки",
@@ -5423,7 +5433,11 @@
         "skippedTitle": "{count, plural, one {Пропущена # строка} few {Пропущено # строки} many {Пропущено # строк} other {Пропущено # строки}}",
         "undoSkip": "Отменить",
         "next": "Проверить коды: {valid}",
-        "blocked": "Исправьте или пропустите строки выше, чтобы продолжить."
+        "blocked": "Исправьте или пропустите строки выше, чтобы продолжить.",
+        "applyAll": "Применить все предложенные исправления",
+        "suggestSuffix": "Добавить -{n} к этому имени файла",
+        "suggestId": "Удалить символы, недопустимые в имени файла → {id}",
+        "suggestKeep": "Оставить строку {row}, пропустить эту"
       },
       "review": {
         "title": "Обзор и создание",
@@ -5539,7 +5553,20 @@
       "downloadZip": "Скачать ZIP · файлов: {files}",
       "zipPreparing": "ZIP готовится.",
       "runAgain": "Запустить ещё один пакет с этим шаблоном",
-      "newerRevision": "У шаблона есть более новая ревизия (рев. {revision}); новый пакет использует её."
+      "newerRevision": "У шаблона есть более новая ревизия (рев. {revision}); новый пакет использует её.",
+      "manifestTitle": "manifest.csv",
+      "manifestCaption": "Строки manifest.csv: сначала проверенные, затем все строки с ошибкой",
+      "manifestCols": {
+        "id": "id",
+        "payload": "payload",
+        "filename": "filename",
+        "verification": "verification"
+      },
+      "manifestVerified": "проверено",
+      "manifestRetried": "проверено · повтор {n}",
+      "manifestFailed": "с ошибкой",
+      "manifestNote": "Полный manifest.csv в ZIP содержит все строки: {total}.",
+      "stepsLabel": "Шаги пакета"
     },
     "rowErrors": {
       "decode_mismatch": "Декодированный текст не совпал с ожидаемым содержимым",

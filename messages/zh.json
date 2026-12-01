@@ -5244,7 +5244,17 @@
       "verified": "{n} 个已验证",
       "failed": "{n} 个失败",
       "zip": "ZIP",
-      "open": "打开"
+      "open": "打开",
+      "cols": {
+        "batch": "批次",
+        "template": "模板",
+        "started": "开始时间",
+        "progress": "进度",
+        "result": "结果"
+      },
+      "rows": "{n} 行",
+      "progressLabel": "{batch} 的进度",
+      "runningChip": "运行中"
     },
     "template": {
       "defaultName": "产品标签",
@@ -5311,7 +5321,8 @@
         "import": "导入",
         "map": "列",
         "check": "检查",
-        "review": "确认"
+        "review": "确认",
+        "generate": "生成"
       },
       "template": {
         "title": "选择模板",
@@ -5364,7 +5375,6 @@
         "title": "检查行",
         "summary": "{rows} 行 · {valid} 行就绪{invalid, plural, =0 {} other { · {invalidN} 行需处理}}{skipped, plural, =0 {} other { · {skippedN} 行已跳过}}",
         "filter": "按问题筛选",
-        "skipAll": "跳过所有需处理的行",
         "allReady": "全部 {valid} 行均已就绪。",
         "fixSummary": "已跳过 {skipped, plural, other {# 行}}，已修正 {fixed} 行。",
         "allRows": "所有行",
@@ -5379,7 +5389,11 @@
         "skippedTitle": "{count, plural, other {已跳过 # 行}}",
         "undoSkip": "撤销",
         "next": "确认 {valid} 个码",
-        "blocked": "请修正或跳过上方的行以继续。"
+        "blocked": "请修正或跳过上方的行以继续。",
+        "applyAll": "应用所有建议的修正",
+        "suggestSuffix": "在此文件名后添加 -{n}",
+        "suggestId": "删除文件名中不允许的字符 → {id}",
+        "suggestKeep": "保留第 {row} 行，跳过此行"
       },
       "review": {
         "title": "确认并生成",
@@ -5495,7 +5509,20 @@
       "downloadZip": "下载 ZIP · {files} 个文件",
       "zipPreparing": "正在准备 ZIP。",
       "runAgain": "用此模板再运行一个批次",
-      "newerRevision": "此模板有更新的修订（rev {revision}），新批次将使用它。"
+      "newerRevision": "此模板有更新的修订（rev {revision}），新批次将使用它。",
+      "manifestTitle": "manifest.csv",
+      "manifestCaption": "manifest.csv 中的行：先列已验证的行，再列所有失败的行",
+      "manifestCols": {
+        "id": "id",
+        "payload": "payload",
+        "filename": "filename",
+        "verification": "verification"
+      },
+      "manifestVerified": "已验证",
+      "manifestRetried": "已验证 · 重试 {n}",
+      "manifestFailed": "失败",
+      "manifestNote": "ZIP 中完整的 manifest.csv 列出全部 {total} 行。",
+      "stepsLabel": "批次步骤"
     },
     "rowErrors": {
       "decode_mismatch": "解码出的文本与预期内容不符",

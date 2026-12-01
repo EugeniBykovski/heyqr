@@ -5292,7 +5292,17 @@
       "verified": "Zweryfikowane: {n}",
       "failed": "Nieudane: {n}",
       "zip": "ZIP",
-      "open": "Otwórz"
+      "open": "Otwórz",
+      "cols": {
+        "batch": "Partia",
+        "template": "Szablon",
+        "started": "Rozpoczęto",
+        "progress": "Postęp",
+        "result": "Wynik"
+      },
+      "rows": "Wiersze: {n}",
+      "progressLabel": "Postęp partii {batch}",
+      "runningChip": "W toku"
     },
     "template": {
       "defaultName": "Etykieta produktu",
@@ -5359,7 +5369,8 @@
         "import": "Import",
         "map": "Kolumny",
         "check": "Sprawdzenie",
-        "review": "Podsumowanie"
+        "review": "Podsumowanie",
+        "generate": "Generowanie"
       },
       "template": {
         "title": "Wybierz szablon",
@@ -5412,7 +5423,6 @@
         "title": "Sprawdź wiersze",
         "summary": "Wiersze: {rows} · gotowe: {valid}{invalid, plural, =0 {} other { · wymagają uwagi: {invalidN}}}{skipped, plural, =0 {} other { · pominięte: {skippedN}}}",
         "filter": "Filtruj według problemu",
-        "skipAll": "Pomiń wszystkie wiersze wymagające uwagi",
         "allReady": "Wszystkie wiersze są gotowe: {valid}.",
         "fixSummary": "{skipped, plural, one {Pominięto # wiersz} few {Pominięto # wiersze} many {Pominięto # wierszy} other {Pominięto # wiersza}}, poprawiono: {fixed}.",
         "allRows": "Wszystkie wiersze",
@@ -5427,7 +5437,11 @@
         "skippedTitle": "{count, plural, one {Pominięto # wiersz} few {Pominięto # wiersze} many {Pominięto # wierszy} other {Pominięto # wiersza}}",
         "undoSkip": "Cofnij",
         "next": "Przejrzyj kody: {valid}",
-        "blocked": "Popraw lub pomiń powyższe wiersze, aby kontynuować."
+        "blocked": "Popraw lub pomiń powyższe wiersze, aby kontynuować.",
+        "applyAll": "Zastosuj wszystkie sugerowane poprawki",
+        "suggestSuffix": "Dodaj -{n} do tej nazwy pliku",
+        "suggestId": "Usuń znaki niedozwolone w nazwie pliku → {id}",
+        "suggestKeep": "Zachowaj wiersz {row}, pomiń ten"
       },
       "review": {
         "title": "Przejrzyj i wygeneruj",
@@ -5543,7 +5557,20 @@
       "downloadZip": "Pobierz ZIP · pliki: {files}",
       "zipPreparing": "ZIP jest przygotowywany.",
       "runAgain": "Uruchom kolejną partię z tym szablonem",
-      "newerRevision": "Szablon ma nowszą wersję (wer. {revision}); nowa partia jej użyje."
+      "newerRevision": "Szablon ma nowszą wersję (wer. {revision}); nowa partia jej użyje.",
+      "manifestTitle": "manifest.csv",
+      "manifestCaption": "Wiersze manifest.csv: najpierw zweryfikowane, potem wszystkie nieudane",
+      "manifestCols": {
+        "id": "id",
+        "payload": "payload",
+        "filename": "filename",
+        "verification": "verification"
+      },
+      "manifestVerified": "zweryfikowane",
+      "manifestRetried": "zweryfikowane · ponowienie {n}",
+      "manifestFailed": "nieudane",
+      "manifestNote": "Pełny manifest.csv w pliku ZIP zawiera wszystkie wiersze: {total}.",
+      "stepsLabel": "Kroki partii"
     },
     "rowErrors": {
       "decode_mismatch": "Zdekodowany tekst nie zgadza się z oczekiwaną treścią",

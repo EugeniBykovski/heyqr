@@ -2,9 +2,9 @@ import { layoutCapacity } from "@heyqr/qr-core";
 import { describe, expect, it } from "vitest";
 import { designToLayout, DEFAULT_DESIGN } from "../../qr";
 import { manifestCsv } from "./manifest";
-import { checkRows, guessMapping, rowPayload } from "./rows";
+import { checkRows, guessMapping, rowPayload, suggestSuffix } from "./rows";
 import { parseTable } from "./table";
-import { filenameFor, templateProblems, templateVariables, type BatchPatterns } from "./template";
+import { filenameFor, templateProblems, templateVariables, withoutIllegal, type BatchPatterns } from "./template";
 
 const URL_TPL: BatchPatterns = {
   kind: "url",
@@ -157,6 +157,35 @@ describe("Batch Studio row checks (HEY-213)", () => {
       ["product-cafe-1.svg", null],
       ["product-cafe-1.svg", "filename_collision"],
     ]);
+  });
+
+  it("suggests a deterministic suffix for a colliding filename and revalidates once it's accepted (BT-12)", () => {
+    const header = ["serial"];
+    const rows = [["001122-A"], ["001122-a"], ["001122-a-2"]];
+    const run = (suffixes?: (number | null)[]) => {
+      const r = checkRows({ patterns: URL_TPL, layout, format: "svg", header, rows, mapping: { id: "serial" }, suffixes });
+      if (!r.ok) throw new Error(r.problem);
+      return r;
+    };
+    const before = run();
+    expect(before.rows.map((x) => x.issue)).toEqual([null, "filename_collision", null]);
+    // "-2" is taken by row 4 ("product-001122-a-2.svg"), so the first free suffix is 3, every time.
+    expect(suggestSuffix(before.rows, 1, URL_TPL, "svg")).toBe(3);
+    expect(suggestSuffix(before.rows, 1, URL_TPL, "svg")).toBe(3);
+    const after = run([null, 3, null]);
+    expect(after.rows.map((x) => [x.filename, x.issue])).toEqual([
+      ["product-001122-a.svg", null],
+      ["product-001122-a-3.svg", null],
+      ["product-001122-a-2.svg", null],
+    ]);
+    // A suffix that collides again is caught by the same check.
+    expect(run([null, 2, null]).rows[2]?.issue).toBe("filename_collision");
+  });
+
+  it("suggests the ID without the characters a filename can't hold (BT-11)", () => {
+    expect(withoutIllegal("001121/")).toBe("001121");
+    expect(withoutIllegal("a:b*c")).toBe("abc");
+    expect(withoutIllegal("///")).toBe("");
   });
 
   it("refuses a payload just over the layout's capacity and accepts one at the limit", () => {

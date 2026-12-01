@@ -5264,7 +5264,17 @@
       "verified": "{n} सत्यापित",
       "failed": "{n} विफल",
       "zip": "ZIP",
-      "open": "खोलें"
+      "open": "खोलें",
+      "cols": {
+        "batch": "बैच",
+        "template": "टेम्पलेट",
+        "started": "शुरू हुआ",
+        "progress": "प्रगति",
+        "result": "परिणाम"
+      },
+      "rows": "{n} पंक्तियाँ",
+      "progressLabel": "{batch} की प्रगति",
+      "runningChip": "चल रहा है"
     },
     "template": {
       "defaultName": "प्रोडक्ट लेबल",
@@ -5331,7 +5341,8 @@
         "import": "इंपोर्ट",
         "map": "कॉलम",
         "check": "जाँच",
-        "review": "समीक्षा"
+        "review": "समीक्षा",
+        "generate": "जनरेट करें"
       },
       "template": {
         "title": "टेम्पलेट चुनें",
@@ -5384,7 +5395,6 @@
         "title": "पंक्तियाँ जाँचें",
         "summary": "{rows} पंक्तियाँ · {valid} तैयार{invalid, plural, =0 {} other { · {invalidN} पर ध्यान देना है}}{skipped, plural, =0 {} other { · {skippedN} छोड़ी गईं}}",
         "filter": "समस्या के अनुसार फ़िल्टर करें",
-        "skipAll": "ध्यान देने वाली सभी पंक्तियाँ छोड़ें",
         "allReady": "सभी {valid} पंक्तियाँ तैयार हैं।",
         "fixSummary": "{skipped, plural, one {# पंक्ति} other {# पंक्तियाँ}} छोड़ी गईं, {fixed} ठीक की गईं।",
         "allRows": "सभी पंक्तियाँ",
@@ -5399,7 +5409,11 @@
         "skippedTitle": "{count, plural, one {# पंक्ति छोड़ी गई} other {# पंक्तियाँ छोड़ी गईं}}",
         "undoSkip": "पहले जैसा करें",
         "next": "{valid} कोड की समीक्षा करें",
-        "blocked": "आगे बढ़ने के लिए ऊपर की पंक्तियाँ ठीक करें या छोड़ दें।"
+        "blocked": "आगे बढ़ने के लिए ऊपर की पंक्तियाँ ठीक करें या छोड़ दें।",
+        "applyAll": "सभी सुझाए गए सुधार लागू करें",
+        "suggestSuffix": "इस फ़ाइल नाम में -{n} जोड़ें",
+        "suggestId": "वे वर्ण हटाएँ जो फ़ाइल नाम में नहीं आ सकते → {id}",
+        "suggestKeep": "पंक्ति {row} रखें, इसे छोड़ें"
       },
       "review": {
         "title": "समीक्षा करें और बनाएँ",
@@ -5515,7 +5529,20 @@
       "downloadZip": "ZIP डाउनलोड करें · {files} फ़ाइलें",
       "zipPreparing": "ZIP तैयार किया जा रहा है।",
       "runAgain": "इस टेम्पलेट से एक और बैच चलाएँ",
-      "newerRevision": "टेम्पलेट का नया संशोधन है (rev {revision}); नया बैच उसी का इस्तेमाल करता है।"
+      "newerRevision": "टेम्पलेट का नया संशोधन है (rev {revision}); नया बैच उसी का इस्तेमाल करता है।",
+      "manifestTitle": "manifest.csv",
+      "manifestCaption": "manifest.csv की पंक्तियाँ: पहले सत्यापित पंक्तियाँ, फिर सभी विफल पंक्तियाँ",
+      "manifestCols": {
+        "id": "id",
+        "payload": "payload",
+        "filename": "filename",
+        "verification": "verification"
+      },
+      "manifestVerified": "सत्यापित",
+      "manifestRetried": "सत्यापित · दोबारा कोशिश {n}",
+      "manifestFailed": "विफल",
+      "manifestNote": "ZIP में पूरी manifest.csv में सभी {total} पंक्तियाँ हैं।",
+      "stepsLabel": "बैच के चरण"
     },
     "rowErrors": {
       "decode_mismatch": "डिकोड किया गया टेक्स्ट अपेक्षित कंटेंट से मेल नहीं खाया",

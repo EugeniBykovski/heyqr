@@ -5300,7 +5300,17 @@
       "verified": "{n} verificados",
       "failed": "{n} con error",
       "zip": "ZIP",
-      "open": "Abrir"
+      "open": "Abrir",
+      "cols": {
+        "batch": "Lote",
+        "template": "Plantilla",
+        "started": "Inicio",
+        "progress": "Progreso",
+        "result": "Resultado"
+      },
+      "rows": "{n} filas",
+      "progressLabel": "Progreso de {batch}",
+      "runningChip": "En curso"
     },
     "template": {
       "defaultName": "Etiqueta de producto",
@@ -5367,7 +5377,8 @@
         "import": "Importar",
         "map": "Columnas",
         "check": "Comprobar",
-        "review": "Revisar"
+        "review": "Revisar",
+        "generate": "Generar"
       },
       "template": {
         "title": "Elige una plantilla",
@@ -5420,7 +5431,6 @@
         "title": "Comprobar filas",
         "summary": "{rows} filas · {valid} listas{invalid, plural, =0 {} other { · {invalidN} requieren atención}}{skipped, plural, =0 {} other { · {skippedN} omitidas}}",
         "filter": "Filtrar por problema",
-        "skipAll": "Omitir todas las filas que requieren atención",
         "allReady": "Las {valid} filas están listas.",
         "fixSummary": "{skipped, plural, one {# fila omitida} many {# filas omitidas} other {# filas omitidas}}, {fixed} corregidas.",
         "allRows": "Todas las filas",
@@ -5435,7 +5445,11 @@
         "skippedTitle": "{count, plural, one {# fila omitida} many {# filas omitidas} other {# filas omitidas}}",
         "undoSkip": "Deshacer",
         "next": "Revisar {valid} códigos",
-        "blocked": "Corrige u omite las filas de arriba para continuar."
+        "blocked": "Corrige u omite las filas de arriba para continuar.",
+        "applyAll": "Aplicar todas las correcciones sugeridas",
+        "suggestSuffix": "Añadir -{n} a este nombre de archivo",
+        "suggestId": "Quitar los caracteres no válidos en un nombre de archivo → {id}",
+        "suggestKeep": "Mantener la fila {row} y omitir esta"
       },
       "review": {
         "title": "Revisar y generar",
@@ -5551,7 +5565,20 @@
       "downloadZip": "Descargar ZIP · {files} archivos",
       "zipPreparing": "Se está preparando el ZIP.",
       "runAgain": "Ejecutar otro lote con esta plantilla",
-      "newerRevision": "La plantilla tiene una revisión más reciente (rev. {revision}); un nuevo lote la usará."
+      "newerRevision": "La plantilla tiene una revisión más reciente (rev. {revision}); un nuevo lote la usará.",
+      "manifestTitle": "manifest.csv",
+      "manifestCaption": "Filas de manifest.csv: primero las verificadas y después todas las filas con error",
+      "manifestCols": {
+        "id": "id",
+        "payload": "payload",
+        "filename": "filename",
+        "verification": "verification"
+      },
+      "manifestVerified": "verificado",
+      "manifestRetried": "verificado · reintento {n}",
+      "manifestFailed": "con error",
+      "manifestNote": "El manifest.csv completo del ZIP incluye las {total} filas.",
+      "stepsLabel": "Pasos del lote"
     },
     "rowErrors": {
       "decode_mismatch": "El texto decodificado no coincidió con el contenido esperado",

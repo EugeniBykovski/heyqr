@@ -5306,7 +5306,17 @@
       "verified": "{n} vérifiés",
       "failed": "{n} en échec",
       "zip": "ZIP",
-      "open": "Ouvrir"
+      "open": "Ouvrir",
+      "cols": {
+        "batch": "Lot",
+        "template": "Modèle",
+        "started": "Lancé",
+        "progress": "Progression",
+        "result": "Résultat"
+      },
+      "rows": "{n} lignes",
+      "progressLabel": "Progression de {batch}",
+      "runningChip": "En cours"
     },
     "template": {
       "defaultName": "Étiquette produit",
@@ -5373,7 +5383,8 @@
         "import": "Import",
         "map": "Colonnes",
         "check": "Vérification",
-        "review": "Récapitulatif"
+        "review": "Récapitulatif",
+        "generate": "Génération"
       },
       "template": {
         "title": "Choisir un modèle",
@@ -5426,7 +5437,6 @@
         "title": "Vérifier les lignes",
         "summary": "{rows} lignes · {valid} prêtes{invalid, plural, =0 {} other { · {invalidN} à corriger}}{skipped, plural, =0 {} other { · {skippedN} ignorées}}",
         "filter": "Filtrer par problème",
-        "skipAll": "Ignorer toutes les lignes à corriger",
         "allReady": "Les {valid} lignes sont prêtes.",
         "fixSummary": "{skipped, plural, one {# ligne ignorée} many {# lignes ignorées} other {# lignes ignorées}}, {fixed} corrigées.",
         "allRows": "Toutes les lignes",
@@ -5441,7 +5451,11 @@
         "skippedTitle": "{count, plural, one {# ligne ignorée} many {# lignes ignorées} other {# lignes ignorées}}",
         "undoSkip": "Annuler",
         "next": "Vérifier {valid} codes",
-        "blocked": "Corrigez ou ignorez les lignes ci-dessus pour continuer."
+        "blocked": "Corrigez ou ignorez les lignes ci-dessus pour continuer.",
+        "applyAll": "Appliquer toutes les corrections suggérées",
+        "suggestSuffix": "Ajouter -{n} à ce nom de fichier",
+        "suggestId": "Retirer les caractères interdits dans un nom de fichier → {id}",
+        "suggestKeep": "Garder la ligne {row}, ignorer celle-ci"
       },
       "review": {
         "title": "Vérifier et générer",
@@ -5557,7 +5571,20 @@
       "downloadZip": "Télécharger le ZIP · {files} fichiers",
       "zipPreparing": "Le ZIP est en cours de préparation.",
       "runAgain": "Lancer un autre lot avec ce modèle",
-      "newerRevision": "Le modèle a une révision plus récente (rév. {revision}) ; un nouveau lot l’utilise."
+      "newerRevision": "Le modèle a une révision plus récente (rév. {revision}) ; un nouveau lot l’utilise.",
+      "manifestTitle": "manifest.csv",
+      "manifestCaption": "Lignes de manifest.csv : d’abord les lignes vérifiées, puis toutes les lignes en échec",
+      "manifestCols": {
+        "id": "id",
+        "payload": "payload",
+        "filename": "filename",
+        "verification": "verification"
+      },
+      "manifestVerified": "vérifié",
+      "manifestRetried": "vérifié · nouvel essai {n}",
+      "manifestFailed": "en échec",
+      "manifestNote": "Le fichier manifest.csv complet du ZIP liste les {total} lignes.",
+      "stepsLabel": "Étapes du lot"
     },
     "rowErrors": {
       "decode_mismatch": "Le texte décodé ne correspondait pas au contenu attendu",

@@ -5299,7 +5299,17 @@
       "verified": "{n} geprüft",
       "failed": "{n} fehlgeschlagen",
       "zip": "ZIP",
-      "open": "Öffnen"
+      "open": "Öffnen",
+      "cols": {
+        "batch": "Batch",
+        "template": "Vorlage",
+        "started": "Gestartet",
+        "progress": "Fortschritt",
+        "result": "Ergebnis"
+      },
+      "rows": "{n} Zeilen",
+      "progressLabel": "Fortschritt von {batch}",
+      "runningChip": "Läuft"
     },
     "template": {
       "defaultName": "Produktetikett",
@@ -5366,7 +5376,8 @@
         "import": "Import",
         "map": "Spalten",
         "check": "Prüfen",
-        "review": "Übersicht"
+        "review": "Übersicht",
+        "generate": "Erzeugen"
       },
       "template": {
         "title": "Vorlage wählen",
@@ -5419,7 +5430,6 @@
         "title": "Zeilen prüfen",
         "summary": "{rows} Zeilen · {valid} bereit{invalid, plural, =0 {} other { · {invalidN} brauchen Aufmerksamkeit}}{skipped, plural, =0 {} other { · {skippedN} übersprungen}}",
         "filter": "Nach Problem filtern",
-        "skipAll": "Alle Zeilen überspringen, die Aufmerksamkeit brauchen",
         "allReady": "Alle {valid} Zeilen sind bereit.",
         "fixSummary": "{skipped, plural, one {# Zeile} other {# Zeilen}} übersprungen, {fixed} korrigiert.",
         "allRows": "Alle Zeilen",
@@ -5434,7 +5444,11 @@
         "skippedTitle": "{count, plural, one {# Zeile übersprungen} other {# Zeilen übersprungen}}",
         "undoSkip": "Rückgängig",
         "next": "{valid} Codes prüfen",
-        "blocked": "Korrigiere oder überspringe die Zeilen oben, um fortzufahren."
+        "blocked": "Korrigiere oder überspringe die Zeilen oben, um fortzufahren.",
+        "applyAll": "Alle Korrekturvorschläge übernehmen",
+        "suggestSuffix": "-{n} an diesen Dateinamen anhängen",
+        "suggestId": "Zeichen entfernen, die ein Dateiname nicht enthalten darf → {id}",
+        "suggestKeep": "Zeile {row} behalten, diese überspringen"
       },
       "review": {
         "title": "Prüfen und erstellen",
@@ -5550,7 +5564,20 @@
       "downloadZip": "ZIP herunterladen · {files} Dateien",
       "zipPreparing": "Das ZIP wird vorbereitet.",
       "runAgain": "Weiteren Batch mit dieser Vorlage starten",
-      "newerRevision": "Die Vorlage hat eine neuere Revision (Rev. {revision}); ein neuer Batch verwendet sie."
+      "newerRevision": "Die Vorlage hat eine neuere Revision (Rev. {revision}); ein neuer Batch verwendet sie.",
+      "manifestTitle": "manifest.csv",
+      "manifestCaption": "Zeilen der manifest.csv: zuerst geprüfte Zeilen, dann alle fehlgeschlagenen",
+      "manifestCols": {
+        "id": "id",
+        "payload": "payload",
+        "filename": "filename",
+        "verification": "verification"
+      },
+      "manifestVerified": "geprüft",
+      "manifestRetried": "geprüft · Wiederholung {n}",
+      "manifestFailed": "fehlgeschlagen",
+      "manifestNote": "Die vollständige manifest.csv im ZIP listet alle {total} Zeilen auf.",
+      "stepsLabel": "Batch-Schritte"
     },
     "rowErrors": {
       "decode_mismatch": "Der dekodierte Text stimmte nicht mit dem erwarteten Inhalt überein",

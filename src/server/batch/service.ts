@@ -79,6 +79,8 @@ export const launchSchema = z.object({
     .min(1)
     .max(BATCH_MAX_ROWS + 1),
   sheetRows: z.array(z.number().int().positive()),
+  /** Accepted collision fixes (BT-12), per row: a filename suffix or null. The names are checked again here. */
+  suffixes: z.array(z.number().int().min(2).max(999).nullable()).optional(),
   mapping: z.record(z.string(), z.string()),
   skipped: z.number().int().min(0).max(1_000_000),
 });
@@ -94,7 +96,12 @@ export type LaunchResult =
 
 export async function launch(userId: string, raw: unknown): Promise<LaunchResult> {
   const parsed = launchSchema.safeParse(raw);
-  if (!parsed.success || parsed.data.sheetRows.length !== parsed.data.rows.length) return { ok: false, status: 400, error: "invalid" };
+  if (
+    !parsed.success ||
+    parsed.data.sheetRows.length !== parsed.data.rows.length ||
+    (parsed.data.suffixes && parsed.data.suffixes.length !== parsed.data.rows.length)
+  )
+    return { ok: false, status: 400, error: "invalid" };
   const input = parsed.data;
   if (!batchStore()) return { ok: false, status: 503, error: "storage_unavailable" };
   const found = await templateRevision(db, userId, input.templateId, input.revision);
@@ -109,6 +116,7 @@ export async function launch(userId: string, raw: unknown): Promise<LaunchResult
     rows: input.rows,
     mapping: input.mapping,
     sheetRows: input.sheetRows,
+    suffixes: input.suffixes,
   });
   if (!checked.ok) return { ok: false, status: 422, error: checked.problem, detail: checked };
   if (checked.invalid) {

@@ -5276,7 +5276,17 @@
       "verified": "{n} verified",
       "failed": "{n} failed",
       "zip": "ZIP",
-      "open": "Open"
+      "open": "Open",
+      "cols": {
+        "batch": "Batch",
+        "template": "Template",
+        "started": "Started",
+        "progress": "Progress",
+        "result": "Result"
+      },
+      "rows": "{n} rows",
+      "progressLabel": "Progress of {batch}",
+      "runningChip": "Running"
     },
     "template": {
       "defaultName": "Product label",
@@ -5343,7 +5353,8 @@
         "import": "Import",
         "map": "Columns",
         "check": "Check",
-        "review": "Review"
+        "review": "Review",
+        "generate": "Generate"
       },
       "template": {
         "title": "Choose a template",
@@ -5396,7 +5407,6 @@
         "title": "Check rows",
         "summary": "{rows} rows · {valid} ready{invalid, plural, =0 {} other { · {invalidN} need attention}}{skipped, plural, =0 {} other { · {skippedN} skipped}}",
         "filter": "Filter by issue",
-        "skipAll": "Skip all rows that need attention",
         "allReady": "All {valid} rows are ready.",
         "fixSummary": "{skipped, plural, one {# row} other {# rows}} skipped, {fixed} fixed.",
         "allRows": "All rows",
@@ -5411,7 +5421,11 @@
         "skippedTitle": "{count, plural, one {# row skipped} other {# rows skipped}}",
         "undoSkip": "Undo",
         "next": "Review {valid} codes",
-        "blocked": "Fix or skip the rows above to continue."
+        "blocked": "Fix or skip the rows above to continue.",
+        "applyAll": "Apply all suggested fixes",
+        "suggestSuffix": "Add -{n} to this filename",
+        "suggestId": "Remove the characters a filename can’t hold → {id}",
+        "suggestKeep": "Keep row {row}, skip this one"
       },
       "review": {
         "title": "Review and generate",
@@ -5527,7 +5541,20 @@
       "downloadZip": "Download ZIP · {files} files",
       "zipPreparing": "The ZIP is being prepared.",
       "runAgain": "Run another batch with this template",
-      "newerRevision": "The template has a newer revision (rev {revision}); a new batch uses it."
+      "newerRevision": "The template has a newer revision (rev {revision}); a new batch uses it.",
+      "manifestTitle": "manifest.csv",
+      "manifestCaption": "Rows of manifest.csv: verified rows first, then every row that failed",
+      "manifestCols": {
+        "id": "id",
+        "payload": "payload",
+        "filename": "filename",
+        "verification": "verification"
+      },
+      "manifestVerified": "verified",
+      "manifestRetried": "verified · retry {n}",
+      "manifestFailed": "failed",
+      "manifestNote": "The full manifest.csv in the ZIP lists all {total} rows.",
+      "stepsLabel": "Batch steps"
     },
     "rowErrors": {
       "decode_mismatch": "Decoded text didn’t match the expected content",

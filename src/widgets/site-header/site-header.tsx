@@ -67,6 +67,13 @@ export async function SiteHeader() {
             <span className="max-lg:sr-only">{t("developers")}</span>
           </NavLink>
           {user ? <NavLink href="/dashboard">{t("myCodes")}</NavLink> : null}
+          {/* HEY-213: Batch Studio beside My QR codes for signed-in owners (design BT-01 header), from 1024 px where it
+              fits on one line; narrower, it's in the account menu. */}
+          {user ? (
+            <NavLink href="/batch" className="max-lg:hidden">
+              {t("batch")}
+            </NavLink>
+          ) : null}
         </nav>
         <div className="ms-auto flex items-center gap-3 md:gap-4 lg:gap-5">
           <LanguageSwitch />

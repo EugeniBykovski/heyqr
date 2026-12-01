@@ -5287,7 +5287,17 @@
       "verified": "Перевірено: {n}",
       "failed": "З помилкою: {n}",
       "zip": "ZIP",
-      "open": "Відкрити"
+      "open": "Відкрити",
+      "cols": {
+        "batch": "Пакет",
+        "template": "Шаблон",
+        "started": "Запущено",
+        "progress": "Прогрес",
+        "result": "Результат"
+      },
+      "rows": "Рядків: {n}",
+      "progressLabel": "Прогрес пакета {batch}",
+      "runningChip": "Виконується"
     },
     "template": {
       "defaultName": "Етикетка товару",
@@ -5354,7 +5364,8 @@
         "import": "Імпорт",
         "map": "Стовпці",
         "check": "Перевірка",
-        "review": "Огляд"
+        "review": "Огляд",
+        "generate": "Генерація"
       },
       "template": {
         "title": "Виберіть шаблон",
@@ -5407,7 +5418,6 @@
         "title": "Перевірка рядків",
         "summary": "Рядків: {rows} · готово: {valid}{invalid, plural, =0 {} other { · потребують уваги: {invalidN}}}{skipped, plural, =0 {} other { · пропущено: {skippedN}}}",
         "filter": "Фільтр за проблемою",
-        "skipAll": "Пропустити всі рядки, що потребують уваги",
         "allReady": "Усі рядки готові: {valid}.",
         "fixSummary": "{skipped, plural, one {Пропущено # рядок} few {Пропущено # рядки} many {Пропущено # рядків} other {Пропущено # рядка}}, виправлено: {fixed}.",
         "allRows": "Усі рядки",
@@ -5422,7 +5432,11 @@
         "skippedTitle": "{count, plural, one {Пропущено # рядок} few {Пропущено # рядки} many {Пропущено # рядків} other {Пропущено # рядка}}",
         "undoSkip": "Скасувати",
         "next": "Переглянути коди: {valid}",
-        "blocked": "Виправте або пропустіть рядки вище, щоб продовжити."
+        "blocked": "Виправте або пропустіть рядки вище, щоб продовжити.",
+        "applyAll": "Застосувати всі запропоновані виправлення",
+        "suggestSuffix": "Додати -{n} до цього імені файлу",
+        "suggestId": "Видалити символи, неприпустимі в імені файлу → {id}",
+        "suggestKeep": "Залишити рядок {row}, пропустити цей"
       },
       "review": {
         "title": "Огляд і створення",
@@ -5538,7 +5552,20 @@
       "downloadZip": "Завантажити ZIP · файлів: {files}",
       "zipPreparing": "ZIP готується.",
       "runAgain": "Запустити ще один пакет із цим шаблоном",
-      "newerRevision": "Шаблон має новішу ревізію (рев. {revision}); новий пакет використає її."
+      "newerRevision": "Шаблон має новішу ревізію (рев. {revision}); новий пакет використає її.",
+      "manifestTitle": "manifest.csv",
+      "manifestCaption": "Рядки manifest.csv: спочатку перевірені, потім усі рядки з помилкою",
+      "manifestCols": {
+        "id": "id",
+        "payload": "payload",
+        "filename": "filename",
+        "verification": "verification"
+      },
+      "manifestVerified": "перевірено",
+      "manifestRetried": "перевірено · повтор {n}",
+      "manifestFailed": "з помилкою",
+      "manifestNote": "Повний manifest.csv у ZIP містить усі рядки: {total}.",
+      "stepsLabel": "Кроки пакета"
     },
     "rowErrors": {
       "decode_mismatch": "Декодований текст не збігся з очікуваним вмістом",

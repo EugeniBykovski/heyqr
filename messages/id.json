@@ -5296,7 +5296,17 @@
       "verified": "{n} terverifikasi",
       "failed": "{n} gagal",
       "zip": "ZIP",
-      "open": "Buka"
+      "open": "Buka",
+      "cols": {
+        "batch": "Batch",
+        "template": "Templat",
+        "started": "Dimulai",
+        "progress": "Progres",
+        "result": "Hasil"
+      },
+      "rows": "{n} baris",
+      "progressLabel": "Progres {batch}",
+      "runningChip": "Berjalan"
     },
     "template": {
       "defaultName": "Label produk",
@@ -5363,7 +5373,8 @@
         "import": "Impor",
         "map": "Kolom",
         "check": "Periksa",
-        "review": "Tinjau"
+        "review": "Tinjau",
+        "generate": "Buat"
       },
       "template": {
         "title": "Pilih templat",
@@ -5416,7 +5427,6 @@
         "title": "Periksa baris",
         "summary": "{rows} baris · {valid} siap{invalid, plural, =0 {} other { · {invalidN} perlu diperhatikan}}{skipped, plural, =0 {} other { · {skippedN} dilewati}}",
         "filter": "Filter menurut masalah",
-        "skipAll": "Lewati semua baris yang perlu diperhatikan",
         "allReady": "Semua {valid} baris siap.",
         "fixSummary": "{skipped, plural, other {# baris}} dilewati, {fixed} diperbaiki.",
         "allRows": "Semua baris",
@@ -5431,7 +5441,11 @@
         "skippedTitle": "{count, plural, other {# baris dilewati}}",
         "undoSkip": "Urungkan",
         "next": "Tinjau {valid} kode",
-        "blocked": "Perbaiki atau lewati baris di atas untuk melanjutkan."
+        "blocked": "Perbaiki atau lewati baris di atas untuk melanjutkan.",
+        "applyAll": "Terapkan semua perbaikan yang disarankan",
+        "suggestSuffix": "Tambahkan -{n} ke nama file ini",
+        "suggestId": "Hapus karakter yang tidak boleh ada di nama file → {id}",
+        "suggestKeep": "Pertahankan baris {row}, lewati yang ini"
       },
       "review": {
         "title": "Tinjau dan buat",
@@ -5547,7 +5561,20 @@
       "downloadZip": "Unduh ZIP · {files} file",
       "zipPreparing": "ZIP sedang disiapkan.",
       "runAgain": "Jalankan batch lain dengan templat ini",
-      "newerRevision": "Templat ini memiliki revisi yang lebih baru (rev {revision}); batch baru akan menggunakannya."
+      "newerRevision": "Templat ini memiliki revisi yang lebih baru (rev {revision}); batch baru akan menggunakannya.",
+      "manifestTitle": "manifest.csv",
+      "manifestCaption": "Baris manifest.csv: baris terverifikasi lebih dulu, lalu semua baris yang gagal",
+      "manifestCols": {
+        "id": "id",
+        "payload": "payload",
+        "filename": "filename",
+        "verification": "verification"
+      },
+      "manifestVerified": "terverifikasi",
+      "manifestRetried": "terverifikasi · coba ulang {n}",
+      "manifestFailed": "gagal",
+      "manifestNote": "manifest.csv lengkap di dalam ZIP mencantumkan semua {total} baris.",
+      "stepsLabel": "Langkah batch"
     },
     "rowErrors": {
       "decode_mismatch": "Teks hasil dekode tidak cocok dengan konten yang diharapkan",

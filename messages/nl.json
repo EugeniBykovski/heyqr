@@ -5295,7 +5295,17 @@
       "verified": "{n} gecontroleerd",
       "failed": "{n} mislukt",
       "zip": "ZIP",
-      "open": "Openen"
+      "open": "Openen",
+      "cols": {
+        "batch": "Batch",
+        "template": "Sjabloon",
+        "started": "Gestart",
+        "progress": "Voortgang",
+        "result": "Resultaat"
+      },
+      "rows": "{n} rijen",
+      "progressLabel": "Voortgang van {batch}",
+      "runningChip": "Bezig"
     },
     "template": {
       "defaultName": "Productlabel",
@@ -5362,7 +5372,8 @@
         "import": "Importeren",
         "map": "Kolommen",
         "check": "Controle",
-        "review": "Overzicht"
+        "review": "Overzicht",
+        "generate": "Genereren"
       },
       "template": {
         "title": "Kies een sjabloon",
@@ -5415,7 +5426,6 @@
         "title": "Rijen controleren",
         "summary": "{rows} rijen · {valid} klaar{invalid, plural, =0 {} other { · {invalidN} vragen aandacht}}{skipped, plural, =0 {} other { · {skippedN} overgeslagen}}",
         "filter": "Filteren op probleem",
-        "skipAll": "Alle rijen die aandacht vragen overslaan",
         "allReady": "Alle {valid} rijen zijn klaar.",
         "fixSummary": "{skipped, plural, one {# rij} other {# rijen}} overgeslagen, {fixed} opgelost.",
         "allRows": "Alle rijen",
@@ -5430,7 +5440,11 @@
         "skippedTitle": "{count, plural, one {# rij overgeslagen} other {# rijen overgeslagen}}",
         "undoSkip": "Ongedaan maken",
         "next": "{valid} codes bekijken",
-        "blocked": "Corrigeer of sla de rijen hierboven over om verder te gaan."
+        "blocked": "Corrigeer of sla de rijen hierboven over om verder te gaan.",
+        "applyAll": "Alle voorgestelde oplossingen toepassen",
+        "suggestSuffix": "-{n} aan deze bestandsnaam toevoegen",
+        "suggestId": "Tekens verwijderen die niet in een bestandsnaam mogen → {id}",
+        "suggestKeep": "Rij {row} behouden, deze overslaan"
       },
       "review": {
         "title": "Controleren en genereren",
@@ -5546,7 +5560,20 @@
       "downloadZip": "ZIP downloaden · {files} bestanden",
       "zipPreparing": "De ZIP wordt voorbereid.",
       "runAgain": "Nog een batch starten met dit sjabloon",
-      "newerRevision": "Het sjabloon heeft een nieuwere revisie (rev {revision}); een nieuwe batch gebruikt die."
+      "newerRevision": "Het sjabloon heeft een nieuwere revisie (rev {revision}); een nieuwe batch gebruikt die.",
+      "manifestTitle": "manifest.csv",
+      "manifestCaption": "Rijen van manifest.csv: eerst gecontroleerde rijen, daarna alle mislukte rijen",
+      "manifestCols": {
+        "id": "id",
+        "payload": "payload",
+        "filename": "filename",
+        "verification": "verification"
+      },
+      "manifestVerified": "gecontroleerd",
+      "manifestRetried": "gecontroleerd · nieuwe poging {n}",
+      "manifestFailed": "mislukt",
+      "manifestNote": "De volledige manifest.csv in de ZIP bevat alle {total} rijen.",
+      "stepsLabel": "Batchstappen"
     },
     "rowErrors": {
       "decode_mismatch": "De gedecodeerde tekst kwam niet overeen met de verwachte inhoud",

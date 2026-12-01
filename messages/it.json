@@ -5295,7 +5295,17 @@
       "verified": "{n} verificati",
       "failed": "{n} non riusciti",
       "zip": "ZIP",
-      "open": "Apri"
+      "open": "Apri",
+      "cols": {
+        "batch": "Lotto",
+        "template": "Modello",
+        "started": "Avviato",
+        "progress": "Avanzamento",
+        "result": "Risultato"
+      },
+      "rows": "{n} righe",
+      "progressLabel": "Avanzamento di {batch}",
+      "runningChip": "In corso"
     },
     "template": {
       "defaultName": "Etichetta prodotto",
@@ -5362,7 +5372,8 @@
         "import": "Importa",
         "map": "Colonne",
         "check": "Controllo",
-        "review": "Riepilogo"
+        "review": "Riepilogo",
+        "generate": "Genera"
       },
       "template": {
         "title": "Scegli un modello",
@@ -5415,7 +5426,6 @@
         "title": "Controlla le righe",
         "summary": "{rows} righe · {valid} pronte{invalid, plural, =0 {} other { · {invalidN} da sistemare}}{skipped, plural, =0 {} other { · {skippedN} saltate}}",
         "filter": "Filtra per problema",
-        "skipAll": "Salta tutte le righe da sistemare",
         "allReady": "Tutte le {valid} righe sono pronte.",
         "fixSummary": "{skipped, plural, one {# riga saltata} many {# righe saltate} other {# righe saltate}}, {fixed} corrette.",
         "allRows": "Tutte le righe",
@@ -5430,7 +5440,11 @@
         "skippedTitle": "{count, plural, one {# riga saltata} many {# righe saltate} other {# righe saltate}}",
         "undoSkip": "Annulla",
         "next": "Rivedi {valid} codici",
-        "blocked": "Correggi o salta le righe qui sopra per continuare."
+        "blocked": "Correggi o salta le righe qui sopra per continuare.",
+        "applyAll": "Applica tutte le correzioni suggerite",
+        "suggestSuffix": "Aggiungi -{n} a questo nome file",
+        "suggestId": "Rimuovi i caratteri non ammessi in un nome file → {id}",
+        "suggestKeep": "Mantieni la riga {row}, salta questa"
       },
       "review": {
         "title": "Rivedi e genera",
@@ -5546,7 +5560,20 @@
       "downloadZip": "Scarica ZIP · {files} file",
       "zipPreparing": "Lo ZIP è in preparazione.",
       "runAgain": "Avvia un altro lotto con questo modello",
-      "newerRevision": "Il modello ha una revisione più recente (rev. {revision}); un nuovo lotto userà quella."
+      "newerRevision": "Il modello ha una revisione più recente (rev. {revision}); un nuovo lotto userà quella.",
+      "manifestTitle": "manifest.csv",
+      "manifestCaption": "Righe di manifest.csv: prima le righe verificate, poi tutte quelle non riuscite",
+      "manifestCols": {
+        "id": "id",
+        "payload": "payload",
+        "filename": "filename",
+        "verification": "verification"
+      },
+      "manifestVerified": "verificato",
+      "manifestRetried": "verificato · nuovo tentativo {n}",
+      "manifestFailed": "non riuscito",
+      "manifestNote": "Il manifest.csv completo nello ZIP elenca tutte le {total} righe.",
+      "stepsLabel": "Passaggi del lotto"
     },
     "rowErrors": {
       "decode_mismatch": "Il testo decodificato non corrispondeva al contenuto previsto",

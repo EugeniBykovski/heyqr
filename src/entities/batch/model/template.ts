@@ -86,8 +86,14 @@ export function templateProblems(name: string, p: BatchPatterns): TemplateProble
 }
 
 /** A row's file name before ZIP normalization, or why it can't be one. */
-export function rowFilename(stemPattern: string, values: Record<string, string>): { ok: true; raw: string } | { ok: false } {
-  const raw = fill(filenameStem(stemPattern), values).trim();
+export function rowFilename(
+  stemPattern: string,
+  values: Record<string, string>,
+  suffix?: number | null,
+): { ok: true; raw: string } | { ok: false } {
+  const base = fill(filenameStem(stemPattern), values).trim();
+  // HEY-213 (BT-12): an accepted collision fix appends "-2", "-3", … to this row's file name only.
+  const raw = base && suffix ? `${base}-${suffix}` : base;
   if (!raw || ILLEGAL.test(raw) || [...raw].length > BATCH_MAX_FILENAME || /^\.+$/.test(raw)) return { ok: false };
   return { ok: true, raw };
 }
@@ -101,3 +107,6 @@ export const SAMPLE_IDS = ["000124", "000125", "000126"] as const;
 /** Sample values for a template's variables: the sample ID for {{id}}, the variable's own name for the others. */
 export const sampleValues = (patterns: BatchPatterns, id: string) =>
   Object.fromEntries(templateVariables(patterns).map((v) => [v, v === ID_VARIABLE ? id : v]));
+
+/** BT-11 "Remove “/”": the ID without the characters a file name can't hold (empty when nothing is left). */
+export const withoutIllegal = (id: string) => id.replace(new RegExp(ILLEGAL.source, "g"), "").trim();

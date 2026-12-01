@@ -5287,7 +5287,17 @@
       "verified": "Праверана: {n}",
       "failed": "З памылкай: {n}",
       "zip": "ZIP",
-      "open": "Адкрыць"
+      "open": "Адкрыць",
+      "cols": {
+        "batch": "Пакет",
+        "template": "Шаблон",
+        "started": "Запушчаны",
+        "progress": "Прагрэс",
+        "result": "Вынік"
+      },
+      "rows": "Радкоў: {n}",
+      "progressLabel": "Прагрэс пакета {batch}",
+      "runningChip": "Выконваецца"
     },
     "template": {
       "defaultName": "Этыкетка тавару",
@@ -5354,7 +5364,8 @@
         "import": "Імпарт",
         "map": "Слупкі",
         "check": "Праверка",
-        "review": "Агляд"
+        "review": "Агляд",
+        "generate": "Генерацыя"
       },
       "template": {
         "title": "Выберыце шаблон",
@@ -5407,7 +5418,6 @@
         "title": "Праверка радкоў",
         "summary": "Радкоў: {rows} · гатова: {valid}{invalid, plural, =0 {} other { · патрабуюць увагі: {invalidN}}}{skipped, plural, =0 {} other { · прапушчана: {skippedN}}}",
         "filter": "Фільтр па праблеме",
-        "skipAll": "Прапусціць усе радкі, якія патрабуюць увагі",
         "allReady": "Усе радкі гатовыя: {valid}.",
         "fixSummary": "{skipped, plural, one {Прапушчаны # радок} few {Прапушчана # радкі} many {Прапушчана # радкоў} other {Прапушчана # радка}}, выпраўлена: {fixed}.",
         "allRows": "Усе радкі",
@@ -5422,7 +5432,11 @@
         "skippedTitle": "{count, plural, one {Прапушчаны # радок} few {Прапушчана # радкі} many {Прапушчана # радкоў} other {Прапушчана # радка}}",
         "undoSkip": "Адрабіць",
         "next": "Праглядзець коды: {valid}",
-        "blocked": "Выпраўце або прапусціце радкі вышэй, каб працягнуць."
+        "blocked": "Выпраўце або прапусціце радкі вышэй, каб працягнуць.",
+        "applyAll": "Ужыць усе прапанаваныя выпраўленні",
+        "suggestSuffix": "Дадаць -{n} да гэтага імя файла",
+        "suggestId": "Выдаліць сімвалы, недапушчальныя ў імені файла → {id}",
+        "suggestKeep": "Пакінуць радок {row}, прапусціць гэты"
       },
       "review": {
         "title": "Агляд і стварэнне",
@@ -5538,7 +5552,20 @@
       "downloadZip": "Спампаваць ZIP · файлаў: {files}",
       "zipPreparing": "ZIP рыхтуецца.",
       "runAgain": "Запусціць яшчэ адзін пакет з гэтым шаблонам",
-      "newerRevision": "У шаблону ёсць навейшая рэвізія (рэв. {revision}); новы пакет выкарыстае яе."
+      "newerRevision": "У шаблону ёсць навейшая рэвізія (рэв. {revision}); новы пакет выкарыстае яе.",
+      "manifestTitle": "manifest.csv",
+      "manifestCaption": "Радкі manifest.csv: спачатку правераныя, потым усе радкі з памылкай",
+      "manifestCols": {
+        "id": "id",
+        "payload": "payload",
+        "filename": "filename",
+        "verification": "verification"
+      },
+      "manifestVerified": "праверана",
+      "manifestRetried": "праверана · паўтор {n}",
+      "manifestFailed": "з памылкай",
+      "manifestNote": "Поўны manifest.csv у ZIP змяшчае ўсе радкі: {total}.",
+      "stepsLabel": "Крокі пакета"
     },
     "rowErrors": {
       "decode_mismatch": "Дэкадаваны тэкст не супаў з чаканым змесцівам",

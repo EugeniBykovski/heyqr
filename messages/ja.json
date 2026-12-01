@@ -5300,7 +5300,17 @@
       "verified": "{n}件確認済み",
       "failed": "{n}件失敗",
       "zip": "ZIP",
-      "open": "開く"
+      "open": "開く",
+      "cols": {
+        "batch": "バッチ",
+        "template": "テンプレート",
+        "started": "開始",
+        "progress": "進捗",
+        "result": "結果"
+      },
+      "rows": "{n}行",
+      "progressLabel": "{batch}の進捗",
+      "runningChip": "実行中"
     },
     "template": {
       "defaultName": "商品ラベル",
@@ -5367,7 +5377,8 @@
         "import": "インポート",
         "map": "列",
         "check": "チェック",
-        "review": "確認"
+        "review": "確認",
+        "generate": "生成"
       },
       "template": {
         "title": "テンプレートを選択",
@@ -5420,7 +5431,6 @@
         "title": "行をチェック",
         "summary": "{rows}行 · {valid}行準備完了{invalid, plural, =0 {} other { · {invalidN}行は要確認}}{skipped, plural, =0 {} other { · {skippedN}行をスキップ}}",
         "filter": "問題で絞り込む",
-        "skipAll": "要確認の行をすべてスキップ",
         "allReady": "{valid}行すべての準備ができています。",
         "fixSummary": "{skipped, plural, other {#行}}をスキップ、{fixed}行を修正しました。",
         "allRows": "すべての行",
@@ -5435,7 +5445,11 @@
         "skippedTitle": "{count, plural, other {#行をスキップしました}}",
         "undoSkip": "元に戻す",
         "next": "{valid}件のコードを確認",
-        "blocked": "続けるには上の行を修正するかスキップしてください。"
+        "blocked": "続けるには上の行を修正するかスキップしてください。",
+        "applyAll": "提案された修正をすべて適用",
+        "suggestSuffix": "このファイル名に-{n}を追加",
+        "suggestId": "ファイル名に使えない文字を削除 → {id}",
+        "suggestKeep": "行{row}を残し、この行をスキップ"
       },
       "review": {
         "title": "確認して生成",
@@ -5551,7 +5565,20 @@
       "downloadZip": "ZIPをダウンロード · {files}件のファイル",
       "zipPreparing": "ZIPを準備しています。",
       "runAgain": "このテンプレートで別のバッチを実行",
-      "newerRevision": "テンプレートに新しいリビジョン（rev {revision}）があります。新しいバッチではそれが使われます。"
+      "newerRevision": "テンプレートに新しいリビジョン（rev {revision}）があります。新しいバッチではそれが使われます。",
+      "manifestTitle": "manifest.csv",
+      "manifestCaption": "manifest.csvの行：確認済みの行が先、その後に失敗したすべての行",
+      "manifestCols": {
+        "id": "id",
+        "payload": "payload",
+        "filename": "filename",
+        "verification": "verification"
+      },
+      "manifestVerified": "確認済み",
+      "manifestRetried": "確認済み · 再試行{n}",
+      "manifestFailed": "失敗",
+      "manifestNote": "ZIP内の完全なmanifest.csvには{total}行すべてが記載されています。",
+      "stepsLabel": "バッチの手順"
     },
     "rowErrors": {
       "decode_mismatch": "デコードしたテキストが期待される内容と一致しませんでした",

@@ -5276,7 +5276,17 @@
       "verified": "{n}개 확인됨",
       "failed": "{n}개 실패",
       "zip": "ZIP",
-      "open": "열기"
+      "open": "열기",
+      "cols": {
+        "batch": "배치",
+        "template": "템플릿",
+        "started": "시작",
+        "progress": "진행률",
+        "result": "결과"
+      },
+      "rows": "{n}행",
+      "progressLabel": "{batch} 진행률",
+      "runningChip": "실행 중"
     },
     "template": {
       "defaultName": "상품 라벨",
@@ -5343,7 +5353,8 @@
         "import": "가져오기",
         "map": "열",
         "check": "검사",
-        "review": "검토"
+        "review": "검토",
+        "generate": "생성"
       },
       "template": {
         "title": "템플릿 선택",
@@ -5396,7 +5407,6 @@
         "title": "행 검사",
         "summary": "{rows}행 · {valid}행 준비됨{invalid, plural, =0 {} other { · {invalidN}행 확인 필요}}{skipped, plural, =0 {} other { · {skippedN}행 건너뜀}}",
         "filter": "문제별로 필터",
-        "skipAll": "확인이 필요한 행 모두 건너뛰기",
         "allReady": "{valid}행 모두 준비됐어요.",
         "fixSummary": "{skipped, plural, other {#행}} 건너뜀, {fixed}행 수정함.",
         "allRows": "모든 행",
@@ -5411,7 +5421,11 @@
         "skippedTitle": "{count, plural, other {#행 건너뜀}}",
         "undoSkip": "실행 취소",
         "next": "코드 {valid}개 검토",
-        "blocked": "계속하려면 위의 행을 수정하거나 건너뛰세요."
+        "blocked": "계속하려면 위의 행을 수정하거나 건너뛰세요.",
+        "applyAll": "제안된 수정 모두 적용",
+        "suggestSuffix": "이 파일 이름에 -{n} 추가",
+        "suggestId": "파일 이름에 쓸 수 없는 문자 제거 → {id}",
+        "suggestKeep": "행 {row} 유지, 이 행 건너뛰기"
       },
       "review": {
         "title": "검토 후 생성",
@@ -5527,7 +5541,20 @@
       "downloadZip": "ZIP 다운로드 · 파일 {files}개",
       "zipPreparing": "ZIP을 준비하고 있어요.",
       "runAgain": "이 템플릿으로 다른 배치 실행",
-      "newerRevision": "템플릿에 새 리비전(rev {revision})이 있어요. 새 배치는 그 리비전을 사용해요."
+      "newerRevision": "템플릿에 새 리비전(rev {revision})이 있어요. 새 배치는 그 리비전을 사용해요.",
+      "manifestTitle": "manifest.csv",
+      "manifestCaption": "manifest.csv의 행: 확인된 행이 먼저, 그다음 실패한 모든 행",
+      "manifestCols": {
+        "id": "id",
+        "payload": "payload",
+        "filename": "filename",
+        "verification": "verification"
+      },
+      "manifestVerified": "확인됨",
+      "manifestRetried": "확인됨 · 재시도 {n}",
+      "manifestFailed": "실패",
+      "manifestNote": "ZIP 안의 전체 manifest.csv에는 {total}행이 모두 들어 있어요.",
+      "stepsLabel": "배치 단계"
     },
     "rowErrors": {
       "decode_mismatch": "디코딩한 텍스트가 예상 내용과 일치하지 않아요",

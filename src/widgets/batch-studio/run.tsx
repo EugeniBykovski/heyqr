@@ -1,6 +1,6 @@
 "use client";
 
-import { CircleCheckIcon, DownloadIcon, RotateCwIcon, TriangleAlertIcon } from "lucide-react";
+import { CheckIcon, CircleCheckIcon, DownloadIcon, RotateCwIcon, TriangleAlertIcon } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useCallback, useEffect, useState } from "react";
 import { Link } from "@/i18n/navigation";
@@ -32,6 +32,7 @@ const isRowError = (code: string): code is (typeof ROW_ERRORS)[number] => (ROW_E
 export function BatchRun({ initial }: { initial: JobStatus }) {
   const t = useTranslations("batch.run");
   const tErr = useTranslations("batch.rowErrors");
+  const tSteps = useTranslations("batch.wizard.steps");
   const format = useFormatter();
   const n = (v: number) => format.number(v);
   const [job, setJob] = useState(initial);
@@ -72,6 +73,20 @@ export function BatchRun({ initial }: { initial: JobStatus }) {
           {t("meta", { number: job.number, name: job.template.name, revision: job.template.revision, format: job.format.toUpperCase() })}
         </span>
       </div>
+
+      <ol aria-label={t("stepsLabel")} className="flex [scrollbar-width:none] gap-1.5 overflow-x-auto">
+        {(["template", "import", "map", "check", "review", "generate"] as const).map((s) => (
+          <li key={s} className="flex-none">
+            <span
+              aria-current={s === "generate" ? "step" : undefined}
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-border px-3 text-label text-secondary-foreground aria-[current=step]:border-accent-strong aria-[current=step]:bg-accent aria-[current=step]:text-accent-foreground"
+            >
+              <CheckIcon aria-hidden className="size-3.5" />
+              {tSteps(s)}
+            </span>
+          </li>
+        ))}
+      </ol>
 
       {running ? (
         <section aria-labelledby="run-title" className={panel}>
@@ -206,6 +221,48 @@ export function BatchRun({ initial }: { initial: JobStatus }) {
             ) : (
               <p className="text-caption text-muted-foreground">{t("zipPreparing")}</p>
             )}
+            {job.manifest.length ? (
+              <div className="flex flex-col gap-2">
+                <span className="font-mono text-label">{t("manifestTitle")}</span>
+                <div className="overflow-x-auto rounded-xl border border-border">
+                  <table className="w-full min-w-xl text-start text-caption">
+                    <caption className="sr-only">{t("manifestCaption")}</caption>
+                    <thead className="bg-subtle text-secondary-foreground">
+                      <tr>
+                        {(["id", "payload", "filename", "verification"] as const).map((c) => (
+                          <th key={c} scope="col" className="p-2.5 text-start font-mono font-medium">
+                            {t(`manifestCols.${c}`)}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-border">
+                      {job.manifest.map((m) => (
+                        <tr key={`${m.id}-${m.filename}`}>
+                          <td className="p-2.5 font-mono">
+                            <bdi dir="ltr">{m.id}</bdi>
+                          </td>
+                          <td className="p-2.5 font-mono [overflow-wrap:anywhere]">
+                            <bdi dir="ltr">{m.payload}</bdi>
+                          </td>
+                          <td className="p-2.5 font-mono">
+                            <bdi dir="ltr">{m.filename}</bdi>
+                          </td>
+                          <td className="p-2.5">
+                            {m.status === "verified" ? (
+                              <Badge variant="success">{m.round ? t("manifestRetried", { n: m.round }) : t("manifestVerified")}</Badge>
+                            ) : (
+                              <Badge variant="danger">{t("manifestFailed")}</Badge>
+                            )}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                <p className="text-caption text-muted-foreground">{t("manifestNote", { total: n(job.total) })}</p>
+              </div>
+            ) : null}
           </section>
           <div className="flex flex-wrap gap-2">
             <Button asChild variant="secondary">

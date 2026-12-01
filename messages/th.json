@@ -5245,7 +5245,17 @@
       "verified": "ยืนยันแล้ว {n}",
       "failed": "ล้มเหลว {n}",
       "zip": "ZIP",
-      "open": "เปิด"
+      "open": "เปิด",
+      "cols": {
+        "batch": "ชุด",
+        "template": "เทมเพลต",
+        "started": "เริ่มเมื่อ",
+        "progress": "ความคืบหน้า",
+        "result": "ผลลัพธ์"
+      },
+      "rows": "{n} แถว",
+      "progressLabel": "ความคืบหน้าของ {batch}",
+      "runningChip": "กำลังรัน"
     },
     "template": {
       "defaultName": "ฉลากสินค้า",
@@ -5312,7 +5322,8 @@
         "import": "นำเข้า",
         "map": "คอลัมน์",
         "check": "ตรวจสอบ",
-        "review": "ทบทวน"
+        "review": "ทบทวน",
+        "generate": "สร้าง"
       },
       "template": {
         "title": "เลือกเทมเพลต",
@@ -5365,7 +5376,6 @@
         "title": "ตรวจสอบแถว",
         "summary": "{rows} แถว · พร้อม {valid}{invalid, plural, =0 {} other { · ต้องแก้ไข {invalidN}}}{skipped, plural, =0 {} other { · ข้ามแล้ว {skippedN}}}",
         "filter": "กรองตามปัญหา",
-        "skipAll": "ข้ามทุกแถวที่ต้องแก้ไข",
         "allReady": "ทั้ง {valid} แถวพร้อมแล้ว",
         "fixSummary": "ข้าม {skipped, plural, other {# แถว}} แก้ไข {fixed} แถว",
         "allRows": "ทุกแถว",
@@ -5380,7 +5390,11 @@
         "skippedTitle": "{count, plural, other {ข้าม # แถวแล้ว}}",
         "undoSkip": "เลิกทำ",
         "next": "ทบทวน {valid} โค้ด",
-        "blocked": "แก้ไขหรือข้ามแถวด้านบนเพื่อดำเนินการต่อ"
+        "blocked": "แก้ไขหรือข้ามแถวด้านบนเพื่อดำเนินการต่อ",
+        "applyAll": "ใช้การแก้ไขที่แนะนำทั้งหมด",
+        "suggestSuffix": "เพิ่ม -{n} ต่อท้ายชื่อไฟล์นี้",
+        "suggestId": "ลบอักขระที่ใช้ในชื่อไฟล์ไม่ได้ → {id}",
+        "suggestKeep": "เก็บแถว {row} ไว้ ข้ามแถวนี้"
       },
       "review": {
         "title": "ทบทวนและสร้าง",
@@ -5496,7 +5510,20 @@
       "downloadZip": "ดาวน์โหลด ZIP · {files} ไฟล์",
       "zipPreparing": "กำลังเตรียม ZIP",
       "runAgain": "รันชุดอื่นด้วยเทมเพลตนี้",
-      "newerRevision": "เทมเพลตมีเวอร์ชันใหม่กว่า (rev {revision}) ชุดใหม่จะใช้เวอร์ชันนั้น"
+      "newerRevision": "เทมเพลตมีเวอร์ชันใหม่กว่า (rev {revision}) ชุดใหม่จะใช้เวอร์ชันนั้น",
+      "manifestTitle": "manifest.csv",
+      "manifestCaption": "แถวของ manifest.csv: แถวที่ยืนยันแล้วก่อน แล้วตามด้วยทุกแถวที่ล้มเหลว",
+      "manifestCols": {
+        "id": "id",
+        "payload": "payload",
+        "filename": "filename",
+        "verification": "verification"
+      },
+      "manifestVerified": "ยืนยันแล้ว",
+      "manifestRetried": "ยืนยันแล้ว · ลองใหม่ {n}",
+      "manifestFailed": "ล้มเหลว",
+      "manifestNote": "manifest.csv ฉบับเต็มใน ZIP แสดงทั้ง {total} แถว",
+      "stepsLabel": "ขั้นตอนของชุด"
     },
     "rowErrors": {
       "decode_mismatch": "ข้อความที่ถอดรหัสได้ไม่ตรงกับเนื้อหาที่คาดไว้",

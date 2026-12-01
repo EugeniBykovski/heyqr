@@ -5268,7 +5268,17 @@
       "verified": "تم التحقق: {n}",
       "failed": "فشل: {n}",
       "zip": "ZIP",
-      "open": "فتح"
+      "open": "فتح",
+      "cols": {
+        "batch": "الدفعة",
+        "template": "القالب",
+        "started": "البدء",
+        "progress": "التقدم",
+        "result": "النتيجة"
+      },
+      "rows": "الصفوف: {n}",
+      "progressLabel": "تقدم {batch}",
+      "runningChip": "قيد التشغيل"
     },
     "template": {
       "defaultName": "ملصق منتج",
@@ -5335,7 +5345,8 @@
         "import": "الاستيراد",
         "map": "الأعمدة",
         "check": "الفحص",
-        "review": "المراجعة"
+        "review": "المراجعة",
+        "generate": "الإنشاء"
       },
       "template": {
         "title": "اختر قالبًا",
@@ -5388,7 +5399,6 @@
         "title": "فحص الصفوف",
         "summary": "{rows} صف · {valid} جاهز{invalid, plural, =0 {} other { · {invalidN} بحاجة إلى مراجعة}}{skipped, plural, =0 {} other { · {skippedN} متخطّى}}",
         "filter": "التصفية حسب المشكلة",
-        "skipAll": "تخطَّ كل الصفوف التي تحتاج إلى مراجعة",
         "allReady": "كل الصفوف ({valid}) جاهزة.",
         "fixSummary": "{skipped, plural, zero {لم يُتخطَّ أي صف} one {تم تخطي صف واحد} two {تم تخطي صفين} few {تم تخطي # صفوف} many {تم تخطي # صفًا} other {تم تخطي # صف}}، وأُصلح {fixed}.",
         "allRows": "كل الصفوف",
@@ -5403,7 +5413,11 @@
         "skippedTitle": "{count, plural, zero {لم يُتخطَّ أي صف} one {تم تخطي صف واحد} two {تم تخطي صفين} few {تم تخطي # صفوف} many {تم تخطي # صفًا} other {تم تخطي # صف}}",
         "undoSkip": "تراجع",
         "next": "مراجعة {valid} رمز",
-        "blocked": "أصلح الصفوف أعلاه أو تخطَّها للمتابعة."
+        "blocked": "أصلح الصفوف أعلاه أو تخطَّها للمتابعة.",
+        "applyAll": "طبّق كل الإصلاحات المقترحة",
+        "suggestSuffix": "أضف -{n} إلى اسم الملف هذا",
+        "suggestId": "أزل الأحرف غير المسموح بها في اسم الملف ← {id}",
+        "suggestKeep": "أبقِ الصف {row} وتخطَّ هذا الصف"
       },
       "review": {
         "title": "المراجعة والإنشاء",
@@ -5519,7 +5533,20 @@
       "downloadZip": "تنزيل ZIP · {files} ملف",
       "zipPreparing": "يجري تجهيز ملف ZIP.",
       "runAgain": "شغّل دفعة أخرى بهذا القالب",
-      "newerRevision": "للقالب مراجعة أحدث (المراجعة {revision})؛ وتستخدمها الدفعة الجديدة."
+      "newerRevision": "للقالب مراجعة أحدث (المراجعة {revision})؛ وتستخدمها الدفعة الجديدة.",
+      "manifestTitle": "manifest.csv",
+      "manifestCaption": "صفوف manifest.csv: الصفوف التي تم التحقق منها أولًا، ثم كل الصفوف الفاشلة",
+      "manifestCols": {
+        "id": "id",
+        "payload": "payload",
+        "filename": "filename",
+        "verification": "verification"
+      },
+      "manifestVerified": "تم التحقق",
+      "manifestRetried": "تم التحقق · إعادة المحاولة {n}",
+      "manifestFailed": "فشل",
+      "manifestNote": "يسرد ملف manifest.csv الكامل في ملف ZIP كل الصفوف ({total}).",
+      "stepsLabel": "خطوات الدفعة"
     },
     "rowErrors": {
       "decode_mismatch": "النص بعد فك الترميز لا يطابق المحتوى المتوقع",
