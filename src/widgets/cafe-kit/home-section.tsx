@@ -53,7 +53,7 @@ function Tile({
   id: string;
 }) {
   return (
-    <li className="flex min-w-0 flex-col gap-3 rounded-xl border border-border bg-surface p-4.5">
+    <li className="flex min-w-0 flex-col gap-3 rounded-xl border border-border bg-surface p-3.5 sm:p-4.5">
       <div className="flex items-center justify-between gap-2">
         <span className="grid size-9 shrink-0 place-items-center rounded-md bg-accent text-accent-text ring-1 ring-accent-strong ring-inset">
           <Icon aria-hidden className="size-4.5" strokeWidth={1.9} />
@@ -66,10 +66,10 @@ function Tile({
       <p className="text-caption text-secondary-foreground">{text}</p>
       <div className="rounded-lg bg-stage p-3">{demo}</div>
       <p className="text-caption font-semibold text-secondary-foreground">{avail}</p>
-      <Button asChild size="sm" className="mt-auto self-start max-sm:w-full">
+      <Button asChild size="sm" className="mt-auto h-auto min-h-control-sm self-start py-1.5 max-sm:w-full max-sm:px-3">
         <Link href={cta.href} aria-describedby={id}>
           {cta.label}
-          <ArrowRightIcon aria-hidden className="rtl:-scale-x-100" />
+          <ArrowRightIcon aria-hidden className="max-sm:hidden rtl:-scale-x-100" />
         </Link>
       </Button>
     </li>
@@ -101,8 +101,10 @@ export async function CafeKitHomeSection() {
 
   return (
     <section aria-labelledby="home-cafe-kit" id="cafe-kit" className="reveal py-12 lg:py-18">
-      <div className="flex min-w-0 flex-col gap-8 rounded-2xl border border-border bg-surface p-4 shadow-1 sm:p-6 lg:p-8">
-        <div className="grid min-w-0 gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-10">
+      <div className="flex min-w-0 flex-col gap-8 rounded-2xl border border-border bg-surface p-3.5 shadow-1 sm:p-6 lg:p-8">
+        {/* Headline, intro and CTAs stay together, with the plan and Print Pack notes beside them on wide screens; the
+            demo always gets the full width of its own row. */}
+        <div className="grid min-w-0 gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] xl:gap-x-12 xl:gap-y-8">
           <div className="flex min-w-0 flex-col gap-5">
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-kicker text-accent-text uppercase">{tk("kicker")}</span>
@@ -134,74 +136,85 @@ export async function CafeKitHomeSection() {
                 </Link>
               </Button>
             </nav>
-            {/* Entitlements next to the Hosted Menu CTA (Handoff · Entitlements §2–3): the same rules and catalog prices
-                as Pricing and the kit's review. */}
-            <dl className="flex flex-col gap-2.5 rounded-lg bg-subtle p-3.5 text-caption">
-              <div className="flex flex-col gap-0.5">
-                <dt className="font-semibold">{t("plans.menuTitle")}</dt>
-                <dd className="text-secondary-foreground">
-                  {t("plans.menu", { starter: money(sheet.starter), dyn: PLANS.starter.dyn, days: 7 })}
-                </dd>
-              </div>
-              <div className="flex flex-col gap-0.5">
-                <dt className="font-semibold">{t("plans.filesTitle")}</dt>
-                <dd className="text-secondary-foreground">
-                  {t("plans.files", { pack: money(sheet.printPack), packs: PLANS.studio.packs, single: money(sheet.single) })}
-                </dd>
-              </div>
-            </dl>
           </div>
 
-          <figure aria-labelledby="home-cafe-kit-example" className="flex min-w-0 flex-col gap-4 rounded-xl bg-stage p-4 sm:p-5">
+          {/* Entitlements next to the Hosted Menu CTA (Handoff · Entitlements §2–3): the same rules and catalog prices
+              as Pricing and the kit's review. */}
+          <dl className="flex flex-col gap-2.5 self-start rounded-lg bg-subtle p-3.5 text-caption xl:mt-10">
+            <div className="flex flex-col gap-0.5">
+              <dt className="font-semibold">{t("plans.menuTitle")}</dt>
+              <dd className="text-secondary-foreground">
+                {t("plans.menu", { starter: money(sheet.starter), dyn: PLANS.starter.dyn, days: 7 })}
+              </dd>
+            </div>
+            <div className="flex flex-col gap-0.5">
+              <dt className="font-semibold">{t("plans.filesTitle")}</dt>
+              <dd className="text-secondary-foreground">
+                {t("plans.files", { pack: money(sheet.printPack), packs: PLANS.studio.packs, single: money(sheet.single) })}
+              </dd>
+            </div>
+          </dl>
+
+          {/* The demo is a size container: the print set sits beside the menu only when both fit comfortably. */}
+          <figure
+            aria-labelledby="home-cafe-kit-example"
+            className="@container flex min-w-0 flex-col gap-4 rounded-xl bg-stage p-2.5 sm:p-5 xl:col-span-2"
+          >
             <figcaption className="flex flex-wrap items-center justify-between gap-2">
               <span id="home-cafe-kit-example" className="text-label">
                 {tk("example")}
               </span>
               <Badge>{demoLabel}</Badge>
             </figcaption>
-            <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] items-center gap-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,13rem)]">
-              <div className="flex min-w-0 flex-col gap-2">
-                <ul aria-label={tk("stage.pieces")} className="grid min-w-0 grid-cols-3 items-end gap-2 sm:gap-3">
+            <div className="flex min-w-0 flex-col gap-5 @[46rem]:flex-row @[46rem]:items-start @[46rem]:gap-6">
+              {/* The guest's view, live and the main visual: the Hosted Menu page itself. Its section chips are links
+                  (they scroll the menu; here they wrap instead of hiding off the edge); the menu scrolls inside its card. A light
+                  device frame from sm up; a plain card on small phones, so the menu gets the whole width. */}
+              <div className="mx-auto flex w-full max-w-[21rem] min-w-0 flex-col gap-2 @[46rem]:mx-0 @[46rem]:w-[20.5rem] @[46rem]:shrink-0">
+                <span className="text-caption text-secondary-foreground">{tk("stage.phone")}</span>
+                <div className="rounded-xl border border-border bg-surface sm:rounded-[2.25rem] sm:border-0 sm:p-1.5 sm:shadow-2 sm:ring-1 sm:ring-border-strong">
+                  <div
+                    role="region"
+                    aria-label={t("menuPreview")}
+                    tabIndex={0}
+                    className="h-[30rem] touch-pan-y [scrollbar-width:thin] overflow-y-auto overscroll-contain rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:h-[35rem] sm:rounded-[1.85rem] [&_nav]:flex-wrap [&_nav]:overflow-visible"
+                  >
+                    <HostedPage content={menu} mode="public" />
+                  </div>
+                </div>
+              </div>
+
+              {/* The print set: one QR in three layouts, at their real relative sizes (width follows the finished width). */}
+              <div className="flex min-w-0 flex-1 flex-col gap-3 rounded-xl bg-surface p-3 sm:p-4 @[46rem]:self-center">
+                <span className="text-label">{tk("pieces.title")}</span>
+                <ul aria-label={tk("stage.pieces")} className="grid min-w-0 grid-cols-2 items-end gap-3 @[24rem]:flex @[24rem]:items-end">
                   {demo.pieces.map((p) => (
-                    <li key={p.piece} className="flex min-w-0 flex-col items-center gap-1.5 text-center">
-                      <div className="grid aspect-[3/4] w-full place-items-center rounded-lg bg-surface p-1.5 sm:p-2">
-                        {/* The printed piece as a cached PNG from the kit's own renderer (srcset), so the page carries no
-                            inline SVG for it and no script. */}
-                        {/* eslint-disable-next-line @next/next/no-img-element -- dynamic, locale-captioned PNGs with their own srcset. */}
-                        <img
-                          src={demoImage(p.piece, locale, 320)}
-                          srcSet={DEMO_WIDTHS.map((w) => `${demoImage(p.piece, locale, w)} ${w}w`).join(", ")}
-                          sizes="(min-width: 1440px) 190px, (min-width: 1024px) 14vw, (min-width: 640px) 22vw, 30vw"
-                          width={320}
-                          height={Math.round((320 * p.height) / p.width)}
-                          alt={tk("stage.qr", { piece: p.name })}
-                          loading="lazy"
-                          decoding="async"
-                          className="block size-full object-contain"
-                        />
-                      </div>
-                      <span className="text-[0.75rem] leading-tight font-semibold [overflow-wrap:anywhere] sm:text-[0.8125rem]">
-                        {p.name}
-                      </span>
+                    <li
+                      key={p.piece}
+                      // Physical proportions: each piece's share of the row is its finished width (100, 145.8, 148 mm).
+                      style={{ flexGrow: p.width, flexBasis: 0 }}
+                      className="flex min-w-0 flex-col items-center gap-1.5 text-center"
+                    >
+                      {/* The printed piece as a cached PNG from the kit's own renderer (srcset), so the page carries no
+                          inline SVG for it and no script. */}
+                      {/* eslint-disable-next-line @next/next/no-img-element -- dynamic, locale-captioned PNGs with their own srcset. */}
+                      <img
+                        src={demoImage(p.piece, locale, 320)}
+                        srcSet={DEMO_WIDTHS.map((w) => `${demoImage(p.piece, locale, w)} ${w}w`).join(", ")}
+                        sizes="(min-width: 1280px) 170px, (min-width: 640px) 28vw, 45vw"
+                        width={320}
+                        height={Math.round((320 * p.height) / p.width)}
+                        alt={tk("stage.qr", { piece: p.name })}
+                        loading="lazy"
+                        decoding="async"
+                        className="block h-auto w-full rounded-sm shadow-1"
+                      />
+                      <span className="text-[0.8125rem] leading-tight font-semibold [overflow-wrap:anywhere]">{p.name}</span>
                       <span className="text-micro text-muted-foreground">{p.dims}</span>
                     </li>
                   ))}
                 </ul>
                 <p className="text-caption text-secondary-foreground">{t("sameQr")}</p>
-              </div>
-              {/* The guest's view, live: the Hosted Menu page itself (its section chips are links, scrollable). */}
-              <div className="mx-auto flex w-full max-w-[13rem] flex-col gap-1.5">
-                <span className="text-center text-caption text-secondary-foreground">{tk("stage.phone")}</span>
-                <div className="aspect-[9/17] overflow-hidden rounded-[2.25rem] bg-inverse p-2 shadow-2">
-                  <div
-                    role="region"
-                    aria-label={t("menuPreview")}
-                    tabIndex={0}
-                    className="h-full [scrollbar-width:none] overflow-y-auto overscroll-contain rounded-[1.75rem] bg-surface focus-visible:outline-2 focus-visible:outline-ring"
-                  >
-                    <HostedPage content={menu} mode="public" />
-                  </div>
-                </div>
               </div>
             </div>
             <Link
