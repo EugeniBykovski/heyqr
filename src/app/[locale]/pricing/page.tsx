@@ -198,7 +198,7 @@ export default async function PricingPage({ params }: PageProps<"/[locale]/prici
 
       <section aria-labelledby="pr-month" className="mt-8 flex flex-col gap-4">
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1.5">
-          <h2 id="pr-month" className="text-h2">
+          <h2 id="pr-month" className="scroll-mt-[calc(var(--spacing-header)+1.5rem)] text-h2">
             {t("month.title")}
           </h2>
           <span className="text-secondary-foreground">{t("month.sub")}</span>
@@ -285,7 +285,7 @@ export default async function PricingPage({ params }: PageProps<"/[locale]/prici
       </section>
 
       <section aria-labelledby="pr-cmp" className="mt-8 flex flex-col gap-4">
-        <h2 id="pr-cmp" className="text-h2">
+        <h2 id="pr-cmp" className="scroll-mt-[calc(var(--spacing-header)+1.5rem)] text-h2">
           {t("cmp.title")}
         </h2>
         <PlanCompare

@@ -106,7 +106,7 @@ export async function MonitorCard({
         <p className="text-caption text-muted-foreground">{t("failingNote", { threshold, minutes: minutesTo(v.nextCheckAt) })}</p>
       ) : s === "off_plan" ? (
         <Button asChild size="sm" className="self-start">
-          <Link href="/pricing#compare">{t("seePlans")}</Link>
+          <Link href="/pricing#pr-cmp">{t("seePlans")}</Link>
         </Button>
       ) : null}
       {v && v.checks.length && !s.startsWith("off_") ? (
