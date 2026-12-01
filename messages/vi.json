@@ -2355,7 +2355,7 @@
       "role_caption": "Chú thích"
     },
     "title": "Xem trước bản in",
-    "leadLocked": "Kiểm tra chính xác trang PDF và thông số in trước khi mua. Các tệp sẽ khớp với những gì bạn thấy ở đây.",
+    "leadLocked": "Kiểm tra chính xác trang PDF và thông số in, và thử mã trên điện thoại, trước khi mua. Các tệp sẽ khớp với những gì bạn thấy ở đây.",
     "leadUnlocked": "Đây là trang PDF dùng để tạo các tệp của bạn. Điều chỉnh cài đặt và tải lại mà không mất thêm phí.",
     "locked": "Print Pack đã khóa",
     "unlocked": "Print Pack đã mở khóa",
@@ -2559,7 +2559,8 @@
       "a": "Thiết kế và xem trước trực tiếp",
       "b": "Kiểm tra quét sau mỗi lần chỉnh sửa",
       "c": "Tối đa {limit} bản nháp đã lưu khi đăng nhập",
-      "cta": "Bắt đầu thiết kế"
+      "cta": "Bắt đầu thiết kế",
+      "d": "Xem trước bản in và Thử trên điện thoại, trước khi mua"
     },
     "single": {
       "title": "QR đơn lẻ",
@@ -2663,7 +2664,10 @@
       "ppThen": "Sau đó +{price} mỗi QR",
       "stay": "Mã Tĩnh vẫn tải xuống được",
       "dynStop": "Liên kết Động ngừng chuyển hướng khi hết thời hạn đã thanh toán",
-      "foot": "Thuế được tính khi thanh toán. Mã trang web có thể là Tĩnh hoặc Động; mã Văn bản, Wi-Fi và thẻ liên hệ là mã Tĩnh."
+      "foot": "Thuế được tính khi thanh toán. Mã trang web có thể là Tĩnh hoặc Động; mã Văn bản, Wi-Fi và thẻ liên hệ là mã Tĩnh.",
+      "phoneTest": "Xem trước bản in kèm Thử trên điện thoại",
+      "phoneTestHint": "Miễn phí, trước khi mua. Tệp in theo quy định của Print Pack.",
+      "phoneTestFree": "Miễn phí"
     },
     "errors": {
       "not_offered": "Hiện chưa thể mua mục này bằng loại tiền tệ đã chọn. Bạn chưa bị trừ tiền.",
@@ -4542,6 +4546,123 @@
         }
       },
       "breadcrumb": "Đường dẫn"
+    }
+  },
+  "phoneTest": {
+    "card": {
+      "title": "Thử trên điện thoại",
+      "free": "Miễn phí · dùng được trước khi mua",
+      "intro": "Quét một mã thử bằng điện thoại thật trước khi in. Việc này kiểm tra rằng mã mở <b>{dest}</b> và lưu kết quả cho bố cục và kích thước này.",
+      "action": "Thử trên điện thoại",
+      "subject": "{name} · {size} · đã lưu {saved}",
+      "subjectSample": "Thẻ mẫu · {size}",
+      "scope": "Đã thử: QR {qr} mm, {modules} × {modules} ô mã, mỗi ô {module} mm, giống bản in của bạn.",
+      "scopeDenser": "Đã thử: QR {qr} mm với {test} × {test} ô mã, dày hơn bản in của bạn một chút ({modules} × {modules}), nên kết quả đạt là dấu hiệu an toàn.",
+      "waiting": {
+        "title": "Quét mã này bằng camera điện thoại",
+        "qrLabel": "Mã QR thử",
+        "expected": "Đích đến dự kiến:",
+        "testing": "Đang thử",
+        "expires": "Hết hạn sau {left}",
+        "status": "Đang chờ điện thoại của bạn…",
+        "screen": "Kích thước trên màn hình chỉ là gần đúng. Hãy in bản in thử để kiểm tra ở kích thước thật.",
+        "proof": "In bản in thử",
+        "proofFailed": "Chúng tôi không chuẩn bị được bản in thử. Hãy thử lại.",
+        "cancel": "Hủy"
+      },
+      "scanned": {
+        "title": "Đã kết nối điện thoại",
+        "text": "{device} đã mở mã thử. Hãy xác nhận trên điện thoại rằng đúng trang đã mở."
+      },
+      "passed": {
+        "title": "Đã xác minh quét trên điện thoại thật",
+        "phone": "Một điện thoại",
+        "opened": "Đã xác nhận trên điện thoại: đã mở",
+        "action": "Thử lại"
+      },
+      "problem": {
+        "title": "Điện thoại báo có vấn đề",
+        "hardScan": "“Phải thử vài lần mới quét được.” Hãy thử kích thước lớn hơn hoặc tăng độ tương phản, rồi thử lại.",
+        "wrongPage": "“Mã mở một trang khác.” Hãy kiểm tra mã dẫn đến đâu, rồi thử lại.",
+        "action": "Thử lại"
+      },
+      "expired": {
+        "title": "Mã thử đã hết hạn",
+        "text": "Mã thử có hiệu lực trong 10 phút. Chưa có gì được xác nhận nên không có gì được ghi lại.",
+        "action": "Lấy mã thử mới"
+      },
+      "superseded": {
+        "title": "Một lần thử mới hơn đã bắt đầu",
+        "text": "Mã thử này không còn được tính. Hãy lấy mã mới để thử lại."
+      },
+      "outdated": {
+        "title": "Kết quả thử đã cũ",
+        "passed": "Đạt với {subject}.",
+        "problem": "Đã thử với {subject}.",
+        "size": "Sau đó bạn đã đổi kích thước thành {size}.",
+        "revision": "Sau đó thiết kế đã thay đổi.",
+        "destination": "Sau đó đích đến của mã đã thay đổi.",
+        "again": "Hãy thử lại trước khi in.",
+        "action": "Thử phiên bản này"
+      },
+      "badge": {
+        "waiting": "Đang chờ",
+        "passed": "Đạt",
+        "problem": "Có vấn đề",
+        "expired": "Hết hạn",
+        "outdated": "Đã cũ"
+      },
+      "errors": {
+        "failed": "Chúng tôi không bắt đầu được lần thử. Hãy thử lại.",
+        "limited": "Bố cục này đã được thử quá nhiều lần trong giờ qua. Hãy thử lại sau."
+      },
+      "footnote": "Lượt quét thử dùng một liên kết thử riêng và không bao giờ được tính vào lượt quét của bạn. Việc tải tệp in vẫn theo quy định của Print Pack.",
+      "unavailable": {
+        "not_web": "Thử trên điện thoại chỉ kiểm tra các mã mở trang web. Mã này chứa nội dung khác, như Wi-Fi hoặc danh thiếp liên hệ, nên không có trang nào để xác nhận.",
+        "no_destination": "Hãy thêm đích đến cho mã Động này, rồi thử trên điện thoại.",
+        "hosted_unpublished": "Hãy xuất bản trang này trước: lần thử trên điện thoại sẽ mở trang đã xuất bản.",
+        "inactive": "Trang của mã này hiện không hoạt động, nên điện thoại không mở được. Hãy kích hoạt mã, rồi thử lại."
+      }
+    },
+    "phone": {
+      "pageTitle": "Quét thử HeyQR",
+      "badge": "Liên kết thử HeyQR",
+      "kicker": "Quét thử HeyQR",
+      "title": "Điện thoại của bạn đã đọc được mã",
+      "subject": "Đang thử {name} · {size}.",
+      "sampleName": "thẻ mẫu HeyQR",
+      "unnamed": "bố cục của bạn",
+      "opens": "Mã in ra sẽ mở",
+      "open": "Mở trang",
+      "openAgain": "Mở lại trang",
+      "openHint": "Trang mở trong thẻ mới. Hãy quay lại thẻ này để trả lời.",
+      "question": "Đúng trang đã mở chưa?",
+      "yes": "Có, đúng trang đã mở",
+      "no": "Không, có gì đó sai",
+      "wrongPage": "Mã mở một trang khác",
+      "hardScan": "Phải thử vài lần mới quét được",
+      "failed": "Chúng tôi không gửi được câu trả lời của bạn. Hãy kiểm tra kết nối và thử lại.",
+      "notCounted": "Lượt quét thử không được tính vào thống kê lượt quét của mã.",
+      "passed": {
+        "title": "Quét tốt!",
+        "text": "Kết quả đã được gửi đến Xem trước bản in. Bạn có thể đóng thẻ này."
+      },
+      "problem": {
+        "title": "Cảm ơn, chúng tôi đã báo cho Xem trước bản in",
+        "text": "Hãy thử kích thước lớn hơn hoặc tăng độ tương phản trên máy tính, rồi quét mã thử mới."
+      },
+      "expired": {
+        "title": "Mã thử này đã hết hạn",
+        "text": "Mã thử có hiệu lực trong 10 phút. Hãy lấy mã mới trong Xem trước bản in trên máy tính."
+      },
+      "superseded": {
+        "title": "Đã có mã thử mới hơn",
+        "text": "Mã này không còn được tính. Hãy quét mã mà Xem trước bản in đang hiển thị."
+      },
+      "missing": {
+        "title": "Liên kết thử này không hoạt động",
+        "text": "Hãy lấy mã thử mới trong Xem trước bản in trên máy tính."
+      }
     }
   }
 }

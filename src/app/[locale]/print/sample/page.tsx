@@ -4,6 +4,7 @@ import { DEFAULT_PRINT_SETTINGS, designToLayout } from "@/entities/qr";
 import { PrintPreview } from "@/features/print-preview";
 import { resolveLocale } from "@/i18n/server";
 import { getCurrency } from "@/server/currency";
+import { samplePhoneTestOffer } from "@/server/phone-test/service";
 import { availableProfiles } from "@/server/print/profiles";
 import { SAMPLE_PRINT_DESIGN } from "@/server/print/sample";
 import { priceSheet } from "@/shared/config/catalog";
@@ -30,6 +31,7 @@ export default async function PrintSamplePage({ params }: PageProps<"/[locale]/p
       layoutName={t("layout")}
       initial={DEFAULT_PRINT_SETTINGS}
       profiles={availableProfiles()}
+      phoneTest={samplePhoneTestOffer()}
       price={{ cents: priceSheet(currency).printPack ?? 0, currency }}
       back={{ href: "/", label: t("back") }}
       designHref="/create"

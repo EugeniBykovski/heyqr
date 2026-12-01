@@ -2359,7 +2359,7 @@
       "role_caption": "Texto"
     },
     "title": "Vista previa de impresión",
-    "leadLocked": "Revisa la página exacta del PDF y las especificaciones de impresión antes de comprar. Los archivos coincidirán con lo que ves aquí.",
+    "leadLocked": "Revisa la página exacta del PDF y las especificaciones de impresión, y prueba el código en tu teléfono, antes de comprar. Los archivos coincidirán con lo que ves aquí.",
     "leadUnlocked": "Esta es la página del PDF a partir de la cual se generan tus archivos. Ajusta una opción y vuelve a descargar sin costo adicional.",
     "locked": "Print Pack bloqueado",
     "unlocked": "Print Pack desbloqueado",
@@ -2563,7 +2563,8 @@
       "a": "Diseño y vista previa en vivo",
       "b": "Verificación de escaneo en cada cambio",
       "c": "Hasta {limit} borradores guardados con la sesión iniciada",
-      "cta": "Empezar a diseñar"
+      "cta": "Empezar a diseñar",
+      "d": "Vista previa de impresión y prueba en tu teléfono, antes de comprar"
     },
     "single": {
       "title": "QR individual",
@@ -2667,7 +2668,10 @@
       "ppThen": "Después, +{price} por QR",
       "stay": "Los códigos estáticos se pueden seguir descargando",
       "dynStop": "Los enlaces Dinámicos dejan de redirigir cuando termina el periodo pagado",
-      "foot": "Los impuestos se calculan en el pago. Los códigos de sitio web pueden ser estáticos o dinámicos; los de Texto, Wi-Fi y tarjeta de contacto son estáticos."
+      "foot": "Los impuestos se calculan en el pago. Los códigos de sitio web pueden ser estáticos o dinámicos; los de Texto, Wi-Fi y tarjeta de contacto son estáticos.",
+      "phoneTest": "Vista previa de impresión con prueba en tu teléfono",
+      "phoneTestHint": "Gratis, antes de comprar. Los archivos de impresión siguen las reglas del Print Pack.",
+      "phoneTestFree": "Gratis"
     },
     "errors": {
       "not_offered": "Esto aún no se puede comprar en la moneda seleccionada. No se cobró nada.",
@@ -4550,6 +4554,123 @@
         }
       },
       "breadcrumb": "Ruta de navegación"
+    }
+  },
+  "phoneTest": {
+    "card": {
+      "title": "Prueba en tu teléfono",
+      "free": "Gratis · disponible antes de comprar",
+      "intro": "Escanea un código de prueba con un teléfono real antes de imprimir. La prueba comprueba que el código abre <b>{dest}</b> y guarda el resultado para este diseño y tamaño.",
+      "action": "Probar en tu teléfono",
+      "subject": "{name} · {size} · guardado {saved}",
+      "subjectSample": "Tarjeta de muestra · {size}",
+      "scope": "Probado: QR de {qr} mm, {modules} × {modules} módulos de {module} mm, igual que tu impresión.",
+      "scopeDenser": "Probado: QR de {qr} mm con {test} × {test} módulos, un poco más denso que tu impresión ({modules} × {modules}), así que si pasa es una señal segura.",
+      "waiting": {
+        "title": "Escanea esto con la cámara de tu teléfono",
+        "qrLabel": "Código QR de prueba",
+        "expected": "Destino esperado:",
+        "testing": "Probando",
+        "expires": "Caduca en {left}",
+        "status": "Esperando a tu teléfono…",
+        "screen": "En pantalla el tamaño es aproximado. Imprime la prueba de impresión para comprobarlo a tamaño real.",
+        "proof": "Imprimir una prueba de impresión",
+        "proofFailed": "No pudimos preparar la prueba de impresión. Inténtalo de nuevo.",
+        "cancel": "Cancelar"
+      },
+      "scanned": {
+        "title": "Teléfono conectado",
+        "text": "{device} abrió el código de prueba. Confirma en el teléfono que se abrió la página correcta."
+      },
+      "passed": {
+        "title": "Escaneo verificado en un teléfono real",
+        "phone": "Un teléfono",
+        "opened": "Confirmado en el teléfono: abrió",
+        "action": "Volver a probar"
+      },
+      "problem": {
+        "title": "El teléfono informó un problema",
+        "hardScan": "“Hicieron falta varios intentos para escanearlo.” Prueba un tamaño mayor o más contraste y vuelve a probar.",
+        "wrongPage": "“Abrió otra página.” Revisa a dónde lleva el código y vuelve a probar.",
+        "action": "Repetir la prueba"
+      },
+      "expired": {
+        "title": "El código de prueba caducó",
+        "text": "Los códigos de prueba funcionan durante 10 minutos. No se confirmó nada, así que no se registró nada.",
+        "action": "Obtener un código de prueba nuevo"
+      },
+      "superseded": {
+        "title": "Se inició una prueba más reciente",
+        "text": "Este código de prueba ya no cuenta. Obtén uno nuevo para volver a probar."
+      },
+      "outdated": {
+        "title": "La prueba está desactualizada",
+        "passed": "Pasó para {subject}.",
+        "problem": "Probado para {subject}.",
+        "size": "Desde entonces cambiaste el tamaño a {size}.",
+        "revision": "El diseño cambió desde entonces.",
+        "destination": "El destino del código cambió desde entonces.",
+        "again": "Vuelve a probar antes de imprimir.",
+        "action": "Probar esta versión"
+      },
+      "badge": {
+        "waiting": "Esperando",
+        "passed": "Superada",
+        "problem": "Problema",
+        "expired": "Caducada",
+        "outdated": "Desactualizada"
+      },
+      "errors": {
+        "failed": "No pudimos iniciar la prueba. Inténtalo de nuevo.",
+        "limited": "Demasiadas pruebas de este diseño en la última hora. Inténtalo más tarde."
+      },
+      "footnote": "Los escaneos de prueba usan un enlace de prueba aparte y nunca se cuentan en tus escaneos. La descarga de archivos de impresión sigue las reglas del Print Pack.",
+      "unavailable": {
+        "not_web": "La prueba en el teléfono comprueba códigos que abren una página web. Este código contiene otro contenido, como Wi-Fi o un contacto, así que no hay ninguna página que confirmar.",
+        "no_destination": "Agrega a dónde lleva este código Dinámico y luego pruébalo en tu teléfono.",
+        "hosted_unpublished": "Primero publica esta página: la prueba en el teléfono abre la página publicada.",
+        "inactive": "La página de este código no está activa ahora, así que un teléfono no puede abrirla. Activa el código y luego pruébalo."
+      }
+    },
+    "phone": {
+      "pageTitle": "Escaneo de prueba de HeyQR",
+      "badge": "Enlace de prueba de HeyQR",
+      "kicker": "Escaneo de prueba de HeyQR",
+      "title": "Tu teléfono leyó el código",
+      "subject": "Probando {name} · {size}.",
+      "sampleName": "la tarjeta de muestra de HeyQR",
+      "unnamed": "tu diseño",
+      "opens": "El código impreso abre",
+      "open": "Abrir la página",
+      "openAgain": "Abrir la página de nuevo",
+      "openHint": "Se abre en una pestaña nueva. Vuelve a esta pestaña para responder.",
+      "question": "¿Se abrió la página correcta?",
+      "yes": "Sí, se abrió la página correcta",
+      "no": "No, algo salió mal",
+      "wrongPage": "Abrió otra página",
+      "hardScan": "Hicieron falta varios intentos para escanearlo",
+      "failed": "No pudimos enviar tu respuesta. Revisa tu conexión e inténtalo de nuevo.",
+      "notCounted": "Los escaneos de prueba no se cuentan en las estadísticas de escaneo del código.",
+      "passed": {
+        "title": "¡Buen escaneo!",
+        "text": "Resultado enviado a la Vista previa de impresión. Puedes cerrar esta pestaña."
+      },
+      "problem": {
+        "title": "Gracias, avisamos a la Vista previa de impresión",
+        "text": "Prueba un tamaño mayor o más contraste en tu computadora y luego escanea el nuevo código de prueba."
+      },
+      "expired": {
+        "title": "Este código de prueba caducó",
+        "text": "Los códigos de prueba funcionan durante 10 minutos. Obtén uno nuevo en la Vista previa de impresión en tu computadora."
+      },
+      "superseded": {
+        "title": "Se creó un código de prueba más reciente",
+        "text": "Este ya no cuenta. Escanea el código que muestra ahora la Vista previa de impresión."
+      },
+      "missing": {
+        "title": "Este enlace de prueba no funciona",
+        "text": "Obtén un código de prueba nuevo en la Vista previa de impresión en tu computadora."
+      }
     }
   }
 }

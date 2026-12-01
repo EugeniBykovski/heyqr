@@ -114,7 +114,7 @@ export default async function PricingPage({ params }: PageProps<"/[locale]/prici
             </div>
             <p className="rounded-md bg-subtle px-3.5 py-3 text-[0.875rem]">{t("free.q")}</p>
             <ul className="flex flex-col gap-2 text-[0.875rem]">
-              {(["a", "b", "c"] as const).map((k) => (
+              {(["a", "b", "c", "d"] as const).map((k) => (
                 <li key={k} className="flex items-start gap-2.5">
                   <Check />
                   {t(`free.${k}`, { limit: DRAFT_LIMIT })}

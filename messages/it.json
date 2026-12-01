@@ -2355,7 +2355,7 @@
       "role_caption": "Didascalia"
     },
     "title": "Anteprima di stampa",
-    "leadLocked": "Controlla la pagina PDF esatta e le specifiche di stampa prima di acquistare. I file corrisponderanno a ciò che vedi qui.",
+    "leadLocked": "Controlla la pagina PDF esatta e le specifiche di stampa, e prova il codice sul tuo telefono, prima di acquistare. I file corrisponderanno a ciò che vedi qui.",
     "leadUnlocked": "Questa è la pagina PDF da cui vengono creati i tuoi file. Modifica un’impostazione e scarica di nuovo senza costi aggiuntivi.",
     "locked": "Print Pack bloccato",
     "unlocked": "Print Pack sbloccato",
@@ -2559,7 +2559,8 @@
       "a": "Progettazione e anteprima dal vivo",
       "b": "Verifica di lettura a ogni modifica",
       "c": "Fino a {limit} bozze salvate con l’accesso",
-      "cta": "Inizia a progettare"
+      "cta": "Inizia a progettare",
+      "d": "Anteprima di stampa e prova sul tuo telefono, prima dell’acquisto"
     },
     "single": {
       "title": "Single QR",
@@ -2663,7 +2664,10 @@
       "ppThen": "Poi +{price} per QR",
       "stay": "I codici statici restano scaricabili",
       "dynStop": "I link Dinamici smettono di reindirizzare alla fine del periodo pagato",
-      "foot": "Le imposte vengono calcolate al checkout. I codici per siti web possono essere statici o dinamici; i codici Testo, Wi-Fi e biglietto da visita sono statici."
+      "foot": "Le imposte vengono calcolate al checkout. I codici per siti web possono essere statici o dinamici; i codici Testo, Wi-Fi e biglietto da visita sono statici.",
+      "phoneTest": "Anteprima di stampa con prova sul tuo telefono",
+      "phoneTestHint": "Gratis, prima dell’acquisto. I file di stampa seguono le regole del Print Pack.",
+      "phoneTestFree": "Gratis"
     },
     "errors": {
       "not_offered": "Non è ancora acquistabile nella valuta selezionata. Non è stato addebitato nulla.",
@@ -4545,6 +4549,123 @@
         }
       },
       "breadcrumb": "Percorso di navigazione"
+    }
+  },
+  "phoneTest": {
+    "card": {
+      "title": "Prova sul tuo telefono",
+      "free": "Gratis · disponibile prima dell’acquisto",
+      "intro": "Scansiona un codice di prova con un vero telefono prima di stampare. La prova verifica che il codice apra <b>{dest}</b> e salva il risultato per questo layout e questa dimensione.",
+      "action": "Prova sul tuo telefono",
+      "subject": "{name} · {size} · salvato {saved}",
+      "subjectSample": "Biglietto di esempio · {size}",
+      "scope": "Provato: QR da {qr} mm, {modules} × {modules} moduli da {module} mm, come la tua stampa.",
+      "scopeDenser": "Provato: QR da {qr} mm con {test} × {test} moduli, un po’ più denso della tua stampa ({modules} × {modules}), quindi se supera la prova è un segnale sicuro.",
+      "waiting": {
+        "title": "Scansiona con la fotocamera del telefono",
+        "qrLabel": "Codice QR di prova",
+        "expected": "Destinazione prevista:",
+        "testing": "In prova",
+        "expires": "Scade tra {left}",
+        "status": "In attesa del tuo telefono…",
+        "screen": "Sullo schermo la dimensione è approssimativa. Stampa la prova di stampa per controllarla a grandezza reale.",
+        "proof": "Stampa una prova",
+        "proofFailed": "Non siamo riusciti a preparare la prova di stampa. Riprova.",
+        "cancel": "Annulla"
+      },
+      "scanned": {
+        "title": "Telefono collegato",
+        "text": "{device} ha aperto il codice di prova. Conferma sul telefono che si è aperta la pagina giusta."
+      },
+      "passed": {
+        "title": "Lettura verificata su un vero telefono",
+        "phone": "Un telefono",
+        "opened": "Confermato sul telefono: ha aperto",
+        "action": "Prova di nuovo"
+      },
+      "problem": {
+        "title": "Il telefono ha segnalato un problema",
+        "hardScan": "“Ci sono voluti diversi tentativi per leggerlo.” Prova una dimensione maggiore o più contrasto, poi ripeti la prova.",
+        "wrongPage": "“Ha aperto un’altra pagina.” Controlla dove porta il codice, poi ripeti la prova.",
+        "action": "Ripeti la prova"
+      },
+      "expired": {
+        "title": "Il codice di prova è scaduto",
+        "text": "I codici di prova funzionano per 10 minuti. Non è stato confermato nulla, quindi non è stato registrato nulla.",
+        "action": "Ottieni un nuovo codice di prova"
+      },
+      "superseded": {
+        "title": "È stata avviata una prova più recente",
+        "text": "Questo codice di prova non vale più. Ottienine uno nuovo per riprovare."
+      },
+      "outdated": {
+        "title": "La prova non è aggiornata",
+        "passed": "Superata per {subject}.",
+        "problem": "Provato per {subject}.",
+        "size": "Da allora hai cambiato la dimensione in {size}.",
+        "revision": "Da allora il design è cambiato.",
+        "destination": "Da allora è cambiato dove porta il codice.",
+        "again": "Ripeti la prova prima di stampare.",
+        "action": "Prova questa versione"
+      },
+      "badge": {
+        "waiting": "In attesa",
+        "passed": "Superata",
+        "problem": "Problema",
+        "expired": "Scaduta",
+        "outdated": "Non aggiornata"
+      },
+      "errors": {
+        "failed": "Non siamo riusciti ad avviare la prova. Riprova.",
+        "limited": "Troppe prove di questo layout nell’ultima ora. Riprova più tardi."
+      },
+      "footnote": "Le scansioni di prova usano un link di prova separato e non vengono mai contate nelle tue scansioni. Il download dei file di stampa segue comunque le regole del Print Pack.",
+      "unavailable": {
+        "not_web": "La prova sul telefono verifica i codici che aprono una pagina web. Questo codice contiene altro, come una rete Wi-Fi o un contatto, quindi non c’è nessuna pagina da confermare.",
+        "no_destination": "Aggiungi dove porta questo codice Dinamico, poi provalo sul tuo telefono.",
+        "hosted_unpublished": "Prima pubblica questa pagina: la prova sul telefono apre la pagina pubblicata.",
+        "inactive": "La pagina di questo codice ora non è online, quindi un telefono non può aprirla. Attiva il codice, poi provalo."
+      }
+    },
+    "phone": {
+      "pageTitle": "Scansione di prova HeyQR",
+      "badge": "Link di prova HeyQR",
+      "kicker": "Scansione di prova HeyQR",
+      "title": "Il tuo telefono ha letto il codice",
+      "subject": "Prova di {name} · {size}.",
+      "sampleName": "il biglietto di esempio HeyQR",
+      "unnamed": "il tuo layout",
+      "opens": "Il codice stampato apre",
+      "open": "Apri la pagina",
+      "openAgain": "Apri di nuovo la pagina",
+      "openHint": "Si apre in una nuova scheda. Torna a questa scheda per rispondere.",
+      "question": "Si è aperta la pagina giusta?",
+      "yes": "Sì, si è aperta la pagina giusta",
+      "no": "No, qualcosa non ha funzionato",
+      "wrongPage": "Ha aperto un’altra pagina",
+      "hardScan": "Ci sono voluti diversi tentativi per leggerlo",
+      "failed": "Non siamo riusciti a inviare la tua risposta. Controlla la connessione e riprova.",
+      "notCounted": "Le scansioni di prova non vengono contate nelle statistiche delle scansioni del codice.",
+      "passed": {
+        "title": "Lettura riuscita!",
+        "text": "Risultato inviato all’Anteprima di stampa. Puoi chiudere questa scheda."
+      },
+      "problem": {
+        "title": "Grazie, abbiamo avvisato l’Anteprima di stampa",
+        "text": "Prova una dimensione maggiore o più contrasto sul computer, poi scansiona il nuovo codice di prova."
+      },
+      "expired": {
+        "title": "Questo codice di prova è scaduto",
+        "text": "I codici di prova funzionano per 10 minuti. Ottienine uno nuovo nell’Anteprima di stampa sul computer."
+      },
+      "superseded": {
+        "title": "È stato creato un codice di prova più recente",
+        "text": "Questo non vale più. Scansiona il codice che mostra ora l’Anteprima di stampa."
+      },
+      "missing": {
+        "title": "Questo link di prova non funziona",
+        "text": "Ottieni un nuovo codice di prova nell’Anteprima di stampa sul computer."
+      }
     }
   }
 }

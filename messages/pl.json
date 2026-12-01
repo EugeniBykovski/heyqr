@@ -2359,7 +2359,7 @@
       "role_caption": "Podpis"
     },
     "title": "Podgląd wydruku",
-    "leadLocked": "Przed zakupem sprawdź dokładną stronę PDF i specyfikację druku. Pliki będą zgodne z tym, co tu widzisz.",
+    "leadLocked": "Przed zakupem sprawdź dokładną stronę PDF i specyfikację druku oraz przetestuj kod na telefonie. Pliki będą zgodne z tym, co tu widzisz.",
     "leadUnlocked": "To strona PDF, z której powstają Twoje pliki. Zmień ustawienie i pobierz ponownie bez dodatkowych kosztów.",
     "locked": "Print Pack zablokowany",
     "unlocked": "Print Pack odblokowany",
@@ -2563,7 +2563,8 @@
       "a": "Projektowanie i podgląd na żywo",
       "b": "Sprawdzanie skanowania przy każdej zmianie",
       "c": "Do {limit} zapisanych szkiców po zalogowaniu",
-      "cta": "Zacznij projektować"
+      "cta": "Zacznij projektować",
+      "d": "Podgląd wydruku i test na telefonie przed zakupem"
     },
     "single": {
       "title": "Single QR",
@@ -2667,7 +2668,10 @@
       "ppThen": "Potem +{price} za kod QR",
       "stay": "Kody statyczne można nadal pobierać",
       "dynStop": "Linki Dynamiczne przestają przekierowywać po zakończeniu opłaconego okresu",
-      "foot": "Podatki są naliczane przy płatności. Kody stron mogą być statyczne lub dynamiczne; kody z tekstem, Wi-Fi i wizytówką są statyczne."
+      "foot": "Podatki są naliczane przy płatności. Kody stron mogą być statyczne lub dynamiczne; kody z tekstem, Wi-Fi i wizytówką są statyczne.",
+      "phoneTest": "Podgląd wydruku z testem na telefonie",
+      "phoneTestHint": "Za darmo, przed zakupem. Pliki do druku podlegają zasadom Print Pack.",
+      "phoneTestFree": "Za darmo"
     },
     "errors": {
       "not_offered": "Tego nie można jeszcze kupić w wybranej walucie. Nie pobrano opłaty.",
@@ -4542,6 +4546,123 @@
         }
       },
       "breadcrumb": "Ścieżka nawigacji"
+    }
+  },
+  "phoneTest": {
+    "card": {
+      "title": "Test na telefonie",
+      "free": "Za darmo · dostępne przed zakupem",
+      "intro": "Przed drukiem zeskanuj kod testowy prawdziwym telefonem. Sprawdzisz, czy kod otwiera <b>{dest}</b>, a wynik zapisze się dla tego układu i rozmiaru.",
+      "action": "Przetestuj na telefonie",
+      "subject": "{name} · {size} · zapisano {saved}",
+      "subjectSample": "Przykładowa karta · {size}",
+      "scope": "Przetestowano: QR {qr} mm, {modules} × {modules} modułów po {module} mm, tak jak na wydruku.",
+      "scopeDenser": "Przetestowano: QR {qr} mm z {test} × {test} modułów, nieco gęściej niż na wydruku ({modules} × {modules}), więc pozytywny wynik to pewny znak.",
+      "waiting": {
+        "title": "Zeskanuj to aparatem w telefonie",
+        "qrLabel": "Testowy kod QR",
+        "expected": "Oczekiwany adres docelowy:",
+        "testing": "Testujemy",
+        "expires": "Wygasa za {left}",
+        "status": "Czekamy na Twój telefon…",
+        "screen": "Na ekranie rozmiar jest przybliżony. Wydrukuj stronę testową, aby sprawdzić kod w rzeczywistym rozmiarze.",
+        "proof": "Wydrukuj stronę testową",
+        "proofFailed": "Nie udało się przygotować strony testowej. Spróbuj ponownie.",
+        "cancel": "Anuluj"
+      },
+      "scanned": {
+        "title": "Telefon połączony",
+        "text": "{device} otworzył kod testowy. Potwierdź na telefonie, że otworzyła się właściwa strona."
+      },
+      "passed": {
+        "title": "Skanowanie potwierdzone na prawdziwym telefonie",
+        "phone": "Telefon",
+        "opened": "Potwierdzono na telefonie: otworzyła się strona",
+        "action": "Przetestuj ponownie"
+      },
+      "problem": {
+        "title": "Telefon zgłosił problem",
+        "hardScan": "„Zeskanowanie wymagało kilku prób”. Wybierz większy rozmiar lub mocniejszy kontrast i przetestuj ponownie.",
+        "wrongPage": "„Otworzyła się inna strona”. Sprawdź, dokąd prowadzi kod, i przetestuj ponownie.",
+        "action": "Powtórz test"
+      },
+      "expired": {
+        "title": "Kod testowy wygasł",
+        "text": "Kod testowy działa 10 minut. Nic nie zostało potwierdzone, więc nic nie zapisano.",
+        "action": "Pobierz nowy kod testowy"
+      },
+      "superseded": {
+        "title": "Rozpoczęto nowszy test",
+        "text": "Ten kod testowy już się nie liczy. Pobierz nowy, aby przetestować ponownie."
+      },
+      "outdated": {
+        "title": "Test jest nieaktualny",
+        "passed": "Zaliczony dla: {subject}.",
+        "problem": "Przetestowano dla: {subject}.",
+        "size": "Od tego czasu zmieniono rozmiar na {size}.",
+        "revision": "Od tego czasu zmienił się projekt.",
+        "destination": "Od tego czasu zmieniło się, dokąd prowadzi kod.",
+        "again": "Przetestuj ponownie przed drukiem.",
+        "action": "Przetestuj tę wersję"
+      },
+      "badge": {
+        "waiting": "Oczekiwanie",
+        "passed": "Zaliczony",
+        "problem": "Problem",
+        "expired": "Wygasł",
+        "outdated": "Nieaktualny"
+      },
+      "errors": {
+        "failed": "Nie udało się rozpocząć testu. Spróbuj ponownie.",
+        "limited": "Zbyt wiele testów tego układu w ciągu ostatniej godziny. Spróbuj później."
+      },
+      "footnote": "Skany testowe korzystają z osobnego linku testowego i nigdy nie są wliczane do Twoich skanów. Pobieranie plików do druku nadal podlega zasadom Print Pack.",
+      "unavailable": {
+        "not_web": "Test na telefonie sprawdza kody, które otwierają stronę internetową. Ten kod zawiera inną treść, np. Wi-Fi lub kontakt, więc nie ma strony do potwierdzenia.",
+        "no_destination": "Dodaj adres docelowy tego Dynamicznego kodu, a potem przetestuj go na telefonie.",
+        "hosted_unpublished": "Najpierw opublikuj tę stronę: test na telefonie otwiera opublikowaną wersję.",
+        "inactive": "Strona tego kodu nie działa teraz, więc telefon jej nie otworzy. Aktywuj kod, a potem go przetestuj."
+      }
+    },
+    "phone": {
+      "pageTitle": "Skan testowy HeyQR",
+      "badge": "Link testowy HeyQR",
+      "kicker": "Skan testowy HeyQR",
+      "title": "Telefon odczytał kod",
+      "subject": "Testujemy {name} · {size}.",
+      "sampleName": "przykładową kartę HeyQR",
+      "unnamed": "Twój układ",
+      "opens": "Wydrukowany kod otwiera",
+      "open": "Otwórz stronę",
+      "openAgain": "Otwórz stronę ponownie",
+      "openHint": "Strona otworzy się w nowej karcie. Wróć do tej karty, aby odpowiedzieć.",
+      "question": "Czy otworzyła się właściwa strona?",
+      "yes": "Tak, otworzyła się właściwa strona",
+      "no": "Nie, coś poszło nie tak",
+      "wrongPage": "Otworzyła się inna strona",
+      "hardScan": "Zeskanowanie wymagało kilku prób",
+      "failed": "Nie udało się wysłać odpowiedzi. Sprawdź połączenie i spróbuj ponownie.",
+      "notCounted": "Skany testowe nie są wliczane do statystyk skanów kodu.",
+      "passed": {
+        "title": "Dobry skan!",
+        "text": "Wynik wysłano do Podglądu wydruku. Możesz zamknąć tę kartę."
+      },
+      "problem": {
+        "title": "Dzięki, przekazaliśmy to do Podglądu wydruku",
+        "text": "Na komputerze wybierz większy rozmiar lub mocniejszy kontrast, a potem zeskanuj nowy kod testowy."
+      },
+      "expired": {
+        "title": "Ten kod testowy wygasł",
+        "text": "Kod testowy działa 10 minut. Pobierz nowy w Podglądzie wydruku na komputerze."
+      },
+      "superseded": {
+        "title": "Utworzono nowszy kod testowy",
+        "text": "Ten już się nie liczy. Zeskanuj kod, który teraz pokazuje Podgląd wydruku."
+      },
+      "missing": {
+        "title": "Ten link testowy nie działa",
+        "text": "Pobierz nowy kod testowy w Podglądzie wydruku na komputerze."
+      }
     }
   }
 }

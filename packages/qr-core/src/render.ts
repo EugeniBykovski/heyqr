@@ -185,12 +185,13 @@ export function centerTextLabel(text: string): { label: string; shortened: boole
   return { label: `${(cut > 0 ? room.slice(0, cut) : room).trimEnd()}…`, shortened: true };
 }
 
-export function renderQr(value: string, style: QrStyle): RenderedQr {
+export function renderQr(value: string, style: QrStyle, options: { minVersion?: number } = {}): RenderedQr {
   const logo = style.logo ?? null;
   const centerText = style.centerText?.text ? style.centerText : null;
-  // The matrix depends only on the value and error correction level: reused while other settings change (HEY-62).
+  // The matrix depends only on the value, error correction level and minimum version: reused while other settings change (HEY-62).
   const ecl = eclForStyle(style);
-  const m = matrices(`${ecl}\u0000${value}`, () => encodeQr(value, ecl));
+  const minVersion = options.minVersion ?? 1;
+  const m = matrices(`${ecl}\u0000${minVersion}\u0000${value}`, () => encodeQr(value, ecl, minVersion));
   const n = m.size;
   const q = QUIET;
   const V = n + 2 * q;

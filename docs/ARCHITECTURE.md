@@ -61,6 +61,14 @@ The client never decides entitlement.
 → compose → embed uploaded images → (PNG) resvg → `Content-Disposition: attachment`. Before payment
 the site shows only a watermarked on-screen preview.
 
+**Phone test (HEY-208).** Print Preview's "Test on your phone" starts an attempt (`POST /api/phone-test`) bound on
+the server to the layout's saved revision, the print settings and finished size, the destination the printed code opens
+and the test symbol's density (`phone_test`, hashed token and poll key, 10 minutes). The test code is the same layout
+drawn with `/r/t/<token>` at the printed code's QR version (`minVersion`). The phone page reads the attempt without
+changing it; its script reports "seen" and its buttons answer (`POST /api/test-scan/<token>`, first answer wins). The
+destination opens directly, never through `/r/<code>`, so test traffic never reaches `scan_daily`. A retry supersedes
+the waiting attempt; a later edit, size or destination change shows the result as out of date.
+
 **Dynamic redirect.** `/r/[code]` looks up the code, redirects with 302 + `no-store`, and increments
 `scan_daily` after the response is sent.
 

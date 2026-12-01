@@ -2342,7 +2342,7 @@
       "role_caption": "文字说明"
     },
     "title": "打印预览",
-    "leadLocked": "购买前请检查精确的 PDF 页面和打印规格。文件将与你在此处看到的内容一致。",
+    "leadLocked": "购买前请检查精确的 PDF 页面和打印规格，并用手机测试二维码。文件将与你在此处看到的内容一致。",
     "leadUnlocked": "这是生成你的文件所用的 PDF 页面。调整设置后可再次下载，不另收费。",
     "locked": "Print Pack 未解锁",
     "unlocked": "Print Pack 已解锁",
@@ -2546,7 +2546,8 @@
       "a": "实时设计和预览",
       "b": "每次编辑都进行扫描检查",
       "c": "登录后最多可保存 {limit} 个草稿",
-      "cta": "开始设计"
+      "cta": "开始设计",
+      "d": "购买前即可使用打印预览和用手机测试"
     },
     "single": {
       "title": "单个二维码",
@@ -2650,7 +2651,10 @@
       "ppThen": "之后每个二维码 +{price}",
       "stay": "静态二维码仍可下载",
       "dynStop": "付费期结束后动态链接停止跳转",
-      "foot": "税费在结账时计算。网址二维码可以是静态或动态的；文本、Wi-Fi 和联系人名片二维码为静态。"
+      "foot": "税费在结账时计算。网址二维码可以是静态或动态的；文本、Wi-Fi 和联系人名片二维码为静态。",
+      "phoneTest": "打印预览及用手机测试",
+      "phoneTestHint": "购买前免费。打印文件遵循 Print Pack 的规则。",
+      "phoneTestFree": "免费"
     },
     "errors": {
       "not_offered": "暂不支持以所选币种购买。未收取任何费用。",
@@ -4494,6 +4498,123 @@
         }
       },
       "breadcrumb": "面包屑导航"
+    }
+  },
+  "phoneTest": {
+    "card": {
+      "title": "用手机测试",
+      "free": "免费 · 购买前即可使用",
+      "intro": "打印前先用真实手机扫描测试码。它会检查二维码是否打开 <b>{dest}</b>，并为此版式和尺寸保存结果。",
+      "action": "用手机测试",
+      "subject": "{name} · {size} · 保存于 {saved}",
+      "subjectSample": "示例卡片 · {size}",
+      "scope": "已测试：二维码 {qr} mm，{modules} × {modules} 个码点，每个 {module} mm，与你的打印件相同。",
+      "scopeDenser": "已测试：二维码 {qr} mm，{test} × {test} 个码点，比你的打印件（{modules} × {modules}）略密，因此通过即可放心。",
+      "waiting": {
+        "title": "用手机相机扫描此二维码",
+        "qrLabel": "测试二维码",
+        "expected": "预期目标链接：",
+        "testing": "正在测试",
+        "expires": "{left} 后过期",
+        "status": "正在等待你的手机…",
+        "screen": "屏幕上的尺寸仅为近似值。打印测试样张即可按实际尺寸检查。",
+        "proof": "打印测试样张",
+        "proofFailed": "无法准备测试样张。请重试。",
+        "cancel": "取消"
+      },
+      "scanned": {
+        "title": "手机已连接",
+        "text": "{device} 已打开测试码。请在手机上确认打开的是正确页面。"
+      },
+      "passed": {
+        "title": "已在真实手机上扫描验证通过",
+        "phone": "一部手机",
+        "opened": "已在手机上确认：打开了",
+        "action": "再次测试"
+      },
+      "problem": {
+        "title": "手机报告了问题",
+        "hardScan": "“试了好几次才扫出来。”请尝试更大的尺寸或更高的对比度，然后再次测试。",
+        "wrongPage": "“打开了另一个页面。”请检查二维码的目标链接，然后再次测试。",
+        "action": "重新测试"
+      },
+      "expired": {
+        "title": "测试码已过期",
+        "text": "测试码有效期为 10 分钟。由于未进行确认，因此没有记录任何结果。",
+        "action": "获取新的测试码"
+      },
+      "superseded": {
+        "title": "已开始新的测试",
+        "text": "此测试码已失效。获取新的测试码即可再次测试。"
+      },
+      "outdated": {
+        "title": "测试结果已过时",
+        "passed": "已针对 {subject} 通过。",
+        "problem": "已针对 {subject} 测试。",
+        "size": "此后你已将尺寸改为 {size}。",
+        "revision": "此后设计已更改。",
+        "destination": "此后二维码的目标链接已更改。",
+        "again": "打印前请再次测试。",
+        "action": "测试此版本"
+      },
+      "badge": {
+        "waiting": "等待中",
+        "passed": "已通过",
+        "problem": "有问题",
+        "expired": "已过期",
+        "outdated": "已过时"
+      },
+      "errors": {
+        "failed": "无法开始测试。请重试。",
+        "limited": "过去一小时内此版式的测试次数过多。请稍后再试。"
+      },
+      "footnote": "测试扫描使用单独的测试链接，绝不会计入你的扫描次数。下载打印文件仍遵循 Print Pack 的规则。",
+      "unavailable": {
+        "not_web": "手机测试用于检查打开网页的二维码。此二维码包含其他内容，例如 Wi-Fi 或联系人名片，因此没有可确认的页面。",
+        "no_destination": "请为此动态二维码添加目标链接，然后用手机测试。",
+        "hosted_unpublished": "请先发布此页面：手机测试会打开已发布的页面。",
+        "inactive": "此二维码的页面当前未生效，因此手机无法打开。请先启用二维码，再进行测试。"
+      }
+    },
+    "phone": {
+      "pageTitle": "HeyQR 测试扫描",
+      "badge": "HeyQR 测试链接",
+      "kicker": "HeyQR 测试扫描",
+      "title": "你的手机已读取二维码",
+      "subject": "正在测试 {name} · {size}。",
+      "sampleName": "HeyQR 示例卡片",
+      "unnamed": "你的版式",
+      "opens": "打印出的二维码将打开",
+      "open": "打开页面",
+      "openAgain": "再次打开页面",
+      "openHint": "页面会在新标签页中打开。请回到此标签页作答。",
+      "question": "打开的是正确页面吗？",
+      "yes": "是，打开了正确页面",
+      "no": "否，出了问题",
+      "wrongPage": "打开了另一个页面",
+      "hardScan": "试了好几次才扫出来",
+      "failed": "无法发送你的回答。请检查网络连接后重试。",
+      "notCounted": "测试扫描不计入此二维码的扫描统计。",
+      "passed": {
+        "title": "扫描成功！",
+        "text": "结果已发送到打印预览。你可以关闭此标签页。"
+      },
+      "problem": {
+        "title": "谢谢，我们已通知打印预览",
+        "text": "请在电脑上尝试更大的尺寸或更高的对比度，然后扫描新的测试码。"
+      },
+      "expired": {
+        "title": "此测试码已过期",
+        "text": "测试码有效期为 10 分钟。请在电脑上的打印预览中获取新的测试码。"
+      },
+      "superseded": {
+        "title": "已生成新的测试码",
+        "text": "此测试码已失效。请扫描打印预览当前显示的二维码。"
+      },
+      "missing": {
+        "title": "此测试链接无法使用",
+        "text": "请在电脑上的打印预览中获取新的测试码。"
+      }
     }
   }
 }

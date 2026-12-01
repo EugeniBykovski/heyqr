@@ -33,6 +33,7 @@ import { cn } from "@/shared/lib/utils";
 import { Badge } from "@/shared/ui/badge";
 import { Button } from "@/shared/ui/button";
 import { formatMoney, type Currency } from "@/shared/config/catalog-core";
+import { PhoneTestCard, type PhoneTestOffer } from "./phone-test-card";
 
 type Preview = {
   svg: string;
@@ -72,6 +73,7 @@ export function PrintPreview({
   included,
   sample = false,
   profiles,
+  phoneTest,
 }: {
   qrCodeId: string;
   layoutId: string;
@@ -94,6 +96,8 @@ export function PrintPreview({
   sample?: boolean;
   /** HEY-188: the colour profiles this deployment produces (server/print/profiles.ts); the others stay disabled. */
   profiles: readonly PrintProfile[];
+  /** HEY-208: whether this preview can be tested on a phone, and its latest answered test. */
+  phoneTest: PhoneTestOffer;
 }) {
   const t = useTranslations("print");
   // The same file-preparation copy as Export (Handoff · Commerce §3).
@@ -344,6 +348,8 @@ export function PrintPreview({
                 <div
                   role="img"
                   aria-label={t("pageLabel", { w: sizes.page.width, h: sizes.page.height })}
+                  // The PDF page as printed: a right-to-left page must not reorder its text (the brand card's name).
+                  dir="ltr"
                   className="size-full [&>svg]:block [&>svg]:size-full"
                   dangerouslySetInnerHTML={{
                     __html: preview.svg.replace(/width="[^"]*mm" height="[^"]*mm"/, 'width="100%" height="100%"'),
@@ -414,6 +420,15 @@ export function PrintPreview({
         </section>
 
         <aside aria-labelledby="print-spec" className="flex flex-col gap-5 lg:sticky lg:top-[calc(var(--spacing-header)+1rem)]">
+          {/* HEY-208: at the top of the side panel, free and before any purchase. */}
+          <PhoneTestCard
+            offer={phoneTest}
+            sample={sample}
+            layoutId={layoutId}
+            settings={settings}
+            finished={sizes.finished}
+            layoutName={layoutName}
+          />
           <section className="flex flex-col gap-3">
             <h2 id="print-spec" className="text-h3">
               {t("specTitle")}

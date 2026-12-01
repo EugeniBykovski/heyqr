@@ -49,6 +49,13 @@ export function compareData(t: T, sheet: Record<Offer, number | null>, currency:
   const afterCancel = text(t("cmp.stay"), t("cmp.dynStop"));
   const rows: CompareRow[] = [
     { id: "live", label: t("cmp.live"), cells: [yes, yes, yes, yes, yes] },
+    // HEY-208: Print Preview with "Test on your phone" is free on every plan, before anything is bought.
+    {
+      id: "phoneTest",
+      label: t("cmp.phoneTest"),
+      hint: t("cmp.phoneTestHint"),
+      cells: Array.from({ length: 5 }, () => text(t("cmp.phoneTestFree"))),
+    },
     {
       id: "static",
       label: t("cmp.static"),

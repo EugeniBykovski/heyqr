@@ -2359,7 +2359,7 @@
       "role_caption": "Keterangan"
     },
     "title": "Pratinjau cetak",
-    "leadLocked": "Periksa halaman PDF dan spesifikasi cetak secara persis sebelum Anda membeli. File akan sama dengan yang Anda lihat di sini.",
+    "leadLocked": "Periksa halaman PDF dan spesifikasi cetak secara persis, serta uji kode di ponsel Anda, sebelum Anda membeli. File akan sama dengan yang Anda lihat di sini.",
     "leadUnlocked": "Ini adalah halaman PDF yang menjadi dasar file Anda. Ubah pengaturan dan unduh lagi tanpa biaya tambahan.",
     "locked": "Print Pack terkunci",
     "unlocked": "Print Pack terbuka",
@@ -2563,7 +2563,8 @@
       "a": "Desain dan pratinjau langsung",
       "b": "Pemeriksaan pindai di setiap perubahan",
       "c": "Hingga {limit} draf tersimpan saat masuk",
-      "cta": "Mulai mendesain"
+      "cta": "Mulai mendesain",
+      "d": "Pratinjau cetak dan uji di ponsel Anda, sebelum membeli"
     },
     "single": {
       "title": "Single QR",
@@ -2667,7 +2668,10 @@
       "ppThen": "Lalu +{price} per QR",
       "stay": "Kode statis tetap dapat diunduh",
       "dynStop": "Tautan Dinamis berhenti mengalihkan saat periode berbayar berakhir",
-      "foot": "Pajak dihitung saat checkout. Kode situs web bisa statis atau dinamis; kode Teks, Wi-Fi, dan kartu kontak bersifat statis."
+      "foot": "Pajak dihitung saat checkout. Kode situs web bisa statis atau dinamis; kode Teks, Wi-Fi, dan kartu kontak bersifat statis.",
+      "phoneTest": "Pratinjau cetak dengan uji di ponsel Anda",
+      "phoneTestHint": "Gratis, sebelum membeli. File cetak mengikuti aturan Print Pack.",
+      "phoneTestFree": "Gratis"
     },
     "errors": {
       "not_offered": "Ini belum dapat dibeli dalam mata uang yang dipilih. Tidak ada biaya yang ditagih.",
@@ -4546,6 +4550,123 @@
         }
       },
       "breadcrumb": "Breadcrumb"
+    }
+  },
+  "phoneTest": {
+    "card": {
+      "title": "Uji di ponsel Anda",
+      "free": "Gratis · tersedia sebelum Anda membeli",
+      "intro": "Pindai kode uji dengan ponsel sungguhan sebelum mencetak. Uji ini memeriksa bahwa kode membuka <b>{dest}</b> dan menyimpan hasilnya untuk tata letak dan ukuran ini.",
+      "action": "Uji di ponsel Anda",
+      "subject": "{name} · {size} · disimpan {saved}",
+      "subjectSample": "Kartu contoh · {size}",
+      "scope": "Diuji: QR {qr} mm, {modules} × {modules} modul berukuran {module} mm, sama seperti cetakan Anda.",
+      "scopeDenser": "Diuji: QR {qr} mm dengan {test} × {test} modul, sedikit lebih rapat daripada cetakan Anda ({modules} × {modules}), jadi lolos uji adalah tanda yang aman.",
+      "waiting": {
+        "title": "Pindai ini dengan kamera ponsel Anda",
+        "qrLabel": "Kode QR uji",
+        "expected": "Tujuan yang diharapkan:",
+        "testing": "Menguji",
+        "expires": "Kedaluwarsa dalam {left}",
+        "status": "Menunggu ponsel Anda…",
+        "screen": "Ukuran di layar hanya perkiraan. Cetak cetakan uji untuk memeriksanya dalam ukuran sebenarnya.",
+        "proof": "Cetak cetakan uji",
+        "proofFailed": "Kami tidak dapat menyiapkan cetakan uji. Coba lagi.",
+        "cancel": "Batal"
+      },
+      "scanned": {
+        "title": "Ponsel terhubung",
+        "text": "{device} membuka kode uji. Konfirmasi di ponsel bahwa halaman yang benar terbuka."
+      },
+      "passed": {
+        "title": "Pindaian terverifikasi di ponsel sungguhan",
+        "phone": "Sebuah ponsel",
+        "opened": "Dikonfirmasi di ponsel: yang terbuka",
+        "action": "Uji lagi"
+      },
+      "problem": {
+        "title": "Ponsel melaporkan masalah",
+        "hardScan": "“Perlu beberapa kali mencoba untuk memindai.” Coba ukuran lebih besar atau kontras lebih tinggi, lalu uji lagi.",
+        "wrongPage": "“Yang terbuka halaman lain.” Periksa ke mana kode mengarah, lalu uji lagi.",
+        "action": "Ulangi uji"
+      },
+      "expired": {
+        "title": "Kode uji sudah kedaluwarsa",
+        "text": "Kode uji berlaku selama 10 menit. Tidak ada yang dikonfirmasi, jadi tidak ada yang dicatat.",
+        "action": "Dapatkan kode uji baru"
+      },
+      "superseded": {
+        "title": "Uji yang lebih baru telah dimulai",
+        "text": "Kode uji ini tidak berlaku lagi. Dapatkan yang baru untuk menguji lagi."
+      },
+      "outdated": {
+        "title": "Uji ini sudah usang",
+        "passed": "Lolos untuk {subject}.",
+        "problem": "Diuji untuk {subject}.",
+        "size": "Sejak itu Anda mengubah ukuran menjadi {size}.",
+        "revision": "Desain telah berubah sejak itu.",
+        "destination": "Tujuan kode telah berubah sejak itu.",
+        "again": "Uji lagi sebelum Anda mencetak.",
+        "action": "Uji versi ini"
+      },
+      "badge": {
+        "waiting": "Menunggu",
+        "passed": "Lolos",
+        "problem": "Masalah",
+        "expired": "Kedaluwarsa",
+        "outdated": "Usang"
+      },
+      "errors": {
+        "failed": "Kami tidak dapat memulai uji. Coba lagi.",
+        "limited": "Terlalu banyak uji untuk tata letak ini dalam satu jam terakhir. Coba lagi nanti."
+      },
+      "footnote": "Pindaian uji memakai tautan uji terpisah dan tidak pernah dihitung dalam pindaian Anda. Mengunduh file cetak tetap mengikuti aturan Print Pack.",
+      "unavailable": {
+        "not_web": "Uji ponsel memeriksa kode yang membuka halaman web. Kode ini berisi konten lain, seperti Wi-Fi atau kontak, jadi tidak ada halaman untuk dikonfirmasi.",
+        "no_destination": "Tambahkan tujuan kode Dinamis ini, lalu uji di ponsel Anda.",
+        "hosted_unpublished": "Terbitkan halaman ini dulu: uji ponsel membuka halaman yang diterbitkan.",
+        "inactive": "Halaman kode ini sedang tidak tayang, jadi ponsel tidak dapat membukanya. Aktifkan kodenya, lalu uji."
+      }
+    },
+    "phone": {
+      "pageTitle": "Pindaian uji HeyQR",
+      "badge": "Tautan uji HeyQR",
+      "kicker": "Pindaian uji HeyQR",
+      "title": "Ponsel Anda membaca kodenya",
+      "subject": "Menguji {name} · {size}.",
+      "sampleName": "kartu contoh HeyQR",
+      "unnamed": "tata letak Anda",
+      "opens": "Kode cetak membuka",
+      "open": "Buka halaman",
+      "openAgain": "Buka halaman lagi",
+      "openHint": "Halaman terbuka di tab baru. Kembali ke tab ini untuk menjawab.",
+      "question": "Apakah halaman yang benar terbuka?",
+      "yes": "Ya, halaman yang benar terbuka",
+      "no": "Tidak, ada yang salah",
+      "wrongPage": "Yang terbuka halaman lain",
+      "hardScan": "Perlu beberapa kali mencoba untuk memindai",
+      "failed": "Kami tidak dapat mengirim jawaban Anda. Periksa koneksi Anda dan coba lagi.",
+      "notCounted": "Pindaian uji tidak dihitung dalam statistik pindaian kode.",
+      "passed": {
+        "title": "Pindaian berhasil!",
+        "text": "Hasil dikirim ke Pratinjau cetak. Anda bisa menutup tab ini."
+      },
+      "problem": {
+        "title": "Terima kasih, kami sudah memberi tahu Pratinjau cetak",
+        "text": "Coba ukuran lebih besar atau kontras lebih tinggi di komputer Anda, lalu pindai kode uji yang baru."
+      },
+      "expired": {
+        "title": "Kode uji ini sudah kedaluwarsa",
+        "text": "Kode uji berlaku selama 10 menit. Dapatkan yang baru di Pratinjau cetak di komputer Anda."
+      },
+      "superseded": {
+        "title": "Kode uji yang lebih baru telah dibuat",
+        "text": "Kode ini tidak berlaku lagi. Pindai kode yang sekarang ditampilkan Pratinjau cetak."
+      },
+      "missing": {
+        "title": "Tautan uji ini tidak berfungsi",
+        "text": "Dapatkan kode uji baru di Pratinjau cetak di komputer Anda."
+      }
     }
   }
 }

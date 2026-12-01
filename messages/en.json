@@ -2351,7 +2351,7 @@
       "role_caption": "Caption"
     },
     "title": "Print preview",
-    "leadLocked": "Check the exact PDF page and print specifications before you buy. The files will match what you see here.",
+    "leadLocked": "Check the exact PDF page and print specifications, and test the code on your phone, before you buy. The files will match what you see here.",
     "leadUnlocked": "This is the PDF page your files are made from. Adjust a setting and download again at no extra cost.",
     "locked": "Print Pack locked",
     "unlocked": "Print Pack unlocked",
@@ -2555,7 +2555,8 @@
       "a": "Live design and preview",
       "b": "Scan check on every edit",
       "c": "Up to {limit} saved drafts when signed in",
-      "cta": "Start designing"
+      "cta": "Start designing",
+      "d": "Print Preview and Test on your phone, before you buy"
     },
     "single": {
       "title": "Single QR",
@@ -2659,7 +2660,10 @@
       "ppThen": "Then +{price} per QR",
       "stay": "Static codes stay downloadable",
       "dynStop": "Dynamic links stop redirecting when the paid period ends",
-      "foot": "Taxes are calculated at checkout. Website codes can be static or dynamic; Text, Wi-Fi and contact card codes are static."
+      "foot": "Taxes are calculated at checkout. Website codes can be static or dynamic; Text, Wi-Fi and contact card codes are static.",
+      "phoneTest": "Print Preview with Test on your phone",
+      "phoneTestHint": "Free, before you buy. Print files follow the Print Pack rules.",
+      "phoneTestFree": "Free"
     },
     "errors": {
       "not_offered": "This can’t be bought in the selected currency yet. Nothing was charged.",
@@ -4526,6 +4530,123 @@
         }
       },
       "breadcrumb": "Breadcrumb"
+    }
+  },
+  "phoneTest": {
+    "card": {
+      "title": "Test on your phone",
+      "free": "Free · available before you buy",
+      "intro": "Scan a test code with a real phone before you print. It checks that the code opens <b>{dest}</b> and saves the result for this layout and size.",
+      "action": "Test on your phone",
+      "subject": "{name} · {size} · saved {saved}",
+      "subjectSample": "Sample card · {size}",
+      "scope": "Tested: QR {qr} mm, {modules} × {modules} modules of {module} mm, the same as your print.",
+      "scopeDenser": "Tested: QR {qr} mm with {test} × {test} modules, a little denser than your print ({modules} × {modules}), so a pass is a safe sign.",
+      "waiting": {
+        "title": "Scan this with your phone camera",
+        "qrLabel": "Test QR code",
+        "expected": "Expected destination:",
+        "testing": "Testing",
+        "expires": "Expires in {left}",
+        "status": "Waiting for your phone…",
+        "screen": "On screen the size is approximate. Print the test proof to check it at actual size.",
+        "proof": "Print a test proof",
+        "proofFailed": "We couldn't prepare the test proof. Try again.",
+        "cancel": "Cancel"
+      },
+      "scanned": {
+        "title": "Phone connected",
+        "text": "{device} opened the test code. Confirm on the phone that the right page opened."
+      },
+      "passed": {
+        "title": "Scan verified on a real phone",
+        "phone": "A phone",
+        "opened": "Confirmed on the phone: it opened",
+        "action": "Test again"
+      },
+      "problem": {
+        "title": "The phone reported a problem",
+        "hardScan": "“It took several tries to scan.” Try a larger size or more contrast, then test again.",
+        "wrongPage": "“It opened a different page.” Check where the code leads, then test again.",
+        "action": "Retry the test"
+      },
+      "expired": {
+        "title": "The test code expired",
+        "text": "Test codes work for 10 minutes. Nothing was confirmed, so nothing was recorded.",
+        "action": "Get a new test code"
+      },
+      "superseded": {
+        "title": "A newer test was started",
+        "text": "This test code no longer counts. Get a new one to test again."
+      },
+      "outdated": {
+        "title": "The test is out of date",
+        "passed": "Passed for {subject}.",
+        "problem": "Tested for {subject}.",
+        "size": "You changed the size to {size} since.",
+        "revision": "The design changed since.",
+        "destination": "Where the code leads changed since.",
+        "again": "Test again before you print.",
+        "action": "Test this version"
+      },
+      "badge": {
+        "waiting": "Waiting",
+        "passed": "Passed",
+        "problem": "Problem",
+        "expired": "Expired",
+        "outdated": "Out of date"
+      },
+      "errors": {
+        "failed": "We couldn't start the test. Try again.",
+        "limited": "Too many tests of this layout in the last hour. Try again later."
+      },
+      "footnote": "Test scans use a separate test link and are never counted in your scans. Downloading print files still follows the Print Pack rules.",
+      "unavailable": {
+        "not_web": "Phone tests check codes that open a web page. This code holds other content, such as Wi-Fi or a contact, so there's no page to confirm.",
+        "no_destination": "Add where this Dynamic code leads, then test it on your phone.",
+        "hosted_unpublished": "Publish this page first: the phone test opens the published page.",
+        "inactive": "This code's page isn't live right now, so a phone can't open it. Make the code active, then test it."
+      }
+    },
+    "phone": {
+      "pageTitle": "HeyQR test scan",
+      "badge": "HeyQR test link",
+      "kicker": "HeyQR test scan",
+      "title": "Your phone read the code",
+      "subject": "Testing {name} · {size}.",
+      "sampleName": "the HeyQR sample card",
+      "unnamed": "your layout",
+      "opens": "The printed code opens",
+      "open": "Open the page",
+      "openAgain": "Open the page again",
+      "openHint": "It opens in a new tab. Come back to this tab to answer.",
+      "question": "Did the right page open?",
+      "yes": "Yes, the right page opened",
+      "no": "No, something went wrong",
+      "wrongPage": "It opened a different page",
+      "hardScan": "It took several tries to scan",
+      "failed": "We couldn't send your answer. Check your connection and try again.",
+      "notCounted": "Test scans aren't counted in the code's scan statistics.",
+      "passed": {
+        "title": "Good scan!",
+        "text": "Result sent to Print Preview. You can close this tab."
+      },
+      "problem": {
+        "title": "Thanks, we told Print Preview",
+        "text": "Try a larger size or more contrast on your computer, then scan the new test code."
+      },
+      "expired": {
+        "title": "This test code has expired",
+        "text": "Test codes work for 10 minutes. Get a new one in Print Preview on your computer."
+      },
+      "superseded": {
+        "title": "A newer test code was made",
+        "text": "This one no longer counts. Scan the code Print Preview shows now."
+      },
+      "missing": {
+        "title": "This test link doesn't work",
+        "text": "Get a new test code in Print Preview on your computer."
+      }
     }
   }
 }

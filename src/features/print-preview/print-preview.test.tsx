@@ -68,6 +68,7 @@ describe("Print Pack downloads (HEY-196)", () => {
           entitled
           forSale
           profiles={["srgb"]}
+          phoneTest={{ available: true, destination: "https://littlefern.coffee/menu", last: null }}
         />
       </NextIntlClientProvider>,
     );

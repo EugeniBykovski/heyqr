@@ -13,6 +13,7 @@ import { getCurrency } from "@/server/currency";
 import { canDownload, printPackForSale } from "@/server/billing/entitlements";
 import { availableProfiles } from "@/server/print/profiles";
 import { getQrCode } from "@/server/qr/repository";
+import { ownerPhoneTestOffer } from "@/server/phone-test/service";
 import { Button } from "@/shared/ui/button";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -67,7 +68,11 @@ export default async function PrintPage({ params, searchParams }: PageProps<"/[l
 
   const checkout = query.checkout === "success" || query.checkout === "cancelled" ? query.checkout : undefined;
   const currency = await getCurrency();
-  const [usage, format] = await Promise.all([accountUsage(db, session.user.id), getFormatter()]);
+  const [usage, format, phoneTest] = await Promise.all([
+    accountUsage(db, session.user.id),
+    getFormatter(),
+    ownerPhoneTestOffer(session.user.id, layout.id),
+  ]);
   // HEY-188: a link naming a profile this deployment doesn't produce opens on sRGB, never on a disabled choice.
   const profiles = availableProfiles();
   const asked = readPrintSettings(query as Record<string, unknown>, saved);
@@ -82,6 +87,7 @@ export default async function PrintPage({ params, searchParams }: PageProps<"/[l
       layoutName={layout.name}
       initial={initial}
       profiles={profiles}
+      phoneTest={phoneTest}
       price={{ cents: priceSheet(currency).printPack ?? 0, currency }}
       back={back}
       designHref={designHref}
