@@ -1,7 +1,5 @@
-import { timingSafeEqual } from "node:crypto";
 import { NextResponse, type NextRequest } from "next/server";
-import { env } from "@/env";
-import { appEnv } from "@/server/config";
+import { cronAuthorized } from "@/server/cron-auth";
 import { reportFailure, requestIdOf } from "@/server/monitoring";
 import { runLinkMonitor } from "@/server/monitor/run";
 
@@ -9,21 +7,12 @@ import { runLinkMonitor } from "@/server/monitor/run";
 export const maxDuration = 60;
 export const dynamic = "force-dynamic";
 
-const authorized = (header: string | null) => {
-  const secret = env.CRON_SECRET;
-  // No secret: only a local development server runs the job on request (production requires CRON_SECRET).
-  if (!secret) return appEnv === "dev" && !process.env.VERCEL;
-  const want = Buffer.from(`Bearer ${secret}`);
-  const got = Buffer.from(header ?? "");
-  return got.length === want.length && timingSafeEqual(got, want);
-};
-
 /**
  * HEY-209 GET /api/cron/link-monitor: the destination monitor's scheduled run (vercel.json, every 5 minutes). Vercel
  * Cron sends "Authorization: Bearer <CRON_SECRET>". Answers counts only, never destinations or addresses.
  */
 export async function GET(request: NextRequest) {
-  if (!authorized(request.headers.get("authorization")))
+  if (!cronAuthorized(request.headers.get("authorization")))
     return NextResponse.json({ error: "unauthorized" }, { status: 401, headers: { "Cache-Control": "no-store" } });
   try {
     const summary = await runLinkMonitor();

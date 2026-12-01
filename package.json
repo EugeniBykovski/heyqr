@@ -68,7 +68,8 @@
     "stripe": "23.1.0",
     "svg-to-pdfkit": "0.1.8",
     "tailwind-merge": "3.7.0",
-    "zod": "4.6.7"
+    "zod": "4.6.7",
+    "zxing-wasm": "3.1.7"
   },
   "devDependencies": {
     "@commitlint/cli": "21.2.4",

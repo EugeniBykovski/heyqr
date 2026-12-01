@@ -18,6 +18,8 @@ export const STATIC_SEGMENTS = new Set(
     "placements zip " +
     // HEY-211: the Café Kit and its steps.
     "cafe-kit link menu brand review checkout done " +
+    // HEY-213: Batch Studio, its jobs, retries, ZIPs and scheduled worker.
+    "batch jobs retry new templates " +
     // HEY-212: the homepage example's piece images.
     "demo"
   ).split(" "),

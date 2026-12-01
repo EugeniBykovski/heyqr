@@ -1,5 +1,15 @@
 import "server-only";
-import { DeleteObjectCommand, GetObjectCommand, HeadObjectCommand, PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
+import {
+  AbortMultipartUploadCommand,
+  CompleteMultipartUploadCommand,
+  CreateMultipartUploadCommand,
+  DeleteObjectCommand,
+  GetObjectCommand,
+  HeadObjectCommand,
+  PutObjectCommand,
+  S3Client,
+  UploadPartCommand,
+} from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import { isConfigured, storageConfig } from "@/server/config";
 import type { LogoStore } from "@/server/qr/logo-assets";
@@ -86,4 +96,60 @@ export async function deleteObject(key: string) {
 export function logoStore(): LogoStore | null {
   if (!isConfigured("storage")) return null;
   return { put: (key, body, type) => putObject(key, Buffer.from(body), type), get: getObject, remove: deleteObject };
+}
+
+/** Multipart parts are at least this large (S3's minimum is 5 MiB for every part but the last). */
+const PART_BYTES = 8 * 1024 * 1024;
+
+/**
+ * HEY-213: stores a large object from a stream of chunks without holding it in memory: parts of 8 MiB, one multipart
+ * upload, aborted on failure so no partial object is left. Small objects (one part) are a plain PUT. Returns the size.
+ */
+export async function putObjectStream(
+  key: string,
+  chunks: AsyncIterable<Uint8Array>,
+  contentType: string,
+  contentDisposition?: string,
+): Promise<number> {
+  const Bucket = storageConfig().S3_BUCKET;
+  let buffered: Uint8Array[] = [];
+  let bufferedBytes = 0;
+  let total = 0;
+  let uploadId: string | undefined;
+  const parts: { ETag: string | undefined; PartNumber: number }[] = [];
+  const flush = async () => {
+    const body = Buffer.concat(buffered);
+    buffered = [];
+    bufferedBytes = 0;
+    if (!uploadId) {
+      const created = await s3().send(
+        new CreateMultipartUploadCommand({ Bucket, Key: key, ContentType: contentType, ContentDisposition: contentDisposition }),
+      );
+      uploadId = created.UploadId;
+    }
+    const PartNumber = parts.length + 1;
+    const res = await s3().send(new UploadPartCommand({ Bucket, Key: key, UploadId: uploadId, PartNumber, Body: body }));
+    parts.push({ ETag: res.ETag, PartNumber });
+  };
+  try {
+    for await (const chunk of chunks) {
+      buffered.push(chunk);
+      bufferedBytes += chunk.byteLength;
+      total += chunk.byteLength;
+      if (bufferedBytes >= PART_BYTES) await flush();
+    }
+    if (!uploadId) {
+      await putObject(key, Buffer.concat(buffered), contentType, contentDisposition);
+      return total;
+    }
+    if (bufferedBytes) await flush();
+    await s3().send(new CompleteMultipartUploadCommand({ Bucket, Key: key, UploadId: uploadId, MultipartUpload: { Parts: parts } }));
+    return total;
+  } catch (e) {
+    if (uploadId)
+      await s3()
+        .send(new AbortMultipartUploadCommand({ Bucket, Key: key, UploadId: uploadId }))
+        .catch(() => undefined);
+    throw e;
+  }
 }

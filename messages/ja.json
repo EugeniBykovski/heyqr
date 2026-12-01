@@ -26,7 +26,8 @@
     "trial": "無料トライアル",
     "apiKeys": "APIキー",
     "developers": "開発者向けAPI",
-    "developersShort": "API"
+    "developersShort": "API",
+    "batch": "Batch Studio"
   },
   "payment": {
     "title": "お支払いについて",
@@ -5269,6 +5270,327 @@
       "title": "Café Kitはまだありません",
       "text": "Hennyなら約5分で用意できます。テーブルPOP、ウィンドウステッカー、カウンターカードの3点が、いつでも変更できる1つのメニューを開きます。",
       "alt": "HeyQRの子犬、Henny"
+    }
+  },
+  "batch": {
+    "title": "Batch Studio",
+    "lead": "保存した1つのデザインで、スプレッドシートから印刷用のQRラベルを何百枚も作成できます。",
+    "newBatch": "新しいバッチ",
+    "empty": {
+      "title": "バッチはまだありません",
+      "text": "ラベルを一度デザインしたら、CSVをアップロードするかExcelから貼り付けます。各行がそれぞれのQRコードになり、ダウンロード前にデコードして確認されます。",
+      "point1": "URLまたはプレーンテキストを内容にした静的QR",
+      "point2": "印刷サイズのSVGまたはPNG、manifest.csv付きのZIPを1つ",
+      "cta": "最初のテンプレートを作成",
+      "how": "QRエディターでラベルをデザインし、「デザイン」ステップで「バッチテンプレートとして保存」を選びます。"
+    },
+    "templates": {
+      "title": "保存済みテンプレート",
+      "preview": "{name}のプレビュー",
+      "meta": "rev {revision} · {size} · {date}に編集 · {runs, plural, other {#回実行}}",
+      "text": "プレーンテキスト：{content}",
+      "run": "別のバッチを実行",
+      "edit": "テンプレートを編集"
+    },
+    "history": {
+      "title": "バッチ履歴",
+      "number": "B-{number}",
+      "template": "{name} · rev {revision}",
+      "running": "実行中 · {processed}/{total}",
+      "verified": "{n}件確認済み",
+      "failed": "{n}件失敗",
+      "zip": "ZIP",
+      "open": "開く",
+      "cols": {
+        "batch": "バッチ",
+        "template": "テンプレート",
+        "started": "開始",
+        "progress": "進捗",
+        "result": "結果"
+      },
+      "rows": "{n}行",
+      "progressLabel": "{batch}の進捗",
+      "runningChip": "実行中"
+    },
+    "template": {
+      "defaultName": "商品ラベル",
+      "title": "バッチテンプレートとして保存",
+      "reviseTitle": "テンプレートをrev {revision}として保存",
+      "lead": "変数は行ごとにスプレッドシートの値で埋められます。デザインは1つ、1行＝1ラベルです。",
+      "name": "テンプレート名",
+      "kind": "QRの内容",
+      "kinds": {
+        "url": "変数入りのURL",
+        "text": "プレーンテキスト"
+      },
+      "contentText": "コードに入れるテキスト",
+      "contentUrl": "URL",
+      "contentTextHint": "コードには000124のようなテキストだけが入ります。スマートフォンではテキストとして表示され、スキャナーはシリアル番号として読み取ります。",
+      "contentUrlHint": "行000124では{url}が開きます。",
+      "insert": "{field}にID変数を挿入",
+      "filename": "出力ファイル名",
+      "filenameHint": "ID変数を含める必要があります。拡張子はバッチ実行時に選ぶ形式（{svg}または{png}）に合わせて付きます。",
+      "captionUses": "印刷されるキャプション：このデザインの「{caption}」。中の変数は行ごとに埋められます。",
+      "captionNone": "このデザインにはキャプションがありません。各コードの下にシリアル番号などを印刷するには、エディターでキャプションを追加してください。",
+      "previewTitle": "行のプレビュー",
+      "previewLabel": "{id}のラベルプレビュー",
+      "previewHint": "このラベルにはID 000124、000125、000126を使っています。実際の値はファイルから読み込まれます。",
+      "save": "テンプレートを保存",
+      "saveRevision": "新しいリビジョンを保存",
+      "saving": "保存中…",
+      "cancel": "キャンセル",
+      "close": "閉じる",
+      "signIn": "バッチテンプレートを保存するにはログインしてください。",
+      "failed": "テンプレートを保存できませんでした。もう一度お試しください。",
+      "saved": "テンプレートをrev {revision}として保存しました。",
+      "revised": "テンプレートをrev {revision}として保存しました。以前のバッチは使用したリビジョンのまま残ります。",
+      "runBatch": "バッチを実行",
+      "cardTitle": "バッチテンプレート",
+      "cardTitleEdit": "{name} · rev {revision}",
+      "cardText": "このデザインを使って、Batch Studioでスプレッドシート全体のラベルを作成できます。",
+      "open": "バッチテンプレートとして保存",
+      "errors": {
+        "name_empty": "テンプレート名を入力してください。",
+        "name_too_long": "60文字以内で入力してください。",
+        "content_empty": "QRの内容を入力してください。",
+        "content_invalid_url": "これではWebサイトのアドレスになりません。https://で始め、変数はパスの中に入れてください。",
+        "filename_needs_id": "各ファイルには一意の名前が必要です。ファイル名にID変数を追加してください。",
+        "filename_invalid": "ファイル名に / \\ : * ? \" < > | は使えません",
+        "too_many_variables": "変数は8個までにしてください。"
+      },
+      "backToStudio": "Batch Studio",
+      "bar": "バッチテンプレート · {name} · rev {revision}",
+      "unsaved": "未保存の変更",
+      "savedBadge": "保存済み",
+      "sampleHint": "プレビューには行{id}が表示されています。",
+      "editorHint": "バッチテンプレートを編集中です。保存すると新しいリビジョンが作成されます。",
+      "editTitle": "バッチテンプレートを編集"
+    },
+    "wizard": {
+      "pageTitle": "新しいバッチ",
+      "back": "Batch Studio",
+      "templateRev": "{name} · rev {revision}",
+      "steps": {
+        "label": "バッチの手順",
+        "done": "完了：",
+        "template": "テンプレート",
+        "import": "インポート",
+        "map": "列",
+        "check": "チェック",
+        "review": "確認",
+        "generate": "生成"
+      },
+      "template": {
+        "title": "テンプレートを選択",
+        "lead": "デザイン、QRの内容、キャプション、ファイル名のパターンはテンプレートから取得されます。",
+        "meta": "rev {revision} · {size} · {runs, plural, other {#回実行}}",
+        "new": "新しいテンプレート",
+        "newHint": "QRエディターが開きます",
+        "next": "インポートへ進む"
+      },
+      "import": {
+        "title": "行をインポート",
+        "lead": "1行につき1ラベルです。値はすべてテキストとして読み込まれるため、<b>000124</b>は000124のままです。",
+        "method": "インポート方法",
+        "csv": "CSVをアップロード",
+        "paste": "Excelから貼り付け",
+        "csvTitle": "CSVをアップロード",
+        "csvHint": "UTF-8、カンマまたはセミコロン区切り、1行目はヘッダー · 最大{max}行",
+        "pasteLabel": "ExcelまたはGoogle Sheetsから貼り付け",
+        "pasteHint": "ヘッダー行を含めてセルをコピーしてください。Excelはセルに表示されている内容をコピーするため、先頭のゼロがシート上で表示されているか確認してください。",
+        "pastedName": "貼り付けた行",
+        "read": "貼り付けた行を読み込む"
+      },
+      "readErrors": {
+        "empty": "読み込む内容がありません。ヘッダー行と1行以上のデータを追加してください。",
+        "no_rows": "ヘッダー行しか見つかりませんでした。その下に1行以上追加してください。",
+        "unclosed_quote": "引用符で囲まれたセルが閉じられていません。ファイル内の引用符を確認してください。",
+        "duplicate_column": "同じ名前の列が2つあります。ヘッダー行でどちらかの名前を変更してください。",
+        "empty_column": "ヘッダー行に名前のない列があります。",
+        "too_many_rows": "このファイルは{rows}行あります。1つのバッチは最大{max}行です。",
+        "too_big": "このファイルは{mb} MBを超えています。"
+      },
+      "map": {
+        "title": "列を対応付ける",
+        "lead": "{file} · {rows}行 · 列 {columns}",
+        "usedIn": "QRの内容、キャプション、ファイル名で使用",
+        "column": "{variable}の列",
+        "missing": "変数が不足しています：{variables}が列に対応付けられていません。",
+        "missingHint": "ファイルの列は{columns}です。値が入っている列を選んでください。",
+        "previewCaption": "最初の数行の値",
+        "row": "行",
+        "payload": "QRの内容",
+        "caption": "キャプション",
+        "file": "ファイル",
+        "previewNote": "{rows}行のうち最初の{shown}行。先頭のゼロは保持されます。",
+        "labels": "ラベルのプレビュー",
+        "labelPreview": "{id}のラベル",
+        "next": "すべての行をチェック"
+      },
+      "check": {
+        "title": "行をチェック",
+        "summary": "{rows}行 · {valid}行準備完了{invalid, plural, =0 {} other { · {invalidN}行は要確認}}{skipped, plural, =0 {} other { · {skippedN}行をスキップ}}",
+        "filter": "問題で絞り込む",
+        "allReady": "{valid}行すべての準備ができています。",
+        "fixSummary": "{skipped, plural, other {#行}}をスキップ、{fixed}行を修正しました。",
+        "allRows": "すべての行",
+        "rowTitle": "行{row}",
+        "blank": "（空欄）",
+        "fixId": "この行のIDを修正",
+        "save": "保存",
+        "skip": "この行をスキップ",
+        "listLabel": "要確認の行",
+        "row": "行{row}",
+        "more": "ほかに{n}行あります。続けるには問題で絞り込むか、スキップしてください。",
+        "skippedTitle": "{count, plural, other {#行をスキップしました}}",
+        "undoSkip": "元に戻す",
+        "next": "{valid}件のコードを確認",
+        "blocked": "続けるには上の行を修正するかスキップしてください。",
+        "applyAll": "提案された修正をすべて適用",
+        "suggestSuffix": "このファイル名に-{n}を追加",
+        "suggestId": "ファイル名に使えない文字を削除 → {id}",
+        "suggestKeep": "行{row}を残し、この行をスキップ"
+      },
+      "review": {
+        "title": "確認して生成",
+        "lead": "バッチを開始するまでは何も生成されません。",
+        "valid": "有効なコード",
+        "skipped": "スキップした行",
+        "type": "QRの種類",
+        "types": {
+          "url": "静的 · URL",
+          "text": "静的 · プレーンテキスト"
+        },
+        "size": "印刷サイズ",
+        "template": "テンプレート",
+        "files": "ファイル名",
+        "format": "出力形式",
+        "svg": "SVG · ベクター",
+        "png": "PNG · 300 dpi",
+        "pngNote": "mm単位のレイアウトはPNG 300 dpi（画面用レイアウトは2×）。",
+        "svgNote": "SVGは正確な印刷サイズを保ち、どの解像度でも鮮明です。",
+        "limits": "技術的な上限",
+        "limitRows": "1バッチあたりの行数",
+        "upTo": "最大{max}",
+        "thisBatch": "このバッチ",
+        "codes": "{count, plural, other {{n}件のコード}}",
+        "limitType": "QRの種類",
+        "staticOnly": "静的 · テキストまたはURL",
+        "limitFormats": "形式",
+        "notInPlans": "Batch Studioはまだプラン比較に含まれていません。",
+        "checkedTitle": "すべてのコードをチェックします。",
+        "checkedText": "レンダリング後、スマートフォンのカメラと同じ方法で各ファイルをデコードし、期待される内容と照合します。ZIPに入るのは確認済みのファイルだけです。",
+        "starting": "開始中…",
+        "generate": "{count, plural, other {{n}件のコードを生成}}",
+        "background": "バックグラウンドで実行されます。このページは閉じてもかまいません。"
+      },
+      "launchErrors": {
+        "rows_invalid": "一部の行が変更され、再び確認が必要です。「行をチェック」に戻ってください。",
+        "storage_unavailable": "現在バッチファイルを保存できません。しばらくしてからもう一度お試しください。",
+        "not_found": "このテンプレートのリビジョンは利用できなくなりました。もう一度テンプレートを選んでください。",
+        "failed": "バッチを開始できませんでした。もう一度お試しください。"
+      },
+      "noTemplates": {
+        "title": "まずテンプレートを保存してください",
+        "text": "バッチには保存済みのラベルデザインを使います。QRエディターでデザインし、「デザイン」ステップで「バッチテンプレートとして保存」を選んでください。",
+        "cta": "QRエディターを開く"
+      }
+    },
+    "issues": {
+      "blank_id": {
+        "label": "IDが空欄",
+        "text": "IDのセルが空なので、この行ではIDのないラベルができてしまいます。"
+      },
+      "missing_value": {
+        "label": "値がありません",
+        "text": "この行の{variable}のセルが空です。"
+      },
+      "duplicate_id": {
+        "label": "IDの重複",
+        "text": "このIDは行{row}ですでに使われています。2枚のラベルが同じIDになってしまいます。"
+      },
+      "invalid_filename": {
+        "label": "無効なファイル名",
+        "text": "ファイル名には / \\ : * ? \" < > | を使えず、120文字を超えることもできません。"
+      },
+      "filename_collision": {
+        "label": "ファイル名の衝突",
+        "text": "{file}はWindowsとmacOSでは行{row}と同じファイルになるため、一方がもう一方を上書きしてしまいます。"
+      },
+      "unsupported_content": {
+        "label": "対応していない内容",
+        "text": "この行は静的QRに入れられる内容（スペースのないWebサイトのアドレス、またはプレーンテキスト）になりません。"
+      },
+      "too_long": {
+        "label": "このレイアウトには長すぎます",
+        "text": "内容は{bytes}バイトです。このレイアウトに入るのは最大{max}バイトです。"
+      },
+      "skipped": {
+        "label": "スキップ",
+        "text": "この行は生成されません。"
+      }
+    },
+    "run": {
+      "pageTitle": "バッチ",
+      "back": "Batch Studio",
+      "meta": "B-{number} · {name} · rev {revision} · {format}",
+      "runningTitle": "{count, plural, other {{n}件のコードを生成中}}…",
+      "runningText": "テンプレート rev {revision}。各ファイルはレンダリング後にデコードされ、期待される内容と照合されます。",
+      "retryingTitle": "失敗した行を再試行中…",
+      "retryingText": "失敗した行だけを、テンプレート rev {revision}で再びレンダリングします。",
+      "progress": "バッチの進行状況",
+      "processed": "処理済み",
+      "verified": "確認済み",
+      "failed": "失敗",
+      "closeNote": "このページを閉じても、バッチは実行を続けます。",
+      "partialTitle": "{total}件中{verified}件のコードを確認済み",
+      "partialText": "確認済みのファイルを今すぐダウンロードするか、先に{count, plural, other {失敗した{n}行}}を再試行してください。",
+      "doneTitle": "{count, plural, other {{n}件のコードをすべて確認済み}}",
+      "doneText": "すべてのファイルが期待される内容にデコードされました。",
+      "doneAfterRetry": "再試行で残りの行が確認されました。元のファイルとテンプレートのリビジョンは変わりません。",
+      "verifiedFiles": "確認済みのファイル",
+      "retries": "再試行",
+      "failedTitle": "{count, plural, other {{n}行が確認に失敗しました}}",
+      "retry": "失敗した行を再試行",
+      "retrying": "再試行を開始中…",
+      "sheetRow": "行{row}",
+      "retryNote": "再試行では、これらの行だけをテンプレート rev {revision}でレンダリングします。確認済みの{verified}件のファイルはそのまま残ります。",
+      "retryFailed": "再試行を開始できませんでした。もう一度お試しください。",
+      "download": "ダウンロード",
+      "partialBadge": "一部",
+      "completeBadge": "完了",
+      "zipPartial": "{total}件中{files}件のファイルとmanifest.csv。マニフェストには失敗した行も含め、すべての行が記載されます。",
+      "zipComplete": "{files}件すべてのファイルとmanifest.csv。",
+      "downloadPartial": "一部のZIPをダウンロード · {files}件のファイル",
+      "downloadZip": "ZIPをダウンロード · {files}件のファイル",
+      "zipPreparing": "ZIPを準備しています。",
+      "runAgain": "このテンプレートで別のバッチを実行",
+      "newerRevision": "テンプレートに新しいリビジョン（rev {revision}）があります。新しいバッチではそれが使われます。",
+      "manifestTitle": "manifest.csv",
+      "manifestCaption": "manifest.csvの行：確認済みの行が先、その後に失敗したすべての行",
+      "manifestCols": {
+        "id": "id",
+        "payload": "payload",
+        "filename": "filename",
+        "verification": "verification"
+      },
+      "manifestVerified": "確認済み",
+      "manifestRetried": "確認済み · 再試行{n}",
+      "manifestFailed": "失敗",
+      "manifestNote": "ZIP内の完全なmanifest.csvには{total}行すべてが記載されています。",
+      "stepsLabel": "バッチの手順"
+    },
+    "rowErrors": {
+      "decode_mismatch": "デコードしたテキストが期待される内容と一致しませんでした",
+      "undecodable": "印刷サイズではデコードできませんでした",
+      "decode_failed": "ファイルをチェックできませんでした",
+      "render_failed": "ファイルをレンダリングできませんでした",
+      "render_size": "ファイルがエクスポートの上限を超えてしまいます",
+      "storage_failed": "ファイルを保存できませんでした",
+      "worker_interrupted": "この行が終わる前に生成が停止しました",
+      "template_missing": "テンプレートのリビジョンを利用できません",
+      "file_missing": "ZIPの作成時に保存済みのファイルが見つかりませんでした",
+      "unknown": "未確認"
     }
   }
 }

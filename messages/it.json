@@ -26,7 +26,8 @@
     "trial": "Prova gratuita",
     "apiKeys": "Chiavi API",
     "developers": "API per sviluppatori",
-    "developersShort": "API"
+    "developersShort": "API",
+    "batch": "Batch Studio"
   },
   "payment": {
     "title": "Come funziona il pagamento",
@@ -5264,6 +5265,327 @@
       "title": "Nessun Café Kit per ora",
       "text": "Henny può preparartene uno in circa cinque minuti: un segnatavolo, una vetrofania e un cartoncino da banco, che aprono tutti lo stesso menu, modificabile in qualsiasi momento.",
       "alt": "Henny, il cucciolo di HeyQR"
+    }
+  },
+  "batch": {
+    "title": "Batch Studio",
+    "lead": "Trasforma un foglio di calcolo in centinaia di etichette QR pronte per la stampa, con un solo design salvato.",
+    "newBatch": "Nuovo lotto",
+    "empty": {
+      "title": "Ancora nessun lotto",
+      "text": "Progetta un’etichetta una volta, poi carica un CSV o incolla da Excel. Ogni riga diventa un codice QR a sé, verificato tramite decodifica prima del download.",
+      "point1": "QR Statico con URL o testo semplice",
+      "point2": "SVG o PNG in dimensione di stampa, un unico ZIP con manifest.csv",
+      "cta": "Crea il tuo primo modello",
+      "how": "Progetta l’etichetta nell’editor QR, poi scegli “Salva come modello per lotti” nel passaggio Design."
+    },
+    "templates": {
+      "title": "Modelli salvati",
+      "preview": "Anteprima di {name}",
+      "meta": "rev. {revision} · {size} · modificato il {date} · {runs, plural, one {# esecuzione} many {# esecuzioni} other {# esecuzioni}}",
+      "text": "Testo semplice: {content}",
+      "run": "Avvia un altro lotto",
+      "edit": "Modifica modello"
+    },
+    "history": {
+      "title": "Cronologia lotti",
+      "number": "B-{number}",
+      "template": "{name} · rev. {revision}",
+      "running": "In corso · {processed} di {total}",
+      "verified": "{n} verificati",
+      "failed": "{n} non riusciti",
+      "zip": "ZIP",
+      "open": "Apri",
+      "cols": {
+        "batch": "Lotto",
+        "template": "Modello",
+        "started": "Avviato",
+        "progress": "Avanzamento",
+        "result": "Risultato"
+      },
+      "rows": "{n} righe",
+      "progressLabel": "Avanzamento di {batch}",
+      "runningChip": "In corso"
+    },
+    "template": {
+      "defaultName": "Etichetta prodotto",
+      "title": "Salva come modello per lotti",
+      "reviseTitle": "Salva il modello come rev. {revision}",
+      "lead": "Le variabili vengono compilate dal tuo foglio di calcolo per ogni riga. Un design, una riga = un’etichetta.",
+      "name": "Nome del modello",
+      "kind": "Contenuto del QR",
+      "kinds": {
+        "url": "URL con variabili",
+        "text": "Testo semplice"
+      },
+      "contentText": "Testo nel codice",
+      "contentUrl": "URL",
+      "contentTextHint": "Il codice contiene solo il testo, ad esempio 000124. I telefoni lo mostrano come testo; gli scanner lo leggono come numero di serie.",
+      "contentUrlHint": "La riga 000124 apre {url}.",
+      "insert": "Inserisci la variabile ID in {field}",
+      "filename": "Nome del file di output",
+      "filenameHint": "Deve includere la variabile ID. L’estensione segue il formato che scegli quando avvii il lotto: {svg} o {png}.",
+      "captionUses": "Didascalia stampata: “{caption}” da questo design. Le variabili al suo interno vengono compilate per ogni riga.",
+      "captionNone": "Questo design non ha una didascalia. Aggiungila nell’editor per stampare un testo, come un numero di serie, sotto ogni codice.",
+      "previewTitle": "Righe di anteprima",
+      "previewLabel": "Anteprima dell’etichetta per {id}",
+      "previewHint": "Queste etichette usano gli ID 000124, 000125 e 000126. I valori reali arrivano dal tuo file.",
+      "save": "Salva modello",
+      "saveRevision": "Salva nuova revisione",
+      "saving": "Salvataggio…",
+      "cancel": "Annulla",
+      "close": "Chiudi",
+      "signIn": "Accedi per salvare i modelli per lotti.",
+      "failed": "Non è stato possibile salvare il modello. Riprova.",
+      "saved": "Modello salvato come rev. {revision}.",
+      "revised": "Modello salvato come rev. {revision}. I lotti precedenti mantengono la revisione che hanno usato.",
+      "runBatch": "Avvia un lotto",
+      "cardTitle": "Modello per lotti",
+      "cardTitleEdit": "{name} · rev. {revision}",
+      "cardText": "Usa questo design per un intero foglio di calcolo di etichette in Batch Studio.",
+      "open": "Salva come modello per lotti",
+      "errors": {
+        "name_empty": "Inserisci un nome per il modello.",
+        "name_too_long": "Usa al massimo 60 caratteri.",
+        "content_empty": "Inserisci il contenuto del QR.",
+        "content_invalid_url": "Questo non forma un indirizzo web. Inizia con https:// e tieni le variabili nel percorso.",
+        "filename_needs_id": "Ogni file ha bisogno di un nome univoco. Aggiungi la variabile ID al nome del file.",
+        "filename_invalid": "I nomi dei file non possono contenere / \\ : * ? \" < > |",
+        "too_many_variables": "Usa al massimo 8 variabili."
+      },
+      "backToStudio": "Batch Studio",
+      "bar": "Modello per lotti · {name} · rev. {revision}",
+      "unsaved": "Modifiche non salvate",
+      "savedBadge": "Salvato",
+      "sampleHint": "L’anteprima mostra la riga {id}.",
+      "editorHint": "Stai modificando un modello per lotti. Il salvataggio crea una nuova revisione.",
+      "editTitle": "Modifica modello per lotti"
+    },
+    "wizard": {
+      "pageTitle": "Nuovo lotto",
+      "back": "Batch Studio",
+      "templateRev": "{name} · rev. {revision}",
+      "steps": {
+        "label": "Passaggi del lotto",
+        "done": "Completato:",
+        "template": "Modello",
+        "import": "Importa",
+        "map": "Colonne",
+        "check": "Controllo",
+        "review": "Riepilogo",
+        "generate": "Genera"
+      },
+      "template": {
+        "title": "Scegli un modello",
+        "lead": "Design, contenuto del QR, didascalia e schema del nome file provengono dal modello.",
+        "meta": "rev. {revision} · {size} · {runs, plural, one {# esecuzione} many {# esecuzioni} other {# esecuzioni}}",
+        "new": "Nuovo modello",
+        "newHint": "Apre l’editor QR",
+        "next": "Continua con l’importazione"
+      },
+      "import": {
+        "title": "Importa le tue righe",
+        "lead": "Una riga per etichetta. Ogni valore viene letto come testo, quindi <b>000124</b> resta 000124.",
+        "method": "Metodo di importazione",
+        "csv": "Carica CSV",
+        "paste": "Incolla da Excel",
+        "csvTitle": "Carica un CSV",
+        "csvHint": "UTF-8, virgola o punto e virgola, la prima riga è l’intestazione · fino a {max} righe",
+        "pasteLabel": "Incolla da Excel o Google Sheets",
+        "pasteHint": "Copia le celle insieme alla riga di intestazione. Excel copia ciò che la cella mostra, quindi verifica che gli zeri iniziali siano visibili nel foglio.",
+        "pastedName": "Righe incollate",
+        "read": "Leggi le righe incollate"
+      },
+      "readErrors": {
+        "empty": "Non c’è niente da leggere. Aggiungi una riga di intestazione e almeno una riga.",
+        "no_rows": "È stata trovata solo una riga di intestazione. Aggiungi almeno una riga sotto.",
+        "unclosed_quote": "Una cella tra virgolette non viene mai chiusa. Controlla le virgolette nel file.",
+        "duplicate_column": "Due colonne hanno lo stesso nome. Rinominane una nella riga di intestazione.",
+        "empty_column": "Una colonna nella riga di intestazione non ha nome.",
+        "too_many_rows": "Questo file ha {rows} righe. Un lotto può averne fino a {max}.",
+        "too_big": "Questo file supera i {mb} MB."
+      },
+      "map": {
+        "title": "Abbina le colonne",
+        "lead": "{file} · {rows} righe · colonne {columns}",
+        "usedIn": "usata nel contenuto del QR, nella didascalia o nel nome file",
+        "column": "Colonna per {variable}",
+        "missing": "Variabile mancante: {variables} non è abbinata a nessuna colonna.",
+        "missingHint": "Il tuo file ha {columns}. Scegli la colonna che contiene il valore.",
+        "previewCaption": "Valori risolti delle prime righe",
+        "row": "Riga",
+        "payload": "Contenuto del QR",
+        "caption": "Didascalia",
+        "file": "File",
+        "previewNote": "Prime {shown} righe su {rows}. Gli zeri iniziali vengono mantenuti.",
+        "labels": "Anteprime delle etichette",
+        "labelPreview": "Etichetta per {id}",
+        "next": "Controlla tutte le righe"
+      },
+      "check": {
+        "title": "Controlla le righe",
+        "summary": "{rows} righe · {valid} pronte{invalid, plural, =0 {} other { · {invalidN} da sistemare}}{skipped, plural, =0 {} other { · {skippedN} saltate}}",
+        "filter": "Filtra per problema",
+        "allReady": "Tutte le {valid} righe sono pronte.",
+        "fixSummary": "{skipped, plural, one {# riga saltata} many {# righe saltate} other {# righe saltate}}, {fixed} corrette.",
+        "allRows": "Tutte le righe",
+        "rowTitle": "Riga {row}",
+        "blank": "(vuoto)",
+        "fixId": "Correggi l’ID di questa riga",
+        "save": "Salva",
+        "skip": "Salta questa riga",
+        "listLabel": "Righe da sistemare",
+        "row": "Riga {row}",
+        "more": "Altre {n} righe. Filtra per problema o saltale per continuare.",
+        "skippedTitle": "{count, plural, one {# riga saltata} many {# righe saltate} other {# righe saltate}}",
+        "undoSkip": "Annulla",
+        "next": "Rivedi {valid} codici",
+        "blocked": "Correggi o salta le righe qui sopra per continuare.",
+        "applyAll": "Applica tutte le correzioni suggerite",
+        "suggestSuffix": "Aggiungi -{n} a questo nome file",
+        "suggestId": "Rimuovi i caratteri non ammessi in un nome file → {id}",
+        "suggestKeep": "Mantieni la riga {row}, salta questa"
+      },
+      "review": {
+        "title": "Rivedi e genera",
+        "lead": "Non viene generato nulla finché non avvii il lotto.",
+        "valid": "Codici validi",
+        "skipped": "Righe saltate",
+        "type": "Tipo di QR",
+        "types": {
+          "url": "Statico · URL",
+          "text": "Statico · testo semplice"
+        },
+        "size": "Dimensione di stampa",
+        "template": "Modello",
+        "files": "Nomi dei file",
+        "format": "Formato di output",
+        "svg": "SVG · vettoriale",
+        "png": "PNG · 300 dpi",
+        "pngNote": "PNG a 300 dpi per i layout in millimetri (2× per i layout per schermo).",
+        "svgNote": "L’SVG mantiene la dimensione di stampa esatta e resta nitido a qualsiasi risoluzione.",
+        "limits": "Limiti tecnici",
+        "limitRows": "Righe per lotto",
+        "upTo": "Fino a {max}",
+        "thisBatch": "Questo lotto",
+        "codes": "{count, plural, one {# codice} many {{n} codici} other {{n} codici}}",
+        "limitType": "Tipo di QR",
+        "staticOnly": "Statico · testo o URL",
+        "limitFormats": "Formati",
+        "notInPlans": "Batch Studio non fa ancora parte del confronto dei piani.",
+        "checkedTitle": "Ogni codice viene verificato.",
+        "checkedText": "Dopo il rendering, decodifichiamo ogni file come farebbe la fotocamera di un telefono e lo confrontiamo con il contenuto previsto. Nello ZIP finiscono solo i file verificati.",
+        "starting": "Avvio…",
+        "generate": "{count, plural, one {Genera # codice} many {Genera {n} codici} other {Genera {n} codici}}",
+        "background": "Viene eseguito in background. Puoi chiudere questa pagina."
+      },
+      "launchErrors": {
+        "rows_invalid": "Alcune righe sono cambiate e vanno di nuovo sistemate. Torna a Controlla le righe.",
+        "storage_unavailable": "Al momento non è possibile salvare i file del lotto. Riprova più tardi.",
+        "not_found": "Questa revisione del modello non è più disponibile. Scegli di nuovo il modello.",
+        "failed": "Non è stato possibile avviare il lotto. Riprova."
+      },
+      "noTemplates": {
+        "title": "Prima salva un modello",
+        "text": "Un lotto usa un design di etichetta salvato. Progettane uno nell’editor QR e scegli “Salva come modello per lotti” nel passaggio Design.",
+        "cta": "Apri l’editor QR"
+      }
+    },
+    "issues": {
+      "blank_id": {
+        "label": "ID vuoto",
+        "text": "La cella ID è vuota, quindi questa riga produrrebbe un’etichetta senza ID."
+      },
+      "missing_value": {
+        "label": "Valore mancante",
+        "text": "La cella di {variable} è vuota in questa riga."
+      },
+      "duplicate_id": {
+        "label": "ID duplicato",
+        "text": "Questo ID è già usato nella riga {row}. Due etichette avrebbero lo stesso ID."
+      },
+      "invalid_filename": {
+        "label": "Nome file non valido",
+        "text": "I nomi dei file non possono contenere / \\ : * ? \" < > | né superare i 120 caratteri."
+      },
+      "filename_collision": {
+        "label": "Conflitto di nomi file",
+        "text": "{file} è lo stesso file della riga {row} su Windows e macOS, quindi uno sovrascriverebbe l’altro."
+      },
+      "unsupported_content": {
+        "label": "Contenuto non supportato",
+        "text": "Questa riga non produce un contenuto che un QR Statico possa contenere: un indirizzo web senza spazi o testo semplice."
+      },
+      "too_long": {
+        "label": "Troppo lungo per questo layout",
+        "text": "Il contenuto è di {bytes} byte; questo layout ne contiene fino a {max}."
+      },
+      "skipped": {
+        "label": "Saltata",
+        "text": "Questa riga non verrà generata."
+      }
+    },
+    "run": {
+      "pageTitle": "Lotto",
+      "back": "Batch Studio",
+      "meta": "B-{number} · {name} · rev. {revision} · {format}",
+      "runningTitle": "{count, plural, one {Generazione di # codice…} many {Generazione di {n} codici…} other {Generazione di {n} codici…}}",
+      "runningText": "Modello rev. {revision}. Ogni file viene decodificato dopo il rendering e confrontato con il contenuto previsto.",
+      "retryingTitle": "Nuovo tentativo sulle righe non riuscite…",
+      "retryingText": "Vengono rigenerate solo le righe non riuscite, con il modello rev. {revision}.",
+      "progress": "Avanzamento del lotto",
+      "processed": "Elaborati",
+      "verified": "Verificati",
+      "failed": "Non riusciti",
+      "closeNote": "Puoi chiudere questa pagina; il lotto continua.",
+      "partialTitle": "{verified} codici su {total} verificati",
+      "partialText": "Scarica subito i file verificati o riprova prima {count, plural, one {la riga non riuscita} many {le {n} righe non riuscite} other {le {n} righe non riuscite}}.",
+      "doneTitle": "{count, plural, one {Il codice è verificato} many {Tutti i {n} codici verificati} other {Tutti i {n} codici verificati}}",
+      "doneText": "Ogni file è stato decodificato nel contenuto previsto.",
+      "doneAfterRetry": "Il nuovo tentativo ha verificato le righe rimanenti. I file originali e la revisione del modello non sono cambiati.",
+      "verifiedFiles": "File verificati",
+      "retries": "Nuovi tentativi",
+      "failedTitle": "{count, plural, one {# riga non ha superato la verifica} many {{n} righe non hanno superato la verifica} other {{n} righe non hanno superato la verifica}}",
+      "retry": "Riprova le righe non riuscite",
+      "retrying": "Avvio del nuovo tentativo…",
+      "sheetRow": "Riga {row}",
+      "retryNote": "Il nuovo tentativo rigenera solo queste righe con il modello rev. {revision}. I {verified} file verificati restano esattamente come sono.",
+      "retryFailed": "Non è stato possibile avviare il nuovo tentativo. Riprova.",
+      "download": "Scarica",
+      "partialBadge": "Parziale",
+      "completeBadge": "Completo",
+      "zipPartial": "{files} file su {total} più manifest.csv. Il manifest elenca ogni riga, incluse quelle non riuscite.",
+      "zipComplete": "Tutti i {files} file più manifest.csv.",
+      "downloadPartial": "Scarica ZIP parziale · {files} file",
+      "downloadZip": "Scarica ZIP · {files} file",
+      "zipPreparing": "Lo ZIP è in preparazione.",
+      "runAgain": "Avvia un altro lotto con questo modello",
+      "newerRevision": "Il modello ha una revisione più recente (rev. {revision}); un nuovo lotto userà quella.",
+      "manifestTitle": "manifest.csv",
+      "manifestCaption": "Righe di manifest.csv: prima le righe verificate, poi tutte quelle non riuscite",
+      "manifestCols": {
+        "id": "id",
+        "payload": "payload",
+        "filename": "filename",
+        "verification": "verification"
+      },
+      "manifestVerified": "verificato",
+      "manifestRetried": "verificato · nuovo tentativo {n}",
+      "manifestFailed": "non riuscito",
+      "manifestNote": "Il manifest.csv completo nello ZIP elenca tutte le {total} righe.",
+      "stepsLabel": "Passaggi del lotto"
+    },
+    "rowErrors": {
+      "decode_mismatch": "Il testo decodificato non corrispondeva al contenuto previsto",
+      "undecodable": "Impossibile decodificarlo in dimensione di stampa",
+      "decode_failed": "Non è stato possibile controllare il file",
+      "render_failed": "Non è stato possibile generare il file",
+      "render_size": "Il file supererebbe il limite di esportazione",
+      "storage_failed": "Non è stato possibile salvare il file",
+      "worker_interrupted": "La generazione si è interrotta prima che questa riga fosse completata",
+      "template_missing": "La revisione del modello non è disponibile",
+      "file_missing": "Il file salvato mancava quando è stato creato lo ZIP",
+      "unknown": "Non verificato"
     }
   }
 }

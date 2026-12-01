@@ -202,7 +202,8 @@ function withoutDanglingLogos(value: unknown): unknown {
 }
 
 /**
- * Removes assets that nothing refers to (no saved layout, no hosted page draft, no published hosted version;
+ * Removes assets that nothing refers to (no saved layout, no hosted page draft, no published hosted version, no Batch
+ * Studio template revision (HEY-213);
  * soft-deleted codes count: they can be restored) and that haven't been used for `olderThanMs`, then their objects. Rows a save holds are skipped; a save after the delete stores the file
  * again. Returns the removed storage keys.
  */
@@ -219,7 +220,8 @@ export async function cleanupLogos(db: Db, store: LogoStore, olderThanMs = CLEAN
         .execute<{ n: number }>(
           sql`select ((select count(*) from qr_layout where design::text like ${`%"asset:${c.id}"%`})
             + (select count(*) from qr_code where content::text like ${`%"asset:${c.id}"%`})
-            + (select count(*) from qr_hosted_version where content::text like ${`%"asset:${c.id}"%`}))::int as n`,
+            + (select count(*) from qr_hosted_version where content::text like ${`%"asset:${c.id}"%`})
+            + (select count(*) from batch_template_revision where design::text like ${`%"asset:${c.id}"%`}))::int as n`,
         )
         .then((r) => r.rows);
       if ((used?.n ?? 0) > 0) continue;

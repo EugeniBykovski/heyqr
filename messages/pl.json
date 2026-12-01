@@ -26,7 +26,8 @@
     "trial": "Darmowy okres próbny",
     "apiKeys": "Klucze API",
     "developers": "API dla programistów",
-    "developersShort": "API"
+    "developersShort": "API",
+    "batch": "Batch Studio"
   },
   "payment": {
     "title": "Jak działa płatność",
@@ -5261,6 +5262,327 @@
       "title": "Nie masz jeszcze Café Kit",
       "text": "Henny przygotuje go w około pięć minut: stojak na stolik, naklejkę na szybę i kartę na ladę. Wszystkie otwierają jedno menu, które możesz zmienić w każdej chwili.",
       "alt": "Henny, szczeniak HeyQR"
+    }
+  },
+  "batch": {
+    "title": "Batch Studio",
+    "lead": "Zamień arkusz w setki gotowych do druku etykiet z kodami QR na podstawie jednego zapisanego wyglądu.",
+    "newBatch": "Nowa partia",
+    "empty": {
+      "title": "Nie masz jeszcze partii",
+      "text": "Zaprojektuj etykietę raz, a potem prześlij plik CSV lub wklej dane z Excela. Każdy wiersz staje się osobnym kodem QR, sprawdzonym przez dekodowanie przed pobraniem.",
+      "point1": "Statyczny QR z adresem URL lub zwykłym tekstem",
+      "point2": "SVG lub PNG w rozmiarze do druku, jeden ZIP z manifest.csv",
+      "cta": "Utwórz pierwszy szablon",
+      "how": "Zaprojektuj etykietę w edytorze QR, a potem wybierz „Zapisz jako szablon partii” w kroku Wygląd."
+    },
+    "templates": {
+      "title": "Zapisane szablony",
+      "preview": "Podgląd: {name}",
+      "meta": "wer. {revision} · {size} · edytowano {date} · {runs, plural, one {# uruchomienie} few {# uruchomienia} many {# uruchomień} other {# uruchomienia}}",
+      "text": "Zwykły tekst: {content}",
+      "run": "Uruchom kolejną partię",
+      "edit": "Edytuj szablon"
+    },
+    "history": {
+      "title": "Historia partii",
+      "number": "B-{number}",
+      "template": "{name} · wer. {revision}",
+      "running": "W toku · {processed} z {total}",
+      "verified": "Zweryfikowane: {n}",
+      "failed": "Nieudane: {n}",
+      "zip": "ZIP",
+      "open": "Otwórz",
+      "cols": {
+        "batch": "Partia",
+        "template": "Szablon",
+        "started": "Rozpoczęto",
+        "progress": "Postęp",
+        "result": "Wynik"
+      },
+      "rows": "Wiersze: {n}",
+      "progressLabel": "Postęp partii {batch}",
+      "runningChip": "W toku"
+    },
+    "template": {
+      "defaultName": "Etykieta produktu",
+      "title": "Zapisz jako szablon partii",
+      "reviseTitle": "Zapisz szablon jako wer. {revision}",
+      "lead": "Zmienne są uzupełniane z arkusza dla każdego wiersza. Jeden wygląd, jeden wiersz = jedna etykieta.",
+      "name": "Nazwa szablonu",
+      "kind": "Treść QR",
+      "kinds": {
+        "url": "URL ze zmiennymi",
+        "text": "Zwykły tekst"
+      },
+      "contentText": "Tekst w kodzie",
+      "contentUrl": "URL",
+      "contentTextHint": "Kod zawiera tylko tekst, np. 000124. Telefony pokazują go jako tekst, a skanery odczytują jako numer seryjny.",
+      "contentUrlHint": "Wiersz 000124 otwiera {url}.",
+      "insert": "Wstaw zmienną ID do pola {field}",
+      "filename": "Nazwa pliku wyjściowego",
+      "filenameHint": "Musi zawierać zmienną ID. Rozszerzenie zależy od formatu wybranego przy uruchamianiu partii: {svg} lub {png}.",
+      "captionUses": "Drukowany podpis: „{caption}” z tego wyglądu. Zmienne w nim są uzupełniane dla każdego wiersza.",
+      "captionNone": "Ten wygląd nie ma podpisu. Dodaj go w edytorze, aby drukować pod każdym kodem tekst, np. numer seryjny.",
+      "previewTitle": "Wiersze podglądu",
+      "previewLabel": "Podgląd etykiety dla {id}",
+      "previewHint": "Te etykiety używają ID 000124, 000125 i 000126. Prawdziwe wartości pochodzą z Twojego pliku.",
+      "save": "Zapisz szablon",
+      "saveRevision": "Zapisz nową wersję",
+      "saving": "Zapisywanie…",
+      "cancel": "Anuluj",
+      "close": "Zamknij",
+      "signIn": "Zaloguj się, aby zapisywać szablony partii.",
+      "failed": "Nie udało się zapisać szablonu. Spróbuj ponownie.",
+      "saved": "Szablon zapisany jako wer. {revision}.",
+      "revised": "Szablon zapisany jako wer. {revision}. Wcześniejsze partie zachowują użytą wersję.",
+      "runBatch": "Uruchom partię",
+      "cardTitle": "Szablon partii",
+      "cardTitleEdit": "{name} · wer. {revision}",
+      "cardText": "Użyj tego wyglądu dla całego arkusza etykiet w Batch Studio.",
+      "open": "Zapisz jako szablon partii",
+      "errors": {
+        "name_empty": "Wpisz nazwę szablonu.",
+        "name_too_long": "Użyj maksymalnie 60 znaków.",
+        "content_empty": "Wpisz treść QR.",
+        "content_invalid_url": "To nie tworzy adresu strony. Zacznij od https:// i umieść zmienne w ścieżce.",
+        "filename_needs_id": "Każdy plik musi mieć unikalną nazwę. Dodaj zmienną ID do nazwy pliku.",
+        "filename_invalid": "Nazwy plików nie mogą zawierać / \\ : * ? \" < > |",
+        "too_many_variables": "Użyj maksymalnie 8 zmiennych."
+      },
+      "backToStudio": "Batch Studio",
+      "bar": "Szablon partii · {name} · wer. {revision}",
+      "unsaved": "Niezapisane zmiany",
+      "savedBadge": "Zapisano",
+      "sampleHint": "Podgląd pokazuje wiersz {id}.",
+      "editorHint": "Edytujesz szablon partii. Zapisanie tworzy nową wersję.",
+      "editTitle": "Edytuj szablon partii"
+    },
+    "wizard": {
+      "pageTitle": "Nowa partia",
+      "back": "Batch Studio",
+      "templateRev": "{name} · wer. {revision}",
+      "steps": {
+        "label": "Kroki partii",
+        "done": "Gotowe:",
+        "template": "Szablon",
+        "import": "Import",
+        "map": "Kolumny",
+        "check": "Sprawdzenie",
+        "review": "Podsumowanie",
+        "generate": "Generowanie"
+      },
+      "template": {
+        "title": "Wybierz szablon",
+        "lead": "Wygląd, treść QR, podpis i wzór nazwy pliku pochodzą z szablonu.",
+        "meta": "wer. {revision} · {size} · {runs, plural, one {# uruchomienie} few {# uruchomienia} many {# uruchomień} other {# uruchomienia}}",
+        "new": "Nowy szablon",
+        "newHint": "Otwiera edytor QR",
+        "next": "Przejdź do importu"
+      },
+      "import": {
+        "title": "Zaimportuj wiersze",
+        "lead": "Jeden wiersz na etykietę. Każda wartość jest czytana jako tekst, więc <b>000124</b> pozostaje 000124.",
+        "method": "Sposób importu",
+        "csv": "Prześlij CSV",
+        "paste": "Wklej z Excela",
+        "csvTitle": "Prześlij plik CSV",
+        "csvHint": "UTF-8, przecinek lub średnik, pierwszy wiersz to nagłówek · do {max} wierszy",
+        "pasteLabel": "Wklej z Excela lub Google Sheets",
+        "pasteHint": "Skopiuj komórki razem z wierszem nagłówka. Excel kopiuje to, co widać w komórce, więc sprawdź, czy zera wiodące są widoczne w arkuszu.",
+        "pastedName": "Wklejone wiersze",
+        "read": "Wczytaj wklejone wiersze"
+      },
+      "readErrors": {
+        "empty": "Nie ma nic do wczytania. Dodaj wiersz nagłówka i co najmniej jeden wiersz.",
+        "no_rows": "Znaleziono tylko wiersz nagłówka. Dodaj pod nim co najmniej jeden wiersz.",
+        "unclosed_quote": "Komórka w cudzysłowie nie jest zamknięta. Sprawdź cudzysłowy w pliku.",
+        "duplicate_column": "Dwie kolumny mają tę samą nazwę. Zmień nazwę jednej z nich w wierszu nagłówka.",
+        "empty_column": "Kolumna w wierszu nagłówka nie ma nazwy.",
+        "too_many_rows": "Ten plik ma {rows} wierszy. Partia może mieć maksymalnie {max}.",
+        "too_big": "Ten plik jest większy niż {mb} MB."
+      },
+      "map": {
+        "title": "Dopasuj kolumny",
+        "lead": "{file} · wiersze: {rows} · kolumny {columns}",
+        "usedIn": "używana w treści QR, podpisie lub nazwie pliku",
+        "column": "Kolumna dla {variable}",
+        "missing": "Brakująca zmienna: {variables} nie jest dopasowana do kolumny.",
+        "missingHint": "Twój plik ma {columns}. Wybierz kolumnę zawierającą wartość.",
+        "previewCaption": "Wartości pierwszych wierszy po podstawieniu",
+        "row": "Wiersz",
+        "payload": "Treść QR",
+        "caption": "Podpis",
+        "file": "Plik",
+        "previewNote": "Pierwsze {shown} z {rows} wierszy. Zera wiodące są zachowane.",
+        "labels": "Podgląd etykiet",
+        "labelPreview": "Etykieta dla {id}",
+        "next": "Sprawdź wszystkie wiersze"
+      },
+      "check": {
+        "title": "Sprawdź wiersze",
+        "summary": "Wiersze: {rows} · gotowe: {valid}{invalid, plural, =0 {} other { · wymagają uwagi: {invalidN}}}{skipped, plural, =0 {} other { · pominięte: {skippedN}}}",
+        "filter": "Filtruj według problemu",
+        "allReady": "Wszystkie wiersze są gotowe: {valid}.",
+        "fixSummary": "{skipped, plural, one {Pominięto # wiersz} few {Pominięto # wiersze} many {Pominięto # wierszy} other {Pominięto # wiersza}}, poprawiono: {fixed}.",
+        "allRows": "Wszystkie wiersze",
+        "rowTitle": "Wiersz {row}",
+        "blank": "(puste)",
+        "fixId": "Popraw ID w tym wierszu",
+        "save": "Zapisz",
+        "skip": "Pomiń ten wiersz",
+        "listLabel": "Wiersze wymagające uwagi",
+        "row": "Wiersz {row}",
+        "more": "Jeszcze wierszy: {n}. Filtruj według problemu lub pomiń je, aby kontynuować.",
+        "skippedTitle": "{count, plural, one {Pominięto # wiersz} few {Pominięto # wiersze} many {Pominięto # wierszy} other {Pominięto # wiersza}}",
+        "undoSkip": "Cofnij",
+        "next": "Przejrzyj kody: {valid}",
+        "blocked": "Popraw lub pomiń powyższe wiersze, aby kontynuować.",
+        "applyAll": "Zastosuj wszystkie sugerowane poprawki",
+        "suggestSuffix": "Dodaj -{n} do tej nazwy pliku",
+        "suggestId": "Usuń znaki niedozwolone w nazwie pliku → {id}",
+        "suggestKeep": "Zachowaj wiersz {row}, pomiń ten"
+      },
+      "review": {
+        "title": "Przejrzyj i wygeneruj",
+        "lead": "Nic nie zostanie wygenerowane, dopóki nie uruchomisz partii.",
+        "valid": "Poprawne kody",
+        "skipped": "Pominięte wiersze",
+        "type": "Typ QR",
+        "types": {
+          "url": "Statyczny · URL",
+          "text": "Statyczny · zwykły tekst"
+        },
+        "size": "Rozmiar druku",
+        "template": "Szablon",
+        "files": "Nazwy plików",
+        "format": "Format wyjściowy",
+        "svg": "SVG · wektor",
+        "png": "PNG · 300 dpi",
+        "pngNote": "PNG w 300 dpi dla układów w milimetrach (2× dla układów ekranowych).",
+        "svgNote": "SVG zachowuje dokładny rozmiar druku i pozostaje ostry w każdej rozdzielczości.",
+        "limits": "Limity techniczne",
+        "limitRows": "Wiersze w partii",
+        "upTo": "Do {max}",
+        "thisBatch": "Ta partia",
+        "codes": "{count, plural, one {# kod} few {{n} kody} many {{n} kodów} other {{n} kodu}}",
+        "limitType": "Typ QR",
+        "staticOnly": "Statyczny · tekst lub URL",
+        "limitFormats": "Formaty",
+        "notInPlans": "Batch Studio nie jest jeszcze uwzględnione w porównaniu planów.",
+        "checkedTitle": "Każdy kod jest sprawdzany.",
+        "checkedText": "Po wyrenderowaniu dekodujemy każdy plik tak jak aparat telefonu i porównujemy go z oczekiwaną treścią. Do ZIP trafiają tylko zweryfikowane pliki.",
+        "starting": "Uruchamianie…",
+        "generate": "{count, plural, one {Wygeneruj # kod} few {Wygeneruj {n} kody} many {Wygeneruj {n} kodów} other {Wygeneruj {n} kodu}}",
+        "background": "Działa w tle. Możesz zamknąć tę stronę."
+      },
+      "launchErrors": {
+        "rows_invalid": "Niektóre wiersze się zmieniły i znów wymagają uwagi. Wróć do sprawdzania wierszy.",
+        "storage_unavailable": "Nie można teraz zapisać plików partii. Spróbuj później.",
+        "not_found": "Ta wersja szablonu nie jest już dostępna. Wybierz szablon ponownie.",
+        "failed": "Nie udało się uruchomić partii. Spróbuj ponownie."
+      },
+      "noTemplates": {
+        "title": "Najpierw zapisz szablon",
+        "text": "Partia korzysta z zapisanego wyglądu etykiety. Zaprojektuj go w edytorze QR i wybierz „Zapisz jako szablon partii” w kroku Wygląd.",
+        "cta": "Otwórz edytor QR"
+      }
+    },
+    "issues": {
+      "blank_id": {
+        "label": "Puste ID",
+        "text": "Komórka ID jest pusta, więc ten wiersz dałby etykietę bez ID."
+      },
+      "missing_value": {
+        "label": "Brak wartości",
+        "text": "Komórka dla {variable} jest pusta w tym wierszu."
+      },
+      "duplicate_id": {
+        "label": "Powtórzone ID",
+        "text": "To ID jest już użyte w wierszu {row}. Dwie etykiety miałyby to samo ID."
+      },
+      "invalid_filename": {
+        "label": "Nieprawidłowa nazwa pliku",
+        "text": "Nazwy plików nie mogą zawierać / \\ : * ? \" < > | ani być dłuższe niż 120 znaków."
+      },
+      "filename_collision": {
+        "label": "Konflikt nazw plików",
+        "text": "{file} to w systemach Windows i macOS ten sam plik co w wierszu {row}, więc jeden nadpisałby drugi."
+      },
+      "unsupported_content": {
+        "label": "Nieobsługiwana treść",
+        "text": "Ten wiersz nie daje treści, którą może zawierać statyczny QR: adresu strony bez spacji lub zwykłego tekstu."
+      },
+      "too_long": {
+        "label": "Za długie dla tego układu",
+        "text": "Treść ma {bytes} bajtów; ten układ mieści maksymalnie {max}."
+      },
+      "skipped": {
+        "label": "Pominięty",
+        "text": "Ten wiersz nie zostanie wygenerowany."
+      }
+    },
+    "run": {
+      "pageTitle": "Partia",
+      "back": "Batch Studio",
+      "meta": "B-{number} · {name} · wer. {revision} · {format}",
+      "runningTitle": "{count, plural, one {Generowanie # kodu…} few {Generowanie {n} kodów…} many {Generowanie {n} kodów…} other {Generowanie {n} kodu…}}",
+      "runningText": "Szablon wer. {revision}. Każdy plik jest dekodowany po wyrenderowaniu i porównywany z oczekiwaną treścią.",
+      "retryingTitle": "Ponawianie nieudanych wierszy…",
+      "retryingText": "Ponownie renderowane są tylko nieudane wiersze, z szablonem wer. {revision}.",
+      "progress": "Postęp partii",
+      "processed": "Przetworzone",
+      "verified": "Zweryfikowane",
+      "failed": "Nieudane",
+      "closeNote": "Możesz zamknąć tę stronę; partia będzie działać dalej.",
+      "partialTitle": "Zweryfikowano {verified} z {total} kodów",
+      "partialText": "Pobierz teraz zweryfikowane pliki albo najpierw ponów {count, plural, one {nieudany wiersz} few {{n} nieudane wiersze} many {{n} nieudanych wierszy} other {{n} nieudanego wiersza}}.",
+      "doneTitle": "{count, plural, one {Kod jest zweryfikowany} few {Wszystkie {n} kody zweryfikowane} many {Wszystkie {n} kodów zweryfikowanych} other {Wszystkie {n} kodu zweryfikowane}}",
+      "doneText": "Każdy plik zdekodował się do oczekiwanej treści.",
+      "doneAfterRetry": "Ponowienie zweryfikowało pozostałe wiersze. Pierwotne pliki i wersja szablonu się nie zmieniły.",
+      "verifiedFiles": "Zweryfikowane pliki",
+      "retries": "Ponowienia",
+      "failedTitle": "{count, plural, one {# wiersz nie przeszedł weryfikacji} few {{n} wiersze nie przeszły weryfikacji} many {{n} wierszy nie przeszło weryfikacji} other {{n} wiersza nie przeszło weryfikacji}}",
+      "retry": "Ponów nieudane wiersze",
+      "retrying": "Uruchamianie ponowienia…",
+      "sheetRow": "Wiersz {row}",
+      "retryNote": "Ponowienie renderuje tylko te wiersze z szablonem wer. {revision}. Zweryfikowane pliki ({verified}) pozostają dokładnie takie, jakie są.",
+      "retryFailed": "Nie udało się uruchomić ponowienia. Spróbuj ponownie.",
+      "download": "Pobierz",
+      "partialBadge": "Częściowa",
+      "completeBadge": "Kompletna",
+      "zipPartial": "{files} z {total} plików oraz manifest.csv. Manifest zawiera każdy wiersz, również nieudane.",
+      "zipComplete": "Wszystkie pliki ({files}) oraz manifest.csv.",
+      "downloadPartial": "Pobierz częściowy ZIP · pliki: {files}",
+      "downloadZip": "Pobierz ZIP · pliki: {files}",
+      "zipPreparing": "ZIP jest przygotowywany.",
+      "runAgain": "Uruchom kolejną partię z tym szablonem",
+      "newerRevision": "Szablon ma nowszą wersję (wer. {revision}); nowa partia jej użyje.",
+      "manifestTitle": "manifest.csv",
+      "manifestCaption": "Wiersze manifest.csv: najpierw zweryfikowane, potem wszystkie nieudane",
+      "manifestCols": {
+        "id": "id",
+        "payload": "payload",
+        "filename": "filename",
+        "verification": "verification"
+      },
+      "manifestVerified": "zweryfikowane",
+      "manifestRetried": "zweryfikowane · ponowienie {n}",
+      "manifestFailed": "nieudane",
+      "manifestNote": "Pełny manifest.csv w pliku ZIP zawiera wszystkie wiersze: {total}.",
+      "stepsLabel": "Kroki partii"
+    },
+    "rowErrors": {
+      "decode_mismatch": "Zdekodowany tekst nie zgadza się z oczekiwaną treścią",
+      "undecodable": "Nie udało się zdekodować w rozmiarze do druku",
+      "decode_failed": "Nie udało się sprawdzić pliku",
+      "render_failed": "Nie udało się wyrenderować pliku",
+      "render_size": "Plik przekroczyłby limit eksportu",
+      "storage_failed": "Nie udało się zapisać pliku",
+      "worker_interrupted": "Generowanie zatrzymało się przed ukończeniem tego wiersza",
+      "template_missing": "Wersja szablonu jest niedostępna",
+      "file_missing": "Zapisanego pliku brakowało podczas tworzenia ZIP",
+      "unknown": "Niezweryfikowane"
     }
   }
 }

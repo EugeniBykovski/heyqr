@@ -1,8 +1,9 @@
 /**
  * Node-only: decode a rendered code with ZXing (the reference decoder in tests and CI scan checks).
  */
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
+import path from "node:path";
 import { Resvg } from "@resvg/resvg-js";
 import { prepareZXingModule, readBarcodes } from "zxing-wasm/reader";
 import { resvgOptions } from "./raster";
@@ -11,8 +12,13 @@ let zxingReady: Promise<unknown> | null = null;
 
 function ensureZXing(): Promise<unknown> {
   if (!zxingReady) {
-    const require = createRequire(import.meta.url);
-    const wasm = readFileSync(require.resolve("zxing-wasm/reader/zxing_reader.wasm"));
+    // HEY-213: an app server (Next.js) ships the file under its working directory (next.config.ts traces it) and its
+    // bundler rewrites require.resolve, so that path comes first; tests and scripts resolve it from the package.
+    const shipped = path.join(process.cwd(), "node_modules", "zxing-wasm", "dist", "reader", "zxing_reader.wasm");
+    const file = existsSync(shipped)
+      ? shipped
+      : path.join(path.dirname(createRequire(import.meta.url).resolve("zxing-wasm/reader")), "..", "..", "reader", "zxing_reader.wasm");
+    const wasm = readFileSync(file);
     const wasmBinary = wasm.buffer.slice(wasm.byteOffset, wasm.byteOffset + wasm.byteLength);
     zxingReady = prepareZXingModule({ overrides: { wasmBinary }, fireImmediately: true });
   }

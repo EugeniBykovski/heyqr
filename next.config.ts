@@ -27,6 +27,10 @@ const nextConfig: NextConfig = {
     "/api/print/files/[layoutId]": ["./public/caption-fonts/*.ttf", "./assets/icc/*.icc", "./node_modules/lcms-wasm/dist/lcms.wasm"],
     "/api/print/preview": ["./assets/icc/*.icc", "./node_modules/lcms-wasm/dist/lcms.wasm"],
     "/api/print/sample": ["./public/caption-fonts/*.ttf"],
+    // HEY-213: Batch Studio's worker renders with the caption fonts and decodes every file with ZXing's WebAssembly.
+    "/api/cron/batch": ["./public/caption-fonts/*.ttf", "./node_modules/zxing-wasm/dist/reader/zxing_reader.wasm"],
+    "/api/batch/jobs": ["./public/caption-fonts/*.ttf", "./node_modules/zxing-wasm/dist/reader/zxing_reader.wasm"],
+    "/api/batch/jobs/[jobId]/retry": ["./public/caption-fonts/*.ttf", "./node_modules/zxing-wasm/dist/reader/zxing_reader.wasm"],
   },
   images: {
     remotePatterns: [

@@ -26,7 +26,8 @@
     "trial": "免费试用",
     "apiKeys": "API 密钥",
     "developers": "面向开发者的 API",
-    "developersShort": "API"
+    "developersShort": "API",
+    "batch": "Batch Studio"
   },
   "payment": {
     "title": "付款方式说明",
@@ -5213,6 +5214,327 @@
       "title": "还没有 Café Kit",
       "text": "Henny 大约五分钟就能帮你准备好一套：桌牌、橱窗贴纸和柜台卡，全部打开同一个菜单，你随时都可以修改。",
       "alt": "HeyQR 的小狗 Henny"
+    }
+  },
+  "batch": {
+    "title": "Batch Studio",
+    "lead": "用一个已保存的设计，把电子表格变成数百个可直接打印的二维码标签。",
+    "newBatch": "新建批次",
+    "empty": {
+      "title": "还没有批次",
+      "text": "先设计一次标签，然后上传 CSV 或从 Excel 粘贴。每一行都会生成自己的二维码，下载前会解码检查。",
+      "point1": "内容为 URL 或纯文本的静态二维码",
+      "point2": "打印尺寸的 SVG 或 PNG，打包为一个含 manifest.csv 的 ZIP",
+      "cta": "创建第一个模板",
+      "how": "在二维码编辑器中设计标签，然后在“设计”步骤中选择“另存为批量模板”。"
+    },
+    "templates": {
+      "title": "已保存的模板",
+      "preview": "{name} 的预览",
+      "meta": "rev {revision} · {size} · {date} 编辑 · {runs, plural, other {运行 # 次}}",
+      "text": "纯文本：{content}",
+      "run": "再运行一个批次",
+      "edit": "编辑模板"
+    },
+    "history": {
+      "title": "批次记录",
+      "number": "B-{number}",
+      "template": "{name} · rev {revision}",
+      "running": "运行中 · {processed}/{total}",
+      "verified": "{n} 个已验证",
+      "failed": "{n} 个失败",
+      "zip": "ZIP",
+      "open": "打开",
+      "cols": {
+        "batch": "批次",
+        "template": "模板",
+        "started": "开始时间",
+        "progress": "进度",
+        "result": "结果"
+      },
+      "rows": "{n} 行",
+      "progressLabel": "{batch} 的进度",
+      "runningChip": "运行中"
+    },
+    "template": {
+      "defaultName": "产品标签",
+      "title": "另存为批量模板",
+      "reviseTitle": "将模板保存为 rev {revision}",
+      "lead": "每一行都会用电子表格中的值填充变量。一个设计，一行 = 一个标签。",
+      "name": "模板名称",
+      "kind": "二维码内容",
+      "kinds": {
+        "url": "带变量的 URL",
+        "text": "纯文本"
+      },
+      "contentText": "码中的文本",
+      "contentUrl": "URL",
+      "contentTextHint": "码中只包含文本，例如 000124。手机会将其显示为文本，扫码枪会将其读取为序列号。",
+      "contentUrlHint": "第 000124 行将打开 {url}。",
+      "insert": "将 ID 变量插入 {field}",
+      "filename": "输出文件名",
+      "filenameHint": "必须包含 ID 变量。扩展名取决于运行批次时选择的格式：{svg} 或 {png}。",
+      "captionUses": "打印的文字说明：此设计中的“{caption}”。其中的变量会按行填充。",
+      "captionNone": "此设计没有文字说明。如需在每个码下方打印序列号等文本，请在编辑器中添加文字说明。",
+      "previewTitle": "行预览",
+      "previewLabel": "{id} 的标签预览",
+      "previewHint": "这些标签使用 ID 000124、000125 和 000126。实际值来自你的文件。",
+      "save": "保存模板",
+      "saveRevision": "保存新修订",
+      "saving": "正在保存…",
+      "cancel": "取消",
+      "close": "关闭",
+      "signIn": "登录后即可保存批量模板。",
+      "failed": "无法保存模板，请重试。",
+      "saved": "模板已保存为 rev {revision}。",
+      "revised": "模板已保存为 rev {revision}。之前的批次仍保留其使用的修订。",
+      "runBatch": "运行批次",
+      "cardTitle": "批量模板",
+      "cardTitleEdit": "{name} · rev {revision}",
+      "cardText": "在 Batch Studio 中用此设计为整张电子表格生成标签。",
+      "open": "另存为批量模板",
+      "errors": {
+        "name_empty": "请输入模板名称。",
+        "name_too_long": "请使用不超过 60 个字符。",
+        "content_empty": "请输入二维码内容。",
+        "content_invalid_url": "这无法构成网站地址。请以 https:// 开头，并将变量放在路径中。",
+        "filename_needs_id": "每个文件都需要唯一的名称。请在文件名中添加 ID 变量。",
+        "filename_invalid": "文件名不能包含 / \\ : * ? \" < > |",
+        "too_many_variables": "最多使用 8 个变量。"
+      },
+      "backToStudio": "Batch Studio",
+      "bar": "批量模板 · {name} · rev {revision}",
+      "unsaved": "未保存的更改",
+      "savedBadge": "已保存",
+      "sampleHint": "预览显示的是第 {id} 行。",
+      "editorHint": "你正在编辑批量模板。保存后将创建新修订。",
+      "editTitle": "编辑批量模板"
+    },
+    "wizard": {
+      "pageTitle": "新建批次",
+      "back": "Batch Studio",
+      "templateRev": "{name} · rev {revision}",
+      "steps": {
+        "label": "批次步骤",
+        "done": "已完成：",
+        "template": "模板",
+        "import": "导入",
+        "map": "列",
+        "check": "检查",
+        "review": "确认",
+        "generate": "生成"
+      },
+      "template": {
+        "title": "选择模板",
+        "lead": "设计、二维码内容、文字说明和文件名规则均来自模板。",
+        "meta": "rev {revision} · {size} · {runs, plural, other {运行 # 次}}",
+        "new": "新建模板",
+        "newHint": "打开二维码编辑器",
+        "next": "继续导入"
+      },
+      "import": {
+        "title": "导入行",
+        "lead": "每行对应一个标签。所有值都按文本读取，因此 <b>000124</b> 仍是 000124。",
+        "method": "导入方式",
+        "csv": "上传 CSV",
+        "paste": "从 Excel 粘贴",
+        "csvTitle": "上传 CSV",
+        "csvHint": "UTF-8，逗号或分号分隔，第一行为表头 · 最多 {max} 行",
+        "pasteLabel": "从 Excel 或 Google Sheets 粘贴",
+        "pasteHint": "复制单元格时请包含表头行。Excel 会复制单元格中显示的内容，因此请确认表格中能看到前导零。",
+        "pastedName": "粘贴的行",
+        "read": "读取粘贴的行"
+      },
+      "readErrors": {
+        "empty": "没有可读取的内容。请添加表头行和至少一行数据。",
+        "no_rows": "只找到表头行。请在其下方添加至少一行。",
+        "unclosed_quote": "某个带引号的单元格没有闭合。请检查文件中的引号。",
+        "duplicate_column": "有两列名称相同。请在表头行中重命名其中一列。",
+        "empty_column": "表头行中有一列没有名称。",
+        "too_many_rows": "此文件有 {rows} 行。一个批次最多 {max} 行。",
+        "too_big": "此文件超过 {mb} MB。"
+      },
+      "map": {
+        "title": "匹配列",
+        "lead": "{file} · {rows} 行 · 列 {columns}",
+        "usedIn": "用于二维码内容、文字说明或文件名",
+        "column": "{variable} 对应的列",
+        "missing": "缺少变量：{variables} 未匹配到任何列。",
+        "missingHint": "你的文件包含 {columns}。请选择包含该值的列。",
+        "previewCaption": "前几行填充后的值",
+        "row": "行",
+        "payload": "二维码内容",
+        "caption": "文字说明",
+        "file": "文件",
+        "previewNote": "共 {rows} 行，显示前 {shown} 行。前导零会保留。",
+        "labels": "标签预览",
+        "labelPreview": "{id} 的标签",
+        "next": "检查所有行"
+      },
+      "check": {
+        "title": "检查行",
+        "summary": "{rows} 行 · {valid} 行就绪{invalid, plural, =0 {} other { · {invalidN} 行需处理}}{skipped, plural, =0 {} other { · {skippedN} 行已跳过}}",
+        "filter": "按问题筛选",
+        "allReady": "全部 {valid} 行均已就绪。",
+        "fixSummary": "已跳过 {skipped, plural, other {# 行}}，已修正 {fixed} 行。",
+        "allRows": "所有行",
+        "rowTitle": "第 {row} 行",
+        "blank": "（空白）",
+        "fixId": "修正此行的 ID",
+        "save": "保存",
+        "skip": "跳过此行",
+        "listLabel": "需处理的行",
+        "row": "第 {row} 行",
+        "more": "还有 {n} 行。请按问题筛选或跳过它们以继续。",
+        "skippedTitle": "{count, plural, other {已跳过 # 行}}",
+        "undoSkip": "撤销",
+        "next": "确认 {valid} 个码",
+        "blocked": "请修正或跳过上方的行以继续。",
+        "applyAll": "应用所有建议的修正",
+        "suggestSuffix": "在此文件名后添加 -{n}",
+        "suggestId": "删除文件名中不允许的字符 → {id}",
+        "suggestKeep": "保留第 {row} 行，跳过此行"
+      },
+      "review": {
+        "title": "确认并生成",
+        "lead": "开始批次之前不会生成任何内容。",
+        "valid": "有效的码",
+        "skipped": "已跳过的行",
+        "type": "二维码类型",
+        "types": {
+          "url": "静态 · URL",
+          "text": "静态 · 纯文本"
+        },
+        "size": "打印尺寸",
+        "template": "模板",
+        "files": "文件名",
+        "format": "输出格式",
+        "svg": "SVG · 矢量",
+        "png": "PNG · 300 dpi",
+        "pngNote": "毫米版式使用 300 dpi 的 PNG（屏幕版式为 2×）。",
+        "svgNote": "SVG 保持精确的打印尺寸，在任何分辨率下都清晰锐利。",
+        "limits": "技术限制",
+        "limitRows": "每批次行数",
+        "upTo": "最多 {max}",
+        "thisBatch": "本批次",
+        "codes": "{count, plural, other {{n} 个码}}",
+        "limitType": "二维码类型",
+        "staticOnly": "静态 · 文本或 URL",
+        "limitFormats": "格式",
+        "notInPlans": "Batch Studio 暂未列入套餐对比。",
+        "checkedTitle": "每个码都会经过检查。",
+        "checkedText": "渲染后，我们会像手机相机一样解码每个文件，并与预期内容进行比对。只有通过验证的文件才会放入 ZIP。",
+        "starting": "正在开始…",
+        "generate": "{count, plural, other {生成 {n} 个码}}",
+        "background": "在后台运行。你可以关闭此页面。"
+      },
+      "launchErrors": {
+        "rows_invalid": "部分行已更改，需要重新处理。请返回“检查行”。",
+        "storage_unavailable": "目前无法存储批次文件，请稍后重试。",
+        "not_found": "此模板修订已不可用。请重新选择模板。",
+        "failed": "无法开始批次，请重试。"
+      },
+      "noTemplates": {
+        "title": "请先保存模板",
+        "text": "批次需要使用已保存的标签设计。请在二维码编辑器中设计，并在“设计”步骤中选择“另存为批量模板”。",
+        "cta": "打开二维码编辑器"
+      }
+    },
+    "issues": {
+      "blank_id": {
+        "label": "ID 为空",
+        "text": "ID 单元格为空，此行会生成没有 ID 的标签。"
+      },
+      "missing_value": {
+        "label": "缺少值",
+        "text": "此行中 {variable} 的单元格为空。"
+      },
+      "duplicate_id": {
+        "label": "ID 重复",
+        "text": "此 ID 已在第 {row} 行使用。两个标签会带有相同的 ID。"
+      },
+      "invalid_filename": {
+        "label": "文件名无效",
+        "text": "文件名不能包含 / \\ : * ? \" < > |，也不能超过 120 个字符。"
+      },
+      "filename_collision": {
+        "label": "文件名冲突",
+        "text": "在 Windows 和 macOS 上，{file} 与第 {row} 行是同一个文件，其中一个会覆盖另一个。"
+      },
+      "unsupported_content": {
+        "label": "不支持的内容",
+        "text": "此行无法生成静态二维码可容纳的内容：不含空格的网站地址或纯文本。"
+      },
+      "too_long": {
+        "label": "超出此版式容量",
+        "text": "内容为 {bytes} 字节；此版式最多容纳 {max} 字节。"
+      },
+      "skipped": {
+        "label": "已跳过",
+        "text": "此行不会生成。"
+      }
+    },
+    "run": {
+      "pageTitle": "批次",
+      "back": "Batch Studio",
+      "meta": "B-{number} · {name} · rev {revision} · {format}",
+      "runningTitle": "{count, plural, other {正在生成 {n} 个码}}…",
+      "runningText": "模板 rev {revision}。每个文件渲染后都会解码，并与预期内容比对。",
+      "retryingTitle": "正在重试失败的行…",
+      "retryingText": "仅使用模板 rev {revision} 重新渲染失败的行。",
+      "progress": "批次进度",
+      "processed": "已处理",
+      "verified": "已验证",
+      "failed": "失败",
+      "closeNote": "你可以关闭此页面，批次会继续运行。",
+      "partialTitle": "{total} 个码中已验证 {verified} 个",
+      "partialText": "现在下载已验证的文件，或先重试{count, plural, other {失败的 {n} 行}}。",
+      "doneTitle": "{count, plural, other {全部 {n} 个码均已验证}}",
+      "doneText": "每个文件都解码为预期内容。",
+      "doneAfterRetry": "重试已验证剩余的行。原始文件和模板修订保持不变。",
+      "verifiedFiles": "已验证的文件",
+      "retries": "重试",
+      "failedTitle": "{count, plural, other {{n} 行未通过验证}}",
+      "retry": "重试失败的行",
+      "retrying": "正在开始重试…",
+      "sheetRow": "第 {row} 行",
+      "retryNote": "重试仅使用模板 rev {revision} 渲染这些行。已验证的 {verified} 个文件保持不变。",
+      "retryFailed": "无法开始重试，请重试。",
+      "download": "下载",
+      "partialBadge": "部分",
+      "completeBadge": "完整",
+      "zipPartial": "{total} 个文件中的 {files} 个及 manifest.csv。清单列出所有行，包括失败的行。",
+      "zipComplete": "全部 {files} 个文件及 manifest.csv。",
+      "downloadPartial": "下载部分 ZIP · {files} 个文件",
+      "downloadZip": "下载 ZIP · {files} 个文件",
+      "zipPreparing": "正在准备 ZIP。",
+      "runAgain": "用此模板再运行一个批次",
+      "newerRevision": "此模板有更新的修订（rev {revision}），新批次将使用它。",
+      "manifestTitle": "manifest.csv",
+      "manifestCaption": "manifest.csv 中的行：先列已验证的行，再列所有失败的行",
+      "manifestCols": {
+        "id": "id",
+        "payload": "payload",
+        "filename": "filename",
+        "verification": "verification"
+      },
+      "manifestVerified": "已验证",
+      "manifestRetried": "已验证 · 重试 {n}",
+      "manifestFailed": "失败",
+      "manifestNote": "ZIP 中完整的 manifest.csv 列出全部 {total} 行。",
+      "stepsLabel": "批次步骤"
+    },
+    "rowErrors": {
+      "decode_mismatch": "解码出的文本与预期内容不符",
+      "undecodable": "在打印尺寸下无法解码",
+      "decode_failed": "无法检查该文件",
+      "render_failed": "无法渲染该文件",
+      "render_size": "文件将超出导出限制",
+      "storage_failed": "无法存储该文件",
+      "worker_interrupted": "此行完成前生成已停止",
+      "template_missing": "模板修订不可用",
+      "file_missing": "生成 ZIP 时缺少已存储的文件",
+      "unknown": "未验证"
     }
   }
 }

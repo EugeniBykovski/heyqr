@@ -1,4 +1,4 @@
-import { CreditCardIcon, KeyRoundIcon, LayoutGridIcon, TimerIcon } from "lucide-react";
+import { CreditCardIcon, KeyRoundIcon, LayersIcon, LayoutGridIcon, TimerIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { SignOutItem } from "@/features/auth";
 import { LanguageSwitch } from "@/features/language-switch";
@@ -41,6 +41,7 @@ export async function SiteHeader() {
     ...(user
       ? [
           { href: "/dashboard", label: t("myCodes") },
+          { href: "/batch", label: t("batch") },
           ...(trialItem ? [{ href: "/dashboard/trial", label: t("trial") }] : []),
           { href: "/dashboard/billing", label: t("billing") },
           { href: "/dashboard/api-keys", label: t("apiKeys") },
@@ -66,6 +67,13 @@ export async function SiteHeader() {
             <span className="max-lg:sr-only">{t("developers")}</span>
           </NavLink>
           {user ? <NavLink href="/dashboard">{t("myCodes")}</NavLink> : null}
+          {/* HEY-213: Batch Studio beside My QR codes for signed-in owners (design BT-01 header), from 1024 px where it
+              fits on one line; narrower, it's in the account menu. */}
+          {user ? (
+            <NavLink href="/batch" className="max-lg:hidden">
+              {t("batch")}
+            </NavLink>
+          ) : null}
         </nav>
         <div className="ms-auto flex items-center gap-3 md:gap-4 lg:gap-5">
           <LanguageSwitch />
@@ -83,6 +91,12 @@ export async function SiteHeader() {
                   <Link href="/dashboard">
                     <LayoutGridIcon aria-hidden />
                     {t("myCodes")}
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link href="/batch">
+                    <LayersIcon aria-hidden />
+                    {t("batch")}
                   </Link>
                 </DropdownMenuItem>
                 {trialItem ? (

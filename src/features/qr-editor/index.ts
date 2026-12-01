@@ -10,3 +10,5 @@ export { readImagePalette } from "./brand-group";
 export { HostedPageEditor } from "./hosted-page-editor";
 export { PublishButton } from "./publish-button";
 export { ExploreTypes } from "./explore-types";
+export { BatchTemplateCard, BatchTemplateDialog, type BatchTemplateRef } from "./batch-template";
+export { TemplateEditor } from "./template-editor";

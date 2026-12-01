@@ -26,7 +26,8 @@
     "trial": "Ücretsiz deneme",
     "apiKeys": "API anahtarları",
     "developers": "Geliştiriciler için API",
-    "developersShort": "API"
+    "developersShort": "API",
+    "batch": "Batch Studio"
   },
   "payment": {
     "title": "Ödeme nasıl işler",
@@ -5268,6 +5269,327 @@
       "title": "Henüz Café Kit yok",
       "text": "Henny yaklaşık beş dakikada bir tane hazırlayabilir: masa kartı, vitrin etiketi ve tezgâh kartı. Hepsi istediğiniz zaman değiştirebileceğiniz tek bir menüyü açar.",
       "alt": "HeyQR’ın yavru köpeği Henny"
+    }
+  },
+  "batch": {
+    "title": "Batch Studio",
+    "lead": "Bir tabloyu, kayıtlı tek bir tasarımla yüzlerce baskıya hazır QR etiketine dönüştürün.",
+    "newBatch": "Yeni toplu işlem",
+    "empty": {
+      "title": "Henüz toplu işlem yok",
+      "text": "Etiketi bir kez tasarlayın, ardından bir CSV yükleyin veya Excel’den yapıştırın. Her satır kendi QR kodu olur ve indirmeden önce çözümlenerek kontrol edilir.",
+      "point1": "URL veya düz metin içerikli Statik QR",
+      "point2": "Baskı boyutunda SVG veya PNG, manifest.csv içeren tek bir ZIP",
+      "cta": "İlk şablonunuzu oluşturun",
+      "how": "Etiketi QR düzenleyicide tasarlayın, ardından Tasarım adımında “Toplu işlem şablonu olarak kaydet” seçeneğini seçin."
+    },
+    "templates": {
+      "title": "Kayıtlı şablonlar",
+      "preview": "Önizleme: {name}",
+      "meta": "rev. {revision} · {size} · düzenlendi: {date} · {runs, plural, one {# çalıştırma} other {# çalıştırma}}",
+      "text": "Düz metin: {content}",
+      "run": "Başka bir toplu işlem çalıştır",
+      "edit": "Şablonu düzenle"
+    },
+    "history": {
+      "title": "Toplu işlem geçmişi",
+      "number": "B-{number}",
+      "template": "{name} · rev. {revision}",
+      "running": "Çalışıyor · {processed} / {total}",
+      "verified": "{n} doğrulandı",
+      "failed": "{n} başarısız",
+      "zip": "ZIP",
+      "open": "Aç",
+      "cols": {
+        "batch": "Toplu işlem",
+        "template": "Şablon",
+        "started": "Başlangıç",
+        "progress": "İlerleme",
+        "result": "Sonuç"
+      },
+      "rows": "{n} satır",
+      "progressLabel": "{batch} ilerlemesi",
+      "runningChip": "Çalışıyor"
+    },
+    "template": {
+      "defaultName": "Ürün etiketi",
+      "title": "Toplu işlem şablonu olarak kaydet",
+      "reviseTitle": "Şablonu rev. {revision} olarak kaydet",
+      "lead": "Değişkenler her satır için tablonuzdan doldurulur. Tek tasarım, bir satır = bir etiket.",
+      "name": "Şablon adı",
+      "kind": "QR içeriği",
+      "kinds": {
+        "url": "Değişkenli URL",
+        "text": "Düz metin"
+      },
+      "contentText": "Koddaki metin",
+      "contentUrl": "URL",
+      "contentTextHint": "Kod yalnızca metni içerir, örneğin 000124. Telefonlar bunu metin olarak gösterir; tarayıcılar seri numarası olarak okur.",
+      "contentUrlHint": "000124 satırı şu adresi açar: {url}.",
+      "insert": "ID değişkenini şu alana ekle: {field}",
+      "filename": "Çıktı dosya adı",
+      "filenameHint": "ID değişkenini içermelidir. Uzantı, toplu işlemi çalıştırırken seçtiğiniz biçime göre belirlenir: {svg} veya {png}.",
+      "captionUses": "Basılı alt yazı: bu tasarımdaki “{caption}”. İçindeki değişkenler her satır için doldurulur.",
+      "captionNone": "Bu tasarımda alt yazı yok. Her kodun altına seri numarası gibi bir metin basmak için düzenleyicide bir alt yazı ekleyin.",
+      "previewTitle": "Önizleme satırları",
+      "previewLabel": "Etiket önizlemesi: {id}",
+      "previewHint": "Bu etiketlerde 000124, 000125 ve 000126 ID’leri kullanılır. Gerçek değerler dosyanızdan gelir.",
+      "save": "Şablonu kaydet",
+      "saveRevision": "Yeni revizyonu kaydet",
+      "saving": "Kaydediliyor…",
+      "cancel": "İptal",
+      "close": "Kapat",
+      "signIn": "Toplu işlem şablonlarını kaydetmek için giriş yapın.",
+      "failed": "Şablon kaydedilemedi. Tekrar deneyin.",
+      "saved": "Şablon rev. {revision} olarak kaydedildi.",
+      "revised": "Şablon rev. {revision} olarak kaydedildi. Önceki toplu işlemler kullandıkları revizyonu korur.",
+      "runBatch": "Toplu işlem çalıştır",
+      "cardTitle": "Toplu işlem şablonu",
+      "cardTitleEdit": "{name} · rev. {revision}",
+      "cardText": "Bu tasarımı Batch Studio’da bütün bir etiket tablosu için kullanın.",
+      "open": "Toplu işlem şablonu olarak kaydet",
+      "errors": {
+        "name_empty": "Bir şablon adı girin.",
+        "name_too_long": "En fazla 60 karakter kullanın.",
+        "content_empty": "QR içeriğini girin.",
+        "content_invalid_url": "Bu bir web sitesi adresi oluşturmuyor. https:// ile başlayın ve değişkenleri yolda tutun.",
+        "filename_needs_id": "Her dosyanın benzersiz bir adı olmalı. Dosya adına ID değişkenini ekleyin.",
+        "filename_invalid": "Dosya adları şu karakterleri içeremez: / \\ : * ? \" < > |",
+        "too_many_variables": "En fazla 8 değişken kullanın."
+      },
+      "backToStudio": "Batch Studio",
+      "bar": "Toplu işlem şablonu · {name} · rev. {revision}",
+      "unsaved": "Kaydedilmemiş değişiklikler",
+      "savedBadge": "Kaydedildi",
+      "sampleHint": "Önizlemede gösterilen satır: {id}.",
+      "editorHint": "Bir toplu işlem şablonunu düzenliyorsunuz. Kaydetmek yeni bir revizyon oluşturur.",
+      "editTitle": "Toplu işlem şablonunu düzenle"
+    },
+    "wizard": {
+      "pageTitle": "Yeni toplu işlem",
+      "back": "Batch Studio",
+      "templateRev": "{name} · rev. {revision}",
+      "steps": {
+        "label": "Toplu işlem adımları",
+        "done": "Tamamlandı:",
+        "template": "Şablon",
+        "import": "İçe aktar",
+        "map": "Sütunlar",
+        "check": "Kontrol",
+        "review": "İnceleme",
+        "generate": "Oluştur"
+      },
+      "template": {
+        "title": "Bir şablon seçin",
+        "lead": "Tasarım, QR içeriği, alt yazı ve dosya adı kalıbı şablondan gelir.",
+        "meta": "rev. {revision} · {size} · {runs, plural, one {# çalıştırma} other {# çalıştırma}}",
+        "new": "Yeni şablon",
+        "newHint": "QR düzenleyiciyi açar",
+        "next": "İçe aktarmaya geç"
+      },
+      "import": {
+        "title": "Satırlarınızı içe aktarın",
+        "lead": "Her etiket için bir satır. Her değer metin olarak okunur, böylece <b>000124</b> 000124 olarak kalır.",
+        "method": "İçe aktarma yöntemi",
+        "csv": "CSV yükle",
+        "paste": "Excel’den yapıştır",
+        "csvTitle": "Bir CSV yükleyin",
+        "csvHint": "UTF-8, virgül veya noktalı virgül, ilk satır başlıktır · en fazla {max} satır",
+        "pasteLabel": "Excel veya Google Sheets’ten yapıştırın",
+        "pasteHint": "Hücreleri başlık satırıyla birlikte kopyalayın. Excel hücrede görüneni kopyalar; bu yüzden baştaki sıfırların tabloda göründüğünden emin olun.",
+        "pastedName": "Yapıştırılan satırlar",
+        "read": "Yapıştırılan satırları oku"
+      },
+      "readErrors": {
+        "empty": "Okunacak bir şey yok. Bir başlık satırı ve en az bir satır ekleyin.",
+        "no_rows": "Yalnızca bir başlık satırı bulundu. Altına en az bir satır ekleyin.",
+        "unclosed_quote": "Tırnak içindeki bir hücre hiç kapanmıyor. Dosyadaki tırnakları kontrol edin.",
+        "duplicate_column": "İki sütunun adı aynı. Başlık satırında birini yeniden adlandırın.",
+        "empty_column": "Başlık satırındaki bir sütunun adı yok.",
+        "too_many_rows": "Bu dosyada {rows} satır var. Bir toplu işlemde en fazla {max} satır olabilir.",
+        "too_big": "Bu dosya {mb} MB’tan büyük."
+      },
+      "map": {
+        "title": "Sütunlarınızı eşleştirin",
+        "lead": "{file} · {rows} satır · sütunlar: {columns}",
+        "usedIn": "QR içeriğinde, alt yazıda veya dosya adında kullanılır",
+        "column": "Değişken için sütun: {variable}",
+        "missing": "Eksik değişken: {variables} bir sütunla eşleşmedi.",
+        "missingHint": "Dosyanızdaki sütunlar: {columns}. Değeri içeren sütunu seçin.",
+        "previewCaption": "İlk satırların çözümlenmiş değerleri",
+        "row": "Satır",
+        "payload": "QR içeriği",
+        "caption": "Alt yazı",
+        "file": "Dosya",
+        "previewNote": "{rows} satırın ilk {shown} tanesi. Baştaki sıfırlar korunur.",
+        "labels": "Etiket önizlemeleri",
+        "labelPreview": "Etiket: {id}",
+        "next": "Tüm satırları kontrol et"
+      },
+      "check": {
+        "title": "Satırları kontrol et",
+        "summary": "{rows} satır · {valid} hazır{invalid, plural, =0 {} other { · {invalidN} satır ilgi gerektiriyor}}{skipped, plural, =0 {} other { · {skippedN} atlandı}}",
+        "filter": "Soruna göre filtrele",
+        "allReady": "{valid} satırın tamamı hazır.",
+        "fixSummary": "{skipped, plural, one {# satır} other {# satır}} atlandı, {fixed} düzeltildi.",
+        "allRows": "Tüm satırlar",
+        "rowTitle": "Satır {row}",
+        "blank": "(boş)",
+        "fixId": "Bu satırın ID’sini düzeltin",
+        "save": "Kaydet",
+        "skip": "Bu satırı atla",
+        "listLabel": "İlgi gerektiren satırlar",
+        "row": "Satır {row}",
+        "more": "{n} satır daha. Devam etmek için soruna göre filtreleyin veya atlayın.",
+        "skippedTitle": "{count, plural, one {# satır atlandı} other {# satır atlandı}}",
+        "undoSkip": "Geri al",
+        "next": "{valid} kodu incele",
+        "blocked": "Devam etmek için yukarıdaki satırları düzeltin veya atlayın.",
+        "applyAll": "Önerilen tüm düzeltmeleri uygula",
+        "suggestSuffix": "Bu dosya adına -{n} ekle",
+        "suggestId": "Dosya adında kullanılamayan karakterleri kaldır → {id}",
+        "suggestKeep": "{row}. satırı tut, bunu atla"
+      },
+      "review": {
+        "title": "İncele ve oluştur",
+        "lead": "Toplu işlemi başlatana kadar hiçbir şey oluşturulmaz.",
+        "valid": "Geçerli kodlar",
+        "skipped": "Atlanan satırlar",
+        "type": "QR türü",
+        "types": {
+          "url": "Statik · URL",
+          "text": "Statik · düz metin"
+        },
+        "size": "Baskı boyutu",
+        "template": "Şablon",
+        "files": "Dosya adları",
+        "format": "Çıktı biçimi",
+        "svg": "SVG · vektör",
+        "png": "PNG · 300 dpi",
+        "pngNote": "Milimetre düzenleri için 300 dpi PNG (ekran düzenleri için 2×).",
+        "svgNote": "SVG tam baskı boyutunu korur ve her çözünürlükte keskin kalır.",
+        "limits": "Teknik sınırlar",
+        "limitRows": "Toplu işlem başına satır",
+        "upTo": "En fazla {max}",
+        "thisBatch": "Bu toplu işlem",
+        "codes": "{count, plural, one {# kod} other {{n} kod}}",
+        "limitType": "QR türü",
+        "staticOnly": "Statik · metin veya URL",
+        "limitFormats": "Biçimler",
+        "notInPlans": "Batch Studio henüz plan karşılaştırmasında yer almıyor.",
+        "checkedTitle": "Her kod kontrol edilir.",
+        "checkedText": "Oluşturduktan sonra her dosyayı bir telefon kamerası gibi çözümler ve beklenen içerikle karşılaştırırız. ZIP’e yalnızca doğrulanmış dosyalar girer.",
+        "starting": "Başlatılıyor…",
+        "generate": "{count, plural, one {# kod oluştur} other {{n} kod oluştur}}",
+        "background": "Arka planda çalışır. Bu sayfayı kapatabilirsiniz."
+      },
+      "launchErrors": {
+        "rows_invalid": "Bazı satırlar değişti ve yeniden ilgi gerektiriyor. Satırları kontrol et adımına dönün.",
+        "storage_unavailable": "Toplu işlem dosyaları şu anda saklanamıyor. Daha sonra tekrar deneyin.",
+        "not_found": "Bu şablon revizyonu artık kullanılamıyor. Şablonu yeniden seçin.",
+        "failed": "Toplu işlem başlatılamadı. Tekrar deneyin."
+      },
+      "noTemplates": {
+        "title": "Önce bir şablon kaydedin",
+        "text": "Toplu işlem, kayıtlı bir etiket tasarımı kullanır. QR düzenleyicide bir tasarım oluşturun ve Tasarım adımında “Toplu işlem şablonu olarak kaydet” seçeneğini seçin.",
+        "cta": "QR düzenleyiciyi aç"
+      }
+    },
+    "issues": {
+      "blank_id": {
+        "label": "Boş ID",
+        "text": "ID hücresi boş; bu satır ID’siz bir etiket oluşturur."
+      },
+      "missing_value": {
+        "label": "Eksik değer",
+        "text": "Bu satırda {variable} hücresi boş."
+      },
+      "duplicate_id": {
+        "label": "Yinelenen ID",
+        "text": "Bu ID zaten {row}. satırda kullanılıyor. İki etiket aynı ID’yi taşır."
+      },
+      "invalid_filename": {
+        "label": "Geçersiz dosya adı",
+        "text": "Dosya adları / \\ : * ? \" < > | karakterlerini içeremez ve 120 karakterden uzun olamaz."
+      },
+      "filename_collision": {
+        "label": "Dosya adı çakışması",
+        "text": "{file}, Windows ve macOS’ta {row}. satırdaki dosyayla aynıdır; biri diğerinin üzerine yazar."
+      },
+      "unsupported_content": {
+        "label": "Desteklenmeyen içerik",
+        "text": "Bu satır, Statik bir QR’ın taşıyabileceği içeriği oluşturmuyor: boşluksuz bir web sitesi adresi veya düz metin."
+      },
+      "too_long": {
+        "label": "Bu düzen için çok uzun",
+        "text": "İçerik {bytes} bayt; bu düzen en fazla {max} bayt taşır."
+      },
+      "skipped": {
+        "label": "Atlandı",
+        "text": "Bu satır oluşturulmayacak."
+      }
+    },
+    "run": {
+      "pageTitle": "Toplu işlem",
+      "back": "Batch Studio",
+      "meta": "B-{number} · {name} · rev. {revision} · {format}",
+      "runningTitle": "{count, plural, one {# kod oluşturuluyor…} other {{n} kod oluşturuluyor…}}",
+      "runningText": "Şablon rev. {revision}. Her dosya oluşturulduktan sonra çözümlenir ve beklenen içerikle karşılaştırılır.",
+      "retryingTitle": "Başarısız satırlar yeniden deneniyor…",
+      "retryingText": "Yalnızca başarısız satırlar şablon rev. {revision} ile yeniden oluşturulur.",
+      "progress": "Toplu işlem ilerlemesi",
+      "processed": "İşlendi",
+      "verified": "Doğrulandı",
+      "failed": "Başarısız",
+      "closeNote": "Bu sayfayı kapatabilirsiniz; toplu işlem çalışmaya devam eder.",
+      "partialTitle": "{total} kodun {verified} tanesi doğrulandı",
+      "partialText": "Doğrulanmış dosyaları şimdi indirin veya önce {count, plural, one {başarısız satırı} other {{n} başarısız satırı}} yeniden deneyin.",
+      "doneTitle": "{count, plural, one {Kod doğrulandı} other {{n} kodun tamamı doğrulandı}}",
+      "doneText": "Her dosya beklenen içeriğe çözümlendi.",
+      "doneAfterRetry": "Yeniden deneme kalan satırları doğruladı. Orijinal dosyalar ve şablon revizyonu değişmedi.",
+      "verifiedFiles": "Doğrulanmış dosyalar",
+      "retries": "Yeniden denemeler",
+      "failedTitle": "{count, plural, one {# satır doğrulamayı geçemedi} other {{n} satır doğrulamayı geçemedi}}",
+      "retry": "Başarısız satırları yeniden dene",
+      "retrying": "Yeniden deneme başlatılıyor…",
+      "sheetRow": "Satır {row}",
+      "retryNote": "Yeniden deneme yalnızca bu satırları şablon rev. {revision} ile oluşturur. Doğrulanmış {verified} dosya olduğu gibi kalır.",
+      "retryFailed": "Yeniden deneme başlatılamadı. Tekrar deneyin.",
+      "download": "İndir",
+      "partialBadge": "Kısmi",
+      "completeBadge": "Tamamlandı",
+      "zipPartial": "{total} dosyanın {files} tanesi ve manifest.csv. Manifest, başarısız olanlar dahil her satırı listeler.",
+      "zipComplete": "{files} dosyanın tamamı ve manifest.csv.",
+      "downloadPartial": "Kısmi ZIP indir · {files} dosya",
+      "downloadZip": "ZIP indir · {files} dosya",
+      "zipPreparing": "ZIP hazırlanıyor.",
+      "runAgain": "Bu şablonla başka bir toplu işlem çalıştır",
+      "newerRevision": "Şablonun daha yeni bir revizyonu var (rev. {revision}); yeni bir toplu işlem onu kullanır.",
+      "manifestTitle": "manifest.csv",
+      "manifestCaption": "manifest.csv satırları: önce doğrulanan satırlar, sonra başarısız olan tüm satırlar",
+      "manifestCols": {
+        "id": "id",
+        "payload": "payload",
+        "filename": "filename",
+        "verification": "verification"
+      },
+      "manifestVerified": "doğrulandı",
+      "manifestRetried": "doğrulandı · yeniden deneme {n}",
+      "manifestFailed": "başarısız",
+      "manifestNote": "ZIP içindeki tam manifest.csv, {total} satırın tamamını listeler.",
+      "stepsLabel": "Toplu işlem adımları"
+    },
+    "rowErrors": {
+      "decode_mismatch": "Çözümlenen metin beklenen içerikle eşleşmedi",
+      "undecodable": "Baskı boyutunda çözümlenemedi",
+      "decode_failed": "Dosya kontrol edilemedi",
+      "render_failed": "Dosya oluşturulamadı",
+      "render_size": "Dosya dışa aktarma sınırından büyük olurdu",
+      "storage_failed": "Dosya saklanamadı",
+      "worker_interrupted": "Oluşturma bu satır bitmeden durdu",
+      "template_missing": "Şablon revizyonu kullanılamıyor",
+      "file_missing": "ZIP oluşturulurken saklanan dosya bulunamadı",
+      "unknown": "Doğrulanmadı"
     }
   }
 }

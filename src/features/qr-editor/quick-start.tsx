@@ -205,11 +205,8 @@ export function QuickStart({ copy, revealLine }: { copy: ReactNode; revealLine: 
                 {tooLong ? tEditor("tooLong.badge") : verified ? t("scanVerified") : t("livePreview")}
               </Badge>
             </StageBar>
-            {/* HEY-212: a restrained violet-to-coral wash around the art (outside the code's own quiet zone). */}
-            <StageCanvas
-              height="clamp(13.75rem, 26cqi, 26rem)"
-              className="bg-linear-135 from-(--color-violet-200) via-(--color-violet-50) to-(--color-red-50)"
-            >
+            {/* The stage's own neutral dotted background (as before HEY-212), behind every example and draft. */}
+            <StageCanvas height="clamp(13.75rem, 26cqi, 26rem)">
               {sticker ? (
                 // The print-style sticker: graphite shell, warm-white code panel, dotted divider, white caption.
                 <div className="mx-auto flex aspect-[5/6] h-full max-w-full flex-col gap-[3%] rounded-[12%/10%] bg-(--color-ink-800) p-[5%] shadow-2">

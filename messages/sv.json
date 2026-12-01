@@ -26,7 +26,8 @@
     "trial": "Gratis provperiod",
     "apiKeys": "API-nycklar",
     "developers": "API för utvecklare",
-    "developersShort": "API"
+    "developersShort": "API",
+    "batch": "Batch Studio"
   },
   "payment": {
     "title": "Så fungerar betalningen",
@@ -5257,6 +5258,327 @@
       "title": "Inget Café Kit än",
       "text": "Henny kan ta fram ett på ungefär fem minuter: ett bordsställ, en fönsterdekal och ett diskkort som alla öppnar samma meny, och den kan du ändra när du vill.",
       "alt": "Henny, HeyQR:s valp"
+    }
+  },
+  "batch": {
+    "title": "Batch Studio",
+    "lead": "Gör om ett kalkylark till hundratals tryckfärdiga QR-etiketter med en sparad design.",
+    "newBatch": "Ny batch",
+    "empty": {
+      "title": "Inga batcher än",
+      "text": "Designa en etikett en gång och ladda sedan upp en CSV eller klistra in från Excel. Varje rad blir en egen QR-kod, kontrollerad genom avkodning innan du laddar ner.",
+      "point1": "Statisk QR med URL eller vanlig text",
+      "point2": "SVG eller PNG i tryckstorlek, en ZIP med manifest.csv",
+      "cta": "Skapa din första mall",
+      "how": "Designa etiketten i QR-redigeraren och välj sedan ”Spara som batchmall” i steget Design."
+    },
+    "templates": {
+      "title": "Sparade mallar",
+      "preview": "Förhandsvisning av {name}",
+      "meta": "rev {revision} · {size} · redigerad {date} · {runs, plural, one {# körning} other {# körningar}}",
+      "text": "Vanlig text: {content}",
+      "run": "Kör en batch till",
+      "edit": "Redigera mall"
+    },
+    "history": {
+      "title": "Batchhistorik",
+      "number": "B-{number}",
+      "template": "{name} · rev {revision}",
+      "running": "Körs · {processed} av {total}",
+      "verified": "{n} verifierade",
+      "failed": "{n} misslyckades",
+      "zip": "ZIP",
+      "open": "Öppna",
+      "cols": {
+        "batch": "Batch",
+        "template": "Mall",
+        "started": "Startad",
+        "progress": "Förlopp",
+        "result": "Resultat"
+      },
+      "rows": "{n} rader",
+      "progressLabel": "Förlopp för {batch}",
+      "runningChip": "Körs"
+    },
+    "template": {
+      "defaultName": "Produktetikett",
+      "title": "Spara som batchmall",
+      "reviseTitle": "Spara mallen som rev {revision}",
+      "lead": "Variablerna fylls i från ditt kalkylark för varje rad. En design, en rad = en etikett.",
+      "name": "Mallens namn",
+      "kind": "QR-innehåll",
+      "kinds": {
+        "url": "URL med variabler",
+        "text": "Vanlig text"
+      },
+      "contentText": "Text i koden",
+      "contentUrl": "URL",
+      "contentTextHint": "Koden innehåller bara texten, till exempel 000124. Telefoner visar den som text; skannrar läser den som serienummer.",
+      "contentUrlHint": "Rad 000124 öppnar {url}.",
+      "insert": "Infoga ID-variabeln i {field}",
+      "filename": "Filnamn",
+      "filenameHint": "Måste innehålla ID-variabeln. Filändelsen följer formatet du väljer när du kör batchen: {svg} eller {png}.",
+      "captionUses": "Tryckt bildtext: ”{caption}” från den här designen. Variabler i den fylls i för varje rad.",
+      "captionNone": "Den här designen har ingen bildtext. Lägg till en i redigeraren för att trycka text som ett serienummer under varje kod.",
+      "previewTitle": "Förhandsvisa rader",
+      "previewLabel": "Förhandsvisning av etikett för {id}",
+      "previewHint": "Etiketterna använder ID:na 000124, 000125 och 000126. De riktiga värdena kommer från din fil.",
+      "save": "Spara mall",
+      "saveRevision": "Spara ny revision",
+      "saving": "Sparar…",
+      "cancel": "Avbryt",
+      "close": "Stäng",
+      "signIn": "Logga in för att spara batchmallar.",
+      "failed": "Mallen kunde inte sparas. Försök igen.",
+      "saved": "Mallen sparades som rev {revision}.",
+      "revised": "Mallen sparades som rev {revision}. Tidigare batcher behåller revisionen de använde.",
+      "runBatch": "Kör en batch",
+      "cardTitle": "Batchmall",
+      "cardTitleEdit": "{name} · rev {revision}",
+      "cardText": "Använd den här designen för ett helt kalkylark med etiketter i Batch Studio.",
+      "open": "Spara som batchmall",
+      "errors": {
+        "name_empty": "Ange ett namn på mallen.",
+        "name_too_long": "Använd högst 60 tecken.",
+        "content_empty": "Ange QR-innehållet.",
+        "content_invalid_url": "Det här blir ingen webbadress. Börja med https:// och håll variablerna i sökvägen.",
+        "filename_needs_id": "Varje fil behöver ett unikt namn. Lägg till ID-variabeln i filnamnet.",
+        "filename_invalid": "Filnamn får inte innehålla / \\ : * ? \" < > |",
+        "too_many_variables": "Använd högst 8 variabler."
+      },
+      "backToStudio": "Batch Studio",
+      "bar": "Batchmall · {name} · rev {revision}",
+      "unsaved": "Osparade ändringar",
+      "savedBadge": "Sparad",
+      "sampleHint": "Förhandsvisningen visar rad {id}.",
+      "editorHint": "Du redigerar en batchmall. När du sparar skapas en ny revision.",
+      "editTitle": "Redigera batchmall"
+    },
+    "wizard": {
+      "pageTitle": "Ny batch",
+      "back": "Batch Studio",
+      "templateRev": "{name} · rev {revision}",
+      "steps": {
+        "label": "Batchsteg",
+        "done": "Klart:",
+        "template": "Mall",
+        "import": "Import",
+        "map": "Kolumner",
+        "check": "Kontroll",
+        "review": "Granskning",
+        "generate": "Generera"
+      },
+      "template": {
+        "title": "Välj en mall",
+        "lead": "Designen, QR-innehållet, bildtexten och filnamnsmönstret kommer från mallen.",
+        "meta": "rev {revision} · {size} · {runs, plural, one {# körning} other {# körningar}}",
+        "new": "Ny mall",
+        "newHint": "Öppnar QR-redigeraren",
+        "next": "Fortsätt till import"
+      },
+      "import": {
+        "title": "Importera dina rader",
+        "lead": "En rad per etikett. Varje värde läses som text, så <b>000124</b> förblir 000124.",
+        "method": "Importmetod",
+        "csv": "Ladda upp CSV",
+        "paste": "Klistra in från Excel",
+        "csvTitle": "Ladda upp en CSV",
+        "csvHint": "UTF-8, komma eller semikolon, första raden är rubrikraden · högst {max} rader",
+        "pasteLabel": "Klistra in från Excel eller Google Sheets",
+        "pasteHint": "Kopiera cellerna inklusive rubrikraden. Excel kopierar det som cellen visar, så kontrollera att inledande nollor syns i arket.",
+        "pastedName": "Inklistrade rader",
+        "read": "Läs in inklistrade rader"
+      },
+      "readErrors": {
+        "empty": "Det finns inget att läsa in. Lägg till en rubrikrad och minst en rad.",
+        "no_rows": "Bara en rubrikrad hittades. Lägg till minst en rad under den.",
+        "unclosed_quote": "En cell inom citattecken stängs aldrig. Kontrollera citattecknen i filen.",
+        "duplicate_column": "Två kolumner har samma namn. Byt namn på en av dem i rubrikraden.",
+        "empty_column": "En kolumn i rubrikraden saknar namn.",
+        "too_many_rows": "Filen har {rows} rader. En batch kan ha högst {max}.",
+        "too_big": "Filen är större än {mb} MB."
+      },
+      "map": {
+        "title": "Matcha dina kolumner",
+        "lead": "{file} · {rows} rader · kolumner {columns}",
+        "usedIn": "används i QR-innehåll, bildtext eller filnamn",
+        "column": "Kolumn för {variable}",
+        "missing": "Variabel saknas: {variables} är inte kopplad till någon kolumn.",
+        "missingHint": "Din fil har {columns}. Välj kolumnen som innehåller värdet.",
+        "previewCaption": "Ifyllda värden för de första raderna",
+        "row": "Rad",
+        "payload": "QR-innehåll",
+        "caption": "Bildtext",
+        "file": "Fil",
+        "previewNote": "De första {shown} av {rows} rader. Inledande nollor behålls.",
+        "labels": "Förhandsvisning av etiketter",
+        "labelPreview": "Etikett för {id}",
+        "next": "Kontrollera alla rader"
+      },
+      "check": {
+        "title": "Kontrollera rader",
+        "summary": "{rows} rader · {valid} klara{invalid, plural, =0 {} other { · {invalidN} behöver åtgärdas}}{skipped, plural, =0 {} other { · {skippedN} hoppades över}}",
+        "filter": "Filtrera efter problem",
+        "allReady": "Alla {valid} rader är klara.",
+        "fixSummary": "{skipped, plural, one {# rad} other {# rader}} överhoppade, {fixed} åtgärdade.",
+        "allRows": "Alla rader",
+        "rowTitle": "Rad {row}",
+        "blank": "(tom)",
+        "fixId": "Rätta ID:t för den här raden",
+        "save": "Spara",
+        "skip": "Hoppa över den här raden",
+        "listLabel": "Rader som behöver åtgärdas",
+        "row": "Rad {row}",
+        "more": "{n} rader till. Filtrera efter problem eller hoppa över dem för att fortsätta.",
+        "skippedTitle": "{count, plural, one {# rad överhoppad} other {# rader överhoppade}}",
+        "undoSkip": "Ångra",
+        "next": "Granska {valid} koder",
+        "blocked": "Åtgärda eller hoppa över raderna ovan för att fortsätta.",
+        "applyAll": "Tillämpa alla föreslagna åtgärder",
+        "suggestSuffix": "Lägg till -{n} i det här filnamnet",
+        "suggestId": "Ta bort tecken som inte får finnas i ett filnamn → {id}",
+        "suggestKeep": "Behåll rad {row}, hoppa över den här"
+      },
+      "review": {
+        "title": "Granska och generera",
+        "lead": "Inget genereras förrän du startar batchen.",
+        "valid": "Giltiga koder",
+        "skipped": "Överhoppade rader",
+        "type": "QR-typ",
+        "types": {
+          "url": "Statisk · URL",
+          "text": "Statisk · vanlig text"
+        },
+        "size": "Tryckstorlek",
+        "template": "Mall",
+        "files": "Filnamn",
+        "format": "Utdataformat",
+        "svg": "SVG · vektor",
+        "png": "PNG · 300 dpi",
+        "pngNote": "PNG i 300 dpi för layouter i millimeter (2× för skärmlayouter).",
+        "svgNote": "SVG behåller den exakta tryckstorleken och förblir skarp i alla upplösningar.",
+        "limits": "Tekniska gränser",
+        "limitRows": "Rader per batch",
+        "upTo": "Högst {max}",
+        "thisBatch": "Den här batchen",
+        "codes": "{count, plural, one {# kod} other {{n} koder}}",
+        "limitType": "QR-typ",
+        "staticOnly": "Statisk · text eller URL",
+        "limitFormats": "Format",
+        "notInPlans": "Batch Studio finns inte med i jämförelsen av abonnemang än.",
+        "checkedTitle": "Varje kod kontrolleras.",
+        "checkedText": "Efter renderingen avkodar vi varje fil på samma sätt som en mobilkamera och jämför den med det förväntade innehållet. Bara verifierade filer hamnar i ZIP-filen.",
+        "starting": "Startar…",
+        "generate": "Generera {count, plural, one {# kod} other {{n} koder}}",
+        "background": "Körs i bakgrunden. Du kan stänga den här sidan."
+      },
+      "launchErrors": {
+        "rows_invalid": "Några rader har ändrats och behöver åtgärdas igen. Gå tillbaka till Kontrollera rader.",
+        "storage_unavailable": "Batchfiler kan inte lagras just nu. Försök igen senare.",
+        "not_found": "Den här mallrevisionen är inte längre tillgänglig. Välj mallen igen.",
+        "failed": "Batchen kunde inte startas. Försök igen."
+      },
+      "noTemplates": {
+        "title": "Spara en mall först",
+        "text": "En batch använder en sparad etikettdesign. Designa en i QR-redigeraren och välj ”Spara som batchmall” i steget Design.",
+        "cta": "Öppna QR-redigeraren"
+      }
+    },
+    "issues": {
+      "blank_id": {
+        "label": "Tomt ID",
+        "text": "ID-cellen är tom, så den här raden skulle ge en etikett utan ID."
+      },
+      "missing_value": {
+        "label": "Värde saknas",
+        "text": "Cellen för {variable} är tom på den här raden."
+      },
+      "duplicate_id": {
+        "label": "Dubblett-ID",
+        "text": "Det här ID:t används redan på rad {row}. Två etiketter skulle få samma ID."
+      },
+      "invalid_filename": {
+        "label": "Ogiltigt filnamn",
+        "text": "Filnamn får inte innehålla / \\ : * ? \" < > | eller vara längre än 120 tecken."
+      },
+      "filename_collision": {
+        "label": "Filnamnskrock",
+        "text": "{file} är samma fil som rad {row} i Windows och macOS, så den ena skulle skriva över den andra."
+      },
+      "unsupported_content": {
+        "label": "Innehåll som inte stöds",
+        "text": "Den här raden ger inget innehåll som en Statisk QR kan rymma: en webbadress utan mellanslag, eller vanlig text."
+      },
+      "too_long": {
+        "label": "För långt för den här layouten",
+        "text": "Innehållet är {bytes} byte; den här layouten rymmer högst {max}."
+      },
+      "skipped": {
+        "label": "Överhoppad",
+        "text": "Den här raden genereras inte."
+      }
+    },
+    "run": {
+      "pageTitle": "Batch",
+      "back": "Batch Studio",
+      "meta": "B-{number} · {name} · rev {revision} · {format}",
+      "runningTitle": "Genererar {count, plural, one {# kod} other {{n} koder}}…",
+      "runningText": "Mall rev {revision}. Varje fil avkodas efter renderingen och jämförs med sitt förväntade innehåll.",
+      "retryingTitle": "Försöker igen med misslyckade rader…",
+      "retryingText": "Bara de misslyckade raderna renderas igen, med mall rev {revision}.",
+      "progress": "Batchens förlopp",
+      "processed": "Bearbetade",
+      "verified": "Verifierade",
+      "failed": "Misslyckade",
+      "closeNote": "Du kan stänga den här sidan; batchen fortsätter att köras.",
+      "partialTitle": "{verified} av {total} koder verifierade",
+      "partialText": "Ladda ner de verifierade filerna nu, eller försök först igen med {count, plural, one {den misslyckade raden} other {de {n} misslyckade raderna}}.",
+      "doneTitle": "{count, plural, one {Koden är verifierad} other {Alla {n} koder verifierade}}",
+      "doneText": "Varje fil avkodades till sitt förväntade innehåll.",
+      "doneAfterRetry": "Det nya försöket verifierade de återstående raderna. De ursprungliga filerna och mallrevisionen är oförändrade.",
+      "verifiedFiles": "Verifierade filer",
+      "retries": "Nya försök",
+      "failedTitle": "{count, plural, one {# rad klarade inte verifieringen} other {{n} rader klarade inte verifieringen}}",
+      "retry": "Försök igen med misslyckade rader",
+      "retrying": "Startar nytt försök…",
+      "sheetRow": "Rad {row}",
+      "retryNote": "Ett nytt försök renderar bara de här raderna med mall rev {revision}. De {verified} verifierade filerna förblir exakt som de är.",
+      "retryFailed": "Det nya försöket kunde inte startas. Försök igen.",
+      "download": "Ladda ner",
+      "partialBadge": "Delvis",
+      "completeBadge": "Komplett",
+      "zipPartial": "{files} av {total} filer plus manifest.csv. Manifestet listar varje rad, även de misslyckade.",
+      "zipComplete": "Alla {files} filer plus manifest.csv.",
+      "downloadPartial": "Ladda ner ofullständig ZIP · {files} filer",
+      "downloadZip": "Ladda ner ZIP · {files} filer",
+      "zipPreparing": "ZIP-filen förbereds.",
+      "runAgain": "Kör en batch till med den här mallen",
+      "newerRevision": "Mallen har en nyare revision (rev {revision}); en ny batch använder den.",
+      "manifestTitle": "manifest.csv",
+      "manifestCaption": "Rader i manifest.csv: verifierade rader först, sedan alla misslyckade rader",
+      "manifestCols": {
+        "id": "id",
+        "payload": "payload",
+        "filename": "filename",
+        "verification": "verification"
+      },
+      "manifestVerified": "verifierad",
+      "manifestRetried": "verifierad · nytt försök {n}",
+      "manifestFailed": "misslyckad",
+      "manifestNote": "Den fullständiga manifest.csv i ZIP-filen listar alla {total} rader.",
+      "stepsLabel": "Batchsteg"
+    },
+    "rowErrors": {
+      "decode_mismatch": "Den avkodade texten stämde inte med det förväntade innehållet",
+      "undecodable": "Kunde inte avkodas i tryckstorlek",
+      "decode_failed": "Filen kunde inte kontrolleras",
+      "render_failed": "Filen kunde inte renderas",
+      "render_size": "Filen skulle bli större än exportgränsen",
+      "storage_failed": "Filen kunde inte lagras",
+      "worker_interrupted": "Genereringen stoppades innan raden var klar",
+      "template_missing": "Mallrevisionen är inte tillgänglig",
+      "file_missing": "Den lagrade filen saknades när ZIP-filen skapades",
+      "unknown": "Inte verifierad"
     }
   }
 }

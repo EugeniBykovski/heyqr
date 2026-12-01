@@ -49,6 +49,6 @@ describe("account sign-in gate (HEY-75)", () => {
     };
     walk(__dirname);
     expect(pages.length).toBeGreaterThanOrEqual(4);
-    for (const page of pages) expect(readFileSync(page, "utf8"), page).toMatch(/await requireAccount\(locale, [`"]\/dashboard/);
+    for (const page of pages) expect(readFileSync(page, "utf8"), page).toMatch(/await requireAccount\(locale, [`"]\/(dashboard|batch)/); // HEY-213: Batch Studio lives at /batch (design routes).
   });
 });

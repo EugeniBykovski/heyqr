@@ -34,6 +34,7 @@ import { Link, useRouter } from "@/i18n/navigation";
 import { saveDraft } from "@/server/actions/qr";
 import { publishKitMenuAction } from "@/server/actions/cafe-kit";
 import { KitMenuBanner } from "./kit-menu-banner";
+import { BatchTemplateCard } from "./batch-template";
 import { formatMoney } from "@/shared/config/catalog";
 import { usePrices } from "@/shared/lib/currency";
 import { Button } from "@/shared/ui/button";
@@ -424,6 +425,8 @@ export function QrEditor({
           // Design 1.6 / 10.7: the stage's "QR design | After scan" switch, for every type, so people check what a scan
           // opens while they style the code.
           afterScan={<AfterScanPreview design={design} shortLabel={shortLabel} />}
+          // HEY-213: a signed-in owner can save this design as a Batch Studio template (Static QR, URL or text).
+          panelHead={signedIn && !kit ? <BatchTemplateCard design={design} /> : undefined}
         />
       </TabsPrimitive.Content>
     </TabsPrimitive.Root>
