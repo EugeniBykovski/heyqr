@@ -517,6 +517,27 @@
           }
         }
       }
+    },
+    "cafeKit": {
+      "badge": "Nowość",
+      "title": "Jeden QR z menu na każdym stoliku, szybie i ladzie",
+      "lead": "Café Kit drukuje jeden QR z menu w trzech układach: stojak na stolik, naklejka na szybę i karta na ladę. Użyj linku do menu, który już masz, albo zbuduj menu w HeyQR.",
+      "facts": {
+        "oneQr": {
+          "title": "Jeden QR, trzy układy do druku",
+          "text": "Wszystkie trzy materiały mają ten sam kod i otwierają to samo menu, z dokładnymi rozmiarami, spadem i znacznikami cięcia dla drukarni."
+        },
+        "test": {
+          "title": "Przetestuj na telefonie przed zakupem",
+          "text": "Podgląd wydruku pokazuje kod testowy dla każdego materiału w rzeczywistym rozmiarze. Zeskanuj go telefonem i sprawdź, czy menu się otwiera. To nic nie kosztuje i nigdy nie jest liczone jako skan."
+        },
+        "monitor": {
+          "title": "Monitorowanie linku w planach Starter i Studio",
+          "text": "Gdy kod dynamiczny otwiera Twoją własną stronę z menu, sprawdzamy link co 10 minut i wysyłamy Ci e-mail, jeśli goście zobaczyliby błąd. Menu hostowane w HeyQR tego nie potrzebuje."
+        }
+      },
+      "same": "Niezależnie od tego, który z trzech materiałów zeskanuje gość, na jego telefonie otworzy się to samo menu.",
+      "example": "Zobacz przykład Little Fern Café"
     }
   },
   "pricing": {

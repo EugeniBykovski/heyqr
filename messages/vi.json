@@ -517,6 +517,27 @@
           }
         }
       }
+    },
+    "cafeKit": {
+      "badge": "Mới",
+      "title": "Một mã QR thực đơn trên mọi bàn, cửa kính và quầy",
+      "lead": "Café Kit in một mã QR thực đơn theo ba bố cục: bảng để bàn, nhãn dán cửa kính và thẻ để quầy. Dùng liên kết thực đơn bạn đã có, hoặc tạo thực đơn trên HeyQR.",
+      "facts": {
+        "oneQr": {
+          "title": "Một QR, ba bố cục in",
+          "text": "Cả ba ấn phẩm mang cùng một mã và mở cùng một thực đơn, với kích thước chính xác, tràn lề và dấu cắt cho nhà in."
+        },
+        "test": {
+          "title": "Thử trên điện thoại trước khi mua",
+          "text": "Xem trước bản in hiển thị mã thử cho từng ấn phẩm ở kích thước thật. Quét bằng điện thoại và xác nhận thực đơn mở ra. Hoàn toàn miễn phí và không bao giờ được tính là lượt quét."
+        },
+        "monitor": {
+          "title": "Giám sát liên kết trong Starter và Studio",
+          "text": "Với mã Động mở trang web thực đơn của riêng bạn, chúng tôi kiểm tra liên kết mỗi 10 phút và gửi email cho bạn nếu khách sẽ gặp lỗi. Thực đơn do HeyQR lưu trữ không cần tính năng này."
+        }
+      },
+      "same": "Dù khách quét ấn phẩm nào trong ba ấn phẩm, cùng một thực đơn sẽ mở trên điện thoại của họ.",
+      "example": "Xem ví dụ Little Fern Café"
     }
   },
   "pricing": {

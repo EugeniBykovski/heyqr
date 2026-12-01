@@ -17,7 +17,9 @@ export const STATIC_SEGMENTS = new Set(
     // HEY-210: placements and their ZIP.
     "placements zip " +
     // HEY-211: the Café Kit and its steps.
-    "cafe-kit link menu brand review checkout done"
+    "cafe-kit link menu brand review checkout done " +
+    // HEY-212: the homepage example's piece images.
+    "demo"
   ).split(" "),
 );
 

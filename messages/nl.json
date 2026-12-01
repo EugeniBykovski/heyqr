@@ -517,6 +517,27 @@
           }
         }
       }
+    },
+    "cafeKit": {
+      "badge": "Nieuw",
+      "title": "Eén menukaart-QR op elke tafel, ruit en toonbank",
+      "lead": "De Café Kit print één menukaart-QR in drie lay-outs: een tafelstandaard, een raamsticker en een toonbankkaart. Gebruik de menulink die je al hebt, of maak de menukaart in HeyQR.",
+      "facts": {
+        "oneQr": {
+          "title": "Eén QR, drie printlay-outs",
+          "text": "Alle drie de stukken hebben dezelfde code en openen dezelfde menukaart, met exacte formaten, afloop en snijtekens voor de drukkerij."
+        },
+        "test": {
+          "title": "Test op je telefoon voordat je koopt",
+          "text": "Het printvoorbeeld toont voor elk stuk een testcode op ware grootte. Scan hem met je telefoon en controleer of de menukaart opent. Het is gratis en telt nooit als scan."
+        },
+        "monitor": {
+          "title": "Linkbewaking in Starter en Studio",
+          "text": "Voor een Dynamische code die je eigen menukaartwebsite opent, controleren we de link elke 10 minuten en mailen we je als gasten een foutmelding zouden zien. Een menukaart die door HeyQR wordt gehost, heeft dat niet nodig."
+        }
+      },
+      "same": "Welk van de drie stukken er ook wordt gescand, op de telefoon van de gast opent dezelfde menukaart.",
+      "example": "Bekijk het voorbeeld van Little Fern Café"
     }
   },
   "pricing": {

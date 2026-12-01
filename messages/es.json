@@ -517,6 +517,27 @@
           }
         }
       }
+    },
+    "cafeKit": {
+      "badge": "Nuevo",
+      "title": "Un solo QR de menú en cada mesa, vitrina y mostrador",
+      "lead": "El Café Kit imprime un solo QR de menú en tres diseños: una tarjeta de mesa, un sticker de vitrina y una tarjeta de mostrador. Usa el enlace del menú que ya tienes o crea el menú en HeyQR.",
+      "facts": {
+        "oneQr": {
+          "title": "Un QR, tres diseños para imprimir",
+          "text": "Las tres piezas llevan el mismo código y abren el mismo menú, con tamaños exactos, sangrado y marcas de corte para la imprenta."
+        },
+        "test": {
+          "title": "Pruébalo en tu teléfono antes de comprar",
+          "text": "La vista previa de impresión muestra un código de prueba para cada pieza a su tamaño real. Escanéalo con tu teléfono y confirma que se abre el menú. Es gratis y nunca cuenta como escaneo."
+        },
+        "monitor": {
+          "title": "Supervisión del enlace en Starter y Studio",
+          "text": "Si un código Dinámico abre la web de tu propio menú, comprobamos el enlace cada 10 minutos y te enviamos un correo si los clientes fueran a ver un error. Un menú alojado en HeyQR no lo necesita."
+        }
+      },
+      "same": "Escaneen la pieza que escaneen, en el teléfono del cliente se abre el mismo menú.",
+      "example": "Ver el ejemplo de Little Fern Café"
     }
   },
   "pricing": {

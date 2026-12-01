@@ -517,6 +517,27 @@
           }
         }
       }
+    },
+    "cafeKit": {
+      "badge": "Baru",
+      "title": "Satu QR menu di setiap meja, jendela, dan kasir",
+      "lead": "Café Kit mencetak satu QR menu dalam tiga tata letak: papan meja, stiker jendela, dan kartu kasir. Gunakan tautan menu yang sudah Anda miliki, atau buat menu di HeyQR.",
+      "facts": {
+        "oneQr": {
+          "title": "Satu QR, tiga tata letak cetak",
+          "text": "Ketiga materi membawa kode yang sama dan membuka menu yang sama, dengan ukuran persis, bleed, dan tanda potong untuk percetakan."
+        },
+        "test": {
+          "title": "Uji di ponsel Anda sebelum membeli",
+          "text": "Pratinjau Cetak menampilkan kode uji untuk setiap materi dalam ukuran sebenarnya. Pindai dengan ponsel Anda dan pastikan menu terbuka. Gratis dan tidak pernah dihitung sebagai pindaian."
+        },
+        "monitor": {
+          "title": "Pemantauan tautan di Starter dan Studio",
+          "text": "Untuk kode Dinamis yang membuka situs web menu milik Anda sendiri, kami memeriksa tautan setiap 10 menit dan mengirim email kepada Anda jika tamu akan melihat error. Menu yang di-hosting oleh HeyQR tidak memerlukannya."
+        }
+      },
+      "same": "Materi mana pun dari ketiganya yang dipindai, menu yang sama terbuka di ponsel tamu.",
+      "example": "Lihat contoh Little Fern Café"
     }
   },
   "pricing": {
