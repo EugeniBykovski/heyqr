@@ -4,6 +4,7 @@ import { LockIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { HostedPage, HostedPageSkeleton } from "@/entities/hosted-page";
 import type { HostedContent, HostedType } from "@/entities/qr";
+import { PhoneFrame } from "@/shared/ui/phone-frame";
 import { cn } from "@/shared/lib/utils";
 import { Badge } from "@/shared/ui/badge";
 
@@ -34,17 +35,15 @@ export function HostedPreview({
         <span className="text-[0.8125rem] font-semibold text-secondary-foreground">{t("afterScanning.label")}</span>
         <Badge>{tTypes(type)}</Badge>
       </figcaption>
-      <div className="aspect-[9/17] w-full max-w-[18.75rem] rounded-[2.5rem] bg-inverse p-2 shadow-2">
-        <div className="flex h-full flex-col overflow-hidden rounded-[2rem] bg-surface">
-          <div className="mx-3 mt-3.5 mb-2 flex h-8.5 min-w-0 shrink-0 items-center gap-1.5 rounded-full bg-subtle px-3 text-caption font-semibold">
-            <LockIcon aria-hidden className="size-3.5 shrink-0 text-muted-foreground" />
-            <span className="truncate">{shortLabel}</span>
-          </div>
-          <div className="min-h-0 flex-1 [scrollbar-width:none] overflow-y-auto">
-            {content ? <HostedPage content={content} mode="preview" forceExpired={forceExpired} /> : <HostedPageSkeleton />}
-          </div>
+      <PhoneFrame className="max-w-[20rem]">
+        <div className="mx-3 mb-2 flex h-8.5 min-w-0 shrink-0 items-center gap-1.5 rounded-full bg-subtle px-3 text-caption font-semibold">
+          <LockIcon aria-hidden className="size-3.5 shrink-0 text-muted-foreground" />
+          <span className="truncate">{shortLabel}</span>
         </div>
-      </div>
+        <div className="min-h-0 flex-1 [scrollbar-width:none] overflow-y-auto">
+          {content ? <HostedPage content={content} mode="preview" forceExpired={forceExpired} /> : <HostedPageSkeleton />}
+        </div>
+      </PhoneFrame>
       <p className="max-w-[23rem] text-center text-caption text-muted-foreground">{t("hosted.previewNote", { short: shortLabel })}</p>
     </figure>
   );

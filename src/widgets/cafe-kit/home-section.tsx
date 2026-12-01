@@ -16,6 +16,7 @@ import { Link } from "@/i18n/navigation";
 import { getCurrency } from "@/server/currency";
 import { formatMoney, PLANS, priceSheet } from "@/shared/config/catalog";
 import { Badge } from "@/shared/ui/badge";
+import { PhoneFrame } from "@/shared/ui/phone-frame";
 import { Button } from "@/shared/ui/button";
 import { DEMO_WIDTHS, demoImage, demoKit } from "./demo";
 
@@ -171,27 +172,20 @@ export async function CafeKitHomeSection() {
             {/* Two columns when both fit (the demo is a size container): the phone with its full-demo link, and the print
                 set. Narrower, they stack before either is squeezed. */}
             <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-8 @[46rem]:grid-cols-[minmax(0,20.5rem)_minmax(0,1fr)] @[46rem]:items-center @[46rem]:gap-10">
-              {/* The guest's view, live and the main visual: the Hosted Menu page itself in an iPhone-style frame (slim
-                  graphite bezel, rounded screen, a camera cutout above the content). Its section links wrap and scroll the
-                  menu; the menu scrolls inside the screen, by touch too. */}
+              {/* The guest's view, live and the main visual: the Hosted Menu page itself in the shared iPhone frame
+                  (PhoneFrame). Its section links wrap and scroll the menu; the menu scrolls inside the screen, by touch too. */}
               <div className="mx-auto flex w-full max-w-[21rem] min-w-0 flex-col gap-3 @[46rem]:mx-0">
                 <span className="text-caption text-secondary-foreground">{tk("stage.phone")}</span>
-                <div className="rounded-[2.75rem] bg-(--color-ink-800) p-1.5 shadow-2 ring-1 ring-(--color-ink-950)/40">
-                  <div className="relative overflow-hidden rounded-[2.4rem] bg-surface">
-                    <span
-                      aria-hidden
-                      className="pointer-events-none absolute top-2.5 left-1/2 z-10 h-5.5 w-22 -translate-x-1/2 rounded-full bg-(--color-ink-950)"
-                    />
-                    <div
-                      role="region"
-                      aria-label={t("menuPreview")}
-                      tabIndex={0}
-                      className="h-[31rem] touch-pan-y [scrollbar-width:none] overflow-y-auto overscroll-contain pt-10 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-ring sm:h-[36rem] [&_nav]:flex-wrap [&_nav]:overflow-visible"
-                    >
-                      <HostedPage content={menu} mode="public" />
-                    </div>
+                <PhoneFrame>
+                  <div
+                    role="region"
+                    aria-label={t("menuPreview")}
+                    tabIndex={0}
+                    className="min-h-0 flex-1 touch-pan-y [scrollbar-width:none] overflow-y-auto overscroll-contain focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-ring [&_nav]:flex-wrap [&_nav]:overflow-visible"
+                  >
+                    <HostedPage content={menu} mode="public" />
                   </div>
-                </div>
+                </PhoneFrame>
                 <Link
                   href="/cafe-kit"
                   className="inline-flex min-h-11 items-center justify-center gap-1.5 text-center text-[0.9375rem] font-semibold text-balance text-accent-text underline"

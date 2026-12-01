@@ -5,6 +5,7 @@ import { LockIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState, type ReactNode } from "react";
 import { QrPreview } from "@/entities/qr";
+import { PhoneFrame } from "@/shared/ui/phone-frame";
 import { cn } from "@/shared/lib/utils";
 import { Badge } from "@/shared/ui/badge";
 
@@ -24,17 +25,15 @@ export function KitPhone({
 }) {
   return (
     <figure aria-label={label} className={cn("flex w-full flex-col items-center gap-2", className)}>
-      <div className="aspect-[9/17] w-full max-w-[17.5rem] rounded-[2.5rem] bg-inverse p-2 shadow-2">
-        <div className="flex h-full flex-col overflow-hidden rounded-[2rem] bg-surface">
-          <div className="mx-3 mt-3.5 mb-2 flex h-8.5 min-w-0 shrink-0 items-center gap-1.5 rounded-full bg-subtle px-3 text-caption font-semibold">
-            <LockIcon aria-hidden className="size-3.5 shrink-0 text-muted-foreground" />
-            <bdi dir="ltr" className="truncate">
-              {address}
-            </bdi>
-          </div>
-          <div className="min-h-0 flex-1 [scrollbar-width:none] overflow-y-auto">{children}</div>
+      <PhoneFrame className="max-w-[19rem]">
+        <div className="mx-3 mb-2 flex h-8.5 min-w-0 shrink-0 items-center gap-1.5 rounded-full bg-subtle px-3 text-caption font-semibold">
+          <LockIcon aria-hidden className="size-3.5 shrink-0 text-muted-foreground" />
+          <bdi dir="ltr" className="truncate">
+            {address}
+          </bdi>
         </div>
-      </div>
+        <div className="min-h-0 flex-1 [scrollbar-width:none] overflow-y-auto">{children}</div>
+      </PhoneFrame>
     </figure>
   );
 }

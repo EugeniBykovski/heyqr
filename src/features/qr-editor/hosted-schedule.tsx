@@ -31,6 +31,7 @@ import { Badge } from "@/shared/ui/badge";
 import { Button } from "@/shared/ui/button";
 import { Input } from "@/shared/ui/input";
 import { Label } from "@/shared/ui/label";
+import { PhoneFrame } from "@/shared/ui/phone-frame";
 
 /*
  * HEY-214 (design MO214-02 … -04): the weekly schedule of a Hosted Menu, inside the menu's Content form. The owner picks
@@ -584,8 +585,8 @@ export function SchedulePanel({
                   : t("noNext")}
               </span>
             </p>
-            <div className="mx-auto w-full max-w-[18rem] overflow-hidden rounded-[1.75rem] border-4 border-(--color-ink-800) bg-surface">
-              <div className="max-h-[26rem] overflow-y-auto py-2">
+            <PhoneFrame className="mx-auto max-w-[18rem]">
+              <div className="min-h-0 flex-1 [scrollbar-width:none] overflow-y-auto">
                 <HostedPage
                   content={preview.page}
                   mode="preview"
@@ -596,7 +597,7 @@ export function SchedulePanel({
                   }}
                 />
               </div>
-            </div>
+            </PhoneFrame>
           </>
         ) : null}
       </div>
