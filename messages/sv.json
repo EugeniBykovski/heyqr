@@ -4789,5 +4789,130 @@
       "secondary": "Om det här händer ofta, fråga ditt webbhotell om drifttiden."
     },
     "footer": "Du får det här eftersom destinationsövervakning ingår i din plan för ”{name}”, en dynamisk QR-kod. HeyQR"
+  },
+  "placements": {
+    "title": "Placeringar",
+    "lead": "Samma design ({design}) och destination ({dest}). Varje ställe får en egen dynamisk QR-kod, så att du kan jämföra skanningar.",
+    "leadGeneric": "Skriv ut en design på flera ställen med en separat dynamisk QR-kod för vart och ett, och jämför sedan skanningar per ställe.",
+    "quick": "Bord 01|Bord 02|Fönster|Förpackning|Disk",
+    "unsupported": {
+      "not_found": {
+        "title": "Den här koden är inte tillgänglig",
+        "text": "Den kan ha raderats."
+      },
+      "not_dynamic": {
+        "title": "Placeringar är till för dynamiska koder",
+        "text": "En statisk kod har sitt innehåll i själva mönstret, så den kan inte få separata länkar. Använd en dynamisk kod för att skriva ut en design på flera ställen."
+      },
+      "hosted": {
+        "title": "Hostade sidor kan inte ha placeringar än",
+        "text": "Placeringar kopierar en kods webbadress. En meny eller sida som hostas i HeyQR stöds inte än: använd en dynamisk kod som öppnar menyns webbadress."
+      },
+      "no_destination": {
+        "title": "Lägg till en destination först",
+        "text": "Placeringar kopierar vart den här koden leder. Lägg till dess webbadress och kom sedan tillbaka."
+      },
+      "taken_down": {
+        "title": "Den här koden är inte tillgänglig",
+        "text": "Den togs ner efter en anmälan, så den kan inte ha placeringar."
+      }
+    },
+    "noPlan": {
+      "title": "Placeringar använder dynamiska platser",
+      "text": "Varje placering är en dynamisk QR-kod med en egen länk. Starter har {starter} platser och Studio {studio}.",
+      "action": "Se planer"
+    },
+    "wizard": {
+      "title": "Var ska du skriva ut den?",
+      "count": "{count, plural, one {# placering} other {# placeringar}}",
+      "emptyTitle": "Inga placeringar än",
+      "emptyText": "Namnge varje ställe där designen ska synas, till exempel ett bordsnummer eller ”Fönster”.",
+      "rowLabel": "Namn på placering {n}",
+      "remove": "Ta bort {name}",
+      "problem": {
+        "empty": "Namnge den här placeringen.",
+        "duplicate": "Varje placering behöver ett eget namn.",
+        "too_long": "Använd högst {max} tecken.",
+        "exists": "Det finns redan en placering med det här namnet."
+      },
+      "quickAdd": "Lägg till:",
+      "add": "Lägg till placering",
+      "rules": "Upp till {max} placeringar åt gången, {chars} tecken var.",
+      "plan": {
+        "starter": "Starter",
+        "studio": "Studio"
+      },
+      "slots": {
+        "title": "Dynamiska platser · {plan}",
+        "inUse": "Används nu",
+        "available": "Lediga",
+        "required": "Krävs",
+        "over": "Krävs: {required} · lediga i {plan}: {available}. Varje placering har en egen dynamisk länk och använder en plats.",
+        "ok": "Varje placering har en egen dynamisk länk och använder en plats. {left} kvar efter det här.",
+        "fewer": "{count, plural, one {Behåll # placering} other {Behåll # placeringar}}",
+        "free": "Frigör platser: pausa eller radera en kod",
+        "upgrade": "Uppgradera till Studio · {limit} platser",
+        "largest": "Studio är den största planen. Extra platser finns inte att köpa."
+      },
+      "gets": {
+        "title": "Varje kod får",
+        "design": "Samma design, alla layouter",
+        "destination": "Samma destination, kopierad nu (ändra varje kod för sig senare)",
+        "link": "En egen kortlänk och skanningsräkning",
+        "files": "PNG- och SVG-filer"
+      },
+      "errors": {
+        "failed": "Vi kunde inte skapa placeringarna. Inget skapades; försök igen.",
+        "changed": "Dina lediga platser har ändrats. Siffrorna är uppdaterade: justera listan och försök igen.",
+        "no_plan": "Placeringar kräver en aktiv Starter- eller Studio-plan."
+      },
+      "create": "{count, plural, =0 {Skapa placeringar} one {Skapa # QR-kod} other {Skapa # QR-koder}}"
+    },
+    "codes": {
+      "title": "{count, plural, one {# placering} other {# placeringar}}",
+      "preview": "QR-kod för {name}",
+      "scans": "skanningar"
+    },
+    "zip": {
+      "title": "{count, plural, one {Filer för # placering} other {Filer för # placeringar}}",
+      "contents": "PNG och SVG av varje layout, var och en med placeringens egen kortlänk.",
+      "action": "Ladda ner allt som ZIP",
+      "building": "Förbereder filer…",
+      "partial": {
+        "title": "{ready} av {total} placeringar är kompletta i ZIP-filen.",
+        "text": "Filerna för {names} kunde inte skapas. ZIP-filen med de andra laddas ner; dina koder och länkar påverkas inte.",
+        "retryOne": "Försök igen med {name}",
+        "retry": "Försök igen med misslyckade filer"
+      },
+      "done": "ZIP-filen laddas ner: {files} filer för {count, plural, one {# placering} other {# placeringar}}.",
+      "error": "Vi kunde inte förbereda filerna. Dina koder och länkar påverkas inte; försök igen.",
+      "file": {
+        "ready": "I ZIP-filen",
+        "failed": "Misslyckades · försök igen",
+        "pending": "Inte förberedd än",
+        "building": "Förbereder…"
+      }
+    },
+    "report": {
+      "title": "Skanningar per placering",
+      "range": "Datumintervall",
+      "7d": "Senaste 7 dagarna",
+      "30d": "Senaste 30 dagarna",
+      "custom": "Anpassat intervall",
+      "from": "Från",
+      "to": "Till",
+      "apply": "Visa",
+      "period": "{from} – {to} · dagar i UTC",
+      "emptyTitle": "Inga skanningar under perioden än",
+      "emptyText": "Varje placering visas med 0 tills dess tryckta kod skannas.",
+      "share": "{pct} % av skanningarna",
+      "note": "Siffrorna kommer från riktiga skanningar av varje tryckt kod. Telefontester och länkkontroller räknas inte, och den ursprungliga kodens skanningar redovisas separat."
+    },
+    "entry": {
+      "title": "Placeringar",
+      "text": "Skriv ut den här designen på flera ställen med en separat dynamisk QR-kod för vart och ett, och jämför sedan skanningar per ställe.",
+      "action": "Konfigurera placeringar",
+      "open": "{count, plural, one {Öppna # placering} other {Öppna # placeringar}}"
+    }
   }
 }

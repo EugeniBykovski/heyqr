@@ -169,6 +169,13 @@
       "when": 1796133708772,
       "tag": "0023_link_monitor",
       "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1796135981988,
+      "tag": "0024_placements",
+      "breakpoints": true
     }
   ]
 }

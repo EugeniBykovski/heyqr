@@ -2,6 +2,7 @@ import { relations, sql } from "drizzle-orm";
 import {
   bigint,
   boolean,
+  customType,
   date,
   index,
   integer,
@@ -692,6 +693,79 @@ export const monitorEmail = pgTable(
     sentAt: timestamp("sent_at", { withTimezone: true }),
   },
   (t) => [uniqueIndex("monitor_email_incident_kind_uq").on(t.incidentId, t.kind), uniqueIndex("monitor_email_key_uq").on(t.idempotencyKey)],
+);
+
+/*
+ * HEY-210 QR placements: one source code printed in several places, each with its own Dynamic code (own short link and
+ * scan count). A group is one batch, created all-or-nothing and identified by the owner's idempotency key, so a
+ * retried submission returns the same group. Each placement is a full Dynamic qr_code; names are unique per source.
+ */
+export const placementGroup = pgTable(
+  "placement_group",
+  {
+    id: text("id").primaryKey(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    sourceQrCodeId: text("source_qr_code_id")
+      .notNull()
+      .references(() => qrCode.id, { onDelete: "cascade" }),
+    idempotencyKey: text("idempotency_key").notNull(),
+    /** The names asked for, normalized: the same key with other names is refused, never a second batch. */
+    requestHash: text("request_hash").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex("placement_group_key_uq").on(t.userId, t.idempotencyKey), index("placement_group_source_idx").on(t.sourceQrCodeId)],
+);
+
+export const placement = pgTable(
+  "placement",
+  {
+    /** The placement's own Dynamic code. */
+    qrCodeId: text("qr_code_id")
+      .primaryKey()
+      .references(() => qrCode.id, { onDelete: "cascade" }),
+    groupId: text("group_id")
+      .notNull()
+      .references(() => placementGroup.id, { onDelete: "cascade" }),
+    sourceQrCodeId: text("source_qr_code_id")
+      .notNull()
+      .references(() => qrCode.id, { onDelete: "cascade" }),
+    name: text("name").notNull(),
+    position: integer("position").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex("placement_source_name_uq").on(t.sourceQrCodeId, sql`lower(${t.name})`), index("placement_group_idx").on(t.groupId)],
+);
+
+const bytea = customType<{ data: Buffer; driverData: Buffer }>({ dataType: () => "bytea" });
+
+/**
+ * HEY-210: the placements ZIP's files, one per placement code, layout and format, kept so a retry renders only what
+ * failed. `revision` is the layout's saved time: an edit makes the stored file stale and it is rendered again.
+ */
+export const placementFileStatus = pgEnum("placement_file_status", ["ready", "failed"]);
+
+export const placementFile = pgTable(
+  "placement_file",
+  {
+    id: text("id").primaryKey(),
+    qrCodeId: text("qr_code_id")
+      .notNull()
+      .references(() => qrCode.id, { onDelete: "cascade" }),
+    layoutId: text("layout_id")
+      .notNull()
+      .references(() => qrLayout.id, { onDelete: "cascade" }),
+    format: text("format").notNull(),
+    revision: text("revision").notNull(),
+    status: placementFileStatus("status").notNull(),
+    name: text("name").notNull(),
+    data: bytea("data"),
+    error: text("error"),
+    attempts: integer("attempts").notNull().default(1),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex("placement_file_layout_format_uq").on(t.qrCodeId, t.layoutId, t.format)],
 );
 
 /* ───────────── Relations ───────────── */

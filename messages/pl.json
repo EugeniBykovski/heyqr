@@ -4793,5 +4793,130 @@
       "secondary": "Jeśli zdarza się to często, zapytaj swojego dostawcę hostingu o dostępność strony."
     },
     "footer": "Otrzymujesz tę wiadomość, ponieważ monitorowanie adresu docelowego jest częścią Twojego planu dla Dynamicznego kodu QR „{name}”. HeyQR"
+  },
+  "placements": {
+    "title": "Lokalizacje",
+    "lead": "Ten sam projekt ({design}) i adres docelowy ({dest}). Każda lokalizacja dostaje własny Dynamiczny kod QR, więc możesz porównać skany.",
+    "leadGeneric": "Wydrukuj jeden projekt w kilku miejscach, z osobnym Dynamicznym kodem QR dla każdego, i porównaj skany według lokalizacji.",
+    "quick": "Stolik 01|Stolik 02|Witryna|Opakowanie|Lada",
+    "unsupported": {
+      "not_found": {
+        "title": "Ten kod jest niedostępny",
+        "text": "Mógł zostać usunięty."
+      },
+      "not_dynamic": {
+        "title": "Lokalizacje są dla Dynamicznych kodów",
+        "text": "Kod statyczny ma treść zapisaną we wzorze, więc nie może mieć osobnych linków. Aby wydrukować jeden projekt w kilku miejscach, użyj Dynamicznego kodu."
+      },
+      "hosted": {
+        "title": "Strony hostowane w HeyQR nie mają jeszcze lokalizacji",
+        "text": "Lokalizacje kopiują adres internetowy kodu. Menu i strony hostowane w HeyQR nie są jeszcze obsługiwane: użyj Dynamicznego kodu, który otwiera adres internetowy Twojego menu."
+      },
+      "no_destination": {
+        "title": "Najpierw dodaj adres docelowy",
+        "text": "Lokalizacje kopiują to, dokąd prowadzi ten kod. Dodaj jego adres internetowy i wróć tutaj."
+      },
+      "taken_down": {
+        "title": "Ten kod jest niedostępny",
+        "text": "Został wyłączony po zgłoszeniu, więc nie może mieć lokalizacji."
+      }
+    },
+    "noPlan": {
+      "title": "Lokalizacje korzystają z Dynamicznych slotów",
+      "text": "Każda lokalizacja to Dynamiczny kod QR z własnym linkiem. Sloty w Starter: {starter}, w Studio: {studio}.",
+      "action": "Zobacz plany"
+    },
+    "wizard": {
+      "title": "Gdzie go wydrukujesz?",
+      "count": "{count, plural, one {# lokalizacja} few {# lokalizacje} many {# lokalizacji} other {# lokalizacji}}",
+      "emptyTitle": "Brak lokalizacji",
+      "emptyText": "Nazwij każde miejsce, w którym pojawi się ten projekt, np. numer stolika lub „Witryna”.",
+      "rowLabel": "Nazwa lokalizacji {n}",
+      "remove": "Usuń {name}",
+      "problem": {
+        "empty": "Nazwij tę lokalizację.",
+        "duplicate": "Każda lokalizacja musi mieć własną nazwę.",
+        "too_long": "Maksymalna liczba znaków: {max}.",
+        "exists": "Lokalizacja o tej nazwie już istnieje."
+      },
+      "quickAdd": "Dodaj:",
+      "add": "Dodaj lokalizację",
+      "rules": "Maks. lokalizacji naraz: {max}. Maks. znaków w nazwie: {chars}.",
+      "plan": {
+        "starter": "Starter",
+        "studio": "Studio"
+      },
+      "slots": {
+        "title": "Dynamiczne sloty · {plan}",
+        "inUse": "Teraz w użyciu",
+        "available": "Dostępne",
+        "required": "Wymagane",
+        "over": "Wymagane: {required} · wolne w planie {plan}: {available}. Każda lokalizacja ma własny Dynamiczny link i zajmuje jeden slot.",
+        "ok": "Każda lokalizacja ma własny Dynamiczny link i zajmuje jeden slot. Potem pozostanie: {left}.",
+        "fewer": "{count, plural, one {Zostaw # lokalizację} few {Zostaw # lokalizacje} many {Zostaw # lokalizacji} other {Zostaw # lokalizacji}}",
+        "free": "Zwolnij sloty: wstrzymaj lub usuń kod",
+        "upgrade": "Przejdź na Studio · slotów: {limit}",
+        "largest": "Studio to największy plan. Dodatkowe pakiety slotów nie są dostępne."
+      },
+      "gets": {
+        "title": "Każdy kod dostaje",
+        "design": "Ten sam projekt we wszystkich układach",
+        "destination": "Ten sam adres docelowy, skopiowany teraz (później zmienisz go osobno w każdym kodzie)",
+        "link": "Własny krótki link i licznik skanów",
+        "files": "Pliki PNG i SVG"
+      },
+      "errors": {
+        "failed": "Nie udało się utworzyć lokalizacji. Nic nie zostało utworzone; spróbuj ponownie.",
+        "changed": "Liczba wolnych slotów się zmieniła. Liczby są zaktualizowane: popraw listę i spróbuj ponownie.",
+        "no_plan": "Lokalizacje wymagają aktywnego planu Starter lub Studio."
+      },
+      "create": "{count, plural, =0 {Utwórz lokalizacje} one {Utwórz # kod QR} few {Utwórz # kody QR} many {Utwórz # kodów QR} other {Utwórz # kodu QR}}"
+    },
+    "codes": {
+      "title": "{count, plural, one {# lokalizacja} few {# lokalizacje} many {# lokalizacji} other {# lokalizacji}}",
+      "preview": "Kod QR dla {name}",
+      "scans": "skanów"
+    },
+    "zip": {
+      "title": "{count, plural, one {Pliki dla # lokalizacji} few {Pliki dla # lokalizacji} many {Pliki dla # lokalizacji} other {Pliki dla # lokalizacji}}",
+      "contents": "PNG i SVG każdego układu, każdy z własnym krótkim linkiem danej lokalizacji.",
+      "action": "Pobierz wszystko jako ZIP",
+      "building": "Przygotowujemy pliki…",
+      "partial": {
+        "title": "Kompletne lokalizacje w pliku ZIP: {ready} z {total}.",
+        "text": "Nie udało się wygenerować plików dla: {names}. ZIP z pozostałymi się pobiera; Twoje kody i linki działają.",
+        "retryOne": "Ponów {name}",
+        "retry": "Ponów nieudane pliki"
+      },
+      "done": "ZIP się pobiera: pliki ({files}) dla {count, plural, one {# lokalizacji} few {# lokalizacji} many {# lokalizacji} other {# lokalizacji}}.",
+      "error": "Nie udało się przygotować plików. Twoje kody i linki działają; spróbuj ponownie.",
+      "file": {
+        "ready": "W ZIP",
+        "failed": "Błąd · ponów",
+        "pending": "Jeszcze nieprzygotowany",
+        "building": "Przygotowujemy…"
+      }
+    },
+    "report": {
+      "title": "Skany według lokalizacji",
+      "range": "Zakres dat",
+      "7d": "Ostatnie 7 dni",
+      "30d": "Ostatnie 30 dni",
+      "custom": "Własny zakres",
+      "from": "Od",
+      "to": "Do",
+      "apply": "Pokaż",
+      "period": "{from} – {to} · dni UTC",
+      "emptyTitle": "Brak skanów w tym okresie",
+      "emptyText": "Każda lokalizacja ma 0, dopóki jej wydrukowany kod nie zostanie zeskanowany.",
+      "share": "{pct}% skanów",
+      "note": "Liczby pochodzą z prawdziwych skanów każdego wydrukowanego kodu. Testy telefonem i sprawdzenia linku nie są liczone, a skany oryginalnego kodu są liczone osobno."
+    },
+    "entry": {
+      "title": "Lokalizacje",
+      "text": "Wydrukuj ten projekt w kilku miejscach, z osobnym Dynamicznym kodem QR dla każdego, i porównaj skany według lokalizacji.",
+      "action": "Skonfiguruj lokalizacje",
+      "open": "{count, plural, one {Otwórz # lokalizację} few {Otwórz # lokalizacje} many {Otwórz # lokalizacji} other {Otwórz # lokalizacji}}"
+    }
   }
 }

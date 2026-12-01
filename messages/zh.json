@@ -4745,5 +4745,130 @@
       "secondary": "如果经常发生这种情况，请向你的网站托管服务商询问可用性。"
     },
     "footer": "你收到此邮件，是因为你的套餐为动态二维码“{name}”提供了目标链接监控。HeyQR"
+  },
+  "placements": {
+    "title": "投放位置",
+    "lead": "设计（{design}）和目标链接（{dest}）相同。每个位置都有自己的动态二维码，方便你比较扫描次数。",
+    "leadGeneric": "将同一设计印刷在多个位置，每个位置使用单独的动态二维码，然后按位置比较扫描次数。",
+    "quick": "01 号桌|02 号桌|橱窗|包装|柜台",
+    "unsupported": {
+      "not_found": {
+        "title": "此二维码不可用",
+        "text": "它可能已被删除。"
+      },
+      "not_dynamic": {
+        "title": "投放位置仅适用于动态二维码",
+        "text": "静态二维码的内容直接存储在图案中，因此无法拥有单独的链接。请使用动态二维码在多个位置印刷同一设计。"
+      },
+      "hosted": {
+        "title": "托管页面暂不支持投放位置",
+        "text": "投放位置会复制二维码的网址。暂不支持在 HeyQR 托管的菜单或页面：请使用打开你菜单网址的动态二维码。"
+      },
+      "no_destination": {
+        "title": "请先添加目标链接",
+        "text": "投放位置会复制此二维码的跳转地址。请添加网址后再回来。"
+      },
+      "taken_down": {
+        "title": "此二维码不可用",
+        "text": "它因举报已被下架，因此无法设置投放位置。"
+      }
+    },
+    "noPlan": {
+      "title": "投放位置使用动态名额",
+      "text": "每个投放位置都是一个拥有独立链接的动态二维码。Starter 有 {starter} 个名额，Studio 有 {studio} 个。",
+      "action": "查看套餐"
+    },
+    "wizard": {
+      "title": "你要印刷在哪里？",
+      "count": "{count, plural, other {# 个投放位置}}",
+      "emptyTitle": "还没有投放位置",
+      "emptyText": "为此设计出现的每个位置命名，例如桌号或“橱窗”。",
+      "rowLabel": "投放位置 {n} 的名称",
+      "remove": "移除 {name}",
+      "problem": {
+        "empty": "请为此投放位置命名。",
+        "duplicate": "每个投放位置需要不同的名称。",
+        "too_long": "最多 {max} 个字符。",
+        "exists": "已有同名的投放位置。"
+      },
+      "quickAdd": "添加：",
+      "add": "添加投放位置",
+      "rules": "每次最多 {max} 个投放位置，每个名称最多 {chars} 个字符。",
+      "plan": {
+        "starter": "Starter",
+        "studio": "Studio"
+      },
+      "slots": {
+        "title": "动态名额 · {plan}",
+        "inUse": "当前已用",
+        "available": "可用",
+        "required": "需要",
+        "over": "需要：{required} · {plan} 可用：{available}。每个投放位置都有独立的动态链接，占用一个名额。",
+        "ok": "每个投放位置都有独立的动态链接，占用一个名额。创建后还剩 {left} 个。",
+        "fewer": "{count, plural, other {保留 # 个投放位置}}",
+        "free": "释放名额：暂停或删除一个二维码",
+        "upgrade": "升级到 Studio · {limit} 个名额",
+        "largest": "Studio 是最高套餐，暂不提供额外名额包。"
+      },
+      "gets": {
+        "title": "每个二维码包含",
+        "design": "相同的设计及所有版式",
+        "destination": "相同的目标链接，现在复制（之后可单独修改每个二维码）",
+        "link": "独立的短链接和扫描次数",
+        "files": "PNG 和 SVG 文件"
+      },
+      "errors": {
+        "failed": "无法创建投放位置。未创建任何内容，请重试。",
+        "changed": "你的可用名额已变化，数量已更新：请调整列表后重试。",
+        "no_plan": "投放位置需要有效的 Starter 或 Studio 套餐。"
+      },
+      "create": "{count, plural, =0 {创建投放位置} other {创建 # 个二维码}}"
+    },
+    "codes": {
+      "title": "{count, plural, other {# 个投放位置}}",
+      "preview": "{name} 的二维码",
+      "scans": "次扫描"
+    },
+    "zip": {
+      "title": "{count, plural, other {# 个投放位置的文件}}",
+      "contents": "所有版式的 PNG 和 SVG，每个文件都使用该投放位置自己的短链接生成。",
+      "action": "全部下载为 ZIP",
+      "building": "正在准备文件…",
+      "partial": {
+        "title": "ZIP 中已包含 {total} 个投放位置中 {ready} 个的完整文件。",
+        "text": "{names} 的文件未能生成。包含其他文件的 ZIP 正在下载；你的二维码和链接不受影响。",
+        "retryOne": "重试 {name}",
+        "retry": "重试失败的文件"
+      },
+      "done": "ZIP 正在下载：{count, plural, other {# 个投放位置}}的 {files} 个文件。",
+      "error": "无法准备文件。你的二维码和链接不受影响，请重试。",
+      "file": {
+        "ready": "已在 ZIP 中",
+        "failed": "失败 · 重试",
+        "pending": "尚未准备",
+        "building": "正在准备…"
+      }
+    },
+    "report": {
+      "title": "按投放位置统计扫描",
+      "range": "日期范围",
+      "7d": "最近 7 天",
+      "30d": "最近 30 天",
+      "custom": "自定义范围",
+      "from": "开始",
+      "to": "结束",
+      "apply": "显示",
+      "period": "{from} – {to} · 按 UTC 日期",
+      "emptyTitle": "此期间暂无扫描",
+      "emptyText": "在印刷的二维码被扫描之前，每个投放位置都显示为 0。",
+      "share": "占扫描的 {pct}%",
+      "note": "数据来自每个已印刷二维码的真实扫描。手机测试和链接检查不计入，原二维码的扫描单独统计。"
+    },
+    "entry": {
+      "title": "投放位置",
+      "text": "将此设计印刷在多个位置，每个位置使用单独的动态二维码，然后按位置比较扫描次数。",
+      "action": "设置投放位置",
+      "open": "{count, plural, other {打开 # 个投放位置}}"
+    }
   }
 }

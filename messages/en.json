@@ -4777,5 +4777,130 @@
       "secondary": "If this happens often, ask your web host about uptime."
     },
     "footer": "You get this because destination monitoring is part of your plan for “{name}”, a Dynamic QR code. HeyQR"
+  },
+  "placements": {
+    "title": "Placements",
+    "lead": "Same design ({design}) and destination ({dest}). Each place gets its own Dynamic QR code, so you can compare scans.",
+    "leadGeneric": "Print one design in several places with a separate Dynamic QR code for each, then compare scans by place.",
+    "quick": "Table 01|Table 02|Window|Packaging|Counter",
+    "unsupported": {
+      "not_found": {
+        "title": "This code isn't available",
+        "text": "It may have been deleted."
+      },
+      "not_dynamic": {
+        "title": "Placements are for Dynamic codes",
+        "text": "A static code holds its content in the pattern itself, so it can't get separate links. Use a Dynamic code to print one design in several places."
+      },
+      "hosted": {
+        "title": "Hosted pages can't have placements yet",
+        "text": "Placements copy a code's web address. A menu or page hosted in HeyQR isn't supported yet: use a Dynamic code that opens your menu's web address."
+      },
+      "no_destination": {
+        "title": "Add a destination first",
+        "text": "Placements copy where this code leads. Add its web address, then come back."
+      },
+      "taken_down": {
+        "title": "This code isn't available",
+        "text": "It was taken down after a report, so it can't have placements."
+      }
+    },
+    "noPlan": {
+      "title": "Placements use Dynamic slots",
+      "text": "Each placement is a Dynamic QR code with its own link. Starter has {starter} slots and Studio {studio}.",
+      "action": "See plans"
+    },
+    "wizard": {
+      "title": "Where will you print it?",
+      "count": "{count, plural, one {# placement} other {# placements}}",
+      "emptyTitle": "No placements yet",
+      "emptyText": "Name each place this design will appear, like a table number or “Window”.",
+      "rowLabel": "Placement {n} name",
+      "remove": "Remove {name}",
+      "problem": {
+        "empty": "Name this placement.",
+        "duplicate": "Each placement needs its own name.",
+        "too_long": "Use at most {max} characters.",
+        "exists": "There's already a placement with this name."
+      },
+      "quickAdd": "Add:",
+      "add": "Add placement",
+      "rules": "Up to {max} placements at a time, {chars} characters each.",
+      "plan": {
+        "starter": "Starter",
+        "studio": "Studio"
+      },
+      "slots": {
+        "title": "Dynamic slots · {plan}",
+        "inUse": "In use now",
+        "available": "Available",
+        "required": "Required",
+        "over": "Required: {required} · free on {plan}: {available}. Each placement has its own Dynamic link and uses one slot.",
+        "ok": "Each placement has its own Dynamic link and uses one slot. {left} left after this.",
+        "fewer": "{count, plural, one {Keep # placement} other {Keep # placements}}",
+        "free": "Free slots: pause or delete a code",
+        "upgrade": "Upgrade to Studio · {limit} slots",
+        "largest": "Studio is the largest plan. Slot packs aren't available."
+      },
+      "gets": {
+        "title": "Each code gets",
+        "design": "The same design, every layout",
+        "destination": "The same destination, copied now (change each code on its own later)",
+        "link": "Its own short link and scan count",
+        "files": "PNG and SVG files"
+      },
+      "errors": {
+        "failed": "We couldn't create the placements. Nothing was created; try again.",
+        "changed": "Your free slots changed. The counts are updated: adjust the list and try again.",
+        "no_plan": "Placements need an active Starter or Studio plan."
+      },
+      "create": "{count, plural, =0 {Create placements} one {Create # QR code} other {Create # QR codes}}"
+    },
+    "codes": {
+      "title": "{count, plural, one {# placement} other {# placements}}",
+      "preview": "QR code for {name}",
+      "scans": "scans"
+    },
+    "zip": {
+      "title": "{count, plural, one {Files for # placement} other {Files for # placements}}",
+      "contents": "PNG and SVG of every layout, each drawn with its placement's own short link.",
+      "action": "Download all as ZIP",
+      "building": "Preparing files…",
+      "partial": {
+        "title": "{ready} of {total} placements are complete in the ZIP.",
+        "text": "Files for {names} didn't render. The ZIP with the others is downloading; your codes and links are fine.",
+        "retryOne": "Retry {name}",
+        "retry": "Retry failed files"
+      },
+      "done": "The ZIP is downloading: {files} files for {count, plural, one {# placement} other {# placements}}.",
+      "error": "We couldn't prepare the files. Your codes and links are fine; try again.",
+      "file": {
+        "ready": "In the ZIP",
+        "failed": "Failed · retry",
+        "pending": "Not prepared yet",
+        "building": "Preparing…"
+      }
+    },
+    "report": {
+      "title": "Scans by placement",
+      "range": "Date range",
+      "7d": "Last 7 days",
+      "30d": "Last 30 days",
+      "custom": "Custom range",
+      "from": "From",
+      "to": "To",
+      "apply": "Show",
+      "period": "{from} – {to} · UTC days",
+      "emptyTitle": "No scans in this period yet",
+      "emptyText": "Every placement is listed with 0 until its printed code is scanned.",
+      "share": "{pct}% of scans",
+      "note": "Counts come from real scans of each printed code. Phone tests and link checks aren't counted, and the original code's scans are separate."
+    },
+    "entry": {
+      "title": "Placements",
+      "text": "Print this design in several places with a separate Dynamic QR code for each, then compare scans by place.",
+      "action": "Set up placements",
+      "open": "{count, plural, one {Open # placement} other {Open # placements}}"
+    }
   }
 }

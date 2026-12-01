@@ -4797,5 +4797,130 @@
       "secondary": "Jika ini sering terjadi, tanyakan kepada penyedia hosting web Anda tentang uptime."
     },
     "footer": "Anda menerima email ini karena pemantauan tujuan termasuk dalam paket Anda untuk “{name}”, sebuah kode QR Dinamis. HeyQR"
+  },
+  "placements": {
+    "title": "Penempatan",
+    "lead": "Desain ({design}) dan tujuan ({dest}) yang sama. Setiap tempat mendapat kode QR Dinamis sendiri, sehingga Anda dapat membandingkan pindaian.",
+    "leadGeneric": "Cetak satu desain di beberapa tempat dengan kode QR Dinamis terpisah untuk masing-masing, lalu bandingkan pindaian per tempat.",
+    "quick": "Meja 01|Meja 02|Jendela|Kemasan|Kasir",
+    "unsupported": {
+      "not_found": {
+        "title": "Kode ini tidak tersedia",
+        "text": "Kode ini mungkin sudah dihapus."
+      },
+      "not_dynamic": {
+        "title": "Penempatan hanya untuk kode Dinamis",
+        "text": "Kode statis menyimpan isinya di dalam polanya sendiri, sehingga tidak bisa mendapat tautan terpisah. Gunakan kode Dinamis untuk mencetak satu desain di beberapa tempat."
+      },
+      "hosted": {
+        "title": "Halaman di-hosting belum bisa memiliki penempatan",
+        "text": "Penempatan menyalin alamat web sebuah kode. Menu atau halaman yang di-hosting di HeyQR belum didukung: gunakan kode Dinamis yang membuka alamat web menu Anda."
+      },
+      "no_destination": {
+        "title": "Tambahkan tujuan terlebih dahulu",
+        "text": "Penempatan menyalin ke mana kode ini mengarah. Tambahkan alamat webnya, lalu kembali ke sini."
+      },
+      "taken_down": {
+        "title": "Kode ini tidak tersedia",
+        "text": "Kode ini diturunkan setelah ada laporan, sehingga tidak bisa memiliki penempatan."
+      }
+    },
+    "noPlan": {
+      "title": "Penempatan memakai slot Dinamis",
+      "text": "Setiap penempatan adalah kode QR Dinamis dengan tautannya sendiri. Starter memiliki {starter} slot dan Studio {studio}.",
+      "action": "Lihat paket"
+    },
+    "wizard": {
+      "title": "Di mana Anda akan mencetaknya?",
+      "count": "{count, plural, other {# penempatan}}",
+      "emptyTitle": "Belum ada penempatan",
+      "emptyText": "Beri nama setiap tempat desain ini akan muncul, misalnya nomor meja atau “Jendela”.",
+      "rowLabel": "Nama penempatan {n}",
+      "remove": "Hapus {name}",
+      "problem": {
+        "empty": "Beri nama penempatan ini.",
+        "duplicate": "Setiap penempatan perlu nama sendiri.",
+        "too_long": "Gunakan paling banyak {max} karakter.",
+        "exists": "Sudah ada penempatan dengan nama ini."
+      },
+      "quickAdd": "Tambah:",
+      "add": "Tambah penempatan",
+      "rules": "Hingga {max} penempatan sekaligus, masing-masing {chars} karakter.",
+      "plan": {
+        "starter": "Starter",
+        "studio": "Studio"
+      },
+      "slots": {
+        "title": "Slot Dinamis · {plan}",
+        "inUse": "Terpakai sekarang",
+        "available": "Tersedia",
+        "required": "Dibutuhkan",
+        "over": "Dibutuhkan: {required} · kosong di {plan}: {available}. Setiap penempatan memiliki tautan Dinamis sendiri dan memakai satu slot.",
+        "ok": "Setiap penempatan memiliki tautan Dinamis sendiri dan memakai satu slot. Tersisa {left} setelah ini.",
+        "fewer": "{count, plural, other {Pertahankan # penempatan}}",
+        "free": "Kosongkan slot: jeda atau hapus sebuah kode",
+        "upgrade": "Tingkatkan ke Studio · {limit} slot",
+        "largest": "Studio adalah paket terbesar. Paket slot tambahan tidak tersedia."
+      },
+      "gets": {
+        "title": "Setiap kode mendapat",
+        "design": "Desain yang sama, semua tata letak",
+        "destination": "Tujuan yang sama, disalin sekarang (ubah setiap kode secara terpisah nanti)",
+        "link": "Tautan pendek dan jumlah pindaian sendiri",
+        "files": "File PNG dan SVG"
+      },
+      "errors": {
+        "failed": "Kami tidak dapat membuat penempatan. Tidak ada yang dibuat; coba lagi.",
+        "changed": "Slot kosong Anda berubah. Jumlahnya sudah diperbarui: sesuaikan daftar dan coba lagi.",
+        "no_plan": "Penempatan memerlukan paket Starter atau Studio yang aktif."
+      },
+      "create": "{count, plural, =0 {Buat penempatan} other {Buat # kode QR}}"
+    },
+    "codes": {
+      "title": "{count, plural, other {# penempatan}}",
+      "preview": "Kode QR untuk {name}",
+      "scans": "pindaian"
+    },
+    "zip": {
+      "title": "{count, plural, other {File untuk # penempatan}}",
+      "contents": "PNG dan SVG dari setiap tata letak, masing-masing dibuat dengan tautan pendek milik penempatannya.",
+      "action": "Unduh semua sebagai ZIP",
+      "building": "Menyiapkan file…",
+      "partial": {
+        "title": "{ready} dari {total} penempatan lengkap di ZIP.",
+        "text": "File untuk {names} gagal dibuat. ZIP berisi file lainnya sedang diunduh; kode dan tautan Anda tidak terpengaruh.",
+        "retryOne": "Coba lagi {name}",
+        "retry": "Coba lagi file yang gagal"
+      },
+      "done": "ZIP sedang diunduh: {files} file untuk {count, plural, other {# penempatan}}.",
+      "error": "Kami tidak dapat menyiapkan file. Kode dan tautan Anda tidak terpengaruh; coba lagi.",
+      "file": {
+        "ready": "Di ZIP",
+        "failed": "Gagal · coba lagi",
+        "pending": "Belum disiapkan",
+        "building": "Menyiapkan…"
+      }
+    },
+    "report": {
+      "title": "Pindaian per penempatan",
+      "range": "Rentang tanggal",
+      "7d": "7 hari terakhir",
+      "30d": "30 hari terakhir",
+      "custom": "Rentang khusus",
+      "from": "Dari",
+      "to": "Sampai",
+      "apply": "Tampilkan",
+      "period": "{from} – {to} · hari UTC",
+      "emptyTitle": "Belum ada pindaian pada periode ini",
+      "emptyText": "Setiap penempatan ditampilkan dengan 0 sampai kode cetaknya dipindai.",
+      "share": "{pct}% pindaian",
+      "note": "Jumlah berasal dari pindaian sungguhan pada setiap kode yang dicetak. Uji ponsel dan pemeriksaan tautan tidak dihitung, dan pindaian kode asli dihitung terpisah."
+    },
+    "entry": {
+      "title": "Penempatan",
+      "text": "Cetak desain ini di beberapa tempat dengan kode QR Dinamis terpisah untuk masing-masing, lalu bandingkan pindaian per tempat.",
+      "action": "Atur penempatan",
+      "open": "{count, plural, other {Buka # penempatan}}"
+    }
   }
 }

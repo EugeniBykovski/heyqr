@@ -17,7 +17,7 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit && pnpm --filter @heyqr/qr-core typecheck && pnpm --filter @simplex-packages/heyqr-sdk typecheck",
     "test": "vitest run",
-    "test:db": "node --env-file-if-exists=.env node_modules/vitest/vitest.mjs run src/server/db",
+    "test:db": "node --env-file-if-exists=.env node_modules/vitest/vitest.mjs run --no-file-parallelism src/server/db",
     "test:watch": "vitest",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
