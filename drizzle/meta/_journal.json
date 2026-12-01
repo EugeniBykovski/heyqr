@@ -183,6 +183,13 @@
       "when": 1796138233714,
       "tag": "0025_cafe_kit",
       "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1796149376388,
+      "tag": "0026_batch_studio",
+      "breakpoints": true
     }
   ]
 }

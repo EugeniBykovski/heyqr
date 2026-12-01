@@ -26,7 +26,8 @@
     "trial": "Teste grátis",
     "apiKeys": "Chaves de API",
     "developers": "API para desenvolvedores",
-    "developersShort": "API"
+    "developersShort": "API",
+    "batch": "Batch Studio"
   },
   "payment": {
     "title": "Como funciona o pagamento",
@@ -5265,6 +5266,300 @@
       "title": "Nenhum Café Kit ainda",
       "text": "O Henny prepara um em cerca de cinco minutos: um display de mesa, um adesivo de vitrine e um cartão de balcão, todos abrindo um único cardápio que você pode alterar quando quiser.",
       "alt": "Henny, o filhote da HeyQR"
+    }
+  },
+  "batch": {
+    "title": "Batch Studio",
+    "lead": "Transforme uma planilha em centenas de etiquetas QR prontas para impressão com um único design salvo.",
+    "newBatch": "Novo lote",
+    "empty": {
+      "title": "Nenhum lote ainda",
+      "text": "Crie o design de uma etiqueta uma vez e depois envie um CSV ou cole do Excel. Cada linha vira seu próprio QR code, conferido por decodificação antes do download.",
+      "point1": "QR Estático com URL ou texto simples",
+      "point2": "SVG ou PNG no tamanho de impressão, um ZIP com manifest.csv",
+      "cta": "Crie seu primeiro modelo",
+      "how": "Crie a etiqueta no editor de QR e escolha “Salvar como modelo de lote” na etapa Design."
+    },
+    "templates": {
+      "title": "Modelos salvos",
+      "preview": "Prévia de {name}",
+      "meta": "rev. {revision} · {size} · editado em {date} · {runs, plural, one {# execução} many {# execuções} other {# execuções}}",
+      "text": "Texto simples: {content}",
+      "run": "Executar outro lote",
+      "edit": "Editar modelo"
+    },
+    "history": {
+      "title": "Histórico de lotes",
+      "number": "B-{number}",
+      "template": "{name} · rev. {revision}",
+      "running": "Em execução · {processed} de {total}",
+      "verified": "{n} verificados",
+      "failed": "{n} com falha",
+      "zip": "ZIP",
+      "open": "Abrir"
+    },
+    "template": {
+      "defaultName": "Etiqueta de produto",
+      "title": "Salvar como modelo de lote",
+      "reviseTitle": "Salvar modelo como rev. {revision}",
+      "lead": "As variáveis são preenchidas a partir da sua planilha em cada linha. Um design, uma linha = uma etiqueta.",
+      "name": "Nome do modelo",
+      "kind": "Conteúdo do QR",
+      "kinds": {
+        "url": "URL com variáveis",
+        "text": "Texto simples"
+      },
+      "contentText": "Texto no código",
+      "contentUrl": "URL",
+      "contentTextHint": "O código contém só o texto, como 000124. Celulares o mostram como texto; leitores o leem como número de série.",
+      "contentUrlHint": "A linha 000124 abre {url}.",
+      "insert": "Inserir a variável de ID em {field}",
+      "filename": "Nome do arquivo de saída",
+      "filenameHint": "Precisa incluir a variável de ID. A extensão segue o formato que você escolher ao executar o lote: {svg} ou {png}.",
+      "captionUses": "Legenda impressa: “{caption}” deste design. As variáveis nela são preenchidas em cada linha.",
+      "captionNone": "Este design não tem legenda. Adicione uma no editor para imprimir um texto, como um número de série, abaixo de cada código.",
+      "previewTitle": "Linhas de prévia",
+      "previewLabel": "Prévia da etiqueta para {id}",
+      "previewHint": "Estas etiquetas usam os IDs 000124, 000125 e 000126. Os valores reais vêm do seu arquivo.",
+      "save": "Salvar modelo",
+      "saveRevision": "Salvar nova revisão",
+      "saving": "Salvando…",
+      "cancel": "Cancelar",
+      "close": "Fechar",
+      "signIn": "Entre para salvar modelos de lote.",
+      "failed": "Não foi possível salvar o modelo. Tente novamente.",
+      "saved": "Modelo salvo como rev. {revision}.",
+      "revised": "Modelo salvo como rev. {revision}. Os lotes anteriores mantêm a revisão que usaram.",
+      "runBatch": "Executar um lote",
+      "cardTitle": "Modelo de lote",
+      "cardTitleEdit": "{name} · rev. {revision}",
+      "cardText": "Use este design para uma planilha inteira de etiquetas no Batch Studio.",
+      "open": "Salvar como modelo de lote",
+      "errors": {
+        "name_empty": "Digite um nome para o modelo.",
+        "name_too_long": "Use até 60 caracteres.",
+        "content_empty": "Digite o conteúdo do QR.",
+        "content_invalid_url": "Isso não forma um endereço de site. Comece com https:// e mantenha as variáveis no caminho.",
+        "filename_needs_id": "Cada arquivo precisa de um nome único. Adicione a variável de ID ao nome do arquivo.",
+        "filename_invalid": "Nomes de arquivo não podem conter / \\ : * ? \" < > |",
+        "too_many_variables": "Use até 8 variáveis."
+      },
+      "backToStudio": "Batch Studio",
+      "bar": "Modelo de lote · {name} · rev. {revision}",
+      "unsaved": "Alterações não salvas",
+      "savedBadge": "Salvo",
+      "sampleHint": "A prévia mostra a linha {id}.",
+      "editorHint": "Você está editando um modelo de lote. Salvar cria uma nova revisão.",
+      "editTitle": "Editar modelo de lote"
+    },
+    "wizard": {
+      "pageTitle": "Novo lote",
+      "back": "Batch Studio",
+      "templateRev": "{name} · rev. {revision}",
+      "steps": {
+        "label": "Etapas do lote",
+        "done": "Concluído:",
+        "template": "Modelo",
+        "import": "Importar",
+        "map": "Colunas",
+        "check": "Conferir",
+        "review": "Revisar"
+      },
+      "template": {
+        "title": "Escolha um modelo",
+        "lead": "O design, o conteúdo do QR, a legenda e o padrão de nome de arquivo vêm do modelo.",
+        "meta": "rev. {revision} · {size} · {runs, plural, one {# execução} many {# execuções} other {# execuções}}",
+        "new": "Novo modelo",
+        "newHint": "Abre o editor de QR",
+        "next": "Continuar para a importação"
+      },
+      "import": {
+        "title": "Importe suas linhas",
+        "lead": "Uma linha por etiqueta. Cada valor é lido como texto, então <b>000124</b> continua 000124.",
+        "method": "Método de importação",
+        "csv": "Enviar CSV",
+        "paste": "Colar do Excel",
+        "csvTitle": "Envie um CSV",
+        "csvHint": "UTF-8, vírgula ou ponto e vírgula, a primeira linha é o cabeçalho · até {max} linhas",
+        "pasteLabel": "Colar do Excel ou do Google Sheets",
+        "pasteHint": "Copie as células junto com a linha de cabeçalho. O Excel copia o que a célula mostra, então confira se os zeros à esquerda aparecem na planilha.",
+        "pastedName": "Linhas coladas",
+        "read": "Ler linhas coladas"
+      },
+      "readErrors": {
+        "empty": "Não há nada para ler. Adicione uma linha de cabeçalho e pelo menos uma linha.",
+        "no_rows": "Só foi encontrada uma linha de cabeçalho. Adicione pelo menos uma linha abaixo dela.",
+        "unclosed_quote": "Uma célula entre aspas nunca é fechada. Confira as aspas no arquivo.",
+        "duplicate_column": "Duas colunas têm o mesmo nome. Renomeie uma na linha de cabeçalho.",
+        "empty_column": "Uma coluna da linha de cabeçalho não tem nome.",
+        "too_many_rows": "Este arquivo tem {rows} linhas. Um lote pode ter até {max}.",
+        "too_big": "Este arquivo tem mais de {mb} MB."
+      },
+      "map": {
+        "title": "Associe suas colunas",
+        "lead": "{file} · {rows} linhas · colunas {columns}",
+        "usedIn": "usada no conteúdo do QR, na legenda ou no nome do arquivo",
+        "column": "Coluna para {variable}",
+        "missing": "Variável ausente: {variables} não está associada a nenhuma coluna.",
+        "missingHint": "Seu arquivo tem {columns}. Escolha a coluna que contém o valor.",
+        "previewCaption": "Valores resolvidos das primeiras linhas",
+        "row": "Linha",
+        "payload": "Conteúdo do QR",
+        "caption": "Legenda",
+        "file": "Arquivo",
+        "previewNote": "Primeiras {shown} de {rows} linhas. Os zeros à esquerda são mantidos.",
+        "labels": "Prévias das etiquetas",
+        "labelPreview": "Etiqueta para {id}",
+        "next": "Conferir todas as linhas"
+      },
+      "check": {
+        "title": "Conferir linhas",
+        "summary": "{rows} linhas · {valid} prontas{invalid, plural, =0 {} other { · {invalidN} precisam de atenção}}{skipped, plural, =0 {} other { · {skippedN} ignoradas}}",
+        "filter": "Filtrar por problema",
+        "skipAll": "Ignorar todas as linhas que precisam de atenção",
+        "allReady": "Todas as {valid} linhas estão prontas.",
+        "fixSummary": "{skipped, plural, one {# linha ignorada} many {# linhas ignoradas} other {# linhas ignoradas}}, {fixed} corrigidas.",
+        "allRows": "Todas as linhas",
+        "rowTitle": "Linha {row}",
+        "blank": "(em branco)",
+        "fixId": "Corrigir o ID desta linha",
+        "save": "Salvar",
+        "skip": "Ignorar esta linha",
+        "listLabel": "Linhas que precisam de atenção",
+        "row": "Linha {row}",
+        "more": "Mais {n} linhas. Filtre por problema ou ignore-as para continuar.",
+        "skippedTitle": "{count, plural, one {# linha ignorada} many {# linhas ignoradas} other {# linhas ignoradas}}",
+        "undoSkip": "Desfazer",
+        "next": "Revisar {valid} códigos",
+        "blocked": "Corrija ou ignore as linhas acima para continuar."
+      },
+      "review": {
+        "title": "Revisar e gerar",
+        "lead": "Nada é gerado até você iniciar o lote.",
+        "valid": "Códigos válidos",
+        "skipped": "Linhas ignoradas",
+        "type": "Tipo de QR",
+        "types": {
+          "url": "Estático · URL",
+          "text": "Estático · texto simples"
+        },
+        "size": "Tamanho de impressão",
+        "template": "Modelo",
+        "files": "Nomes dos arquivos",
+        "format": "Formato de saída",
+        "svg": "SVG · vetorial",
+        "png": "PNG · 300 dpi",
+        "pngNote": "PNG a 300 dpi para layouts em milímetros (2× para layouts de tela).",
+        "svgNote": "O SVG mantém o tamanho de impressão exato e fica nítido em qualquer resolução.",
+        "limits": "Limites técnicos",
+        "limitRows": "Linhas por lote",
+        "upTo": "Até {max}",
+        "thisBatch": "Este lote",
+        "codes": "{count, plural, one {# código} many {{n} códigos} other {{n} códigos}}",
+        "limitType": "Tipo de QR",
+        "staticOnly": "Estático · texto ou URL",
+        "limitFormats": "Formatos",
+        "notInPlans": "O Batch Studio ainda não faz parte da comparação de planos.",
+        "checkedTitle": "Cada código é conferido.",
+        "checkedText": "Depois da renderização, decodificamos cada arquivo como a câmera de um celular faria e comparamos com o conteúdo esperado. Só os arquivos verificados entram no ZIP.",
+        "starting": "Iniciando…",
+        "generate": "{count, plural, one {Gerar # código} many {Gerar {n} códigos} other {Gerar {n} códigos}}",
+        "background": "É executado em segundo plano. Você pode fechar esta página."
+      },
+      "launchErrors": {
+        "rows_invalid": "Algumas linhas mudaram e precisam de atenção de novo. Volte para Conferir linhas.",
+        "storage_unavailable": "Não é possível armazenar os arquivos do lote agora. Tente novamente mais tarde.",
+        "not_found": "Esta revisão do modelo não está mais disponível. Escolha o modelo de novo.",
+        "failed": "Não foi possível iniciar o lote. Tente novamente."
+      },
+      "noTemplates": {
+        "title": "Salve um modelo primeiro",
+        "text": "Um lote usa um design de etiqueta salvo. Crie um no editor de QR e escolha “Salvar como modelo de lote” na etapa Design.",
+        "cta": "Abrir o editor de QR"
+      }
+    },
+    "issues": {
+      "blank_id": {
+        "label": "ID em branco",
+        "text": "A célula de ID está vazia, então esta linha geraria uma etiqueta sem ID."
+      },
+      "missing_value": {
+        "label": "Valor ausente",
+        "text": "A célula de {variable} está vazia nesta linha."
+      },
+      "duplicate_id": {
+        "label": "ID duplicado",
+        "text": "Este ID já é usado na linha {row}. Duas etiquetas teriam o mesmo ID."
+      },
+      "invalid_filename": {
+        "label": "Nome de arquivo inválido",
+        "text": "Nomes de arquivo não podem conter / \\ : * ? \" < > | nem ter mais de 120 caracteres."
+      },
+      "filename_collision": {
+        "label": "Conflito de nome de arquivo",
+        "text": "{file} é o mesmo arquivo da linha {row} no Windows e no macOS, então um substituiria o outro."
+      },
+      "unsupported_content": {
+        "label": "Conteúdo não suportado",
+        "text": "Esta linha não gera um conteúdo que um QR Estático consiga guardar: um endereço de site sem espaços ou texto simples."
+      },
+      "too_long": {
+        "label": "Longo demais para este layout",
+        "text": "O conteúdo tem {bytes} bytes; este layout comporta até {max}."
+      },
+      "skipped": {
+        "label": "Ignorada",
+        "text": "Esta linha não será gerada."
+      }
+    },
+    "run": {
+      "pageTitle": "Lote",
+      "back": "Batch Studio",
+      "meta": "B-{number} · {name} · rev. {revision} · {format}",
+      "runningTitle": "{count, plural, one {Gerando # código…} many {Gerando {n} códigos…} other {Gerando {n} códigos…}}",
+      "runningText": "Modelo rev. {revision}. Cada arquivo é decodificado após a renderização e comparado com o conteúdo esperado.",
+      "retryingTitle": "Tentando de novo as linhas com falha…",
+      "retryingText": "Só as linhas com falha são renderizadas de novo, com o modelo rev. {revision}.",
+      "progress": "Progresso do lote",
+      "processed": "Processados",
+      "verified": "Verificados",
+      "failed": "Com falha",
+      "closeNote": "Você pode fechar esta página; o lote continua em execução.",
+      "partialTitle": "{verified} de {total} códigos verificados",
+      "partialText": "Baixe agora os arquivos verificados ou tente de novo primeiro {count, plural, one {a linha com falha} many {as {n} linhas com falha} other {as {n} linhas com falha}}.",
+      "doneTitle": "{count, plural, one {O código está verificado} many {Todos os {n} códigos verificados} other {Todos os {n} códigos verificados}}",
+      "doneText": "Cada arquivo foi decodificado com o conteúdo esperado.",
+      "doneAfterRetry": "A nova tentativa verificou as linhas restantes. Os arquivos originais e a revisão do modelo não mudaram.",
+      "verifiedFiles": "Arquivos verificados",
+      "retries": "Novas tentativas",
+      "failedTitle": "{count, plural, one {# linha falhou na verificação} many {{n} linhas falharam na verificação} other {{n} linhas falharam na verificação}}",
+      "retry": "Tentar de novo as linhas com falha",
+      "retrying": "Iniciando nova tentativa…",
+      "sheetRow": "Linha {row}",
+      "retryNote": "A nova tentativa renderiza só estas linhas com o modelo rev. {revision}. Os {verified} arquivos verificados ficam exatamente como estão.",
+      "retryFailed": "Não foi possível iniciar a nova tentativa. Tente novamente.",
+      "download": "Baixar",
+      "partialBadge": "Parcial",
+      "completeBadge": "Completo",
+      "zipPartial": "{files} de {total} arquivos mais manifest.csv. O manifesto lista todas as linhas, inclusive as que falharam.",
+      "zipComplete": "Todos os {files} arquivos mais manifest.csv.",
+      "downloadPartial": "Baixar ZIP parcial · {files} arquivos",
+      "downloadZip": "Baixar ZIP · {files} arquivos",
+      "zipPreparing": "O ZIP está sendo preparado.",
+      "runAgain": "Executar outro lote com este modelo",
+      "newerRevision": "O modelo tem uma revisão mais recente (rev. {revision}); um novo lote vai usá-la."
+    },
+    "rowErrors": {
+      "decode_mismatch": "O texto decodificado não correspondeu ao conteúdo esperado",
+      "undecodable": "Não foi possível decodificar no tamanho de impressão",
+      "decode_failed": "Não foi possível conferir o arquivo",
+      "render_failed": "Não foi possível renderizar o arquivo",
+      "render_size": "O arquivo ficaria maior que o limite de exportação",
+      "storage_failed": "Não foi possível armazenar o arquivo",
+      "worker_interrupted": "A geração parou antes de esta linha terminar",
+      "template_missing": "A revisão do modelo não está disponível",
+      "file_missing": "O arquivo armazenado estava faltando quando o ZIP foi criado",
+      "unknown": "Não verificado"
     }
   }
 }

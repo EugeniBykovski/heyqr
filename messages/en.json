@@ -26,7 +26,8 @@
     "trial": "Free trial",
     "apiKeys": "API keys",
     "developers": "API for developers",
-    "developersShort": "API"
+    "developersShort": "API",
+    "batch": "Batch Studio"
   },
   "payment": {
     "title": "How payment works",
@@ -5245,6 +5246,300 @@
       "title": "No Café Kit yet",
       "text": "Henny can fetch one in about five minutes: a table tent, a window sticker and a counter card, all opening one menu you can change any time.",
       "alt": "Henny, the HeyQR puppy"
+    }
+  },
+  "batch": {
+    "title": "Batch Studio",
+    "lead": "Turn a spreadsheet into hundreds of print-ready QR labels with one saved design.",
+    "newBatch": "New batch",
+    "empty": {
+      "title": "No batches yet",
+      "text": "Design a label once, then upload a CSV or paste from Excel. Every row becomes its own QR code, checked by decoding before you download.",
+      "point1": "Static QR with URL or plain-text content",
+      "point2": "SVG or PNG at print size, one ZIP with manifest.csv",
+      "cta": "Create your first template",
+      "how": "Design the label in the QR editor, then choose “Save as batch template” in the Design step."
+    },
+    "templates": {
+      "title": "Saved templates",
+      "preview": "Preview of {name}",
+      "meta": "rev {revision} · {size} · edited {date} · {runs, plural, one {# run} other {# runs}}",
+      "text": "Plain text: {content}",
+      "run": "Run another batch",
+      "edit": "Edit template"
+    },
+    "history": {
+      "title": "Batch history",
+      "number": "B-{number}",
+      "template": "{name} · rev {revision}",
+      "running": "Running · {processed} of {total}",
+      "verified": "{n} verified",
+      "failed": "{n} failed",
+      "zip": "ZIP",
+      "open": "Open"
+    },
+    "template": {
+      "defaultName": "Product label",
+      "title": "Save as batch template",
+      "reviseTitle": "Save template as rev {revision}",
+      "lead": "Variables are filled from your spreadsheet for every row. One design, one row = one label.",
+      "name": "Template name",
+      "kind": "QR content",
+      "kinds": {
+        "url": "URL with variables",
+        "text": "Plain text"
+      },
+      "contentText": "Text in the code",
+      "contentUrl": "URL",
+      "contentTextHint": "The code holds only the text, like 000124. Phones show it as text; scanners read it as the serial.",
+      "contentUrlHint": "Row 000124 opens {url}.",
+      "insert": "Insert the ID variable into {field}",
+      "filename": "Output filename",
+      "filenameHint": "Must include the ID variable. The extension follows the format you pick when you run the batch: {svg} or {png}.",
+      "captionUses": "Printed caption: “{caption}” from this design. Variables in it are filled for every row.",
+      "captionNone": "This design has no caption. Add one in the editor to print text such as a serial under each code.",
+      "previewTitle": "Preview rows",
+      "previewLabel": "Label preview for {id}",
+      "previewHint": "These labels use IDs 000124, 000125 and 000126. Real values come from your file.",
+      "save": "Save template",
+      "saveRevision": "Save new revision",
+      "saving": "Saving…",
+      "cancel": "Cancel",
+      "close": "Close",
+      "signIn": "Sign in to save batch templates.",
+      "failed": "The template couldn’t be saved. Try again.",
+      "saved": "Template saved as rev {revision}.",
+      "revised": "Template saved as rev {revision}. Earlier batches keep the revision they used.",
+      "runBatch": "Run a batch",
+      "cardTitle": "Batch template",
+      "cardTitleEdit": "{name} · rev {revision}",
+      "cardText": "Use this design for a whole spreadsheet of labels in Batch Studio.",
+      "open": "Save as batch template",
+      "errors": {
+        "name_empty": "Enter a template name.",
+        "name_too_long": "Use 60 characters or fewer.",
+        "content_empty": "Enter the QR content.",
+        "content_invalid_url": "This doesn’t make a website address. Start with https:// and keep variables in the path.",
+        "filename_needs_id": "Every file needs a unique name. Add the ID variable to the filename.",
+        "filename_invalid": "Filenames can’t contain / \\ : * ? \" < > |",
+        "too_many_variables": "Use up to 8 variables."
+      },
+      "backToStudio": "Batch Studio",
+      "bar": "Batch template · {name} · rev {revision}",
+      "unsaved": "Unsaved changes",
+      "savedBadge": "Saved",
+      "sampleHint": "The preview shows row {id}.",
+      "editorHint": "You’re editing a batch template. Saving creates a new revision.",
+      "editTitle": "Edit batch template"
+    },
+    "wizard": {
+      "pageTitle": "New batch",
+      "back": "Batch Studio",
+      "templateRev": "{name} · rev {revision}",
+      "steps": {
+        "label": "Batch steps",
+        "done": "Done:",
+        "template": "Template",
+        "import": "Import",
+        "map": "Columns",
+        "check": "Check",
+        "review": "Review"
+      },
+      "template": {
+        "title": "Choose a template",
+        "lead": "The design, QR content, caption and filename pattern come from the template.",
+        "meta": "rev {revision} · {size} · {runs, plural, one {# run} other {# runs}}",
+        "new": "New template",
+        "newHint": "Opens the QR editor",
+        "next": "Continue to import"
+      },
+      "import": {
+        "title": "Import your rows",
+        "lead": "One row per label. Every value is read as text, so <b>000124</b> stays 000124.",
+        "method": "Import method",
+        "csv": "Upload CSV",
+        "paste": "Paste from Excel",
+        "csvTitle": "Upload a CSV",
+        "csvHint": "UTF-8, comma or semicolon, first row is the header · up to {max} rows",
+        "pasteLabel": "Paste from Excel or Google Sheets",
+        "pasteHint": "Copy the cells including the header row. Excel copies what the cell shows, so check that leading zeros are visible in the sheet.",
+        "pastedName": "Pasted rows",
+        "read": "Read pasted rows"
+      },
+      "readErrors": {
+        "empty": "There’s nothing to read. Add a header row and at least one row.",
+        "no_rows": "Only a header row was found. Add at least one row below it.",
+        "unclosed_quote": "A quoted cell never closes. Check the quotes in the file.",
+        "duplicate_column": "Two columns have the same name. Rename one in the header row.",
+        "empty_column": "A column in the header row has no name.",
+        "too_many_rows": "This file has {rows} rows. A batch can have up to {max}.",
+        "too_big": "This file is larger than {mb} MB."
+      },
+      "map": {
+        "title": "Match your columns",
+        "lead": "{file} · {rows} rows · columns {columns}",
+        "usedIn": "used in QR content, caption or filename",
+        "column": "Column for {variable}",
+        "missing": "Missing variable: {variables} isn’t matched to a column.",
+        "missingHint": "Your file has {columns}. Pick the column that holds the value.",
+        "previewCaption": "Resolved values of the first rows",
+        "row": "Row",
+        "payload": "QR content",
+        "caption": "Caption",
+        "file": "File",
+        "previewNote": "First {shown} of {rows} rows. Leading zeros are kept.",
+        "labels": "Label previews",
+        "labelPreview": "Label for {id}",
+        "next": "Check all rows"
+      },
+      "check": {
+        "title": "Check rows",
+        "summary": "{rows} rows · {valid} ready{invalid, plural, =0 {} other { · {invalidN} need attention}}{skipped, plural, =0 {} other { · {skippedN} skipped}}",
+        "filter": "Filter by issue",
+        "skipAll": "Skip all rows that need attention",
+        "allReady": "All {valid} rows are ready.",
+        "fixSummary": "{skipped, plural, one {# row} other {# rows}} skipped, {fixed} fixed.",
+        "allRows": "All rows",
+        "rowTitle": "Row {row}",
+        "blank": "(blank)",
+        "fixId": "Fix the ID for this row",
+        "save": "Save",
+        "skip": "Skip this row",
+        "listLabel": "Rows that need attention",
+        "row": "Row {row}",
+        "more": "{n} more rows. Filter by issue or skip them to continue.",
+        "skippedTitle": "{count, plural, one {# row skipped} other {# rows skipped}}",
+        "undoSkip": "Undo",
+        "next": "Review {valid} codes",
+        "blocked": "Fix or skip the rows above to continue."
+      },
+      "review": {
+        "title": "Review and generate",
+        "lead": "Nothing is generated until you start the batch.",
+        "valid": "Valid codes",
+        "skipped": "Skipped rows",
+        "type": "QR type",
+        "types": {
+          "url": "Static · URL",
+          "text": "Static · plain text"
+        },
+        "size": "Print size",
+        "template": "Template",
+        "files": "File names",
+        "format": "Output format",
+        "svg": "SVG · vector",
+        "png": "PNG · 300 dpi",
+        "pngNote": "PNG at 300 dpi for millimetre layouts (2× for screen layouts).",
+        "svgNote": "SVG keeps the exact print size and stays sharp at any resolution.",
+        "limits": "Technical limits",
+        "limitRows": "Rows per batch",
+        "upTo": "Up to {max}",
+        "thisBatch": "This batch",
+        "codes": "{count, plural, one {# code} other {{n} codes}}",
+        "limitType": "QR type",
+        "staticOnly": "Static · text or URL",
+        "limitFormats": "Formats",
+        "notInPlans": "Batch Studio isn’t part of the plan comparison yet.",
+        "checkedTitle": "Every code is checked.",
+        "checkedText": "After rendering, we decode each file the way a phone camera does and compare it with the expected content. Only verified files go into the ZIP.",
+        "starting": "Starting…",
+        "generate": "Generate {count, plural, one {# code} other {{n} codes}}",
+        "background": "Runs in the background. You can close this page."
+      },
+      "launchErrors": {
+        "rows_invalid": "Some rows changed and need attention again. Go back to Check rows.",
+        "storage_unavailable": "Batch files can’t be stored right now. Try again later.",
+        "not_found": "This template revision isn’t available any more. Choose the template again.",
+        "failed": "The batch couldn’t be started. Try again."
+      },
+      "noTemplates": {
+        "title": "Save a template first",
+        "text": "A batch uses a saved label design. Design one in the QR editor and choose “Save as batch template” in the Design step.",
+        "cta": "Open the QR editor"
+      }
+    },
+    "issues": {
+      "blank_id": {
+        "label": "Blank ID",
+        "text": "The ID cell is empty, so this row would make a label without an ID."
+      },
+      "missing_value": {
+        "label": "Missing value",
+        "text": "The cell for {variable} is empty in this row."
+      },
+      "duplicate_id": {
+        "label": "Duplicate ID",
+        "text": "This ID is already used on row {row}. Two labels would carry the same ID."
+      },
+      "invalid_filename": {
+        "label": "Invalid filename",
+        "text": "Filenames can’t contain / \\ : * ? \" < > | or be longer than 120 characters."
+      },
+      "filename_collision": {
+        "label": "Filename collision",
+        "text": "{file} is the same file as row {row} on Windows and macOS, so one would overwrite the other."
+      },
+      "unsupported_content": {
+        "label": "Unsupported content",
+        "text": "This row doesn’t make content a Static QR can hold: a website address without spaces, or plain text."
+      },
+      "too_long": {
+        "label": "Too long for this layout",
+        "text": "The content is {bytes} bytes; this layout holds up to {max}."
+      },
+      "skipped": {
+        "label": "Skipped",
+        "text": "This row won’t be generated."
+      }
+    },
+    "run": {
+      "pageTitle": "Batch",
+      "back": "Batch Studio",
+      "meta": "B-{number} · {name} · rev {revision} · {format}",
+      "runningTitle": "Generating {count, plural, one {# code} other {{n} codes}}…",
+      "runningText": "Template rev {revision}. Each file is decoded after rendering and compared with its expected content.",
+      "retryingTitle": "Retrying failed rows…",
+      "retryingText": "Only the failed rows are rendered again, with template rev {revision}.",
+      "progress": "Batch progress",
+      "processed": "Processed",
+      "verified": "Verified",
+      "failed": "Failed",
+      "closeNote": "You can close this page; the batch keeps running.",
+      "partialTitle": "{verified} of {total} codes verified",
+      "partialText": "Download the verified files now, or retry the {count, plural, one {failed row} other {{n} failed rows}} first.",
+      "doneTitle": "{count, plural, one {The code is verified} other {All {n} codes verified}}",
+      "doneText": "Every file decoded to its expected content.",
+      "doneAfterRetry": "The retry verified the remaining rows. The original files and template revision are unchanged.",
+      "verifiedFiles": "Verified files",
+      "retries": "Retries",
+      "failedTitle": "{count, plural, one {# row failed verification} other {{n} rows failed verification}}",
+      "retry": "Retry failed rows",
+      "retrying": "Starting retry…",
+      "sheetRow": "Row {row}",
+      "retryNote": "Retry renders only these rows with template rev {revision}. The {verified} verified files stay exactly as they are.",
+      "retryFailed": "The retry couldn’t be started. Try again.",
+      "download": "Download",
+      "partialBadge": "Partial",
+      "completeBadge": "Complete",
+      "zipPartial": "{files} of {total} files plus manifest.csv. The manifest lists every row, failed ones included.",
+      "zipComplete": "All {files} files plus manifest.csv.",
+      "downloadPartial": "Download partial ZIP · {files} files",
+      "downloadZip": "Download ZIP · {files} files",
+      "zipPreparing": "The ZIP is being prepared.",
+      "runAgain": "Run another batch with this template",
+      "newerRevision": "The template has a newer revision (rev {revision}); a new batch uses it."
+    },
+    "rowErrors": {
+      "decode_mismatch": "Decoded text didn’t match the expected content",
+      "undecodable": "Couldn’t be decoded at print size",
+      "decode_failed": "The file couldn’t be checked",
+      "render_failed": "The file couldn’t be rendered",
+      "render_size": "The file would be larger than the export limit",
+      "storage_failed": "The file couldn’t be stored",
+      "worker_interrupted": "Generation stopped before this row finished",
+      "template_missing": "The template revision isn’t available",
+      "file_missing": "The stored file was missing when the ZIP was built",
+      "unknown": "Not verified"
     }
   }
 }

@@ -26,7 +26,8 @@
     "trial": "Uji coba gratis",
     "apiKeys": "Kunci API",
     "developers": "API untuk developer",
-    "developersShort": "API"
+    "developersShort": "API",
+    "batch": "Batch Studio"
   },
   "payment": {
     "title": "Cara pembayaran",
@@ -5265,6 +5266,300 @@
       "title": "Belum ada Café Kit",
       "text": "Henny bisa menyiapkannya dalam sekitar lima menit: papan meja, stiker jendela, dan kartu kasir, yang semuanya membuka satu menu yang bisa Anda ubah kapan saja.",
       "alt": "Henny, anak anjing HeyQR"
+    }
+  },
+  "batch": {
+    "title": "Batch Studio",
+    "lead": "Ubah spreadsheet menjadi ratusan label QR siap cetak dengan satu desain tersimpan.",
+    "newBatch": "Batch baru",
+    "empty": {
+      "title": "Belum ada batch",
+      "text": "Desain label sekali, lalu unggah CSV atau tempel dari Excel. Setiap baris menjadi kode QR tersendiri, diperiksa dengan didekode sebelum Anda mengunduh.",
+      "point1": "QR Statis dengan konten URL atau teks biasa",
+      "point2": "SVG atau PNG dalam ukuran cetak, satu ZIP dengan manifest.csv",
+      "cta": "Buat templat pertama Anda",
+      "how": "Desain label di editor QR, lalu pilih “Simpan sebagai templat batch” di langkah Desain."
+    },
+    "templates": {
+      "title": "Templat tersimpan",
+      "preview": "Pratinjau {name}",
+      "meta": "rev {revision} · {size} · diedit {date} · {runs, plural, other {# kali dijalankan}}",
+      "text": "Teks biasa: {content}",
+      "run": "Jalankan batch lain",
+      "edit": "Edit templat"
+    },
+    "history": {
+      "title": "Riwayat batch",
+      "number": "B-{number}",
+      "template": "{name} · rev {revision}",
+      "running": "Berjalan · {processed} dari {total}",
+      "verified": "{n} terverifikasi",
+      "failed": "{n} gagal",
+      "zip": "ZIP",
+      "open": "Buka"
+    },
+    "template": {
+      "defaultName": "Label produk",
+      "title": "Simpan sebagai templat batch",
+      "reviseTitle": "Simpan templat sebagai rev {revision}",
+      "lead": "Variabel diisi dari spreadsheet Anda untuk setiap baris. Satu desain, satu baris = satu label.",
+      "name": "Nama templat",
+      "kind": "Konten QR",
+      "kinds": {
+        "url": "URL dengan variabel",
+        "text": "Teks biasa"
+      },
+      "contentText": "Teks di dalam kode",
+      "contentUrl": "URL",
+      "contentTextHint": "Kode hanya berisi teks, seperti 000124. Ponsel menampilkannya sebagai teks; pemindai membacanya sebagai nomor seri.",
+      "contentUrlHint": "Baris 000124 membuka {url}.",
+      "insert": "Sisipkan variabel ID ke {field}",
+      "filename": "Nama file output",
+      "filenameHint": "Harus berisi variabel ID. Ekstensinya mengikuti format yang Anda pilih saat menjalankan batch: {svg} atau {png}.",
+      "captionUses": "Keterangan cetak: “{caption}” dari desain ini. Variabel di dalamnya diisi untuk setiap baris.",
+      "captionNone": "Desain ini tidak memiliki keterangan. Tambahkan di editor untuk mencetak teks seperti nomor seri di bawah setiap kode.",
+      "previewTitle": "Pratinjau baris",
+      "previewLabel": "Pratinjau label untuk {id}",
+      "previewHint": "Label ini menggunakan ID 000124, 000125, dan 000126. Nilai sebenarnya berasal dari file Anda.",
+      "save": "Simpan templat",
+      "saveRevision": "Simpan revisi baru",
+      "saving": "Menyimpan…",
+      "cancel": "Batal",
+      "close": "Tutup",
+      "signIn": "Masuk untuk menyimpan templat batch.",
+      "failed": "Templat tidak dapat disimpan. Coba lagi.",
+      "saved": "Templat disimpan sebagai rev {revision}.",
+      "revised": "Templat disimpan sebagai rev {revision}. Batch sebelumnya tetap memakai revisi yang digunakannya.",
+      "runBatch": "Jalankan batch",
+      "cardTitle": "Templat batch",
+      "cardTitleEdit": "{name} · rev {revision}",
+      "cardText": "Gunakan desain ini untuk satu spreadsheet penuh berisi label di Batch Studio.",
+      "open": "Simpan sebagai templat batch",
+      "errors": {
+        "name_empty": "Masukkan nama templat.",
+        "name_too_long": "Gunakan maksimal 60 karakter.",
+        "content_empty": "Masukkan konten QR.",
+        "content_invalid_url": "Ini tidak menghasilkan alamat situs web. Mulai dengan https:// dan letakkan variabel di path.",
+        "filename_needs_id": "Setiap file memerlukan nama yang unik. Tambahkan variabel ID ke nama file.",
+        "filename_invalid": "Nama file tidak boleh berisi / \\ : * ? \" < > |",
+        "too_many_variables": "Gunakan maksimal 8 variabel."
+      },
+      "backToStudio": "Batch Studio",
+      "bar": "Templat batch · {name} · rev {revision}",
+      "unsaved": "Perubahan belum disimpan",
+      "savedBadge": "Tersimpan",
+      "sampleHint": "Pratinjau menampilkan baris {id}.",
+      "editorHint": "Anda sedang mengedit templat batch. Menyimpan akan membuat revisi baru.",
+      "editTitle": "Edit templat batch"
+    },
+    "wizard": {
+      "pageTitle": "Batch baru",
+      "back": "Batch Studio",
+      "templateRev": "{name} · rev {revision}",
+      "steps": {
+        "label": "Langkah batch",
+        "done": "Selesai:",
+        "template": "Templat",
+        "import": "Impor",
+        "map": "Kolom",
+        "check": "Periksa",
+        "review": "Tinjau"
+      },
+      "template": {
+        "title": "Pilih templat",
+        "lead": "Desain, konten QR, keterangan, dan pola nama file berasal dari templat.",
+        "meta": "rev {revision} · {size} · {runs, plural, other {# kali dijalankan}}",
+        "new": "Templat baru",
+        "newHint": "Membuka editor QR",
+        "next": "Lanjut ke impor"
+      },
+      "import": {
+        "title": "Impor baris Anda",
+        "lead": "Satu baris per label. Setiap nilai dibaca sebagai teks, jadi <b>000124</b> tetap 000124.",
+        "method": "Metode impor",
+        "csv": "Unggah CSV",
+        "paste": "Tempel dari Excel",
+        "csvTitle": "Unggah CSV",
+        "csvHint": "UTF-8, koma atau titik koma, baris pertama adalah header · maksimal {max} baris",
+        "pasteLabel": "Tempel dari Excel atau Google Sheets",
+        "pasteHint": "Salin sel termasuk baris header. Excel menyalin apa yang ditampilkan sel, jadi pastikan angka nol di depan terlihat di lembar.",
+        "pastedName": "Baris yang ditempel",
+        "read": "Baca baris yang ditempel"
+      },
+      "readErrors": {
+        "empty": "Tidak ada yang bisa dibaca. Tambahkan baris header dan minimal satu baris.",
+        "no_rows": "Hanya baris header yang ditemukan. Tambahkan minimal satu baris di bawahnya.",
+        "unclosed_quote": "Ada sel bertanda kutip yang tidak pernah ditutup. Periksa tanda kutip di file.",
+        "duplicate_column": "Dua kolom memiliki nama yang sama. Ganti nama salah satunya di baris header.",
+        "empty_column": "Satu kolom di baris header tidak memiliki nama.",
+        "too_many_rows": "File ini memiliki {rows} baris. Satu batch maksimal {max} baris.",
+        "too_big": "File ini lebih besar dari {mb} MB."
+      },
+      "map": {
+        "title": "Cocokkan kolom Anda",
+        "lead": "{file} · {rows} baris · kolom {columns}",
+        "usedIn": "digunakan di konten QR, keterangan, atau nama file",
+        "column": "Kolom untuk {variable}",
+        "missing": "Variabel tidak ada: {variables} belum dicocokkan dengan kolom.",
+        "missingHint": "File Anda memiliki {columns}. Pilih kolom yang berisi nilainya.",
+        "previewCaption": "Nilai terisi dari baris pertama",
+        "row": "Baris",
+        "payload": "Konten QR",
+        "caption": "Keterangan",
+        "file": "File",
+        "previewNote": "{shown} pertama dari {rows} baris. Angka nol di depan tetap dipertahankan.",
+        "labels": "Pratinjau label",
+        "labelPreview": "Label untuk {id}",
+        "next": "Periksa semua baris"
+      },
+      "check": {
+        "title": "Periksa baris",
+        "summary": "{rows} baris · {valid} siap{invalid, plural, =0 {} other { · {invalidN} perlu diperhatikan}}{skipped, plural, =0 {} other { · {skippedN} dilewati}}",
+        "filter": "Filter menurut masalah",
+        "skipAll": "Lewati semua baris yang perlu diperhatikan",
+        "allReady": "Semua {valid} baris siap.",
+        "fixSummary": "{skipped, plural, other {# baris}} dilewati, {fixed} diperbaiki.",
+        "allRows": "Semua baris",
+        "rowTitle": "Baris {row}",
+        "blank": "(kosong)",
+        "fixId": "Perbaiki ID untuk baris ini",
+        "save": "Simpan",
+        "skip": "Lewati baris ini",
+        "listLabel": "Baris yang perlu diperhatikan",
+        "row": "Baris {row}",
+        "more": "{n} baris lagi. Filter menurut masalah atau lewati untuk melanjutkan.",
+        "skippedTitle": "{count, plural, other {# baris dilewati}}",
+        "undoSkip": "Urungkan",
+        "next": "Tinjau {valid} kode",
+        "blocked": "Perbaiki atau lewati baris di atas untuk melanjutkan."
+      },
+      "review": {
+        "title": "Tinjau dan buat",
+        "lead": "Tidak ada yang dibuat sampai Anda memulai batch.",
+        "valid": "Kode valid",
+        "skipped": "Baris yang dilewati",
+        "type": "Jenis QR",
+        "types": {
+          "url": "Statis · URL",
+          "text": "Statis · teks biasa"
+        },
+        "size": "Ukuran cetak",
+        "template": "Templat",
+        "files": "Nama file",
+        "format": "Format output",
+        "svg": "SVG · vektor",
+        "png": "PNG · 300 dpi",
+        "pngNote": "PNG 300 dpi untuk tata letak milimeter (2× untuk tata letak layar).",
+        "svgNote": "SVG mempertahankan ukuran cetak yang persis dan tetap tajam di resolusi apa pun.",
+        "limits": "Batas teknis",
+        "limitRows": "Baris per batch",
+        "upTo": "Maksimal {max}",
+        "thisBatch": "Batch ini",
+        "codes": "{count, plural, other {{n} kode}}",
+        "limitType": "Jenis QR",
+        "staticOnly": "Statis · teks atau URL",
+        "limitFormats": "Format",
+        "notInPlans": "Batch Studio belum termasuk dalam perbandingan paket.",
+        "checkedTitle": "Setiap kode diperiksa.",
+        "checkedText": "Setelah dirender, kami mendekode setiap file seperti kamera ponsel dan membandingkannya dengan konten yang diharapkan. Hanya file terverifikasi yang masuk ke ZIP.",
+        "starting": "Memulai…",
+        "generate": "Buat {count, plural, other {{n} kode}}",
+        "background": "Berjalan di latar belakang. Anda dapat menutup halaman ini."
+      },
+      "launchErrors": {
+        "rows_invalid": "Beberapa baris berubah dan perlu diperhatikan lagi. Kembali ke Periksa baris.",
+        "storage_unavailable": "File batch tidak dapat disimpan saat ini. Coba lagi nanti.",
+        "not_found": "Revisi templat ini sudah tidak tersedia. Pilih templat lagi.",
+        "failed": "Batch tidak dapat dimulai. Coba lagi."
+      },
+      "noTemplates": {
+        "title": "Simpan templat terlebih dahulu",
+        "text": "Batch menggunakan desain label yang tersimpan. Desain satu di editor QR dan pilih “Simpan sebagai templat batch” di langkah Desain.",
+        "cta": "Buka editor QR"
+      }
+    },
+    "issues": {
+      "blank_id": {
+        "label": "ID kosong",
+        "text": "Sel ID kosong, jadi baris ini akan menghasilkan label tanpa ID."
+      },
+      "missing_value": {
+        "label": "Nilai tidak ada",
+        "text": "Sel untuk {variable} kosong di baris ini."
+      },
+      "duplicate_id": {
+        "label": "ID duplikat",
+        "text": "ID ini sudah digunakan di baris {row}. Dua label akan memiliki ID yang sama."
+      },
+      "invalid_filename": {
+        "label": "Nama file tidak valid",
+        "text": "Nama file tidak boleh berisi / \\ : * ? \" < > | atau lebih dari 120 karakter."
+      },
+      "filename_collision": {
+        "label": "Nama file bentrok",
+        "text": "{file} sama dengan file di baris {row} pada Windows dan macOS, sehingga satu file akan menimpa yang lain."
+      },
+      "unsupported_content": {
+        "label": "Konten tidak didukung",
+        "text": "Baris ini tidak menghasilkan konten yang dapat dimuat QR Statis: alamat situs web tanpa spasi, atau teks biasa."
+      },
+      "too_long": {
+        "label": "Terlalu panjang untuk tata letak ini",
+        "text": "Kontennya {bytes} byte; tata letak ini memuat maksimal {max}."
+      },
+      "skipped": {
+        "label": "Dilewati",
+        "text": "Baris ini tidak akan dibuat."
+      }
+    },
+    "run": {
+      "pageTitle": "Batch",
+      "back": "Batch Studio",
+      "meta": "B-{number} · {name} · rev {revision} · {format}",
+      "runningTitle": "Membuat {count, plural, other {{n} kode}}…",
+      "runningText": "Templat rev {revision}. Setiap file didekode setelah dirender dan dibandingkan dengan konten yang diharapkan.",
+      "retryingTitle": "Mencoba ulang baris yang gagal…",
+      "retryingText": "Hanya baris yang gagal yang dirender ulang, dengan templat rev {revision}.",
+      "progress": "Progres batch",
+      "processed": "Diproses",
+      "verified": "Terverifikasi",
+      "failed": "Gagal",
+      "closeNote": "Anda dapat menutup halaman ini; batch tetap berjalan.",
+      "partialTitle": "{verified} dari {total} kode terverifikasi",
+      "partialText": "Unduh file yang terverifikasi sekarang, atau coba ulang {count, plural, other {{n} baris yang gagal}} terlebih dahulu.",
+      "doneTitle": "{count, plural, =1 {Kode terverifikasi} other {Semua {n} kode terverifikasi}}",
+      "doneText": "Setiap file didekode menjadi konten yang diharapkan.",
+      "doneAfterRetry": "Percobaan ulang memverifikasi baris yang tersisa. File asli dan revisi templat tidak berubah.",
+      "verifiedFiles": "File terverifikasi",
+      "retries": "Percobaan ulang",
+      "failedTitle": "{count, plural, other {{n} baris gagal diverifikasi}}",
+      "retry": "Coba ulang baris yang gagal",
+      "retrying": "Memulai percobaan ulang…",
+      "sheetRow": "Baris {row}",
+      "retryNote": "Percobaan ulang hanya merender baris ini dengan templat rev {revision}. {verified} file yang terverifikasi tetap persis seperti semula.",
+      "retryFailed": "Percobaan ulang tidak dapat dimulai. Coba lagi.",
+      "download": "Unduh",
+      "partialBadge": "Sebagian",
+      "completeBadge": "Lengkap",
+      "zipPartial": "{files} dari {total} file ditambah manifest.csv. Manifes mencantumkan setiap baris, termasuk yang gagal.",
+      "zipComplete": "Semua {files} file ditambah manifest.csv.",
+      "downloadPartial": "Unduh ZIP sebagian · {files} file",
+      "downloadZip": "Unduh ZIP · {files} file",
+      "zipPreparing": "ZIP sedang disiapkan.",
+      "runAgain": "Jalankan batch lain dengan templat ini",
+      "newerRevision": "Templat ini memiliki revisi yang lebih baru (rev {revision}); batch baru akan menggunakannya."
+    },
+    "rowErrors": {
+      "decode_mismatch": "Teks hasil dekode tidak cocok dengan konten yang diharapkan",
+      "undecodable": "Tidak dapat didekode pada ukuran cetak",
+      "decode_failed": "File tidak dapat diperiksa",
+      "render_failed": "File tidak dapat dirender",
+      "render_size": "File akan melebihi batas ekspor",
+      "storage_failed": "File tidak dapat disimpan",
+      "worker_interrupted": "Pembuatan berhenti sebelum baris ini selesai",
+      "template_missing": "Revisi templat tidak tersedia",
+      "file_missing": "File yang disimpan hilang saat ZIP dibuat",
+      "unknown": "Tidak terverifikasi"
     }
   }
 }

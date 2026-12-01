@@ -801,6 +801,137 @@ export const cafeKit = pgTable(
   ],
 );
 
+/*
+ * HEY-213 Batch Studio. A template is a saved label design (the editor's layout record) with patterns for the QR
+ * content, caption and file name; every save is a new revision, and a revision is never changed. A job is one batch
+ * run: it points at the exact revision it launched with and holds its rows, each with the values, payload and file name
+ * resolved at launch, so retries and downloads use the original input even after the template changes. Rows are
+ * processed by the background worker (server/batch/worker.ts), claimed with a lease so concurrent or repeated runs never
+ * do a row twice at once. Files and ZIPs live in private object storage under batch/<user>/<job>/.
+ */
+export const batchTemplate = pgTable(
+  "batch_template",
+  {
+    id: text("id").primaryKey(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    name: text("name").notNull(),
+    /** The latest revision number (1, 2, …). */
+    revision: integer("revision").notNull(),
+    ...timestamps,
+  },
+  (t) => [index("batch_template_user_idx").on(t.userId, t.updatedAt)],
+);
+
+export type BatchPatternsRecord = { kind: "url" | "text"; content: string; caption: string; filename: string };
+
+export const batchTemplateRevision = pgTable(
+  "batch_template_revision",
+  {
+    id: text("id").primaryKey(),
+    templateId: text("template_id")
+      .notNull()
+      .references(() => batchTemplate.id, { onDelete: "cascade" }),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    revision: integer("revision").notNull(),
+    /** The label's design: the editor's versioned layout record (logos as private asset references, HEY-83). */
+    design: jsonb("design").$type<LayoutRecordDesign>().notNull(),
+    patterns: jsonb("patterns").$type<BatchPatternsRecord>().notNull(),
+    /** Print settings that apply to a batch's files: PNG resolution for millimetre layouts. */
+    pngDpi: integer("png_dpi").notNull().default(300),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex("batch_template_revision_uq").on(t.templateId, t.revision)],
+);
+
+export const batchJobStatus = pgEnum("batch_job_status", ["running", "done", "partial"]);
+
+export const batchJob = pgTable(
+  "batch_job",
+  {
+    id: text("id").primaryKey(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    /** A short number for people ("B-1043"), per account. */
+    number: integer("number").notNull(),
+    templateId: text("template_id")
+      .notNull()
+      .references(() => batchTemplate.id, { onDelete: "cascade" }),
+    revisionId: text("revision_id")
+      .notNull()
+      .references(() => batchTemplateRevision.id, { onDelete: "restrict" }),
+    format: text("format").$type<"svg" | "png">().notNull(),
+    status: batchJobStatus("status").notNull().default("running"),
+    /** The client's key for the launch request: the same key returns the same job. */
+    idempotencyKey: text("idempotency_key").notNull(),
+    sourceName: text("source_name").notNull(),
+    total: integer("total").notNull(),
+    skipped: integer("skipped").notNull().default(0),
+    verified: integer("verified").notNull().default(0),
+    failed: integer("failed").notNull().default(0),
+    /** Retry rounds started (failed rows only, original input and revision). */
+    retries: integer("retries").notNull().default(0),
+    /** The ZIP of the job's current state, rebuilt after each round: files that verified plus manifest.csv. */
+    zipKey: text("zip_key"),
+    zipName: text("zip_name"),
+    zipFiles: integer("zip_files"),
+    zipPartial: boolean("zip_partial"),
+    /** Finishing (counts, ZIP) is claimed with a lease, so two workers never build it at once. */
+    finishToken: text("finish_token"),
+    finishUntil: timestamp("finish_until", { withTimezone: true }),
+    finishedAt: timestamp("finished_at", { withTimezone: true }),
+    ...timestamps,
+  },
+  (t) => [
+    uniqueIndex("batch_job_idempotency_uq").on(t.userId, t.idempotencyKey),
+    uniqueIndex("batch_job_number_uq").on(t.userId, t.number),
+    index("batch_job_user_idx").on(t.userId, t.createdAt),
+    index("batch_job_status_idx").on(t.status),
+  ],
+);
+
+export const batchRowStatus = pgEnum("batch_row_status", ["pending", "processing", "verified", "failed"]);
+
+export const batchRow = pgTable(
+  "batch_row",
+  {
+    id: text("id").primaryKey(),
+    jobId: text("job_id")
+      .notNull()
+      .references(() => batchJob.id, { onDelete: "cascade" }),
+    /** Order in the batch (0-based) and the row's number in the owner's sheet (header = row 1). */
+    position: integer("position").notNull(),
+    sheetRow: integer("sheet_row").notNull(),
+    /** The original ID and every mapped value, as launched. */
+    itemId: text("item_id").notNull(),
+    values: jsonb("values").$type<Record<string, string>>().notNull(),
+    payload: text("payload").notNull(),
+    caption: text("caption").notNull(),
+    filename: text("filename").notNull(),
+    status: batchRowStatus("status").notNull().default("pending"),
+    /** Why the last attempt failed (a stable code: decode_mismatch, undecodable, render_failed, storage_failed, …). */
+    error: text("error"),
+    decoded: text("decoded"),
+    attempts: integer("attempts").notNull().default(0),
+    /** The retry round that verified the row (0: the first run). */
+    round: integer("round"),
+    leaseToken: text("lease_token"),
+    leaseUntil: timestamp("lease_until", { withTimezone: true }),
+    fileKey: text("file_key"),
+    bytes: integer("bytes"),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    uniqueIndex("batch_row_position_uq").on(t.jobId, t.position),
+    index("batch_row_claim_idx").on(t.status, t.leaseUntil),
+    index("batch_row_job_status_idx").on(t.jobId, t.status),
+  ],
+);
+
 /* ───────────── Relations ───────────── */
 
 export const userRelations = relations(user, ({ many }) => ({

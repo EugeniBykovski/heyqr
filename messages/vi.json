@@ -26,7 +26,8 @@
     "trial": "Dùng thử miễn phí",
     "apiKeys": "Khóa API",
     "developers": "API cho nhà phát triển",
-    "developersShort": "API"
+    "developersShort": "API",
+    "batch": "Batch Studio"
   },
   "payment": {
     "title": "Cách thanh toán",
@@ -5261,6 +5262,300 @@
       "title": "Chưa có Café Kit",
       "text": "Henny có thể chuẩn bị một bộ trong khoảng năm phút: bảng để bàn, nhãn dán cửa kính và thẻ để quầy, tất cả cùng mở một thực đơn mà bạn có thể thay đổi bất cứ lúc nào.",
       "alt": "Henny, chú chó con của HeyQR"
+    }
+  },
+  "batch": {
+    "title": "Batch Studio",
+    "lead": "Biến một bảng tính thành hàng trăm nhãn QR sẵn sàng để in với một thiết kế đã lưu.",
+    "newBatch": "Lô mới",
+    "empty": {
+      "title": "Chưa có lô nào",
+      "text": "Thiết kế nhãn một lần, rồi tải lên CSV hoặc dán từ Excel. Mỗi hàng thành một mã QR riêng, được kiểm tra bằng cách giải mã trước khi bạn tải xuống.",
+      "point1": "QR Tĩnh với nội dung URL hoặc văn bản thuần",
+      "point2": "SVG hoặc PNG theo kích thước in, một tệp ZIP kèm manifest.csv",
+      "cta": "Tạo mẫu đầu tiên",
+      "how": "Thiết kế nhãn trong trình chỉnh sửa QR, rồi chọn “Lưu thành mẫu lô” ở bước Thiết kế."
+    },
+    "templates": {
+      "title": "Mẫu đã lưu",
+      "preview": "Xem trước {name}",
+      "meta": "rev {revision} · {size} · sửa {date} · {runs, plural, other {# lần chạy}}",
+      "text": "Văn bản thuần: {content}",
+      "run": "Chạy lô khác",
+      "edit": "Sửa mẫu"
+    },
+    "history": {
+      "title": "Lịch sử lô",
+      "number": "B-{number}",
+      "template": "{name} · rev {revision}",
+      "running": "Đang chạy · {processed}/{total}",
+      "verified": "{n} đã xác minh",
+      "failed": "{n} thất bại",
+      "zip": "ZIP",
+      "open": "Mở"
+    },
+    "template": {
+      "defaultName": "Nhãn sản phẩm",
+      "title": "Lưu thành mẫu lô",
+      "reviseTitle": "Lưu mẫu thành rev {revision}",
+      "lead": "Biến được điền từ bảng tính cho mỗi hàng. Một thiết kế, một hàng = một nhãn.",
+      "name": "Tên mẫu",
+      "kind": "Nội dung QR",
+      "kinds": {
+        "url": "URL có biến",
+        "text": "Văn bản thuần"
+      },
+      "contentText": "Văn bản trong mã",
+      "contentUrl": "URL",
+      "contentTextHint": "Mã chỉ chứa văn bản, như 000124. Điện thoại hiển thị nó dưới dạng văn bản; máy quét đọc nó như số sê-ri.",
+      "contentUrlHint": "Hàng 000124 mở {url}.",
+      "insert": "Chèn biến ID vào {field}",
+      "filename": "Tên tệp đầu ra",
+      "filenameHint": "Phải có biến ID. Phần mở rộng theo định dạng bạn chọn khi chạy lô: {svg} hoặc {png}.",
+      "captionUses": "Chú thích được in: “{caption}” từ thiết kế này. Biến trong đó được điền cho mỗi hàng.",
+      "captionNone": "Thiết kế này không có chú thích. Thêm chú thích trong trình chỉnh sửa để in văn bản như số sê-ri dưới mỗi mã.",
+      "previewTitle": "Xem trước các hàng",
+      "previewLabel": "Xem trước nhãn {id}",
+      "previewHint": "Các nhãn này dùng ID 000124, 000125 và 000126. Giá trị thật lấy từ tệp của bạn.",
+      "save": "Lưu mẫu",
+      "saveRevision": "Lưu phiên bản mới",
+      "saving": "Đang lưu…",
+      "cancel": "Hủy",
+      "close": "Đóng",
+      "signIn": "Đăng nhập để lưu mẫu lô.",
+      "failed": "Không lưu được mẫu. Hãy thử lại.",
+      "saved": "Đã lưu mẫu thành rev {revision}.",
+      "revised": "Đã lưu mẫu thành rev {revision}. Các lô trước vẫn giữ phiên bản chúng đã dùng.",
+      "runBatch": "Chạy lô",
+      "cardTitle": "Mẫu lô",
+      "cardTitleEdit": "{name} · rev {revision}",
+      "cardText": "Dùng thiết kế này cho cả một bảng tính nhãn trong Batch Studio.",
+      "open": "Lưu thành mẫu lô",
+      "errors": {
+        "name_empty": "Nhập tên mẫu.",
+        "name_too_long": "Dùng tối đa 60 ký tự.",
+        "content_empty": "Nhập nội dung QR.",
+        "content_invalid_url": "Nội dung này không tạo thành địa chỉ trang web. Hãy bắt đầu bằng https:// và đặt biến trong đường dẫn.",
+        "filename_needs_id": "Mỗi tệp cần một tên riêng. Hãy thêm biến ID vào tên tệp.",
+        "filename_invalid": "Tên tệp không được chứa / \\ : * ? \" < > |",
+        "too_many_variables": "Dùng tối đa 8 biến."
+      },
+      "backToStudio": "Batch Studio",
+      "bar": "Mẫu lô · {name} · rev {revision}",
+      "unsaved": "Thay đổi chưa lưu",
+      "savedBadge": "Đã lưu",
+      "sampleHint": "Bản xem trước hiển thị hàng {id}.",
+      "editorHint": "Bạn đang sửa một mẫu lô. Khi lưu sẽ tạo phiên bản mới.",
+      "editTitle": "Sửa mẫu lô"
+    },
+    "wizard": {
+      "pageTitle": "Lô mới",
+      "back": "Batch Studio",
+      "templateRev": "{name} · rev {revision}",
+      "steps": {
+        "label": "Các bước tạo lô",
+        "done": "Xong:",
+        "template": "Mẫu",
+        "import": "Nhập",
+        "map": "Cột",
+        "check": "Kiểm tra",
+        "review": "Xem lại"
+      },
+      "template": {
+        "title": "Chọn mẫu",
+        "lead": "Thiết kế, nội dung QR, chú thích và mẫu tên tệp được lấy từ mẫu.",
+        "meta": "rev {revision} · {size} · {runs, plural, other {# lần chạy}}",
+        "new": "Mẫu mới",
+        "newHint": "Mở trình chỉnh sửa QR",
+        "next": "Tiếp tục để nhập"
+      },
+      "import": {
+        "title": "Nhập các hàng",
+        "lead": "Mỗi hàng là một nhãn. Mọi giá trị đều được đọc dưới dạng văn bản, nên <b>000124</b> vẫn là 000124.",
+        "method": "Cách nhập",
+        "csv": "Tải lên CSV",
+        "paste": "Dán từ Excel",
+        "csvTitle": "Tải lên tệp CSV",
+        "csvHint": "UTF-8, dấu phẩy hoặc chấm phẩy, hàng đầu là tiêu đề · tối đa {max} hàng",
+        "pasteLabel": "Dán từ Excel hoặc Google Sheets",
+        "pasteHint": "Sao chép các ô kèm hàng tiêu đề. Excel sao chép đúng những gì ô hiển thị, nên hãy kiểm tra các số 0 ở đầu có hiện trong bảng tính không.",
+        "pastedName": "Các hàng đã dán",
+        "read": "Đọc các hàng đã dán"
+      },
+      "readErrors": {
+        "empty": "Không có gì để đọc. Hãy thêm hàng tiêu đề và ít nhất một hàng.",
+        "no_rows": "Chỉ tìm thấy hàng tiêu đề. Hãy thêm ít nhất một hàng bên dưới.",
+        "unclosed_quote": "Một ô có dấu ngoặc kép không được đóng. Hãy kiểm tra dấu ngoặc kép trong tệp.",
+        "duplicate_column": "Có hai cột trùng tên. Hãy đổi tên một cột trong hàng tiêu đề.",
+        "empty_column": "Một cột trong hàng tiêu đề không có tên.",
+        "too_many_rows": "Tệp này có {rows} hàng. Một lô có tối đa {max} hàng.",
+        "too_big": "Tệp này lớn hơn {mb} MB."
+      },
+      "map": {
+        "title": "Ghép các cột",
+        "lead": "{file} · {rows} hàng · các cột {columns}",
+        "usedIn": "dùng trong nội dung QR, chú thích hoặc tên tệp",
+        "column": "Cột cho {variable}",
+        "missing": "Thiếu biến: {variables} chưa được ghép với cột nào.",
+        "missingHint": "Tệp của bạn có {columns}. Hãy chọn cột chứa giá trị.",
+        "previewCaption": "Giá trị đã điền của các hàng đầu tiên",
+        "row": "Hàng",
+        "payload": "Nội dung QR",
+        "caption": "Chú thích",
+        "file": "Tệp",
+        "previewNote": "{shown} hàng đầu trong {rows} hàng. Các số 0 ở đầu được giữ nguyên.",
+        "labels": "Xem trước nhãn",
+        "labelPreview": "Nhãn cho {id}",
+        "next": "Kiểm tra tất cả các hàng"
+      },
+      "check": {
+        "title": "Kiểm tra các hàng",
+        "summary": "{rows} hàng · {valid} sẵn sàng{invalid, plural, =0 {} other { · {invalidN} cần xử lý}}{skipped, plural, =0 {} other { · {skippedN} đã bỏ qua}}",
+        "filter": "Lọc theo vấn đề",
+        "skipAll": "Bỏ qua tất cả các hàng cần xử lý",
+        "allReady": "Cả {valid} hàng đều sẵn sàng.",
+        "fixSummary": "Đã bỏ qua {skipped, plural, other {# hàng}}, đã sửa {fixed}.",
+        "allRows": "Tất cả các hàng",
+        "rowTitle": "Hàng {row}",
+        "blank": "(trống)",
+        "fixId": "Sửa ID cho hàng này",
+        "save": "Lưu",
+        "skip": "Bỏ qua hàng này",
+        "listLabel": "Các hàng cần xử lý",
+        "row": "Hàng {row}",
+        "more": "Còn {n} hàng nữa. Lọc theo vấn đề hoặc bỏ qua chúng để tiếp tục.",
+        "skippedTitle": "{count, plural, other {Đã bỏ qua # hàng}}",
+        "undoSkip": "Hoàn tác",
+        "next": "Xem lại {valid} mã",
+        "blocked": "Sửa hoặc bỏ qua các hàng ở trên để tiếp tục."
+      },
+      "review": {
+        "title": "Xem lại và tạo",
+        "lead": "Chưa có gì được tạo cho đến khi bạn bắt đầu lô.",
+        "valid": "Mã hợp lệ",
+        "skipped": "Hàng đã bỏ qua",
+        "type": "Loại QR",
+        "types": {
+          "url": "Tĩnh · URL",
+          "text": "Tĩnh · văn bản thuần"
+        },
+        "size": "Kích thước in",
+        "template": "Mẫu",
+        "files": "Tên tệp",
+        "format": "Định dạng đầu ra",
+        "svg": "SVG · vector",
+        "png": "PNG · 300 dpi",
+        "pngNote": "PNG ở 300 dpi cho bố cục tính bằng milimét (2× cho bố cục màn hình).",
+        "svgNote": "SVG giữ đúng kích thước in và luôn sắc nét ở mọi độ phân giải.",
+        "limits": "Giới hạn kỹ thuật",
+        "limitRows": "Số hàng mỗi lô",
+        "upTo": "Tối đa {max}",
+        "thisBatch": "Lô này",
+        "codes": "{count, plural, other {{n} mã}}",
+        "limitType": "Loại QR",
+        "staticOnly": "Tĩnh · văn bản hoặc URL",
+        "limitFormats": "Định dạng",
+        "notInPlans": "Batch Studio chưa có trong bảng so sánh gói.",
+        "checkedTitle": "Mọi mã đều được kiểm tra.",
+        "checkedText": "Sau khi kết xuất, chúng tôi giải mã từng tệp giống như camera điện thoại và so sánh với nội dung mong đợi. Chỉ tệp đã xác minh mới được đưa vào ZIP.",
+        "starting": "Đang bắt đầu…",
+        "generate": "{count, plural, other {Tạo {n} mã}}",
+        "background": "Chạy trong nền. Bạn có thể đóng trang này."
+      },
+      "launchErrors": {
+        "rows_invalid": "Một số hàng đã thay đổi và cần xử lý lại. Hãy quay lại Kiểm tra các hàng.",
+        "storage_unavailable": "Hiện không thể lưu trữ tệp của lô. Hãy thử lại sau.",
+        "not_found": "Phiên bản mẫu này không còn nữa. Hãy chọn lại mẫu.",
+        "failed": "Không bắt đầu được lô. Hãy thử lại."
+      },
+      "noTemplates": {
+        "title": "Hãy lưu một mẫu trước",
+        "text": "Một lô dùng một thiết kế nhãn đã lưu. Hãy thiết kế trong trình chỉnh sửa QR và chọn “Lưu thành mẫu lô” ở bước Thiết kế.",
+        "cta": "Mở trình chỉnh sửa QR"
+      }
+    },
+    "issues": {
+      "blank_id": {
+        "label": "ID trống",
+        "text": "Ô ID đang trống, nên hàng này sẽ tạo ra nhãn không có ID."
+      },
+      "missing_value": {
+        "label": "Thiếu giá trị",
+        "text": "Ô cho {variable} đang trống ở hàng này."
+      },
+      "duplicate_id": {
+        "label": "ID trùng lặp",
+        "text": "ID này đã được dùng ở hàng {row}. Hai nhãn sẽ mang cùng một ID."
+      },
+      "invalid_filename": {
+        "label": "Tên tệp không hợp lệ",
+        "text": "Tên tệp không được chứa / \\ : * ? \" < > | hoặc dài hơn 120 ký tự."
+      },
+      "filename_collision": {
+        "label": "Trùng tên tệp",
+        "text": "Trên Windows và macOS, {file} là cùng một tệp với hàng {row}, nên tệp này sẽ ghi đè tệp kia."
+      },
+      "unsupported_content": {
+        "label": "Nội dung không được hỗ trợ",
+        "text": "Hàng này không tạo ra nội dung mà QR Tĩnh chứa được: địa chỉ trang web không có dấu cách, hoặc văn bản thuần."
+      },
+      "too_long": {
+        "label": "Quá dài cho bố cục này",
+        "text": "Nội dung dài {bytes} byte; bố cục này chứa tối đa {max}."
+      },
+      "skipped": {
+        "label": "Đã bỏ qua",
+        "text": "Hàng này sẽ không được tạo."
+      }
+    },
+    "run": {
+      "pageTitle": "Lô",
+      "back": "Batch Studio",
+      "meta": "B-{number} · {name} · rev {revision} · {format}",
+      "runningTitle": "{count, plural, other {Đang tạo {n} mã}}…",
+      "runningText": "Mẫu rev {revision}. Mỗi tệp được giải mã sau khi kết xuất và so sánh với nội dung mong đợi.",
+      "retryingTitle": "Đang thử lại các hàng thất bại…",
+      "retryingText": "Chỉ các hàng thất bại được kết xuất lại, với mẫu rev {revision}.",
+      "progress": "Tiến độ lô",
+      "processed": "Đã xử lý",
+      "verified": "Đã xác minh",
+      "failed": "Thất bại",
+      "closeNote": "Bạn có thể đóng trang này; lô vẫn tiếp tục chạy.",
+      "partialTitle": "Đã xác minh {verified}/{total} mã",
+      "partialText": "Tải các tệp đã xác minh ngay bây giờ, hoặc thử lại {count, plural, other {{n} hàng thất bại}} trước.",
+      "doneTitle": "{count, plural, other {Đã xác minh cả {n} mã}}",
+      "doneText": "Mọi tệp đều giải mã ra đúng nội dung mong đợi.",
+      "doneAfterRetry": "Lần thử lại đã xác minh các hàng còn lại. Các tệp gốc và phiên bản mẫu không thay đổi.",
+      "verifiedFiles": "Tệp đã xác minh",
+      "retries": "Lần thử lại",
+      "failedTitle": "{count, plural, other {{n} hàng không qua xác minh}}",
+      "retry": "Thử lại các hàng thất bại",
+      "retrying": "Đang bắt đầu thử lại…",
+      "sheetRow": "Hàng {row}",
+      "retryNote": "Thử lại chỉ kết xuất các hàng này với mẫu rev {revision}. {verified} tệp đã xác minh vẫn giữ nguyên.",
+      "retryFailed": "Không bắt đầu được lần thử lại. Hãy thử lại.",
+      "download": "Tải xuống",
+      "partialBadge": "Một phần",
+      "completeBadge": "Hoàn tất",
+      "zipPartial": "{files}/{total} tệp kèm manifest.csv. Tệp manifest liệt kê mọi hàng, kể cả các hàng thất bại.",
+      "zipComplete": "Tất cả {files} tệp kèm manifest.csv.",
+      "downloadPartial": "Tải ZIP một phần · {files} tệp",
+      "downloadZip": "Tải ZIP · {files} tệp",
+      "zipPreparing": "Đang chuẩn bị tệp ZIP.",
+      "runAgain": "Chạy lô khác với mẫu này",
+      "newerRevision": "Mẫu đã có phiên bản mới hơn (rev {revision}); lô mới sẽ dùng phiên bản đó."
+    },
+    "rowErrors": {
+      "decode_mismatch": "Văn bản giải mã không khớp với nội dung mong đợi",
+      "undecodable": "Không giải mã được ở kích thước in",
+      "decode_failed": "Không kiểm tra được tệp",
+      "render_failed": "Không kết xuất được tệp",
+      "render_size": "Tệp sẽ vượt quá giới hạn xuất",
+      "storage_failed": "Không lưu trữ được tệp",
+      "worker_interrupted": "Quá trình tạo dừng trước khi hàng này hoàn tất",
+      "template_missing": "Phiên bản mẫu không khả dụng",
+      "file_missing": "Thiếu tệp đã lưu khi tạo ZIP",
+      "unknown": "Chưa xác minh"
     }
   }
 }

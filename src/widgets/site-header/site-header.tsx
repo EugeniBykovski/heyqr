@@ -1,4 +1,4 @@
-import { CreditCardIcon, KeyRoundIcon, LayoutGridIcon, TimerIcon } from "lucide-react";
+import { CreditCardIcon, KeyRoundIcon, LayersIcon, LayoutGridIcon, TimerIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { SignOutItem } from "@/features/auth";
 import { LanguageSwitch } from "@/features/language-switch";
@@ -41,6 +41,7 @@ export async function SiteHeader() {
     ...(user
       ? [
           { href: "/dashboard", label: t("myCodes") },
+          { href: "/batch", label: t("batch") },
           ...(trialItem ? [{ href: "/dashboard/trial", label: t("trial") }] : []),
           { href: "/dashboard/billing", label: t("billing") },
           { href: "/dashboard/api-keys", label: t("apiKeys") },
@@ -83,6 +84,12 @@ export async function SiteHeader() {
                   <Link href="/dashboard">
                     <LayoutGridIcon aria-hidden />
                     {t("myCodes")}
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link href="/batch">
+                    <LayersIcon aria-hidden />
+                    {t("batch")}
                   </Link>
                 </DropdownMenuItem>
                 {trialItem ? (

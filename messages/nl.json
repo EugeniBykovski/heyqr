@@ -26,7 +26,8 @@
     "trial": "Gratis proefperiode",
     "apiKeys": "API-sleutels",
     "developers": "API voor ontwikkelaars",
-    "developersShort": "API"
+    "developersShort": "API",
+    "batch": "Batch Studio"
   },
   "payment": {
     "title": "Zo werkt betalen",
@@ -5264,6 +5265,300 @@
       "title": "Nog geen Café Kit",
       "text": "Henny maakt er in ongeveer vijf minuten een voor je: een tafelstandaard, een raamsticker en een toonbankkaart, die allemaal één menukaart openen die je altijd kunt aanpassen.",
       "alt": "Henny, de pup van HeyQR"
+    }
+  },
+  "batch": {
+    "title": "Batch Studio",
+    "lead": "Maak van een spreadsheet honderden printklare QR-labels met één opgeslagen ontwerp.",
+    "newBatch": "Nieuwe batch",
+    "empty": {
+      "title": "Nog geen batches",
+      "text": "Ontwerp één keer een label en upload daarna een CSV of plak uit Excel. Elke rij wordt een eigen QR-code, gecontroleerd door te decoderen voordat je downloadt.",
+      "point1": "Statische QR met een URL of platte tekst",
+      "point2": "SVG of PNG op printformaat, één ZIP met manifest.csv",
+      "cta": "Maak je eerste sjabloon",
+      "how": "Ontwerp het label in de QR-editor en kies daarna “Opslaan als batchsjabloon” in de stap Ontwerp."
+    },
+    "templates": {
+      "title": "Opgeslagen sjablonen",
+      "preview": "Voorbeeld van {name}",
+      "meta": "rev {revision} · {size} · bewerkt {date} · {runs, plural, one {# run} other {# runs}}",
+      "text": "Platte tekst: {content}",
+      "run": "Nog een batch starten",
+      "edit": "Sjabloon bewerken"
+    },
+    "history": {
+      "title": "Batchgeschiedenis",
+      "number": "B-{number}",
+      "template": "{name} · rev {revision}",
+      "running": "Bezig · {processed} van {total}",
+      "verified": "{n} gecontroleerd",
+      "failed": "{n} mislukt",
+      "zip": "ZIP",
+      "open": "Openen"
+    },
+    "template": {
+      "defaultName": "Productlabel",
+      "title": "Opslaan als batchsjabloon",
+      "reviseTitle": "Sjabloon opslaan als rev {revision}",
+      "lead": "Variabelen worden voor elke rij gevuld vanuit je spreadsheet. Eén ontwerp, één rij = één label.",
+      "name": "Naam van het sjabloon",
+      "kind": "QR-inhoud",
+      "kinds": {
+        "url": "URL met variabelen",
+        "text": "Platte tekst"
+      },
+      "contentText": "Tekst in de code",
+      "contentUrl": "URL",
+      "contentTextHint": "De code bevat alleen de tekst, zoals 000124. Telefoons tonen het als tekst; scanners lezen het als serienummer.",
+      "contentUrlHint": "Rij 000124 opent {url}.",
+      "insert": "ID-variabele invoegen in {field}",
+      "filename": "Bestandsnaam",
+      "filenameHint": "Moet de ID-variabele bevatten. De extensie volgt het formaat dat je kiest wanneer je de batch start: {svg} of {png}.",
+      "captionUses": "Geprint bijschrift: “{caption}” uit dit ontwerp. Variabelen erin worden voor elke rij gevuld.",
+      "captionNone": "Dit ontwerp heeft geen bijschrift. Voeg er een toe in de editor om tekst zoals een serienummer onder elke code te printen.",
+      "previewTitle": "Voorbeeldrijen",
+      "previewLabel": "Labelvoorbeeld voor {id}",
+      "previewHint": "Deze labels gebruiken de ID’s 000124, 000125 en 000126. Echte waarden komen uit je bestand.",
+      "save": "Sjabloon opslaan",
+      "saveRevision": "Nieuwe revisie opslaan",
+      "saving": "Opslaan…",
+      "cancel": "Annuleren",
+      "close": "Sluiten",
+      "signIn": "Log in om batchsjablonen op te slaan.",
+      "failed": "Het sjabloon kon niet worden opgeslagen. Probeer het opnieuw.",
+      "saved": "Sjabloon opgeslagen als rev {revision}.",
+      "revised": "Sjabloon opgeslagen als rev {revision}. Eerdere batches behouden de revisie die ze gebruikten.",
+      "runBatch": "Batch starten",
+      "cardTitle": "Batchsjabloon",
+      "cardTitleEdit": "{name} · rev {revision}",
+      "cardText": "Gebruik dit ontwerp in Batch Studio voor een hele spreadsheet aan labels.",
+      "open": "Opslaan als batchsjabloon",
+      "errors": {
+        "name_empty": "Vul een naam voor het sjabloon in.",
+        "name_too_long": "Gebruik maximaal 60 tekens.",
+        "content_empty": "Vul de QR-inhoud in.",
+        "content_invalid_url": "Dit levert geen websiteadres op. Begin met https:// en zet variabelen in het pad.",
+        "filename_needs_id": "Elk bestand heeft een unieke naam nodig. Voeg de ID-variabele toe aan de bestandsnaam.",
+        "filename_invalid": "Bestandsnamen mogen geen / \\ : * ? \" < > | bevatten",
+        "too_many_variables": "Gebruik maximaal 8 variabelen."
+      },
+      "backToStudio": "Batch Studio",
+      "bar": "Batchsjabloon · {name} · rev {revision}",
+      "unsaved": "Niet-opgeslagen wijzigingen",
+      "savedBadge": "Opgeslagen",
+      "sampleHint": "Het voorbeeld toont rij {id}.",
+      "editorHint": "Je bewerkt een batchsjabloon. Opslaan maakt een nieuwe revisie.",
+      "editTitle": "Batchsjabloon bewerken"
+    },
+    "wizard": {
+      "pageTitle": "Nieuwe batch",
+      "back": "Batch Studio",
+      "templateRev": "{name} · rev {revision}",
+      "steps": {
+        "label": "Batchstappen",
+        "done": "Klaar:",
+        "template": "Sjabloon",
+        "import": "Importeren",
+        "map": "Kolommen",
+        "check": "Controle",
+        "review": "Overzicht"
+      },
+      "template": {
+        "title": "Kies een sjabloon",
+        "lead": "Het ontwerp, de QR-inhoud, het bijschrift en het bestandsnaampatroon komen uit het sjabloon.",
+        "meta": "rev {revision} · {size} · {runs, plural, one {# run} other {# runs}}",
+        "new": "Nieuw sjabloon",
+        "newHint": "Opent de QR-editor",
+        "next": "Verder naar importeren"
+      },
+      "import": {
+        "title": "Importeer je rijen",
+        "lead": "Eén rij per label. Elke waarde wordt als tekst gelezen, dus <b>000124</b> blijft 000124.",
+        "method": "Importmethode",
+        "csv": "CSV uploaden",
+        "paste": "Plakken uit Excel",
+        "csvTitle": "Een CSV uploaden",
+        "csvHint": "UTF-8, komma of puntkomma, eerste rij is de kop · maximaal {max} rijen",
+        "pasteLabel": "Plakken uit Excel of Google Sheets",
+        "pasteHint": "Kopieer de cellen inclusief de koprij. Excel kopieert wat de cel toont, dus controleer of voorloopnullen zichtbaar zijn in het blad.",
+        "pastedName": "Geplakte rijen",
+        "read": "Geplakte rijen inlezen"
+      },
+      "readErrors": {
+        "empty": "Er valt niets in te lezen. Voeg een koprij en minstens één rij toe.",
+        "no_rows": "Er is alleen een koprij gevonden. Voeg er minstens één rij onder toe.",
+        "unclosed_quote": "Een cel tussen aanhalingstekens wordt nooit afgesloten. Controleer de aanhalingstekens in het bestand.",
+        "duplicate_column": "Twee kolommen hebben dezelfde naam. Hernoem er een in de koprij.",
+        "empty_column": "Een kolom in de koprij heeft geen naam.",
+        "too_many_rows": "Dit bestand heeft {rows} rijen. Een batch kan er maximaal {max} hebben.",
+        "too_big": "Dit bestand is groter dan {mb} MB."
+      },
+      "map": {
+        "title": "Koppel je kolommen",
+        "lead": "{file} · {rows} rijen · kolommen {columns}",
+        "usedIn": "gebruikt in QR-inhoud, bijschrift of bestandsnaam",
+        "column": "Kolom voor {variable}",
+        "missing": "Ontbrekende variabele: {variables} is niet aan een kolom gekoppeld.",
+        "missingHint": "Je bestand heeft {columns}. Kies de kolom met de waarde.",
+        "previewCaption": "Ingevulde waarden van de eerste rijen",
+        "row": "Rij",
+        "payload": "QR-inhoud",
+        "caption": "Bijschrift",
+        "file": "Bestand",
+        "previewNote": "Eerste {shown} van {rows} rijen. Voorloopnullen blijven behouden.",
+        "labels": "Labelvoorbeelden",
+        "labelPreview": "Label voor {id}",
+        "next": "Alle rijen controleren"
+      },
+      "check": {
+        "title": "Rijen controleren",
+        "summary": "{rows} rijen · {valid} klaar{invalid, plural, =0 {} other { · {invalidN} vragen aandacht}}{skipped, plural, =0 {} other { · {skippedN} overgeslagen}}",
+        "filter": "Filteren op probleem",
+        "skipAll": "Alle rijen die aandacht vragen overslaan",
+        "allReady": "Alle {valid} rijen zijn klaar.",
+        "fixSummary": "{skipped, plural, one {# rij} other {# rijen}} overgeslagen, {fixed} opgelost.",
+        "allRows": "Alle rijen",
+        "rowTitle": "Rij {row}",
+        "blank": "(leeg)",
+        "fixId": "De ID van deze rij corrigeren",
+        "save": "Opslaan",
+        "skip": "Deze rij overslaan",
+        "listLabel": "Rijen die aandacht vragen",
+        "row": "Rij {row}",
+        "more": "Nog {n} rijen. Filter op probleem of sla ze over om verder te gaan.",
+        "skippedTitle": "{count, plural, one {# rij overgeslagen} other {# rijen overgeslagen}}",
+        "undoSkip": "Ongedaan maken",
+        "next": "{valid} codes bekijken",
+        "blocked": "Corrigeer of sla de rijen hierboven over om verder te gaan."
+      },
+      "review": {
+        "title": "Controleren en genereren",
+        "lead": "Er wordt niets gegenereerd totdat je de batch start.",
+        "valid": "Geldige codes",
+        "skipped": "Overgeslagen rijen",
+        "type": "QR-type",
+        "types": {
+          "url": "Statisch · URL",
+          "text": "Statisch · platte tekst"
+        },
+        "size": "Printformaat",
+        "template": "Sjabloon",
+        "files": "Bestandsnamen",
+        "format": "Uitvoerformaat",
+        "svg": "SVG · vector",
+        "png": "PNG · 300 dpi",
+        "pngNote": "PNG op 300 dpi voor lay-outs in millimeters (2× voor schermlay-outs).",
+        "svgNote": "SVG behoudt het exacte printformaat en blijft scherp op elke resolutie.",
+        "limits": "Technische limieten",
+        "limitRows": "Rijen per batch",
+        "upTo": "Maximaal {max}",
+        "thisBatch": "Deze batch",
+        "codes": "{count, plural, one {# code} other {{n} codes}}",
+        "limitType": "QR-type",
+        "staticOnly": "Statisch · tekst of URL",
+        "limitFormats": "Formaten",
+        "notInPlans": "Batch Studio staat nog niet in de vergelijking van abonnementen.",
+        "checkedTitle": "Elke code wordt gecontroleerd.",
+        "checkedText": "Na het renderen decoderen we elk bestand zoals een telefooncamera dat doet en vergelijken we het met de verwachte inhoud. Alleen gecontroleerde bestanden komen in de ZIP.",
+        "starting": "Starten…",
+        "generate": "{count, plural, one {# code} other {{n} codes}} genereren",
+        "background": "Loopt op de achtergrond. Je kunt deze pagina sluiten."
+      },
+      "launchErrors": {
+        "rows_invalid": "Sommige rijen zijn gewijzigd en vragen weer aandacht. Ga terug naar Rijen controleren.",
+        "storage_unavailable": "Batchbestanden kunnen nu niet worden opgeslagen. Probeer het later opnieuw.",
+        "not_found": "Deze sjabloonrevisie is niet meer beschikbaar. Kies het sjabloon opnieuw.",
+        "failed": "De batch kon niet worden gestart. Probeer het opnieuw."
+      },
+      "noTemplates": {
+        "title": "Sla eerst een sjabloon op",
+        "text": "Een batch gebruikt een opgeslagen labelontwerp. Ontwerp er een in de QR-editor en kies “Opslaan als batchsjabloon” in de stap Ontwerp.",
+        "cta": "QR-editor openen"
+      }
+    },
+    "issues": {
+      "blank_id": {
+        "label": "Lege ID",
+        "text": "De ID-cel is leeg, dus deze rij zou een label zonder ID opleveren."
+      },
+      "missing_value": {
+        "label": "Ontbrekende waarde",
+        "text": "De cel voor {variable} is leeg in deze rij."
+      },
+      "duplicate_id": {
+        "label": "Dubbele ID",
+        "text": "Deze ID wordt al gebruikt in rij {row}. Twee labels zouden dezelfde ID krijgen."
+      },
+      "invalid_filename": {
+        "label": "Ongeldige bestandsnaam",
+        "text": "Bestandsnamen mogen geen / \\ : * ? \" < > | bevatten of langer zijn dan 120 tekens."
+      },
+      "filename_collision": {
+        "label": "Dubbele bestandsnaam",
+        "text": "{file} is op Windows en macOS hetzelfde bestand als rij {row}, dus het ene zou het andere overschrijven."
+      },
+      "unsupported_content": {
+        "label": "Niet-ondersteunde inhoud",
+        "text": "Deze rij levert geen inhoud op die een Statische QR kan bevatten: een websiteadres zonder spaties, of platte tekst."
+      },
+      "too_long": {
+        "label": "Te lang voor deze lay-out",
+        "text": "De inhoud is {bytes} bytes; deze lay-out kan er maximaal {max} bevatten."
+      },
+      "skipped": {
+        "label": "Overgeslagen",
+        "text": "Deze rij wordt niet gegenereerd."
+      }
+    },
+    "run": {
+      "pageTitle": "Batch",
+      "back": "Batch Studio",
+      "meta": "B-{number} · {name} · rev {revision} · {format}",
+      "runningTitle": "{count, plural, one {# code} other {{n} codes}} genereren…",
+      "runningText": "Sjabloon rev {revision}. Elk bestand wordt na het renderen gedecodeerd en vergeleken met de verwachte inhoud.",
+      "retryingTitle": "Mislukte rijen opnieuw proberen…",
+      "retryingText": "Alleen de mislukte rijen worden opnieuw gerenderd, met sjabloon rev {revision}.",
+      "progress": "Voortgang van de batch",
+      "processed": "Verwerkt",
+      "verified": "Gecontroleerd",
+      "failed": "Mislukt",
+      "closeNote": "Je kunt deze pagina sluiten; de batch loopt door.",
+      "partialTitle": "{verified} van {total} codes gecontroleerd",
+      "partialText": "Download nu de gecontroleerde bestanden, of probeer eerst de {count, plural, one {mislukte rij} other {{n} mislukte rijen}} opnieuw.",
+      "doneTitle": "{count, plural, one {De code is gecontroleerd} other {Alle {n} codes gecontroleerd}}",
+      "doneText": "Elk bestand is gedecodeerd naar de verwachte inhoud.",
+      "doneAfterRetry": "De nieuwe poging heeft de resterende rijen gecontroleerd. De oorspronkelijke bestanden en de sjabloonrevisie zijn ongewijzigd.",
+      "verifiedFiles": "Gecontroleerde bestanden",
+      "retries": "Nieuwe pogingen",
+      "failedTitle": "{count, plural, one {# rij niet door de controle} other {{n} rijen niet door de controle}}",
+      "retry": "Mislukte rijen opnieuw proberen",
+      "retrying": "Nieuwe poging starten…",
+      "sheetRow": "Rij {row}",
+      "retryNote": "Een nieuwe poging rendert alleen deze rijen met sjabloon rev {revision}. De {verified} gecontroleerde bestanden blijven precies zoals ze zijn.",
+      "retryFailed": "De nieuwe poging kon niet worden gestart. Probeer het opnieuw.",
+      "download": "Downloaden",
+      "partialBadge": "Gedeeltelijk",
+      "completeBadge": "Compleet",
+      "zipPartial": "{files} van {total} bestanden plus manifest.csv. Het manifest vermeldt elke rij, ook de mislukte.",
+      "zipComplete": "Alle {files} bestanden plus manifest.csv.",
+      "downloadPartial": "Gedeeltelijke ZIP downloaden · {files} bestanden",
+      "downloadZip": "ZIP downloaden · {files} bestanden",
+      "zipPreparing": "De ZIP wordt voorbereid.",
+      "runAgain": "Nog een batch starten met dit sjabloon",
+      "newerRevision": "Het sjabloon heeft een nieuwere revisie (rev {revision}); een nieuwe batch gebruikt die."
+    },
+    "rowErrors": {
+      "decode_mismatch": "De gedecodeerde tekst kwam niet overeen met de verwachte inhoud",
+      "undecodable": "Kon niet worden gedecodeerd op printformaat",
+      "decode_failed": "Het bestand kon niet worden gecontroleerd",
+      "render_failed": "Het bestand kon niet worden gerenderd",
+      "render_size": "Het bestand zou groter worden dan de exportlimiet",
+      "storage_failed": "Het bestand kon niet worden opgeslagen",
+      "worker_interrupted": "Het genereren stopte voordat deze rij klaar was",
+      "template_missing": "De sjabloonrevisie is niet beschikbaar",
+      "file_missing": "Het opgeslagen bestand ontbrak toen de ZIP werd gemaakt",
+      "unknown": "Niet gecontroleerd"
     }
   }
 }

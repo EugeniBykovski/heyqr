@@ -26,7 +26,8 @@
     "trial": "Kostenlos testen",
     "apiKeys": "API-Schlüssel",
     "developers": "API für Entwickler",
-    "developersShort": "API"
+    "developersShort": "API",
+    "batch": "Batch Studio"
   },
   "payment": {
     "title": "So funktioniert die Zahlung",
@@ -5268,6 +5269,300 @@
       "title": "Noch kein Café Kit",
       "text": "Henny stellt dir in etwa fünf Minuten eins zusammen: einen Tischaufsteller, einen Fensteraufkleber und eine Thekenkarte, die alle eine Speisekarte öffnen, die du jederzeit ändern kannst.",
       "alt": "Henny, der HeyQR-Welpe"
+    }
+  },
+  "batch": {
+    "title": "Batch Studio",
+    "lead": "Mach aus einer Tabelle Hunderte druckfertige QR-Etiketten mit einem gespeicherten Design.",
+    "newBatch": "Neuer Batch",
+    "empty": {
+      "title": "Noch keine Batches",
+      "text": "Gestalte ein Etikett einmal und lade dann eine CSV hoch oder füge Daten aus Excel ein. Jede Zeile wird zu einem eigenen QR-Code, der vor dem Download per Dekodierung geprüft wird.",
+      "point1": "Statischer QR-Code mit URL oder reinem Text",
+      "point2": "SVG oder PNG in Druckgröße, ein ZIP mit manifest.csv",
+      "cta": "Erste Vorlage erstellen",
+      "how": "Gestalte das Etikett im QR-Editor und wähle dann im Schritt Design „Als Batch-Vorlage speichern“."
+    },
+    "templates": {
+      "title": "Gespeicherte Vorlagen",
+      "preview": "Vorschau von {name}",
+      "meta": "Rev. {revision} · {size} · bearbeitet {date} · {runs, plural, one {# Durchlauf} other {# Durchläufe}}",
+      "text": "Reiner Text: {content}",
+      "run": "Weiteren Batch starten",
+      "edit": "Vorlage bearbeiten"
+    },
+    "history": {
+      "title": "Batch-Verlauf",
+      "number": "B-{number}",
+      "template": "{name} · Rev. {revision}",
+      "running": "Läuft · {processed} von {total}",
+      "verified": "{n} geprüft",
+      "failed": "{n} fehlgeschlagen",
+      "zip": "ZIP",
+      "open": "Öffnen"
+    },
+    "template": {
+      "defaultName": "Produktetikett",
+      "title": "Als Batch-Vorlage speichern",
+      "reviseTitle": "Vorlage als Rev. {revision} speichern",
+      "lead": "Variablen werden für jede Zeile aus deiner Tabelle befüllt. Ein Design, eine Zeile = ein Etikett.",
+      "name": "Name der Vorlage",
+      "kind": "QR-Inhalt",
+      "kinds": {
+        "url": "URL mit Variablen",
+        "text": "Reiner Text"
+      },
+      "contentText": "Text im Code",
+      "contentUrl": "URL",
+      "contentTextHint": "Der Code enthält nur den Text, etwa 000124. Smartphones zeigen ihn als Text an, Scanner lesen ihn als Seriennummer.",
+      "contentUrlHint": "Zeile 000124 öffnet {url}.",
+      "insert": "ID-Variable in {field} einfügen",
+      "filename": "Dateiname der Ausgabe",
+      "filenameHint": "Muss die ID-Variable enthalten. Die Endung richtet sich nach dem Format, das du beim Start des Batches wählst: {svg} oder {png}.",
+      "captionUses": "Gedruckte Beschriftung: „{caption}“ aus diesem Design. Variablen darin werden für jede Zeile befüllt.",
+      "captionNone": "Dieses Design hat keine Beschriftung. Füge im Editor eine hinzu, um Text wie eine Seriennummer unter jeden Code zu drucken.",
+      "previewTitle": "Vorschauzeilen",
+      "previewLabel": "Etikettvorschau für {id}",
+      "previewHint": "Diese Etiketten verwenden die IDs 000124, 000125 und 000126. Die echten Werte kommen aus deiner Datei.",
+      "save": "Vorlage speichern",
+      "saveRevision": "Neue Revision speichern",
+      "saving": "Wird gespeichert…",
+      "cancel": "Abbrechen",
+      "close": "Schließen",
+      "signIn": "Melde dich an, um Batch-Vorlagen zu speichern.",
+      "failed": "Die Vorlage konnte nicht gespeichert werden. Versuch es noch einmal.",
+      "saved": "Vorlage als Rev. {revision} gespeichert.",
+      "revised": "Vorlage als Rev. {revision} gespeichert. Frühere Batches behalten die Revision, die sie verwendet haben.",
+      "runBatch": "Batch starten",
+      "cardTitle": "Batch-Vorlage",
+      "cardTitleEdit": "{name} · Rev. {revision}",
+      "cardText": "Verwende dieses Design in Batch Studio für eine ganze Tabelle voller Etiketten.",
+      "open": "Als Batch-Vorlage speichern",
+      "errors": {
+        "name_empty": "Gib einen Namen für die Vorlage ein.",
+        "name_too_long": "Verwende höchstens 60 Zeichen.",
+        "content_empty": "Gib den QR-Inhalt ein.",
+        "content_invalid_url": "Daraus entsteht keine Webadresse. Beginne mit https:// und setze Variablen in den Pfad.",
+        "filename_needs_id": "Jede Datei braucht einen eindeutigen Namen. Füge die ID-Variable zum Dateinamen hinzu.",
+        "filename_invalid": "Dateinamen dürfen / \\ : * ? \" < > | nicht enthalten",
+        "too_many_variables": "Verwende höchstens 8 Variablen."
+      },
+      "backToStudio": "Batch Studio",
+      "bar": "Batch-Vorlage · {name} · Rev. {revision}",
+      "unsaved": "Ungespeicherte Änderungen",
+      "savedBadge": "Gespeichert",
+      "sampleHint": "Die Vorschau zeigt Zeile {id}.",
+      "editorHint": "Du bearbeitest eine Batch-Vorlage. Beim Speichern entsteht eine neue Revision.",
+      "editTitle": "Batch-Vorlage bearbeiten"
+    },
+    "wizard": {
+      "pageTitle": "Neuer Batch",
+      "back": "Batch Studio",
+      "templateRev": "{name} · Rev. {revision}",
+      "steps": {
+        "label": "Batch-Schritte",
+        "done": "Erledigt:",
+        "template": "Vorlage",
+        "import": "Import",
+        "map": "Spalten",
+        "check": "Prüfen",
+        "review": "Übersicht"
+      },
+      "template": {
+        "title": "Vorlage wählen",
+        "lead": "Design, QR-Inhalt, Beschriftung und Dateinamensmuster kommen aus der Vorlage.",
+        "meta": "Rev. {revision} · {size} · {runs, plural, one {# Durchlauf} other {# Durchläufe}}",
+        "new": "Neue Vorlage",
+        "newHint": "Öffnet den QR-Editor",
+        "next": "Weiter zum Import"
+      },
+      "import": {
+        "title": "Zeilen importieren",
+        "lead": "Eine Zeile pro Etikett. Jeder Wert wird als Text gelesen, <b>000124</b> bleibt also 000124.",
+        "method": "Importmethode",
+        "csv": "CSV hochladen",
+        "paste": "Aus Excel einfügen",
+        "csvTitle": "CSV hochladen",
+        "csvHint": "UTF-8, Komma oder Semikolon, erste Zeile ist die Kopfzeile · bis zu {max} Zeilen",
+        "pasteLabel": "Aus Excel oder Google Sheets einfügen",
+        "pasteHint": "Kopiere die Zellen inklusive Kopfzeile. Excel kopiert, was die Zelle anzeigt, also prüf, ob führende Nullen in der Tabelle sichtbar sind.",
+        "pastedName": "Eingefügte Zeilen",
+        "read": "Eingefügte Zeilen einlesen"
+      },
+      "readErrors": {
+        "empty": "Es gibt nichts zu lesen. Füge eine Kopfzeile und mindestens eine Zeile hinzu.",
+        "no_rows": "Es wurde nur eine Kopfzeile gefunden. Füge darunter mindestens eine Zeile hinzu.",
+        "unclosed_quote": "Eine Zelle in Anführungszeichen wird nie geschlossen. Prüf die Anführungszeichen in der Datei.",
+        "duplicate_column": "Zwei Spalten haben denselben Namen. Benenne eine in der Kopfzeile um.",
+        "empty_column": "Eine Spalte in der Kopfzeile hat keinen Namen.",
+        "too_many_rows": "Diese Datei hat {rows} Zeilen. Ein Batch kann bis zu {max} haben.",
+        "too_big": "Diese Datei ist größer als {mb} MB."
+      },
+      "map": {
+        "title": "Spalten zuordnen",
+        "lead": "{file} · {rows} Zeilen · Spalten {columns}",
+        "usedIn": "verwendet in QR-Inhalt, Beschriftung oder Dateiname",
+        "column": "Spalte für {variable}",
+        "missing": "Fehlende Variable: {variables} ist keiner Spalte zugeordnet.",
+        "missingHint": "Deine Datei hat {columns}. Wähle die Spalte, die den Wert enthält.",
+        "previewCaption": "Aufgelöste Werte der ersten Zeilen",
+        "row": "Zeile",
+        "payload": "QR-Inhalt",
+        "caption": "Beschriftung",
+        "file": "Datei",
+        "previewNote": "Erste {shown} von {rows} Zeilen. Führende Nullen bleiben erhalten.",
+        "labels": "Etikettvorschauen",
+        "labelPreview": "Etikett für {id}",
+        "next": "Alle Zeilen prüfen"
+      },
+      "check": {
+        "title": "Zeilen prüfen",
+        "summary": "{rows} Zeilen · {valid} bereit{invalid, plural, =0 {} other { · {invalidN} brauchen Aufmerksamkeit}}{skipped, plural, =0 {} other { · {skippedN} übersprungen}}",
+        "filter": "Nach Problem filtern",
+        "skipAll": "Alle Zeilen überspringen, die Aufmerksamkeit brauchen",
+        "allReady": "Alle {valid} Zeilen sind bereit.",
+        "fixSummary": "{skipped, plural, one {# Zeile} other {# Zeilen}} übersprungen, {fixed} korrigiert.",
+        "allRows": "Alle Zeilen",
+        "rowTitle": "Zeile {row}",
+        "blank": "(leer)",
+        "fixId": "ID für diese Zeile korrigieren",
+        "save": "Speichern",
+        "skip": "Diese Zeile überspringen",
+        "listLabel": "Zeilen, die Aufmerksamkeit brauchen",
+        "row": "Zeile {row}",
+        "more": "{n} weitere Zeilen. Filtere nach Problem oder überspringe sie, um fortzufahren.",
+        "skippedTitle": "{count, plural, one {# Zeile übersprungen} other {# Zeilen übersprungen}}",
+        "undoSkip": "Rückgängig",
+        "next": "{valid} Codes prüfen",
+        "blocked": "Korrigiere oder überspringe die Zeilen oben, um fortzufahren."
+      },
+      "review": {
+        "title": "Prüfen und erstellen",
+        "lead": "Es wird nichts erstellt, bevor du den Batch startest.",
+        "valid": "Gültige Codes",
+        "skipped": "Übersprungene Zeilen",
+        "type": "QR-Typ",
+        "types": {
+          "url": "Statisch · URL",
+          "text": "Statisch · reiner Text"
+        },
+        "size": "Druckgröße",
+        "template": "Vorlage",
+        "files": "Dateinamen",
+        "format": "Ausgabeformat",
+        "svg": "SVG · Vektor",
+        "png": "PNG · 300 dpi",
+        "pngNote": "PNG mit 300 dpi für Layouts in Millimetern (2× für Bildschirmlayouts).",
+        "svgNote": "SVG behält die exakte Druckgröße und bleibt in jeder Auflösung scharf.",
+        "limits": "Technische Grenzen",
+        "limitRows": "Zeilen pro Batch",
+        "upTo": "Bis zu {max}",
+        "thisBatch": "Dieser Batch",
+        "codes": "{count, plural, one {# Code} other {{n} Codes}}",
+        "limitType": "QR-Typ",
+        "staticOnly": "Statisch · Text oder URL",
+        "limitFormats": "Formate",
+        "notInPlans": "Batch Studio ist noch nicht Teil des Tarifvergleichs.",
+        "checkedTitle": "Jeder Code wird geprüft.",
+        "checkedText": "Nach dem Rendern dekodieren wir jede Datei so, wie es eine Smartphone-Kamera tut, und vergleichen sie mit dem erwarteten Inhalt. Nur geprüfte Dateien kommen ins ZIP.",
+        "starting": "Wird gestartet…",
+        "generate": "{count, plural, one {# Code erstellen} other {{n} Codes erstellen}}",
+        "background": "Läuft im Hintergrund. Du kannst diese Seite schließen."
+      },
+      "launchErrors": {
+        "rows_invalid": "Einige Zeilen haben sich geändert und brauchen wieder Aufmerksamkeit. Geh zurück zu Zeilen prüfen.",
+        "storage_unavailable": "Batch-Dateien können gerade nicht gespeichert werden. Versuch es später noch einmal.",
+        "not_found": "Diese Revision der Vorlage ist nicht mehr verfügbar. Wähle die Vorlage erneut.",
+        "failed": "Der Batch konnte nicht gestartet werden. Versuch es noch einmal."
+      },
+      "noTemplates": {
+        "title": "Speichere zuerst eine Vorlage",
+        "text": "Ein Batch verwendet ein gespeichertes Etikettdesign. Gestalte eines im QR-Editor und wähle im Schritt Design „Als Batch-Vorlage speichern“.",
+        "cta": "QR-Editor öffnen"
+      }
+    },
+    "issues": {
+      "blank_id": {
+        "label": "Leere ID",
+        "text": "Die ID-Zelle ist leer, daher würde diese Zeile ein Etikett ohne ID ergeben."
+      },
+      "missing_value": {
+        "label": "Fehlender Wert",
+        "text": "Die Zelle für {variable} ist in dieser Zeile leer."
+      },
+      "duplicate_id": {
+        "label": "Doppelte ID",
+        "text": "Diese ID wird bereits in Zeile {row} verwendet. Zwei Etiketten hätten dieselbe ID."
+      },
+      "invalid_filename": {
+        "label": "Ungültiger Dateiname",
+        "text": "Dateinamen dürfen / \\ : * ? \" < > | nicht enthalten und nicht länger als 120 Zeichen sein."
+      },
+      "filename_collision": {
+        "label": "Dateinamenskonflikt",
+        "text": "{file} ist unter Windows und macOS dieselbe Datei wie in Zeile {row}, daher würde eine die andere überschreiben."
+      },
+      "unsupported_content": {
+        "label": "Nicht unterstützter Inhalt",
+        "text": "Diese Zeile ergibt keinen Inhalt, den ein statischer QR-Code aufnehmen kann: eine Webadresse ohne Leerzeichen oder reinen Text."
+      },
+      "too_long": {
+        "label": "Zu lang für dieses Layout",
+        "text": "Der Inhalt hat {bytes} Byte; dieses Layout fasst bis zu {max}."
+      },
+      "skipped": {
+        "label": "Übersprungen",
+        "text": "Diese Zeile wird nicht erstellt."
+      }
+    },
+    "run": {
+      "pageTitle": "Batch",
+      "back": "Batch Studio",
+      "meta": "B-{number} · {name} · Rev. {revision} · {format}",
+      "runningTitle": "{count, plural, one {# Code wird erstellt…} other {{n} Codes werden erstellt…}}",
+      "runningText": "Vorlage Rev. {revision}. Jede Datei wird nach dem Rendern dekodiert und mit ihrem erwarteten Inhalt verglichen.",
+      "retryingTitle": "Fehlgeschlagene Zeilen werden wiederholt…",
+      "retryingText": "Nur die fehlgeschlagenen Zeilen werden erneut gerendert, mit Vorlage Rev. {revision}.",
+      "progress": "Batch-Fortschritt",
+      "processed": "Verarbeitet",
+      "verified": "Geprüft",
+      "failed": "Fehlgeschlagen",
+      "closeNote": "Du kannst diese Seite schließen; der Batch läuft weiter.",
+      "partialTitle": "{verified} von {total} Codes geprüft",
+      "partialText": "Lade die geprüften Dateien jetzt herunter oder wiederhole zuerst {count, plural, one {die fehlgeschlagene Zeile} other {die {n} fehlgeschlagenen Zeilen}}.",
+      "doneTitle": "{count, plural, one {Der Code ist geprüft} other {Alle {n} Codes geprüft}}",
+      "doneText": "Jede Datei wurde zu ihrem erwarteten Inhalt dekodiert.",
+      "doneAfterRetry": "Die Wiederholung hat die restlichen Zeilen geprüft. Die ursprünglichen Dateien und die Revision der Vorlage bleiben unverändert.",
+      "verifiedFiles": "Geprüfte Dateien",
+      "retries": "Wiederholungen",
+      "failedTitle": "{count, plural, one {# Zeile hat die Prüfung nicht bestanden} other {{n} Zeilen haben die Prüfung nicht bestanden}}",
+      "retry": "Fehlgeschlagene Zeilen wiederholen",
+      "retrying": "Wiederholung wird gestartet…",
+      "sheetRow": "Zeile {row}",
+      "retryNote": "Die Wiederholung rendert nur diese Zeilen mit Vorlage Rev. {revision}. Die {verified} geprüften Dateien bleiben genau so, wie sie sind.",
+      "retryFailed": "Die Wiederholung konnte nicht gestartet werden. Versuch es noch einmal.",
+      "download": "Herunterladen",
+      "partialBadge": "Teilweise",
+      "completeBadge": "Vollständig",
+      "zipPartial": "{files} von {total} Dateien plus manifest.csv. Das Manifest listet jede Zeile auf, auch die fehlgeschlagenen.",
+      "zipComplete": "Alle {files} Dateien plus manifest.csv.",
+      "downloadPartial": "Teil-ZIP herunterladen · {files} Dateien",
+      "downloadZip": "ZIP herunterladen · {files} Dateien",
+      "zipPreparing": "Das ZIP wird vorbereitet.",
+      "runAgain": "Weiteren Batch mit dieser Vorlage starten",
+      "newerRevision": "Die Vorlage hat eine neuere Revision (Rev. {revision}); ein neuer Batch verwendet sie."
+    },
+    "rowErrors": {
+      "decode_mismatch": "Der dekodierte Text stimmte nicht mit dem erwarteten Inhalt überein",
+      "undecodable": "Konnte in Druckgröße nicht dekodiert werden",
+      "decode_failed": "Die Datei konnte nicht geprüft werden",
+      "render_failed": "Die Datei konnte nicht gerendert werden",
+      "render_size": "Die Datei wäre größer als das Exportlimit",
+      "storage_failed": "Die Datei konnte nicht gespeichert werden",
+      "worker_interrupted": "Die Erstellung wurde abgebrochen, bevor diese Zeile fertig war",
+      "template_missing": "Die Revision der Vorlage ist nicht verfügbar",
+      "file_missing": "Die gespeicherte Datei fehlte, als das ZIP erstellt wurde",
+      "unknown": "Nicht geprüft"
     }
   }
 }

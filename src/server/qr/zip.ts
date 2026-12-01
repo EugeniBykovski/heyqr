@@ -1,3 +1,7 @@
+import { asciiEntryName } from "../../shared/lib/zip-name";
+
+export { asciiEntryName };
+
 /*
  * A minimal ZIP writer (stored entries, no compression): PNG and SVG files are already compact, and this keeps
  * "Download all" (design 4.3) free of another dependency. Plain module so tests read back what the route sends.
@@ -18,73 +22,76 @@ export function crc32(data: Uint8Array): number {
   return (c ^ 0xffffffff) >>> 0;
 }
 
-/** A ZIP archive of the given files (names are UTF-8; each name should be unique). */
-export function zipFiles(files: { name: string; data: Uint8Array }[], now = new Date()): Buffer {
-  const dosTime = ((now.getHours() << 11) | (now.getMinutes() << 5) | Math.floor(now.getSeconds() / 2)) & 0xffff;
-  const dosDate = (((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate()) & 0xffff;
-  const locals: Buffer[] = [];
-  const centrals: Buffer[] = [];
-  let offset = 0;
-  for (const f of files) {
-    const name = Buffer.from(f.name, "utf8");
-    const crc = crc32(f.data);
+const dosStamp = (now: Date) => ({
+  time: ((now.getHours() << 11) | (now.getMinutes() << 5) | Math.floor(now.getSeconds() / 2)) & 0xffff,
+  date: (((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate()) & 0xffff,
+});
+
+/**
+ * HEY-213: the same ZIP, written entry by entry, so a large archive (a Batch Studio run of thousands of labels) streams
+ * to storage instead of being held in memory twice. `entry` returns the bytes to write for one file; `end` the central
+ * directory. Stored entries; up to 65,535 entries and 4 GB (no ZIP64), which the callers' limits stay well under.
+ */
+export class ZipWriter {
+  private offset = 0;
+  private readonly centrals: Buffer[] = [];
+  private count = 0;
+  private readonly stamp: { time: number; date: number };
+
+  constructor(now = new Date()) {
+    this.stamp = dosStamp(now);
+  }
+
+  entry(fileName: string, data: Uint8Array): Buffer[] {
+    const name = Buffer.from(fileName, "utf8");
+    const crc = crc32(data);
     const local = Buffer.alloc(30);
     local.writeUInt32LE(0x04034b50, 0);
     local.writeUInt16LE(20, 4);
     local.writeUInt16LE(0x0800, 6); // UTF-8 names
     local.writeUInt16LE(0, 8); // stored
-    local.writeUInt16LE(dosTime, 10);
-    local.writeUInt16LE(dosDate, 12);
+    local.writeUInt16LE(this.stamp.time, 10);
+    local.writeUInt16LE(this.stamp.date, 12);
     local.writeUInt32LE(crc, 14);
-    local.writeUInt32LE(f.data.length, 18);
-    local.writeUInt32LE(f.data.length, 22);
+    local.writeUInt32LE(data.length, 18);
+    local.writeUInt32LE(data.length, 22);
     local.writeUInt16LE(name.length, 26);
-    locals.push(local, name, Buffer.from(f.data));
     const central = Buffer.alloc(46);
     central.writeUInt32LE(0x02014b50, 0);
     central.writeUInt16LE(20, 4);
     central.writeUInt16LE(20, 6);
     central.writeUInt16LE(0x0800, 8);
     central.writeUInt16LE(0, 10);
-    central.writeUInt16LE(dosTime, 12);
-    central.writeUInt16LE(dosDate, 14);
+    central.writeUInt16LE(this.stamp.time, 12);
+    central.writeUInt16LE(this.stamp.date, 14);
     central.writeUInt32LE(crc, 16);
-    central.writeUInt32LE(f.data.length, 20);
-    central.writeUInt32LE(f.data.length, 24);
+    central.writeUInt32LE(data.length, 20);
+    central.writeUInt32LE(data.length, 24);
     central.writeUInt16LE(name.length, 28);
-    central.writeUInt32LE(offset, 42);
-    centrals.push(central, name);
-    offset += 30 + name.length + f.data.length;
+    central.writeUInt32LE(this.offset, 42);
+    this.centrals.push(central, name);
+    this.offset += 30 + name.length + data.length;
+    this.count++;
+    return [local, name, Buffer.from(data.buffer, data.byteOffset, data.byteLength)];
   }
-  const dir = Buffer.concat(centrals);
-  const end = Buffer.alloc(22);
-  end.writeUInt32LE(0x06054b50, 0);
-  end.writeUInt16LE(files.length, 8);
-  end.writeUInt16LE(files.length, 10);
-  end.writeUInt32LE(dir.length, 12);
-  end.writeUInt32LE(offset, 16);
-  return Buffer.concat([...locals, dir, end]);
+
+  end(): Buffer {
+    const dir = Buffer.concat(this.centrals);
+    const end = Buffer.alloc(22);
+    end.writeUInt32LE(0x06054b50, 0);
+    end.writeUInt16LE(this.count, 8);
+    end.writeUInt16LE(this.count, 10);
+    end.writeUInt32LE(dir.length, 12);
+    end.writeUInt32LE(this.offset, 16);
+    return Buffer.concat([dir, end]);
+  }
 }
 
-/**
- * A ZIP entry's file name in plain ASCII ("Little Fern Café Table tent" → "little-fern-cafe-table-tent.png"). The UTF-8
- * flag is right, but command-line extractors at print shops and on macOS (Info-ZIP unzip 6.00) ignore it and fail to
- * create non-ASCII names, so those files never come out. Accents are dropped, other characters become dashes, the
- * extension is kept, and a name with nothing left (all Cyrillic or CJK, say) becomes `fallback`.
- */
-export function asciiEntryName(base: string, ext: string, fallback = "qr-code"): string {
-  const stem = base
-    .normalize("NFKD")
-    .replace(/\p{M}+/gu, "")
-    .replace(/[^A-Za-z0-9.]+/g, "-")
-    // A dot stays only between digits (145.8x145.8mm); any other dot would read as an extension.
-    .replace(/(?<![0-9])\.|\.(?![0-9])/g, "-")
-    .replace(/-+/g, "-")
-    .replace(/^-|-$/g, "")
-    .toLowerCase()
-    .slice(0, 120)
-    .replace(/-$/, "");
-  return `${stem || fallback}.${ext.replace(/[^A-Za-z0-9]/g, "").toLowerCase() || "bin"}`;
+/** A ZIP archive of the given files (names are UTF-8; each name should be unique). */
+export function zipFiles(files: { name: string; data: Uint8Array }[], now = new Date()): Buffer {
+  const zip = new ZipWriter(now);
+  const parts = files.flatMap((f) => zip.entry(f.name, f.data));
+  return Buffer.concat([...parts, zip.end()]);
 }
 
 /**
