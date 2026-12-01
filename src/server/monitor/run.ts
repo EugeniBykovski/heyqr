@@ -147,6 +147,12 @@ export async function alertMessage(job: Pick<EmailJob, "kind">, ctx: Ctx) {
     code: [name, short].filter(Boolean).join(" · "),
     footer: t("footer", { name }),
   };
+  // HEY-217: Henny, from the app's own public files (an absolute URL, as email clients need), below the essentials.
+  const henny = (line: string) => ({
+    src: `${env.NEXT_PUBLIC_APP_URL.replace(/\/$/, "")}/email/henny-head-240.png`,
+    alt: t("henny.alt"),
+    line,
+  });
   if (job.kind === "down") {
     const subject = t("down.subject", { name });
     return {
@@ -166,6 +172,7 @@ export async function alertMessage(job: Pick<EmailJob, "kind">, ctx: Ctx) {
         cta: t("down.cta"),
         url: `${page}?edit=destination#destination`,
         secondary: t("down.secondary"),
+        henny: henny(t("down.henny")),
       }),
     };
   }
@@ -192,6 +199,7 @@ export async function alertMessage(job: Pick<EmailJob, "kind">, ctx: Ctx) {
       cta: t("recovered.cta"),
       url: `${page}#monitor`,
       secondary: t("recovered.secondary"),
+      henny: henny(t("recovered.henny")),
     }),
   };
 }

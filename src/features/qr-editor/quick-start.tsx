@@ -33,7 +33,7 @@ import { Swatch } from "@/shared/ui/swatch";
 import { bareUrl, fromAddressField, schemeOf } from "./address-field";
 import { CaptionField } from "./caption-field";
 import { ContentForm } from "./content-form";
-import { HERO_SQUARE, heroDesign } from "./hero-square";
+import { HERO_SQUARE, heroDesign, isHeroLook } from "./hero-square";
 import { contentErrors } from "./content-validation";
 import { ScanStatus } from "./scan-status";
 import { TooLongNotice } from "./too-long-notice";
@@ -104,13 +104,17 @@ export function QuickStart({ copy, revealLine }: { copy: ReactNode; revealLine: 
   // A website address with spaces is flagged while typing; everything else after the first Continue.
   const shownErrors = tried ? errors : errors.url === "urlSpaces" ? { url: errors.url } : {};
   const layout = useMemo(() => designToLayout(design), [design]);
+  // HEY-217: while the design still has the example's look, the stage draws it as a sticker: the code on its panel, the
+  // caption in the shell's footer. The scan check below always runs on exactly what is drawn.
+  const sticker = isHeroLook(design);
+  const shown = useMemo(() => (sticker ? designToLayout({ ...design, preset: "qr" }) : layout), [sticker, design, layout]);
   // Same rule as the editor (HEY-24): capacity is checked on what the code would actually hold.
   const encoded =
     design.model === "dynamic" ? previewShortLink(env.NEXT_PUBLIC_SHORT_LINK_BASE) : encodePayload(directContent(design.content));
   const capacity = useMemo(() => layoutCapacity(layout, encoded), [layout, encoded]);
   const tooLong = capacity.ok ? null : capacity;
   const value = design.model === "dynamic" || valid || tooLong ? encoded : PLACEHOLDER_VALUE;
-  const scan = useMemo(() => (tooLong ? null : composeShared(layout, value).scan), [layout, value, tooLong]);
+  const scan = useMemo(() => (tooLong ? null : composeShared(shown, value).scan), [shown, value, tooLong]);
   // Nothing typed yet: the stage shows the demo code, which is a complete, scannable code of its own. Only the quick
   // generator's own types (Website, Wi-Fi, Contact) have an empty template to compare with: a restored hosted draft
   // (a Hosted Menu, say) has no direct payload, so it never counts as the demo and directContent isn't asked for one.
@@ -206,16 +210,36 @@ export function QuickStart({ copy, revealLine }: { copy: ReactNode; revealLine: 
               height="clamp(13.75rem, 26cqi, 26rem)"
               className="bg-linear-135 from-(--color-violet-200) via-(--color-violet-50) to-(--color-red-50)"
             >
-              <QrPreview
-                layout={layout}
-                value={value}
-                label={t("previewLabel")}
-                tooLongLabel={tEditor("tooLong.preview")}
-                className="size-full"
-              />
+              {sticker ? (
+                // The print-style sticker: graphite shell, warm-white code panel, dotted divider, white caption.
+                <div className="mx-auto flex aspect-[5/6] h-full max-w-full flex-col gap-[3%] rounded-[12%/10%] bg-(--color-ink-800) p-[5%] shadow-2">
+                  <div className="min-h-0 grow overflow-hidden rounded-[8%]">
+                    <QrPreview
+                      layout={shown}
+                      value={value}
+                      label={t("previewLabel")}
+                      tooLongLabel={tEditor("tooLong.preview")}
+                      className="size-full"
+                    />
+                  </div>
+                  <p className="border-t-2 border-dotted border-inverse-foreground/35 pt-[3%] text-center text-[clamp(1rem,4.2cqi,1.75rem)] leading-tight font-bold [overflow-wrap:anywhere] text-inverse-foreground">
+                    {design.caption.trim() || t("captionDefault")}
+                  </p>
+                </div>
+              ) : (
+                <QrPreview
+                  layout={layout}
+                  value={value}
+                  label={t("previewLabel")}
+                  tooLongLabel={tEditor("tooLong.preview")}
+                  className="size-full"
+                />
+              )}
             </StageCanvas>
             <StageFoot>
-              {scan ? <ScanStatus report={scan} compact /> : null}
+              {/* One status: the bar's badge says "Scan verified"; the footer adds the scan check's own words only when
+                  something needs attention. */}
+              {scan && !scan.ok ? <ScanStatus report={scan} compact /> : null}
               <span className="text-caption text-muted-foreground">{t("realCode")}</span>
             </StageFoot>
           </Stage>

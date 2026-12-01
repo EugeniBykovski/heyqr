@@ -1,4 +1,5 @@
 import { BellRingIcon, CheckIcon, ChevronRightIcon, LinkIcon, MapPinIcon, SmartphoneIcon, UtensilsIcon } from "lucide-react";
+import { getImageProps } from "next/image";
 import { getTranslations } from "next-intl/server";
 import { HostedPage } from "@/entities/hosted-page";
 import { sampleHostedContent } from "@/entities/qr/model/hosted";
@@ -10,6 +11,7 @@ import { cn } from "@/shared/lib/utils";
 import { Badge } from "@/shared/ui/badge";
 import { Button } from "@/shared/ui/button";
 import { demoKit } from "./demo";
+import hennyArt from "./henny-480.webp";
 
 const card = "flex min-w-0 flex-col gap-3 rounded-2xl border border-border bg-surface p-5 shadow-1";
 /** Stable item ids, so the server-rendered example and the browser agree. */
@@ -23,7 +25,16 @@ function stableIds() {
  * paths, what's in the kit with the exact sizes, what keeps working after printing, and the catalog's prices (no Café
  * Kit price: the code's usual price plus one Print Pack).
  */
-export async function CafeKitLanding({ locale, resume }: { locale: string; resume?: { href: string; name: string; step: string } | null }) {
+export async function CafeKitLanding({
+  locale,
+  resume,
+  empty,
+}: {
+  locale: string;
+  resume?: { href: string; name: string; step: string } | null;
+  /** HEY-217: signed in without any kit: Henny's empty state, with both ways to start. */
+  empty?: boolean;
+}) {
   const [t, demo, currency] = await Promise.all([getTranslations("cafeKit"), demoKit(locale), getCurrency()]);
   const sheet = priceSheet(currency);
   const money = (cents: number | null) => formatMoney(cents, currency);
@@ -64,6 +75,7 @@ export async function CafeKitLanding({ locale, resume }: { locale: string; resum
               </Button>
             </div>
           ) : null}
+          {empty ? <EmptyKit title={t("empty.title")} text={t("empty.text")} alt={t("empty.alt")} /> : null}
           <nav aria-label={t("paths.label")} className="flex flex-col gap-3">
             {paths.map(({ href, icon: Icon, title, sub }) => (
               <Link
@@ -179,5 +191,25 @@ export async function CafeKitLanding({ locale, resume }: { locale: string; resum
         </ul>
       </section>
     </div>
+  );
+}
+
+/**
+ * HEY-217 design "Café Kit empty state" (MO217-01): Henny, compact, with one line on what the kit is. The two ways to
+ * start are the page's own entry links right below, so the next action is never only in the picture.
+ */
+function EmptyKit({ title, text, alt }: { title: string; text: string; alt: string }) {
+  const { props: image } = getImageProps({ src: hennyArt, alt, width: 96, sizes: "96px" });
+  return (
+    <section aria-labelledby="kit-empty" className="flex items-center gap-4 rounded-xl border border-border bg-surface p-4 shadow-1">
+      {/* eslint-disable-next-line @next/next/no-img-element -- props come from next/image's getImageProps (optimized srcset). */}
+      <img {...image} alt={image.alt} className="h-auto w-18 shrink-0 sm:w-24" decoding="async" />
+      <span className="flex min-w-0 flex-col gap-1">
+        <h2 id="kit-empty" className="text-h3">
+          {title}
+        </h2>
+        <p className="text-caption text-secondary-foreground">{text}</p>
+      </span>
+    </section>
   );
 }

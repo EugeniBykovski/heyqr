@@ -90,9 +90,6 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         }
       />
 
-      {/* Brand campaign: Henny follows the quick generator, for visitors who aren't signed in. */}
-      {session ? null : <HennyShowcase />}
-
       {/* Design 10.1: Explore QR types sits right under the hero. */}
       <section aria-labelledby="home-types" className={section}>
         <SectionHead
@@ -111,6 +108,10 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         />
         <ExploreTypes shortLabel={previewShortLink(env.NEXT_PUBLIC_SHORT_LINK_BASE).replace(/^https?:\/\//, "")} />
       </section>
+
+      {/* HEY-217: the Henny campaign right after Explore QR types (visitors who aren't signed in), so visual, keyboard
+          and screen-reader order are the same at every width. */}
+      {session ? null : <HennyShowcase />}
 
       {/* HEY-212: the Café Kit sits between Explore QR types and My QR codes (design CK-212-02). */}
       <CafeKitHomeSection />

@@ -4826,8 +4826,9 @@
       "since": "{time} · {count} verificações seguidas",
       "printed": "Tudo certo, não precisa reimprimir",
       "body": "Confira a página ou aponte o código para uma página que funcione. Os códigos impressos abrem o novo endereço na hora.",
-      "cta": "Conferir ou alterar o destino",
-      "secondary": "Já resolveu? Verificamos de novo em até 10 minutos e enviamos um e-mail quando funcionar."
+      "cta": "Conferir ou alterar o link",
+      "secondary": "Já resolveu? Verificamos de novo em até 10 minutos e enviamos um e-mail quando funcionar.",
+      "henny": "O Henny está de olho nele."
     },
     "recovered": {
       "subject": "Resolvido: o link “{name}” voltou a funcionar",
@@ -4839,9 +4840,13 @@
       "printed": "Funcionando, nada a mudar",
       "body": "Encerramos o alerta. As leituras durante a queda continuam contando nas suas estatísticas.",
       "cta": "Ver o código",
-      "secondary": "Se isso acontece com frequência, pergunte ao seu provedor de hospedagem sobre a disponibilidade."
+      "secondary": "Se isso acontece com frequência, pergunte ao seu provedor de hospedagem sobre a disponibilidade.",
+      "henny": "Boa notícia do Henny: o link abre e está funcionando."
     },
-    "footer": "Você recebe este e-mail porque o monitoramento do destino faz parte do seu plano para “{name}”, um QR code Dinâmico. HeyQR"
+    "footer": "Você recebe este e-mail porque o monitoramento do destino faz parte do seu plano para “{name}”, um QR code Dinâmico. HeyQR",
+    "henny": {
+      "alt": "Henny, o filhote da HeyQR"
+    }
   },
   "placements": {
     "title": "Locais",
@@ -5255,6 +5260,11 @@
       "library": "Meus QR codes",
       "placements": "Adicionar locais",
       "test": "Testar no seu celular"
+    },
+    "empty": {
+      "title": "Nenhum Café Kit ainda",
+      "text": "O Henny prepara um em cerca de cinco minutos: um display de mesa, um adesivo de vitrine e um cartão de balcão, todos abrindo um único cardápio que você pode alterar quando quiser.",
+      "alt": "Henny, o filhote da HeyQR"
     }
   }
 }

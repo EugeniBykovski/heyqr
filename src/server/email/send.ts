@@ -34,10 +34,11 @@ async function sink(dir: string, kind: string, message: Message, idempotencyKey?
   const id = idempotencyKey ? idempotencyKey.replace(/[^\w.-]/g, "_") : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
   const file = path.join(dir, `${id}.json`);
   const html = await render(message.react);
+  const text = await render(message.react, { plainText: true });
   try {
     await writeFile(
       file,
-      JSON.stringify({ kind, to: message.to, subject: message.subject, idempotencyKey, html, at: new Date().toISOString() }),
+      JSON.stringify({ kind, to: message.to, subject: message.subject, idempotencyKey, html, text, at: new Date().toISOString() }),
       {
         flag: "wx",
       },
@@ -64,8 +65,10 @@ async function send(kind: string, message: Message, options: { idempotencyKey?: 
   try {
     // The sender comes from EMAIL_FROM (dev: "HeyQR <onboarding@resend.dev>" until a domain is verified).
     // HEY-209: with an idempotency key, Resend sends a repeated request (a retry after an unknown outcome) only once.
+    // HEY-217: an explicit plain-text part (the same render as the sink), so clients without HTML get every line.
+    const text = await render(message.react, { plainText: true });
     const { data, error } = await resend().emails.send(
-      { from: emailConfig().EMAIL_FROM, ...message },
+      { from: emailConfig().EMAIL_FROM, ...message, text },
       options.idempotencyKey ? { idempotencyKey: options.idempotencyKey } : undefined,
     );
     if (error || !data) {

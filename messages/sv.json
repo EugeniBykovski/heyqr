@@ -4818,8 +4818,9 @@
       "since": "{time} · {count} kontroller i rad",
       "printed": "Bra, inget nytt tryck behövs",
       "body": "Kontrollera sidan, eller låt koden leda till en sida som fungerar. Tryckta koder öppnar den nya adressen direkt.",
-      "cta": "Kontrollera eller ändra destinationen",
-      "secondary": "Redan åtgärdat? Vi kontrollerar igen inom 10 minuter och mejlar dig när det fungerar."
+      "cta": "Kontrollera eller ändra länken",
+      "secondary": "Redan åtgärdat? Vi kontrollerar igen inom 10 minuter och mejlar dig när det fungerar.",
+      "henny": "Henny håller ett öga på den."
     },
     "recovered": {
       "subject": "Åtgärdat: länken för ”{name}” fungerar igen",
@@ -4831,9 +4832,13 @@
       "printed": "Fungerar, inget att ändra",
       "body": "Vi har stängt varningen. Skanningar under avbrottet räknas fortfarande i din statistik.",
       "cta": "Visa koden",
-      "secondary": "Om det här händer ofta, fråga ditt webbhotell om drifttiden."
+      "secondary": "Om det här händer ofta, fråga ditt webbhotell om drifttiden.",
+      "henny": "Goda nyheter från Henny: länken öppnas och fungerar."
     },
-    "footer": "Du får det här eftersom destinationsövervakning ingår i din plan för ”{name}”, en dynamisk QR-kod. HeyQR"
+    "footer": "Du får det här eftersom destinationsövervakning ingår i din plan för ”{name}”, en dynamisk QR-kod. HeyQR",
+    "henny": {
+      "alt": "Henny, HeyQR:s valp"
+    }
   },
   "placements": {
     "title": "Placeringar",
@@ -5247,6 +5252,11 @@
       "library": "Mina QR-koder",
       "placements": "Lägg till placeringar",
       "test": "Testa i mobilen"
+    },
+    "empty": {
+      "title": "Inget Café Kit än",
+      "text": "Henny kan ta fram ett på ungefär fem minuter: ett bordsställ, en fönsterdekal och ett diskkort som alla öppnar samma meny, och den kan du ändra när du vill.",
+      "alt": "Henny, HeyQR:s valp"
     }
   }
 }

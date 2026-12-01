@@ -4825,8 +4825,9 @@
       "since": "{time} · {count} controles op rij",
       "printed": "In orde, opnieuw printen is niet nodig",
       "body": "Controleer de pagina, of laat de code naar een werkende pagina leiden. Geprinte codes openen het nieuwe adres meteen.",
-      "cta": "Bestemming controleren of wijzigen",
-      "secondary": "Al opgelost? We controleren binnen 10 minuten opnieuw en mailen je zodra het werkt."
+      "cta": "Link controleren of wijzigen",
+      "secondary": "Al opgelost? We controleren binnen 10 minuten opnieuw en mailen je zodra het werkt.",
+      "henny": "Henny houdt hem in de gaten."
     },
     "recovered": {
       "subject": "Opgelost: link “{name}” werkt weer",
@@ -4838,9 +4839,13 @@
       "printed": "Werkt, niets te wijzigen",
       "body": "We hebben de melding gesloten. Scans tijdens de storing tellen gewoon mee in je statistieken.",
       "cta": "Code bekijken",
-      "secondary": "Gebeurt dit vaak? Vraag je webhost naar de beschikbaarheid."
+      "secondary": "Gebeurt dit vaak? Vraag je webhost naar de beschikbaarheid.",
+      "henny": "Goed nieuws van Henny: de link laadt en werkt."
     },
-    "footer": "Je krijgt deze e-mail omdat bewaking van de bestemming bij je abonnement hoort voor “{name}”, een Dynamische QR-code. HeyQR"
+    "footer": "Je krijgt deze e-mail omdat bewaking van de bestemming bij je abonnement hoort voor “{name}”, een Dynamische QR-code. HeyQR",
+    "henny": {
+      "alt": "Henny, de pup van HeyQR"
+    }
   },
   "placements": {
     "title": "Plaatsingen",
@@ -5254,6 +5259,11 @@
       "library": "Mijn QR-codes",
       "placements": "Plaatsingen toevoegen",
       "test": "Test op je telefoon"
+    },
+    "empty": {
+      "title": "Nog geen Café Kit",
+      "text": "Henny maakt er in ongeveer vijf minuten een voor je: een tafelstandaard, een raamsticker en een toonbankkaart, die allemaal één menukaart openen die je altijd kunt aanpassen.",
+      "alt": "Henny, de pup van HeyQR"
     }
   }
 }

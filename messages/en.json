@@ -4806,8 +4806,9 @@
       "since": "{time} · {count} checks in a row",
       "printed": "Fine, no reprint needed",
       "body": "Check the page, or point the code to a working page. Printed codes open the new address right away.",
-      "cta": "Check or change the destination",
-      "secondary": "Fixed it already? We check again within 10 minutes and email you when it works."
+      "cta": "Check or change the link",
+      "secondary": "Fixed it already? We check again within 10 minutes and email you when it works.",
+      "henny": "Henny is keeping an eye on it."
     },
     "recovered": {
       "subject": "Fixed: “{name}” link works again",
@@ -4819,9 +4820,13 @@
       "printed": "Working, nothing to change",
       "body": "We closed the alert. Scans during the outage are still counted in your statistics.",
       "cta": "View the code",
-      "secondary": "If this happens often, ask your web host about uptime."
+      "secondary": "If this happens often, ask your web host about uptime.",
+      "henny": "Good news from Henny: the link is fetched and working."
     },
-    "footer": "You get this because destination monitoring is part of your plan for “{name}”, a Dynamic QR code. HeyQR"
+    "footer": "You get this because destination monitoring is part of your plan for “{name}”, a Dynamic QR code. HeyQR",
+    "henny": {
+      "alt": "Henny, the HeyQR puppy"
+    }
   },
   "placements": {
     "title": "Placements",
@@ -5235,6 +5240,11 @@
       "library": "My QR codes",
       "placements": "Add placements",
       "test": "Test on your phone"
+    },
+    "empty": {
+      "title": "No Café Kit yet",
+      "text": "Henny can fetch one in about five minutes: a table tent, a window sticker and a counter card, all opening one menu you can change any time.",
+      "alt": "Henny, the HeyQR puppy"
     }
   }
 }

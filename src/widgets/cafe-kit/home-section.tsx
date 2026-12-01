@@ -101,21 +101,23 @@ export async function CafeKitHomeSection() {
 
   return (
     <section aria-labelledby="home-cafe-kit" id="cafe-kit" className="reveal py-12 lg:py-18">
-      <div className="flex min-w-0 flex-col gap-8 rounded-2xl border border-border bg-surface p-3.5 shadow-1 sm:p-6 lg:p-8">
+      <div className="flex min-w-0 flex-col gap-10 rounded-2xl border border-border bg-surface p-4 shadow-1 sm:p-8 lg:gap-14 lg:p-10">
         {/* Headline, intro and CTAs stay together, with the plan and Print Pack notes beside them on wide screens; the
             demo always gets the full width of its own row. */}
-        <div className="grid min-w-0 gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] xl:gap-x-12 xl:gap-y-8">
-          <div className="flex min-w-0 flex-col gap-5">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="text-kicker text-accent-text uppercase">{tk("kicker")}</span>
-              <Badge variant="accent">{t("badge")}</Badge>
+        <div className="grid min-w-0 gap-8 xl:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] xl:gap-x-16 xl:gap-y-10">
+          <div className="flex min-w-0 flex-col gap-6">
+            <div className="flex flex-col gap-4">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-kicker text-accent-text uppercase">{tk("kicker")}</span>
+                <Badge variant="accent">{t("badge")}</Badge>
+              </div>
+              <h2 id="home-cafe-kit" className="text-h1x text-balance">
+                {t("title")}
+              </h2>
+              <p className="max-w-measure text-body-lg text-secondary-foreground">{t("lead")}</p>
             </div>
-            <h2 id="home-cafe-kit" className="text-h1x text-balance">
-              {t("title")}
-            </h2>
-            <p className="max-w-measure text-body-lg text-secondary-foreground">{t("lead")}</p>
             {/* Both ways into the kit: one row when they fit, stacked when they don't. */}
-            <nav aria-label={tk("paths.label")} className="flex flex-wrap gap-2.5">
+            <nav aria-label={tk("paths.label")} className="flex flex-wrap gap-3">
               <Button
                 asChild
                 variant="primary"
@@ -140,7 +142,7 @@ export async function CafeKitHomeSection() {
 
           {/* Entitlements next to the Hosted Menu CTA (Handoff · Entitlements §2–3): the same rules and catalog prices
               as Pricing and the kit's review. */}
-          <dl className="flex flex-col gap-2.5 self-start rounded-lg bg-subtle p-3.5 text-caption xl:mt-10">
+          <dl className="flex flex-col gap-4 self-start rounded-xl bg-subtle p-4 text-caption sm:p-5 xl:mt-12">
             <div className="flex flex-col gap-0.5">
               <dt className="font-semibold">{t("plans.menuTitle")}</dt>
               <dd className="text-secondary-foreground">
@@ -158,7 +160,7 @@ export async function CafeKitHomeSection() {
           {/* The demo is a size container: the print set sits beside the menu only when both fit comfortably. */}
           <figure
             aria-labelledby="home-cafe-kit-example"
-            className="@container flex min-w-0 flex-col gap-4 rounded-xl bg-stage p-2.5 sm:p-5 xl:col-span-2"
+            className="@container flex min-w-0 flex-col gap-6 rounded-xl bg-stage p-4 sm:p-6 lg:p-8 xl:col-span-2"
           >
             <figcaption className="flex flex-wrap items-center justify-between gap-2">
               <span id="home-cafe-kit-example" className="text-label">
@@ -166,34 +168,52 @@ export async function CafeKitHomeSection() {
               </span>
               <Badge>{demoLabel}</Badge>
             </figcaption>
-            <div className="flex min-w-0 flex-col gap-5 @[46rem]:flex-row @[46rem]:items-start @[46rem]:gap-6">
-              {/* The guest's view, live and the main visual: the Hosted Menu page itself. Its section chips are links
-                  (they scroll the menu; here they wrap instead of hiding off the edge); the menu scrolls inside its card. A light
-                  device frame from sm up; a plain card on small phones, so the menu gets the whole width. */}
-              <div className="mx-auto flex w-full max-w-[21rem] min-w-0 flex-col gap-2 @[46rem]:mx-0 @[46rem]:w-[20.5rem] @[46rem]:shrink-0">
+            {/* Two columns when both fit (the demo is a size container): the phone with its full-demo link, and the print
+                set. Narrower, they stack before either is squeezed. */}
+            <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-8 @[46rem]:grid-cols-[minmax(0,20.5rem)_minmax(0,1fr)] @[46rem]:items-center @[46rem]:gap-10">
+              {/* The guest's view, live and the main visual: the Hosted Menu page itself in an iPhone-style frame (slim
+                  graphite bezel, rounded screen, a camera cutout above the content). Its section links wrap and scroll the
+                  menu; the menu scrolls inside the screen, by touch too. */}
+              <div className="mx-auto flex w-full max-w-[21rem] min-w-0 flex-col gap-3 @[46rem]:mx-0">
                 <span className="text-caption text-secondary-foreground">{tk("stage.phone")}</span>
-                <div className="rounded-xl border border-border bg-surface sm:rounded-[2.25rem] sm:border-0 sm:p-1.5 sm:shadow-2 sm:ring-1 sm:ring-border-strong">
-                  <div
-                    role="region"
-                    aria-label={t("menuPreview")}
-                    tabIndex={0}
-                    className="h-[30rem] touch-pan-y [scrollbar-width:thin] overflow-y-auto overscroll-contain rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:h-[35rem] sm:rounded-[1.85rem] [&_nav]:flex-wrap [&_nav]:overflow-visible"
-                  >
-                    <HostedPage content={menu} mode="public" />
+                <div className="rounded-[2.75rem] bg-(--color-ink-800) p-1.5 shadow-2 ring-1 ring-(--color-ink-950)/40">
+                  <div className="relative overflow-hidden rounded-[2.4rem] bg-surface">
+                    <span
+                      aria-hidden
+                      className="pointer-events-none absolute top-2.5 left-1/2 z-10 h-5.5 w-22 -translate-x-1/2 rounded-full bg-(--color-ink-950)"
+                    />
+                    <div
+                      role="region"
+                      aria-label={t("menuPreview")}
+                      tabIndex={0}
+                      className="h-[31rem] touch-pan-y [scrollbar-width:none] overflow-y-auto overscroll-contain pt-10 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-ring sm:h-[36rem] [&_nav]:flex-wrap [&_nav]:overflow-visible"
+                    >
+                      <HostedPage content={menu} mode="public" />
+                    </div>
                   </div>
                 </div>
+                <Link
+                  href="/cafe-kit"
+                  className="inline-flex min-h-11 items-center justify-center gap-1.5 text-center text-[0.9375rem] font-semibold text-balance text-accent-text underline"
+                >
+                  {t("example")}
+                  <ArrowRightIcon aria-hidden className="size-4 rtl:-scale-x-100" />
+                </Link>
               </div>
 
               {/* The print set: one QR in three layouts, at their real relative sizes (width follows the finished width). */}
-              <div className="flex min-w-0 flex-1 flex-col gap-3 rounded-xl bg-surface p-3 sm:p-4 @[46rem]:self-center">
+              <div className="flex min-w-0 flex-col gap-5 rounded-xl bg-surface p-4 sm:p-6">
                 <span className="text-label">{tk("pieces.title")}</span>
-                <ul aria-label={tk("stage.pieces")} className="grid min-w-0 grid-cols-2 items-end gap-3 @[24rem]:flex @[24rem]:items-end">
+                <ul
+                  aria-label={tk("stage.pieces")}
+                  className="grid min-w-0 grid-cols-2 items-end gap-x-4 gap-y-6 @[24rem]:flex @[24rem]:items-end @[24rem]:gap-6"
+                >
                   {demo.pieces.map((p) => (
                     <li
                       key={p.piece}
                       // Physical proportions: each piece's share of the row is its finished width (100, 145.8, 148 mm).
                       style={{ flexGrow: p.width, flexBasis: 0 }}
-                      className="flex min-w-0 flex-col items-center gap-1.5 text-center"
+                      className="flex min-w-0 flex-col items-center gap-2 text-center"
                     >
                       {/* The printed piece as a cached PNG from the kit's own renderer (srcset), so the page carries no
                           inline SVG for it and no script. */}
@@ -209,32 +229,27 @@ export async function CafeKitHomeSection() {
                         decoding="async"
                         className="block h-auto w-full rounded-sm shadow-1"
                       />
-                      <span className="text-[0.8125rem] leading-tight font-semibold [overflow-wrap:anywhere]">{p.name}</span>
-                      <span className="text-micro text-muted-foreground">{p.dims}</span>
+                      <span className="flex flex-col gap-0.5">
+                        <span className="text-[0.8125rem] leading-tight font-semibold [overflow-wrap:anywhere]">{p.name}</span>
+                        <span className="text-micro text-muted-foreground">{p.dims}</span>
+                      </span>
                     </li>
                   ))}
                 </ul>
-                <p className="text-caption text-secondary-foreground">{t("sameQr")}</p>
+                <p className="border-t border-border pt-4 text-caption text-secondary-foreground">{t("sameQr")}</p>
               </div>
             </div>
-            <Link
-              href="/cafe-kit"
-              className="inline-flex min-h-11 items-center gap-1.5 self-start text-[0.9375rem] font-semibold text-accent-text underline"
-            >
-              {t("example")}
-              <ArrowRightIcon aria-hidden className="size-4 rtl:-scale-x-100" />
-            </Link>
           </figure>
         </div>
 
-        <div className="flex min-w-0 flex-col gap-4">
-          <div className="flex flex-wrap items-end justify-between gap-2">
+        <div className="flex min-w-0 flex-col gap-6">
+          <div className="flex flex-wrap items-end justify-between gap-3">
             <h3 className="text-h2">{t("after.title")}</h3>
             <Link href="/pricing" className="inline-flex min-h-11 items-center text-[0.875rem] font-semibold text-accent-text underline">
               {tk("after.pricingLink")}
             </Link>
           </div>
-          <ul className="grid grid-cols-[minmax(0,1fr)] gap-3 lg:grid-cols-3">
+          <ul className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-3">
             <Tile
               id="home-kit-test"
               icon={SmartphoneIcon}

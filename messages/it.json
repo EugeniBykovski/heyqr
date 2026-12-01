@@ -4825,8 +4825,9 @@
       "since": "{time} · {count} controlli di fila",
       "printed": "Va bene, non serve ristampare",
       "body": "Controlla la pagina oppure indirizza il codice a una pagina che funziona. I codici stampati aprono subito il nuovo indirizzo.",
-      "cta": "Controlla o cambia la destinazione",
-      "secondary": "Hai già risolto? Controlliamo di nuovo entro 10 minuti e ti scriviamo un’email quando funziona."
+      "cta": "Controlla o cambia il link",
+      "secondary": "Hai già risolto? Controlliamo di nuovo entro 10 minuti e ti scriviamo un’email quando funziona.",
+      "henny": "Henny lo tiene d’occhio."
     },
     "recovered": {
       "subject": "Risolto: il link “{name}” funziona di nuovo",
@@ -4838,9 +4839,13 @@
       "printed": "Funziona, nulla da cambiare",
       "body": "Abbiamo chiuso l’avviso. Le scansioni durante l’interruzione vengono comunque contate nelle tue statistiche.",
       "cta": "Vedi il codice",
-      "secondary": "Se succede spesso, chiedi al tuo provider di hosting della disponibilità del sito."
+      "secondary": "Se succede spesso, chiedi al tuo provider di hosting della disponibilità del sito.",
+      "henny": "Buone notizie da Henny: il link si apre e funziona."
     },
-    "footer": "Ricevi questa email perché il monitoraggio della destinazione fa parte del tuo piano per “{name}”, un codice QR Dinamico. HeyQR"
+    "footer": "Ricevi questa email perché il monitoraggio della destinazione fa parte del tuo piano per “{name}”, un codice QR Dinamico. HeyQR",
+    "henny": {
+      "alt": "Henny, il cucciolo di HeyQR"
+    }
   },
   "placements": {
     "title": "Collocazioni",
@@ -5254,6 +5259,11 @@
       "library": "I miei codici QR",
       "placements": "Aggiungi collocazioni",
       "test": "Prova sul tuo telefono"
+    },
+    "empty": {
+      "title": "Nessun Café Kit per ora",
+      "text": "Henny può preparartene uno in circa cinque minuti: un segnatavolo, una vetrofania e un cartoncino da banco, che aprono tutti lo stesso menu, modificabile in qualsiasi momento.",
+      "alt": "Henny, il cucciolo di HeyQR"
     }
   }
 }

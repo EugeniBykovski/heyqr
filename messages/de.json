@@ -4829,8 +4829,9 @@
       "since": "{time} · {count} Prüfungen in Folge",
       "printed": "In Ordnung, kein Neudruck nötig",
       "body": "Prüfe die Seite oder leite den Code auf eine funktionierende Seite um. Gedruckte Codes öffnen die neue Adresse sofort.",
-      "cta": "Ziel prüfen oder ändern",
-      "secondary": "Schon behoben? Wir prüfen innerhalb von 10 Minuten erneut und schreiben dir, wenn es wieder funktioniert."
+      "cta": "Link prüfen oder ändern",
+      "secondary": "Schon behoben? Wir prüfen innerhalb von 10 Minuten erneut und schreiben dir, wenn es wieder funktioniert.",
+      "henny": "Henny behält ihn im Auge."
     },
     "recovered": {
       "subject": "Behoben: Link „{name}“ funktioniert wieder",
@@ -4842,9 +4843,13 @@
       "printed": "Funktioniert, nichts zu ändern",
       "body": "Wir haben die Warnung geschlossen. Scans während des Ausfalls werden weiterhin in deinen Statistiken gezählt.",
       "cta": "Code ansehen",
-      "secondary": "Wenn das öfter passiert, frag deinen Webhoster nach der Verfügbarkeit."
+      "secondary": "Wenn das öfter passiert, frag deinen Webhoster nach der Verfügbarkeit.",
+      "henny": "Gute Nachricht von Henny: Der Link lädt und funktioniert."
     },
-    "footer": "Du erhältst diese E-Mail, weil die Ziel-Überwachung Teil deines Tarifs für „{name}“ ist, einen dynamischen QR-Code. HeyQR"
+    "footer": "Du erhältst diese E-Mail, weil die Ziel-Überwachung Teil deines Tarifs für „{name}“ ist, einen dynamischen QR-Code. HeyQR",
+    "henny": {
+      "alt": "Henny, der HeyQR-Welpe"
+    }
   },
   "placements": {
     "title": "Standorte",
@@ -5258,6 +5263,11 @@
       "library": "Meine QR-Codes",
       "placements": "Standorte hinzufügen",
       "test": "Auf dem Handy testen"
+    },
+    "empty": {
+      "title": "Noch kein Café Kit",
+      "text": "Henny stellt dir in etwa fünf Minuten eins zusammen: einen Tischaufsteller, einen Fensteraufkleber und eine Thekenkarte, die alle eine Speisekarte öffnen, die du jederzeit ändern kannst.",
+      "alt": "Henny, der HeyQR-Welpe"
     }
   }
 }

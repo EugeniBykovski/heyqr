@@ -4,20 +4,35 @@ import { DEFAULT_DESIGN, type EditorDesign } from "@/entities/qr";
 export const HERO_SQUARE = { unit: "mm", qr: 44, width: 60, height: 60 } as const;
 
 /**
- * HEY-212: the homepage's first example, a design visitors can picture on their own counter. Deep violet modules,
- * indigo finder frames and centres on lavender, with a bold "Scan me" under the code (outside the quiet zone). Every
- * value is an ordinary editor setting (the HeyQR violet scale, QR data rather than UI tokens), so "Continue designing"
- * opens the same design in the editor, where it can be changed like any other.
+ * HEY-217: the homepage's first example, a print-style "Scan me" sticker: a large dark graphite code with rounded finder
+ * frames on a warm-white panel and a clear quiet zone. Every value is an ordinary editor setting (QR data, not UI
+ * tokens), so "Continue designing" opens the same code and caption in the editor. The graphite shell, the dotted
+ * divider and the white caption footer are the homepage's presentation around it (see QuickStart), so the 60 × 60 mm
+ * preset keeps its size.
  */
 export const HERO_LOOK = {
-  fg: "#3B22B8",
-  eye: "#24137A",
-  eyeIn: "#24137A",
-  bg: "#F5F3FF",
+  fg: "#24262B",
+  eye: "#24262B",
+  eyeIn: "#24262B",
+  bg: "#FBF7F0",
   pattern: "rounded",
-  eyeFrame: "cushion",
+  eyeFrame: "rounded",
   eyeBall: "rounded",
 } as const satisfies Partial<EditorDesign>;
+
+/** Whether a design still has the example's look (the sticker shell is drawn only around that). */
+export function isHeroLook(d: EditorDesign): boolean {
+  return (
+    (Object.keys(HERO_LOOK) as (keyof typeof HERO_LOOK)[]).every((k) => d[k] === HERO_LOOK[k]) &&
+    d.preset === "caption" &&
+    d.logo.kind === "none" &&
+    !d.border &&
+    d.size?.unit === HERO_SQUARE.unit &&
+    d.size.qr === HERO_SQUARE.qr &&
+    d.size.width === HERO_SQUARE.width &&
+    d.size.height === HERO_SQUARE.height
+  );
+}
 
 /** The design the homepage hero starts from: square QR + caption, a bold scan line under the code. */
 export const heroDesign = (caption: string): EditorDesign => ({

@@ -4822,8 +4822,9 @@
       "since": "{time} · nieudane sprawdzenia z rzędu: {count}",
       "printed": "W porządku, nie trzeba drukować ponownie",
       "body": "Sprawdź stronę albo skieruj kod na działającą stronę. Wydrukowane kody od razu otworzą nowy adres.",
-      "cta": "Sprawdź lub zmień adres docelowy",
-      "secondary": "Już naprawione? Sprawdzimy ponownie w ciągu 10 minut i napiszemy, gdy link zadziała."
+      "cta": "Sprawdź lub zmień link",
+      "secondary": "Już naprawione? Sprawdzimy ponownie w ciągu 10 minut i napiszemy, gdy link zadziała.",
+      "henny": "Henny ma go na oku."
     },
     "recovered": {
       "subject": "Naprawione: link „{name}” znów działa",
@@ -4835,9 +4836,13 @@
       "printed": "Działa, nic nie trzeba zmieniać",
       "body": "Zamknęliśmy alert. Skany z czasu przerwy są nadal liczone w Twoich statystykach.",
       "cta": "Zobacz kod",
-      "secondary": "Jeśli zdarza się to często, zapytaj swojego dostawcę hostingu o dostępność strony."
+      "secondary": "Jeśli zdarza się to często, zapytaj swojego dostawcę hostingu o dostępność strony.",
+      "henny": "Dobra wiadomość od Henny: link się otwiera i działa."
     },
-    "footer": "Otrzymujesz tę wiadomość, ponieważ monitorowanie adresu docelowego jest częścią Twojego planu dla Dynamicznego kodu QR „{name}”. HeyQR"
+    "footer": "Otrzymujesz tę wiadomość, ponieważ monitorowanie adresu docelowego jest częścią Twojego planu dla Dynamicznego kodu QR „{name}”. HeyQR",
+    "henny": {
+      "alt": "Henny, szczeniak HeyQR"
+    }
   },
   "placements": {
     "title": "Lokalizacje",
@@ -5251,6 +5256,11 @@
       "library": "Moje kody QR",
       "placements": "Dodaj lokalizacje",
       "test": "Przetestuj na telefonie"
+    },
+    "empty": {
+      "title": "Nie masz jeszcze Café Kit",
+      "text": "Henny przygotuje go w około pięć minut: stojak na stolik, naklejkę na szybę i kartę na ladę. Wszystkie otwierają jedno menu, które możesz zmienić w każdej chwili.",
+      "alt": "Henny, szczeniak HeyQR"
     }
   }
 }

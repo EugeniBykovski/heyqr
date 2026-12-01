@@ -4830,8 +4830,9 @@
       "since": "{time} · {count} comprobaciones seguidas",
       "printed": "Bien, no hace falta reimprimir",
       "body": "Revisa la página o haz que el código apunte a una página que funcione. Los códigos impresos abren la nueva dirección al instante.",
-      "cta": "Revisar o cambiar el destino",
-      "secondary": "¿Ya lo arreglaste? Volvemos a comprobar en menos de 10 minutos y te enviamos un correo cuando funcione."
+      "cta": "Revisar o cambiar el enlace",
+      "secondary": "¿Ya lo arreglaste? Volvemos a comprobar en menos de 10 minutos y te enviamos un correo cuando funcione.",
+      "henny": "Henny lo está vigilando."
     },
     "recovered": {
       "subject": "Arreglado: el enlace “{name}” vuelve a funcionar",
@@ -4843,9 +4844,13 @@
       "printed": "Funciona, no hay nada que cambiar",
       "body": "Cerramos la alerta. Los escaneos durante la caída se siguen contando en tus estadísticas.",
       "cta": "Ver el código",
-      "secondary": "Si pasa a menudo, pregunta a tu proveedor de hosting por la disponibilidad."
+      "secondary": "Si pasa a menudo, pregunta a tu proveedor de hosting por la disponibilidad.",
+      "henny": "Buenas noticias de Henny: el enlace abre y funciona."
     },
-    "footer": "Recibes este correo porque la supervisión del destino forma parte de tu plan para “{name}”, un código QR Dinámico. HeyQR"
+    "footer": "Recibes este correo porque la supervisión del destino forma parte de tu plan para “{name}”, un código QR Dinámico. HeyQR",
+    "henny": {
+      "alt": "Henny, el cachorro de HeyQR"
+    }
   },
   "placements": {
     "title": "Ubicaciones",
@@ -5259,6 +5264,11 @@
       "library": "Mis códigos QR",
       "placements": "Añadir ubicaciones",
       "test": "Probar en tu teléfono"
+    },
+    "empty": {
+      "title": "Todavía no tienes un Café Kit",
+      "text": "Henny puede prepararte uno en unos cinco minutos: una tarjeta de mesa, un sticker de vitrina y una tarjeta de mostrador, que abren un mismo menú que puedes cambiar cuando quieras.",
+      "alt": "Henny, el cachorro de HeyQR"
     }
   }
 }
