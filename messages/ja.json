@@ -1783,7 +1783,9 @@
       "tax": "税金がかかる場合は、購入手続き時に計算されます。",
       "included": "含まれています",
       "includedShort": "込み",
-      "toPay": "今回のお支払い額"
+      "toPay": "今回のお支払い額",
+      "dueToday": "本日のお支払い（税別）",
+      "renewal": "以降、更新時"
     },
     "emptyTitle": "ダウンロードできるものはまだありません",
     "emptyText": "まずQRコードをデザインしてください。下書きはダウンロードするまでこのブラウザに保存されます。",
@@ -1864,7 +1866,12 @@
     "titleDone": "ダウンロード完了",
     "subEntitledPlan": "プランに含まれています。何度でもダウンロードできます。",
     "pendingNote": "通常は数秒で完了します。このページを開いたままにしてください。",
-    "includedNotePlan": "プランに含まれています。お支払いは不要です。"
+    "includedNotePlan": "プランに含まれています。お支払いは不要です。",
+    "continueCheckout": "購入手続きへ進む",
+    "oneTime": "{price}（一回払い）",
+    "goLivePay": "公開してから、Print Packの{price}を支払う",
+    "useUnlockPay": "ロック解除を1回使ってから、Print Packの{price}を支払う",
+    "useCreditPay": "クレジットを1つ使ってから、Print Packの{price}を支払う"
   },
   "dashboard": {
     "noMatch": {

@@ -1787,7 +1787,9 @@
       "tax": "Les éventuelles taxes sont calculées lors du paiement.",
       "included": "Inclus",
       "includedShort": "Inclus",
-      "toPay": "À payer maintenant"
+      "toPay": "À payer maintenant",
+      "dueToday": "À payer aujourd’hui, hors taxes",
+      "renewal": "Puis, à chaque renouvellement"
     },
     "emptyTitle": "Rien à télécharger pour l’instant",
     "emptyText": "Créez d’abord un QR code. Votre brouillon reste dans ce navigateur jusqu’à son téléchargement.",
@@ -1868,7 +1870,12 @@
     "titleDone": "Téléchargé",
     "subEntitledPlan": "Inclus dans votre forfait. Téléchargez aussi souvent que vous le souhaitez.",
     "pendingNote": "Cela prend généralement quelques secondes. Gardez cette page ouverte.",
-    "includedNotePlan": "Inclus dans votre forfait. Rien à payer."
+    "includedNotePlan": "Inclus dans votre forfait. Rien à payer.",
+    "continueCheckout": "Passer au paiement",
+    "oneTime": "{price} en paiement unique",
+    "goLivePay": "Mettre en ligne, puis payer {price} pour le Print Pack",
+    "useUnlockPay": "Utiliser 1 déblocage, puis payer {price} pour le Print Pack",
+    "useCreditPay": "Utiliser 1 crédit, puis payer {price} pour le Print Pack"
   },
   "dashboard": {
     "noMatch": {

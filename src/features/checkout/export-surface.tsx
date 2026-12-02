@@ -32,7 +32,7 @@ import { Stage, StageBar, StageCanvas, StageFoot } from "@/shared/ui/stage";
 import { useCarriedState } from "@/shared/lib/locale-carry";
 import { fileNameFrom, preparedFileName } from "@/shared/lib/file-name";
 import { UseTrialButton } from "./trial-actions";
-import { formatMoney, type Currency } from "@/shared/config/catalog-core";
+import { formatMoney, orderTotals, type Currency, type Offer } from "@/shared/config/catalog-core";
 
 export type ExportFormat = "png" | "svg" | "pdf";
 export type ExportSettings = { format: ExportFormat; resolution: number; transparent: boolean };
@@ -235,13 +235,15 @@ export function ExportSurface(props: ExportSurfaceProps) {
   const fmt = settings.format.toUpperCase();
   const amount = formatMoney(props.price.cents, props.price.currency);
   // Design 7.3: the itemized order of this path (display only; the server prices the checkout itself).
-  const orderLines: { label: string; value: string; included?: boolean; cents?: number }[] = [];
+  // Each paid line names its catalog offer, so the totals come from orderTotals(), as the server's checkout does.
+  const orderLines: { label: string; value: string; included?: boolean; cents?: number; offer?: Offer }[] = [];
   if (offer && !entitled) {
     if (offer.path === "buy")
       orderLines.push({
         label: t("lines.singleNamed", { name: props.heading.split(" · ")[0] ?? "" }),
         value: money(offer.cents.single),
         cents: offer.cents.single ?? 0,
+        offer: "single",
       });
     if (offer.path === "unlock")
       orderLines.push({
@@ -257,7 +259,13 @@ export function ExportSurface(props: ExportSurfaceProps) {
         value: t("summary.includedShort"),
         included: true,
       });
-    if (offer.path === "subscribe") orderLines.push({ label: t("lines.starter"), value: t("perMonth", { price: amount }) });
+    if (offer.path === "subscribe")
+      orderLines.push({
+        label: t("lines.starter"),
+        value: t("perMonth", { price: amount }),
+        cents: props.price.cents ?? 0,
+        offer: "starter",
+      });
     if (ppOn && pp && offer.path !== "limitStatic" && offer.path !== "limitDyn")
       orderLines.push(
         ppIncluded && pp.included
@@ -266,7 +274,7 @@ export function ExportSurface(props: ExportSurfaceProps) {
               value: t("summary.includedShort"),
               included: true,
             }
-          : { label: t("lines.pp"), value: money(pp.cents), cents: pp.cents ?? 0 },
+          : { label: t("lines.pp"), value: t("oneTime", { price: money(pp.cents) }), cents: pp.cents ?? 0, offer: "printPack" },
       );
   }
   // Guests (and codes without a server offer) see the code's own price.
@@ -274,11 +282,24 @@ export function ExportSurface(props: ExportSurfaceProps) {
     orderLines.push({
       label: t("lines.singleNamed", { name: props.heading.split(" · ")[0] ?? "" }),
       value: amount,
-      cents: props.price.cents,
+      cents: props.price.cents ?? 0,
+      offer: "single",
     });
   if (!offer && !entitled && props.model === "dynamic")
-    orderLines.push({ label: t("lines.starter"), value: t("perMonth", { price: amount }) });
-  const totalCents = orderLines.reduce((sum, l) => sum + (l.cents ?? 0), 0);
+    orderLines.push({
+      label: t("lines.starter"),
+      value: t("perMonth", { price: amount }),
+      cents: props.price.cents ?? 0,
+      offer: "starter",
+    });
+  // Due today (the first invoice, before tax) and the monthly renewal: a one-time Print Pack is in the first only.
+  const { dueTodayCents, renewalCents } = orderTotals(
+    orderLines.flatMap((l) => (l.offer ? [{ offer: l.offer, cents: l.cents ?? 0 }] : [])),
+  );
+  /** A Print Pack bought now (not owned, not from the plan's allowance): charged on Stripe Checkout. */
+  const ppPaid = ppOn && !ppIncluded;
+  // With a one-time item next to the plan, one label can't say both amounts: the summary does.
+  const subscribeLabel = ppPaid ? t("continueCheckout") : t("subscribe", { price: amount });
 
   // Back from checkout before Stripe's webhook has granted the file: ask the server again, a few seconds apart.
   useEffect(() => {
@@ -387,6 +408,8 @@ export function ExportSurface(props: ExportSurfaceProps) {
         return;
       }
       if (ppOn && ppIncluded) await takeIncludedPrintPack(props.qrCodeId).catch(() => null);
+      // The summary listed a Print Pack to pay for: the code is unlocked, so its own one-time checkout follows.
+      if (ppPaid) return buyPrintPack();
       autoPrepared.current = false;
       wantDownload.current = true;
       router.refresh();
@@ -401,9 +424,29 @@ export function ExportSurface(props: ExportSurfaceProps) {
         toast.error(t(`unlockErrors.${result.error === "limit" ? "limit" : "failed"}`), { id: "unlock" });
         return;
       }
+      if (ppPaid) return buyPrintPack();
       wantDownload.current = true;
       router.refresh();
     });
+
+  /** The Print Pack's own one-time Stripe Checkout, for a code this account can already download. */
+  const buyPrintPack = async () => {
+    if (props.mode !== "signed") return;
+    const r = await startPrintPackCheckout({
+      qrCodeId: props.qrCodeId,
+      layoutId: props.layoutId,
+      settings: "scale=1&bleed=3&cropMarks=1&profile=srgb",
+      locale,
+    }).catch(() => ({ ok: false as const, error: "failed" as const }));
+    if (r.ok) window.location.assign(r.data.url);
+    else if (r.error === "owned") {
+      toast.success(t("alreadyOwned"), { id: "pp" });
+      router.refresh();
+    } else if (!ended(r)) {
+      toast.error(t("checkoutFailed"), { id: "pp" });
+      router.refresh();
+    }
+  };
 
   /** Design 8.6 / 7.4: the Print Pack of an owned code: from the plan's allowance, or its own checkout. */
   const addPrintPack = () =>
@@ -415,17 +458,7 @@ export function ExportSurface(props: ExportSurfaceProps) {
         else if (!ended(r)) toast.error(t("unlockErrors.failed"), { id: "pp" });
         return;
       }
-      const r = await startPrintPackCheckout({
-        qrCodeId: props.qrCodeId,
-        layoutId: props.layoutId,
-        settings: "scale=1&bleed=3&cropMarks=1&profile=srgb",
-        locale,
-      }).catch(() => ({ ok: false as const, error: "failed" as const }));
-      if (r.ok) window.location.assign(r.data.url);
-      else if (r.error === "owned") {
-        toast.success(t("alreadyOwned"), { id: "pp" });
-        router.refresh();
-      } else if (!ended(r)) toast.error(t("checkoutFailed"), { id: "pp" });
+      await buyPrintPack();
     });
 
   const toStatic = () =>
@@ -471,7 +504,7 @@ export function ExportSurface(props: ExportSurfaceProps) {
           <UseTrialButton qrCodeId={props.qrCodeId} className="w-full" />
           <span className="text-center text-caption text-muted-foreground">{tTrial("useTrialHint")}</span>
           <Button variant="secondary" size="md" className="w-full" disabled={!payForSale} loading={paying} onClick={pay}>
-            {t("subscribe", { price: amount })}
+            {subscribeLabel}
           </Button>
           {/* HEY-138: the plan's cancellation and failed-renewal rules, before the paid Checkout. */}
           <span data-slot="plan-terms" className="text-caption text-muted-foreground">
@@ -490,7 +523,11 @@ export function ExportSurface(props: ExportSurfaceProps) {
             loading={paying}
             onClick={() => unlockFree(offer.path === "unlock" ? "plan" : "credit")}
           >
-            {offer.path === "unlock" ? t("useUnlock") : t("useCredit")}
+            {ppPaid
+              ? t(offer.path === "unlock" ? "useUnlockPay" : "useCreditPay", { price: money(pp?.cents ?? null) })
+              : offer.path === "unlock"
+                ? t("useUnlock")
+                : t("useCredit")}
           </Button>
           <span className="text-caption text-muted-foreground">
             {offer.path === "unlock"
@@ -503,7 +540,7 @@ export function ExportSurface(props: ExportSurfaceProps) {
       return (
         <div className="flex flex-col gap-2">
           <Button variant="primary" size="lg" className="w-full" loading={paying} onClick={goLive}>
-            {t("goLive")}
+            {ppPaid ? t("goLivePay", { price: money(pp?.cents ?? null) }) : t("goLive")}
           </Button>
           <span className="text-caption text-muted-foreground">
             {t("goLiveNote", { plan: offer.planName ?? "", used: (offer.dynamic?.used ?? 0) + 1, limit: offer.dynamic?.limit ?? 0 })}
@@ -516,7 +553,7 @@ export function ExportSurface(props: ExportSurfaceProps) {
         <div className="flex flex-col gap-2">
           <Button variant="primary" size="lg" className="w-full" disabled={!payForSale} loading={paying} onClick={pay}>
             {paying ? null : <LockIcon aria-hidden />}
-            {props.model === "dynamic" ? t("subscribe", { price: amount }) : t("payTotal", { price: money(totalCents) })}
+            {props.model === "dynamic" ? subscribeLabel : t("payTotal", { price: money(dueTodayCents) })}
           </Button>
           {props.model === "dynamic" ? (
             <span data-slot="plan-terms" className="text-center text-caption text-muted-foreground">
@@ -910,15 +947,10 @@ export function ExportSurface(props: ExportSurfaceProps) {
             {!entitled ? (
               <>
                 <div className="mt-1 border-t border-border pt-3">
-                  <Line
-                    strong
-                    label={t("summary.total")}
-                    value={
-                      props.model === "dynamic" && offer?.path !== "activate" && offer?.path !== "limitDyn"
-                        ? t("perMonth", { price: amount })
-                        : money(totalCents)
-                    }
-                  />
+                  <Line strong label={renewalCents === null ? t("summary.total") : t("summary.dueToday")} value={money(dueTodayCents)} />
+                  {renewalCents === null ? null : (
+                    <Line label={t("summary.renewal")} value={t("perMonth", { price: money(renewalCents) })} />
+                  )}
                 </div>
                 {includes}
                 <span className="text-caption text-muted-foreground">{t("summary.tax")}</span>
@@ -992,7 +1024,7 @@ export function ExportSurface(props: ExportSurfaceProps) {
             <p className="text-center text-caption text-muted-foreground">
               {props.model === "dynamic" ? t("includedNotePlan") : t("includedNote")}
             </p>
-          ) : totalCents > 0 || offer?.path === "buy" || offer?.path === "subscribe" || !offer ? (
+          ) : dueTodayCents > 0 || offer?.path === "buy" || offer?.path === "subscribe" || !offer ? (
             <p className="text-center text-caption text-muted-foreground">{t("secure")}</p>
           ) : null}
           {/* HEY-109: shown where the next step is a Single QR payment on Stripe (as a guest, or the Pay path). */}

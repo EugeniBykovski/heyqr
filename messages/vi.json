@@ -1783,7 +1783,9 @@
       "tax": "Thuế (nếu có) được tính khi thanh toán.",
       "included": "Đã bao gồm",
       "includedShort": "Bao gồm",
-      "toPay": "Cần thanh toán ngay"
+      "toPay": "Cần thanh toán ngay",
+      "dueToday": "Thanh toán hôm nay, chưa gồm thuế",
+      "renewal": "Sau đó, khi gia hạn"
     },
     "emptyTitle": "Chưa có gì để tải xuống",
     "emptyText": "Hãy thiết kế một mã QR trước. Bản nháp được lưu trong trình duyệt này cho đến khi bạn tải xuống.",
@@ -1864,7 +1866,12 @@
     "titleDone": "Đã tải xuống",
     "subEntitledPlan": "Đã bao gồm trong gói của bạn. Tải xuống bao nhiêu lần tùy ý.",
     "pendingNote": "Thường chỉ mất vài giây. Vui lòng giữ trang này mở.",
-    "includedNotePlan": "Đã bao gồm trong gói của bạn. Không cần trả thêm."
+    "includedNotePlan": "Đã bao gồm trong gói của bạn. Không cần trả thêm.",
+    "continueCheckout": "Tiếp tục thanh toán",
+    "oneTime": "{price} một lần",
+    "goLivePay": "Kích hoạt, rồi trả {price} cho Print Pack",
+    "useUnlockPay": "Dùng 1 lượt mở khóa, rồi trả {price} cho Print Pack",
+    "useCreditPay": "Dùng 1 tín dụng, rồi trả {price} cho Print Pack"
   },
   "dashboard": {
     "noMatch": {

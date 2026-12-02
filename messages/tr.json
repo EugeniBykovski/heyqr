@@ -1787,7 +1787,9 @@
       "tax": "Varsa vergi, ödeme sırasında hesaplanır.",
       "included": "Dahil",
       "includedShort": "Dahil",
-      "toPay": "Şimdi ödenecek"
+      "toPay": "Şimdi ödenecek",
+      "dueToday": "Bugün ödenecek, vergi hariç",
+      "renewal": "Ardından, yenilemede"
     },
     "emptyTitle": "Henüz indirilecek bir şey yok",
     "emptyText": "Önce bir QR kod tasarlayın. Taslağınız siz indirene kadar bu tarayıcıda kalır.",
@@ -1868,7 +1870,12 @@
     "titleDone": "İndirildi",
     "subEntitledPlan": "Planınıza dahil. İstediğiniz kadar indirin.",
     "pendingNote": "Bu genellikle birkaç saniye sürer. Lütfen bu sayfayı açık tutun.",
-    "includedNotePlan": "Planınıza dahil. Ödenecek bir şey yok."
+    "includedNotePlan": "Planınıza dahil. Ödenecek bir şey yok.",
+    "continueCheckout": "Ödemeye geç",
+    "oneTime": "{price} tek seferlik",
+    "goLivePay": "Yayına al, ardından Print Pack için {price} öde",
+    "useUnlockPay": "1 kilit açma kullan, ardından Print Pack için {price} öde",
+    "useCreditPay": "1 kredi kullan, ardından Print Pack için {price} öde"
   },
   "dashboard": {
     "noMatch": {

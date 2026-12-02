@@ -1783,7 +1783,9 @@
       "tax": "Eventuelle Steuern werden beim Bezahlen berechnet.",
       "included": "Enthalten",
       "includedShort": "Inklusive",
-      "toPay": "Jetzt zu zahlen"
+      "toPay": "Jetzt zu zahlen",
+      "dueToday": "Heute fällig, vor Steuern",
+      "renewal": "Danach bei Verlängerung"
     },
     "emptyTitle": "Noch nichts zum Herunterladen",
     "emptyText": "Gestalte zuerst einen QR-Code. Dein Entwurf bleibt in diesem Browser, bis du ihn herunterlädst.",
@@ -1864,7 +1866,12 @@
     "titleDone": "Heruntergeladen",
     "subEntitledPlan": "In deinem Tarif enthalten. Lade so oft herunter, wie du willst.",
     "pendingNote": "Das dauert meist nur ein paar Sekunden. Bitte lass diese Seite geöffnet.",
-    "includedNotePlan": "In deinem Tarif enthalten. Nichts zu bezahlen."
+    "includedNotePlan": "In deinem Tarif enthalten. Nichts zu bezahlen.",
+    "continueCheckout": "Weiter zum Checkout",
+    "oneTime": "{price} einmalig",
+    "goLivePay": "Live schalten, dann {price} für das Print Pack zahlen",
+    "useUnlockPay": "1 Freischaltung nutzen, dann {price} für das Print Pack zahlen",
+    "useCreditPay": "1 Guthaben nutzen, dann {price} für das Print Pack zahlen"
   },
   "dashboard": {
     "noMatch": {

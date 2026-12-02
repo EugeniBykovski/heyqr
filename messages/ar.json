@@ -1775,7 +1775,9 @@
       "tax": "تُحسب الضريبة، إن وُجدت، عند الدفع.",
       "included": "مُضمَّن",
       "includedShort": "مُضمَّن",
-      "toPay": "المبلغ المستحق الآن"
+      "toPay": "المبلغ المستحق الآن",
+      "dueToday": "المستحق اليوم، قبل الضريبة",
+      "renewal": "ثم عند التجديد"
     },
     "emptyTitle": "لا يوجد ما يمكن تنزيله بعد",
     "emptyText": "صمّم رمز QR أولًا. تبقى مسودتك في هذا المتصفح حتى تنزّلها.",
@@ -1856,7 +1858,12 @@
     "titleDone": "تم التنزيل",
     "subEntitledPlan": "مُضمَّن في خطتك. نزّل بقدر ما تشاء.",
     "pendingNote": "يستغرق ذلك عادةً بضع ثوانٍ. يُرجى إبقاء هذه الصفحة مفتوحة.",
-    "includedNotePlan": "مُضمَّن في خطتك. لا شيء للدفع."
+    "includedNotePlan": "مُضمَّن في خطتك. لا شيء للدفع.",
+    "continueCheckout": "المتابعة إلى الدفع",
+    "oneTime": "{price} لمرة واحدة",
+    "goLivePay": "فعّل، ثم ادفع {price} مقابل Print Pack",
+    "useUnlockPay": "استخدم فتحًا واحدًا، ثم ادفع {price} مقابل Print Pack",
+    "useCreditPay": "استخدم رصيدًا واحدًا، ثم ادفع {price} مقابل Print Pack"
   },
   "dashboard": {
     "noMatch": {

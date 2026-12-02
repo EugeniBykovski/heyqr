@@ -1775,7 +1775,9 @@
       "tax": "如有税费，将在结账时计算。",
       "included": "已包含",
       "includedShort": "已含",
-      "toPay": "现在应付"
+      "toPay": "现在应付",
+      "dueToday": "今日应付（税前）",
+      "renewal": "此后续订时"
     },
     "emptyTitle": "暂无可下载内容",
     "emptyText": "请先设计一个二维码。下载前，你的草稿会一直保存在此浏览器中。",
@@ -1856,7 +1858,12 @@
     "titleDone": "已下载",
     "subEntitledPlan": "已包含在你的套餐中。可随时下载，次数不限。",
     "pendingNote": "通常只需几秒钟。请不要关闭此页面。",
-    "includedNotePlan": "已包含在你的套餐中，无需付款。"
+    "includedNotePlan": "已包含在你的套餐中，无需付款。",
+    "continueCheckout": "继续结账",
+    "oneTime": "{price}（一次性）",
+    "goLivePay": "启用后支付 {price} 购买 Print Pack",
+    "useUnlockPay": "使用 1 次解锁后支付 {price} 购买 Print Pack",
+    "useCreditPay": "使用 1 个额度后支付 {price} 购买 Print Pack"
   },
   "dashboard": {
     "noMatch": {

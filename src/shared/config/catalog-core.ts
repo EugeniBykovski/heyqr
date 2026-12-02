@@ -39,3 +39,30 @@ export function formatMoney(cents: number | null, currency: Currency): string {
   if (cents === null) return "—";
   return new Intl.NumberFormat(MONEY_LOCALE[currency], { style: "currency", currency }).format(cents / 100);
 }
+
+/** A plan bills every month from its first invoice; every other offer is charged once. */
+export const isRecurringOffer = (offer: Offer): boolean => isPlanId(offer);
+
+/**
+ * The offers of one export checkout, in Stripe line-item order: the code's own (Single QR for a static code, the plan
+ * for a dynamic one) and, when chosen, the Print Pack. The server creates the Stripe Checkout from this list and the
+ * Export summary totals the same list, so what is shown is what Stripe charges.
+ */
+export function exportCheckoutOffers(model: "static" | "dynamic", printPack: boolean, plan: PlanId = "starter"): Offer[] {
+  return [model === "dynamic" ? plan : "single", ...(printPack ? (["printPack"] as const) : [])];
+}
+
+/**
+ * What a checkout of these offers costs, in integer minor units, before tax: due today (the first invoice: the
+ * plan's first month plus every one-time item) and on each renewal (the plan alone; null when nothing recurs).
+ */
+export function orderTotals(items: readonly { offer: Offer; cents: number }[]): { dueTodayCents: number; renewalCents: number | null } {
+  let dueTodayCents = 0;
+  let renewalCents: number | null = null;
+  for (const item of items) {
+    if (!Number.isInteger(item.cents) || item.cents < 0) throw new RangeError(`Invalid amount for ${item.offer}`);
+    dueTodayCents += item.cents;
+    if (isRecurringOffer(item.offer)) renewalCents = (renewalCents ?? 0) + item.cents;
+  }
+  return { dueTodayCents, renewalCents };
+}

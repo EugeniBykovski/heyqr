@@ -1775,7 +1775,9 @@
       "tax": "세금이 있는 경우 결제 시 계산돼요.",
       "included": "포함됨",
       "includedShort": "포함",
-      "toPay": "지금 결제할 금액"
+      "toPay": "지금 결제할 금액",
+      "dueToday": "오늘 결제 금액(세전)",
+      "renewal": "이후 갱신 시"
     },
     "emptyTitle": "아직 다운로드할 항목이 없어요",
     "emptyText": "먼저 QR 코드를 디자인하세요. 초안은 다운로드할 때까지 이 브라우저에 저장돼요.",
@@ -1856,7 +1858,12 @@
     "titleDone": "다운로드 완료",
     "subEntitledPlan": "요금제에 포함되어 있어요. 원하는 만큼 다운로드하세요.",
     "pendingNote": "보통 몇 초면 끝나요. 이 페이지를 열어 두세요.",
-    "includedNotePlan": "요금제에 포함되어 있어요. 결제할 금액이 없어요."
+    "includedNotePlan": "요금제에 포함되어 있어요. 결제할 금액이 없어요.",
+    "continueCheckout": "결제로 계속",
+    "oneTime": "{price} (1회 결제)",
+    "goLivePay": "활성화한 후 Print Pack {price} 결제",
+    "useUnlockPay": "잠금 해제 1회 사용 후 Print Pack {price} 결제",
+    "useCreditPay": "크레딧 1개 사용 후 Print Pack {price} 결제"
   },
   "dashboard": {
     "noMatch": {

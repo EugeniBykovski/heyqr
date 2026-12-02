@@ -1779,7 +1779,9 @@
       "tax": "Tax, if any, is calculated at checkout.",
       "included": "Included",
       "includedShort": "Included",
-      "toPay": "To pay now"
+      "toPay": "To pay now",
+      "dueToday": "Due today, before tax",
+      "renewal": "Then, on renewal"
     },
     "emptyTitle": "Nothing to download yet",
     "emptyText": "Design a QR code first. Your draft stays in this browser until you download it.",
@@ -1860,7 +1862,12 @@
     "titleDone": "Downloaded",
     "subEntitledPlan": "Included in your plan. Download as often as you like.",
     "pendingNote": "This usually takes a few seconds. Please keep this page open.",
-    "includedNotePlan": "Included in your plan. Nothing to pay."
+    "includedNotePlan": "Included in your plan. Nothing to pay.",
+    "continueCheckout": "Continue to checkout",
+    "oneTime": "{price} one time",
+    "goLivePay": "Go live, then pay {price} for the Print Pack",
+    "useUnlockPay": "Use 1 unlock, then pay {price} for the Print Pack",
+    "useCreditPay": "Use 1 credit, then pay {price} for the Print Pack"
   },
   "dashboard": {
     "noMatch": {

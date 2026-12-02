@@ -1783,7 +1783,9 @@
       "tax": "Eventuell moms beräknas i kassan.",
       "included": "Ingår",
       "includedShort": "Ingår",
-      "toPay": "Att betala nu"
+      "toPay": "Att betala nu",
+      "dueToday": "Att betala i dag, exkl. moms",
+      "renewal": "Därefter, vid förnyelse"
     },
     "emptyTitle": "Inget att ladda ner än",
     "emptyText": "Designa en QR-kod först. Ditt utkast finns kvar i den här webbläsaren tills du laddar ner det.",
@@ -1864,7 +1866,12 @@
     "titleDone": "Nedladdad",
     "subEntitledPlan": "Ingår i din plan. Ladda ner så ofta du vill.",
     "pendingNote": "Det brukar ta några sekunder. Håll den här sidan öppen.",
-    "includedNotePlan": "Ingår i din plan. Inget att betala."
+    "includedNotePlan": "Ingår i din plan. Inget att betala.",
+    "continueCheckout": "Fortsätt till kassan",
+    "oneTime": "{price} engångsbelopp",
+    "goLivePay": "Gå live och betala sedan {price} för Print Pack",
+    "useUnlockPay": "Använd 1 upplåsning och betala sedan {price} för Print Pack",
+    "useCreditPay": "Använd 1 kredit och betala sedan {price} för Print Pack"
   },
   "dashboard": {
     "noMatch": {

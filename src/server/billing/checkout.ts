@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { and, eq, isNull } from "drizzle-orm";
 import type Stripe from "stripe";
 import { env } from "@/env";
-import { pricePoint, type Currency, type Offer, type PlanId } from "@/shared/config/catalog";
+import { exportCheckoutOffers, pricePoint, type Currency, type Offer, type PlanId } from "@/shared/config/catalog";
 import { db, schema } from "../db";
 import type { PurchaseItem, PurchaseLine } from "../db/schema";
 import { newId } from "../db/ids";
@@ -217,10 +217,12 @@ export async function createCheckout(
     // never sold a second subscription.
     if (await currentPlan(db, user.id)) return { error: "has_plan" };
     const plan = input.plan ?? "starter";
-    const prices = [await verifiedPrice(currency, plan), ...(printPack ? [await verifiedPrice(currency, "printPack")] : [])];
+    // The plan recurs; the Print Pack is a one-time price on the subscription's first invoice (Export's "due today").
+    const prices = await Promise.all(exportCheckoutOffers("dynamic", printPack, plan).map((o) => verifiedPrice(currency, o)));
     return { url: await session({ user, mode: "subscription", prices, back, metadata: { ...metadata, plan } }) };
   }
-  const prices = [await verifiedPrice(currency, "single"), ...(printPack ? [await verifiedPrice(currency, "printPack")] : [])];
+  const offers = exportCheckoutOffers("static", printPack);
+  const prices = await Promise.all(offers.map((o) => verifiedPrice(currency, o)));
   const port = stripeOrderPort(await customerFor(user), { mode: "payment", prices, back, metadata });
   const result = await singleQrCheckout(db, port, {
     userId: user.id,

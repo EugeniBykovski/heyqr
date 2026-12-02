@@ -1787,7 +1787,9 @@
       "tax": "Pajak, jika ada, dihitung saat checkout.",
       "included": "Termasuk",
       "includedShort": "Termasuk",
-      "toPay": "Dibayar sekarang"
+      "toPay": "Dibayar sekarang",
+      "dueToday": "Dibayar hari ini, sebelum pajak",
+      "renewal": "Lalu, saat diperpanjang"
     },
     "emptyTitle": "Belum ada yang bisa diunduh",
     "emptyText": "Desain kode QR terlebih dahulu. Draf Anda tetap tersimpan di browser ini sampai Anda mengunduhnya.",
@@ -1868,7 +1870,12 @@
     "titleDone": "Telah diunduh",
     "subEntitledPlan": "Termasuk dalam paket Anda. Unduh sesering yang Anda mau.",
     "pendingNote": "Biasanya hanya beberapa detik. Harap biarkan halaman ini tetap terbuka.",
-    "includedNotePlan": "Termasuk dalam paket Anda. Tidak perlu membayar."
+    "includedNotePlan": "Termasuk dalam paket Anda. Tidak perlu membayar.",
+    "continueCheckout": "Lanjut ke checkout",
+    "oneTime": "{price} sekali bayar",
+    "goLivePay": "Aktifkan, lalu bayar {price} untuk Print Pack",
+    "useUnlockPay": "Gunakan 1 buka kunci, lalu bayar {price} untuk Print Pack",
+    "useCreditPay": "Gunakan 1 kredit, lalu bayar {price} untuk Print Pack"
   },
   "dashboard": {
     "noMatch": {

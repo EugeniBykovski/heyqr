@@ -1783,7 +1783,9 @@
       "tax": "Eventuele btw wordt berekend bij het afrekenen.",
       "included": "Inbegrepen",
       "includedShort": "Inbegrepen",
-      "toPay": "Nu te betalen"
+      "toPay": "Nu te betalen",
+      "dueToday": "Vandaag te betalen, excl. btw",
+      "renewal": "Daarna, bij verlenging"
     },
     "emptyTitle": "Nog niets om te downloaden",
     "emptyText": "Ontwerp eerst een QR-code. Je concept blijft in deze browser tot je het downloadt.",
@@ -1864,7 +1866,12 @@
     "titleDone": "Gedownload",
     "subEntitledPlan": "Inbegrepen in je abonnement. Download zo vaak als je wilt.",
     "pendingNote": "Dit duurt meestal een paar seconden. Houd deze pagina open.",
-    "includedNotePlan": "Inbegrepen in je abonnement. Niets te betalen."
+    "includedNotePlan": "Inbegrepen in je abonnement. Niets te betalen.",
+    "continueCheckout": "Doorgaan naar afrekenen",
+    "oneTime": "{price} eenmalig",
+    "goLivePay": "Live zetten, dan {price} betalen voor het Print Pack",
+    "useUnlockPay": "1 ontgrendeling gebruiken, dan {price} betalen voor het Print Pack",
+    "useCreditPay": "1 tegoed gebruiken, dan {price} betalen voor het Print Pack"
   },
   "dashboard": {
     "noMatch": {

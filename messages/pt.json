@@ -1787,7 +1787,9 @@
       "tax": "Impostos, se houver, são calculados no checkout.",
       "included": "Incluído",
       "includedShort": "Incluído",
-      "toPay": "A pagar agora"
+      "toPay": "A pagar agora",
+      "dueToday": "A pagar hoje, antes dos impostos",
+      "renewal": "Depois, na renovação"
     },
     "emptyTitle": "Nada para baixar ainda",
     "emptyText": "Crie um QR code primeiro. Seu rascunho fica neste navegador até você baixá-lo.",
@@ -1868,7 +1870,12 @@
     "titleDone": "Baixado",
     "subEntitledPlan": "Incluído no seu plano. Baixe quantas vezes quiser.",
     "pendingNote": "Isso costuma levar alguns segundos. Mantenha esta página aberta.",
-    "includedNotePlan": "Incluído no seu plano. Nada a pagar."
+    "includedNotePlan": "Incluído no seu plano. Nada a pagar.",
+    "continueCheckout": "Ir para o checkout",
+    "oneTime": "{price} pagamento único",
+    "goLivePay": "Ativar e depois pagar {price} pelo Print Pack",
+    "useUnlockPay": "Usar 1 liberação e depois pagar {price} pelo Print Pack",
+    "useCreditPay": "Usar 1 crédito e depois pagar {price} pelo Print Pack"
   },
   "dashboard": {
     "noMatch": {

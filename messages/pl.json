@@ -1787,7 +1787,9 @@
       "tax": "Ewentualny podatek jest naliczany przy płatności.",
       "included": "W cenie",
       "includedShort": "W cenie",
-      "toPay": "Do zapłaty teraz"
+      "toPay": "Do zapłaty teraz",
+      "dueToday": "Do zapłaty dziś, przed podatkiem",
+      "renewal": "Następnie, przy odnowieniu"
     },
     "emptyTitle": "Nie ma jeszcze nic do pobrania",
     "emptyText": "Najpierw zaprojektuj kod QR. Twój szkic zostaje w tej przeglądarce do czasu pobrania.",
@@ -1868,7 +1870,12 @@
     "titleDone": "Pobrano",
     "subEntitledPlan": "W ramach Twojego planu. Pobieraj tyle razy, ile chcesz.",
     "pendingNote": "Zwykle trwa to kilka sekund. Nie zamykaj tej strony.",
-    "includedNotePlan": "W ramach Twojego planu. Nic nie płacisz."
+    "includedNotePlan": "W ramach Twojego planu. Nic nie płacisz.",
+    "continueCheckout": "Przejdź do płatności",
+    "oneTime": "{price} jednorazowo",
+    "goLivePay": "Aktywuj, potem zapłać {price} za Print Pack",
+    "useUnlockPay": "Użyj 1 odblokowania, potem zapłać {price} za Print Pack",
+    "useCreditPay": "Użyj 1 kredytu, potem zapłać {price} za Print Pack"
   },
   "dashboard": {
     "noMatch": {
