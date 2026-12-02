@@ -33,7 +33,8 @@ let lastSent: string | null = null;
 function installFbq(pixelId: string) {
   if (window.fbq) return;
   const fbq = function (...args: unknown[]) {
-    if (fbq.callMethod) fbq.callMethod(...args);
+    // As Meta's snippet: `this` is fbq once fbevents.js has loaded; until then each call waits in the queue.
+    if (fbq.callMethod) Reflect.apply(fbq.callMethod, fbq, args);
     else fbq.queue.push(args);
   } as Fbq;
   fbq.push = fbq;
