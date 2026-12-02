@@ -1,4 +1,4 @@
-import { DownloadIcon, LoaderCircleIcon, MapPinIcon, SmartphoneIcon, UtensilsCrossedIcon, LanguagesIcon } from "lucide-react";
+import { DownloadIcon, LeafIcon, LoaderCircleIcon, MapPinIcon, SmartphoneIcon, UtensilsCrossedIcon, LanguagesIcon } from "lucide-react";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { DEFAULT_PRINT_SETTINGS, printSettingsQuery } from "@/entities/qr";
@@ -169,6 +169,13 @@ export default async function KitDonePage({ params, searchParams }: PageProps<"/
                 </Link>
               </Button>
             ) : null}
+            {/* HEY-218: seasonal artwork for all three pieces on the same QR links and placements. */}
+            <Button asChild size="sm" variant="ghost">
+              <Link href={`/cafe-kit/${kit.id}/seasonal`}>
+                <LeafIcon aria-hidden />
+                {t("seasonal")}
+              </Link>
+            </Button>
             {/* HEY-216: languages and allergen information for a menu built in HeyQR. */}
             {hosted ? (
               <Button asChild size="sm" variant="ghost">

@@ -5,3 +5,4 @@ export { kitStepHref, KitSteps } from "./kit-steps";
 export { LinkStep } from "./link-step";
 export { MenuStart, menuBuilderHref } from "./menu-start";
 export { KitCheckout, KitModelSwitch } from "./review-actions";
+export { RevisionDownload, SeasonalApply } from "./seasonal-actions";

@@ -5428,12 +5428,101 @@
       "placements": "설치 위치 추가",
       "test": "휴대폰으로 테스트",
       "availability": "품절 요리",
-      "languages": "언어 및 알레르기 정보"
+      "languages": "언어 및 알레르기 정보",
+      "seasonal": "시즌 디자인"
     },
     "empty": {
       "title": "아직 Café Kit가 없어요",
       "text": "Henny가 약 5분 만에 준비해 드려요. 테이블 텐트, 창문 스티커, 카운터 카드 모두 언제든 바꿀 수 있는 하나의 메뉴를 열어요.",
       "alt": "HeyQR의 강아지 Henny"
+    },
+    "seasonal": {
+      "title": "시즌 디자인",
+      "lead": "세 가지 인쇄물 모두에 새 디자인을 적용하세요. QR 링크, 연결 주소, 스캔 기록은 그대로입니다.",
+      "back": "Café Kit",
+      "season": "시즌",
+      "seasons": {
+        "winter": "2026 겨울",
+        "spring": "2027 봄"
+      },
+      "previewNote": "미리보기입니다. 적용하기 전에는 아무것도 바뀌지 않으며, 현재 디자인과 파일은 그대로 유지됩니다.",
+      "keeps": "그대로 유지:",
+      "keepsLinks": "{count, plural, other {QR 링크 {links}}}",
+      "keepsMenu": "메뉴, 메뉴 일정, 품절 메뉴, 언어 및 알레르기 정보",
+      "keepsDest": "연결 주소 {dest}",
+      "keepsPlacements": "배치 위치 {names}",
+      "keepsScans": "{count, plural, =0 {아직 스캔 없음} other {지금까지 #회 스캔}}",
+      "now": "현재 · 사용 중인 디자인",
+      "dims": "{w} × {h} mm · 변경 없음",
+      "dimsChanged": "{w} × {h} mm · 크기 다름",
+      "checkOk": "스캔 확인 통과 · {link} 인식",
+      "checkOkMany": "{count, plural, other {링크 #개 모두 스캔 확인 통과}}",
+      "checkBad": "{link} 스캔 확인 실패",
+      "checksTitle": "스캔 확인",
+      "files": "포함된 파일 · {season}",
+      "filePdf": "인쇄용 PDF × 3 · 3 mm 도련 및 재단선",
+      "fileSvg": "편집 가능한 SVG × 3 및 PNG 300 dpi × 3",
+      "fileSpec": "세 가지 인쇄물의 인쇄 사양",
+      "filePlacements": "{count, plural, other {배치 위치 #곳별 각 인쇄물의 PNG 및 SVG(위치마다 전용 링크 포함)}}",
+      "cost": "비용",
+      "costArtwork": "시즌 디자인",
+      "noSurcharge": "추가 요금 없음",
+      "costFiles": "인쇄용 파일 · 인쇄물 3개, QR 1개",
+      "covered": "이 QR의 Print Pack에 포함됨",
+      "costKept": "QR 링크 및 스캔 기록",
+      "kept": "유지: {link}",
+      "apply": "{season} 적용",
+      "applying": "{season} 저장 중…",
+      "export": "{season} 적용 후 파일 내보내기",
+      "pay": "{season} 적용 후 결제하기",
+      "applied": "{season}이(가) 현재 디자인입니다",
+      "appliedNote": "파일에 반영됨 · 인쇄된 코드는 그대로",
+      "downloadCurrent": "현재 파일 다시 다운로드",
+      "downloadRevision": "{season} 파일 다운로드",
+      "preparing": "파일 준비 중…",
+      "downloadFailed": "파일을 준비하지 못했습니다. 요금은 청구되지 않았으며, 이전 파일은 아래에서 계속 받을 수 있습니다.",
+      "retry": "다시 시도",
+      "historyTitle": "레이아웃 기록",
+      "historyEmpty": "아직 현재 디자인만 있습니다. 시즌을 적용하면 현재 디자인이 파일과 함께 여기에 보관됩니다.",
+      "historyEdited": "마지막 리비전 이후 편집기에서 인쇄물을 변경했습니다. 시즌을 적용하면 그 편집 내용도 여기에 보관됩니다.",
+      "rev": "{label} · rev {n}",
+      "labels": {
+        "launch": "출시 디자인",
+        "edited": "내 편집",
+        "winter": "2026 겨울",
+        "spring": "2027 봄"
+      },
+      "from": "{date}부터",
+      "range": "{from} – {to}",
+      "chip": {
+        "current": "현재",
+        "previous": "이전",
+        "archived": "보관됨"
+      },
+      "filesButton": "파일",
+      "filesLabel": "{name} 파일 다운로드",
+      "notOwned": "내보내려면 이 키트의 Print Pack이 필요합니다. 적용은 무료이며, 결제 후 파일이 열립니다.",
+      "cancelled": "결제가 취소되었습니다. 시즌 디자인은 저장되었으며 요금은 청구되지 않았습니다.",
+      "paid": "결제가 완료되었습니다. 확인되는 대로 파일이 열립니다.",
+      "error": {
+        "scan_check": "이 디자인이 일부 인쇄물이나 링크에서 스캔 확인을 통과하지 못해 저장되지 않았습니다.",
+        "too_long": "이 디자인은 QR 링크에 맞지 않습니다. 저장되지 않았습니다.",
+        "not_found": "이 키트는 더 이상 사용할 수 없습니다.",
+        "failed": "문제가 발생했습니다. 저장되지 않았으니 다시 시도하세요.",
+        "checkout": "시즌 디자인은 저장되었지만 결제를 시작하지 못했습니다. 요금은 청구되지 않았으니 다시 시도하세요."
+      },
+      "captions": {
+        "winter": {
+          "tableTent": "따뜻한 음료 있어요\n{venue}",
+          "windowSticker": "겨울 메뉴",
+          "counterCard": "{venue}\n따뜻한 음료 있어요"
+        },
+        "spring": {
+          "tableTent": "봄 메뉴 있어요\n{venue}",
+          "windowSticker": "봄 메뉴",
+          "counterCard": "{venue}\n봄 메뉴 있어요"
+        }
+      }
     }
   },
   "batch": {

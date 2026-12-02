@@ -5447,12 +5447,101 @@
       "placements": "Plaatsingen toevoegen",
       "test": "Test op je telefoon",
       "availability": "Uitverkochte gerechten",
-      "languages": "Talen & allergenen"
+      "languages": "Talen & allergenen",
+      "seasonal": "Seizoensontwerpen"
     },
     "empty": {
       "title": "Nog geen Café Kit",
       "text": "Henny maakt er in ongeveer vijf minuten een voor je: een tafelstandaard, een raamsticker en een toonbankkaart, die allemaal één menukaart openen die je altijd kunt aanpassen.",
       "alt": "Henny, de pup van HeyQR"
+    },
+    "seasonal": {
+      "title": "Seizoensontwerpen",
+      "lead": "Nieuw ontwerp voor alle drie de items. Dezelfde QR-link, bestemming en scangeschiedenis.",
+      "back": "Café Kit",
+      "season": "Seizoen",
+      "seasons": {
+        "winter": "Winter 2026",
+        "spring": "Lente 2027"
+      },
+      "previewNote": "Dit is een voorbeeld. Er verandert niets tot je het toepast; je huidige ontwerp en de bestanden blijven zoals ze zijn.",
+      "keeps": "Blijft hetzelfde:",
+      "keepsLinks": "{count, plural, one {QR-link {links}} other {QR-links {links}}}",
+      "keepsMenu": "het menu, de planning, uitverkochte gerechten, talen en allergenen",
+      "keepsDest": "de bestemming {dest}",
+      "keepsPlacements": "plaatsingen {names}",
+      "keepsScans": "{count, plural, =0 {nog geen scans} one {tot nu toe # scan} other {tot nu toe # scans}}",
+      "now": "Nu · huidig ontwerp",
+      "dims": "{w} × {h} mm · ongewijzigd",
+      "dimsChanged": "{w} × {h} mm · ander formaat",
+      "checkOk": "Scantest geslaagd · leest {link}",
+      "checkOkMany": "{count, plural, one {Scantest geslaagd voor # link} other {Scantest geslaagd voor alle # links}}",
+      "checkBad": "Scantest mislukt voor {link}",
+      "checksTitle": "Scantests",
+      "files": "Inbegrepen bestanden · {season}",
+      "filePdf": "Print-PDF × 3 · 3 mm afloop en snijtekens",
+      "fileSvg": "Bewerkbare SVG × 3 en PNG 300 dpi × 3",
+      "fileSpec": "Drukspecificaties voor alle drie de items",
+      "filePlacements": "{count, plural, one {PNG en SVG van elk item voor # plaatsing, met een eigen link} other {PNG en SVG van elk item voor # plaatsingen, elk met een eigen link}}",
+      "cost": "Kosten",
+      "costArtwork": "Seizoensontwerp",
+      "noSurcharge": "Geen toeslag",
+      "costFiles": "Drukbestanden · 3 items, 1 QR",
+      "covered": "Valt onder je Print Pack voor deze QR",
+      "costKept": "QR-link en scangeschiedenis",
+      "kept": "Blijft: {link}",
+      "apply": "{season} toepassen",
+      "applying": "{season} opslaan…",
+      "export": "Toepassen en {season}-bestanden exporteren",
+      "pay": "{season} toepassen en afrekenen",
+      "applied": "{season} is je huidige ontwerp",
+      "appliedNote": "Actief in je bestanden · geprinte codes ongewijzigd",
+      "downloadCurrent": "Huidige bestanden opnieuw downloaden",
+      "downloadRevision": "{season}-bestanden downloaden",
+      "preparing": "Bestanden voorbereiden…",
+      "downloadFailed": "De bestanden konden niet worden voorbereid. Er is niets in rekening gebracht en je eerdere bestanden staan hieronder nog klaar.",
+      "retry": "Opnieuw proberen",
+      "historyTitle": "Lay-outgeschiedenis",
+      "historyEmpty": "Je huidige ontwerp is tot nu toe het enige. Pas je een seizoen toe, dan blijft het hier bewaard met de bestanden.",
+      "historyEdited": "Je hebt na de laatste revisie een item in de editor aangepast. Pas je een seizoen toe, dan blijven ook die wijzigingen hier bewaard.",
+      "rev": "{label} · rev. {n}",
+      "labels": {
+        "launch": "Startontwerp",
+        "edited": "Jouw wijzigingen",
+        "winter": "Winter 2026",
+        "spring": "Lente 2027"
+      },
+      "from": "Vanaf {date}",
+      "range": "{from} – {to}",
+      "chip": {
+        "current": "Huidig",
+        "previous": "Vorig",
+        "archived": "Gearchiveerd"
+      },
+      "filesButton": "Bestanden",
+      "filesLabel": "Bestanden van {name} downloaden",
+      "notOwned": "Voor exporteren heb je het Print Pack van deze kit nodig. Toepassen is gratis; de bestanden komen vrij na het afrekenen.",
+      "cancelled": "Afrekenen geannuleerd. Je seizoensontwerp is opgeslagen; er is niets in rekening gebracht.",
+      "paid": "Betaling ontvangen. Je bestanden komen vrij zodra die is bevestigd.",
+      "error": {
+        "scan_check": "Dit ontwerp is niet voor elk item en elke link door de scantest gekomen, dus er is niets opgeslagen.",
+        "too_long": "Dit ontwerp past niet bij de QR-link. Er is niets opgeslagen.",
+        "not_found": "Deze kit is niet meer beschikbaar.",
+        "failed": "Er ging iets mis. Er is niets opgeslagen; probeer het opnieuw.",
+        "checkout": "Je seizoensontwerp is opgeslagen, maar afrekenen kon niet starten. Er is niets in rekening gebracht; probeer het opnieuw."
+      },
+      "captions": {
+        "winter": {
+          "tableTent": "Warme drankjes binnen\n{venue}",
+          "windowSticker": "Wintermenu",
+          "counterCard": "{venue}\nWarme drankjes binnen"
+        },
+        "spring": {
+          "tableTent": "Lentemenu binnen\n{venue}",
+          "windowSticker": "Lentemenu",
+          "counterCard": "{venue}\nLentemenu binnen"
+        }
+      }
     }
   },
   "batch": {

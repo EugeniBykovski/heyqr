@@ -5444,12 +5444,101 @@
       "placements": "Thêm vị trí đặt",
       "test": "Thử trên điện thoại",
       "availability": "Món đã hết",
-      "languages": "Ngôn ngữ & chất gây dị ứng"
+      "languages": "Ngôn ngữ & chất gây dị ứng",
+      "seasonal": "Thiết kế theo mùa"
     },
     "empty": {
       "title": "Chưa có Café Kit",
       "text": "Henny có thể chuẩn bị một bộ trong khoảng năm phút: bảng để bàn, nhãn dán cửa kính và thẻ để quầy, tất cả cùng mở một thực đơn mà bạn có thể thay đổi bất cứ lúc nào.",
       "alt": "Henny, chú chó con của HeyQR"
+    },
+    "seasonal": {
+      "title": "Thiết kế theo mùa",
+      "lead": "Hình ảnh mới cho cả ba ấn phẩm. Vẫn liên kết QR, đích đến và lịch sử quét như cũ.",
+      "back": "Café Kit",
+      "season": "Mùa",
+      "seasons": {
+        "winter": "Đông 2026",
+        "spring": "Xuân 2027"
+      },
+      "previewNote": "Đây là bản xem trước. Không có gì thay đổi cho đến khi bạn áp dụng; thiết kế hiện tại và các tệp của nó vẫn giữ nguyên.",
+      "keeps": "Giữ nguyên:",
+      "keepsLinks": "{count, plural, other {liên kết QR {links}}}",
+      "keepsMenu": "thực đơn, lịch hiển thị, món hết hàng, ngôn ngữ và chất gây dị ứng",
+      "keepsDest": "đích đến {dest}",
+      "keepsPlacements": "vị trí đặt {names}",
+      "keepsScans": "{count, plural, =0 {chưa có lượt quét nào} other {đã có # lượt quét}}",
+      "now": "Hiện tại · thiết kế đang dùng",
+      "dims": "{w} × {h} mm · không đổi",
+      "dimsChanged": "{w} × {h} mm · kích thước khác",
+      "checkOk": "Kiểm tra quét đạt · đọc được {link}",
+      "checkOkMany": "{count, plural, other {Kiểm tra quét đạt cho cả # liên kết}}",
+      "checkBad": "Kiểm tra quét không đạt với {link}",
+      "checksTitle": "Kiểm tra quét",
+      "files": "Tệp đi kèm · {season}",
+      "filePdf": "PDF in × 3 · tràn lề 3 mm và dấu cắt",
+      "fileSvg": "SVG chỉnh sửa được × 3 và PNG 300 dpi × 3",
+      "fileSpec": "Thông số in cho cả ba ấn phẩm",
+      "filePlacements": "{count, plural, other {PNG và SVG của từng ấn phẩm cho # vị trí đặt, mỗi vị trí có liên kết riêng}}",
+      "cost": "Chi phí",
+      "costArtwork": "Hình ảnh theo mùa",
+      "noSurcharge": "Không phụ phí",
+      "costFiles": "Tệp in · 3 ấn phẩm, 1 QR",
+      "covered": "Đã bao gồm trong Print Pack của bạn cho QR này",
+      "costKept": "Liên kết QR và lịch sử quét",
+      "kept": "Giữ nguyên: {link}",
+      "apply": "Áp dụng {season}",
+      "applying": "Đang lưu {season}…",
+      "export": "Áp dụng và xuất tệp {season}",
+      "pay": "Áp dụng {season} và tiếp tục thanh toán",
+      "applied": "{season} là thiết kế hiện tại của bạn",
+      "appliedNote": "Đã có trong tệp của bạn · mã đã in không đổi",
+      "downloadCurrent": "Tải lại tệp hiện tại",
+      "downloadRevision": "Tải tệp {season}",
+      "preparing": "Đang chuẩn bị tệp…",
+      "downloadFailed": "Không thể chuẩn bị tệp. Bạn chưa bị tính phí, và các tệp trước đó vẫn có ở bên dưới.",
+      "retry": "Thử lại",
+      "historyTitle": "Lịch sử bố cục",
+      "historyEmpty": "Hiện bạn mới có thiết kế này. Khi áp dụng một mùa, thiết kế này vẫn được giữ ở đây cùng các tệp.",
+      "historyEdited": "Bạn đã sửa một ấn phẩm trong trình chỉnh sửa sau bản sửa đổi gần nhất. Khi áp dụng một mùa, các chỉnh sửa đó cũng được giữ ở đây.",
+      "rev": "{label} · bản {n}",
+      "labels": {
+        "launch": "Thiết kế ban đầu",
+        "edited": "Chỉnh sửa của bạn",
+        "winter": "Đông 2026",
+        "spring": "Xuân 2027"
+      },
+      "from": "Từ {date}",
+      "range": "{from} – {to}",
+      "chip": {
+        "current": "Hiện tại",
+        "previous": "Trước đó",
+        "archived": "Đã lưu trữ"
+      },
+      "filesButton": "Tệp",
+      "filesLabel": "Tải tệp của {name}",
+      "notOwned": "Cần Print Pack của bộ này để xuất tệp. Áp dụng miễn phí; tệp sẽ mở khóa sau khi thanh toán.",
+      "cancelled": "Đã hủy thanh toán. Thiết kế theo mùa của bạn đã được lưu; bạn chưa bị tính phí.",
+      "paid": "Đã nhận thanh toán. Tệp của bạn sẽ mở khóa ngay khi thanh toán được xác nhận.",
+      "error": {
+        "scan_check": "Thiết kế này không đạt kiểm tra quét ở mọi ấn phẩm và liên kết, nên chưa có gì được lưu.",
+        "too_long": "Thiết kế này không vừa với liên kết QR. Chưa có gì được lưu.",
+        "not_found": "Bộ này không còn khả dụng.",
+        "failed": "Đã xảy ra lỗi. Chưa có gì được lưu; hãy thử lại.",
+        "checkout": "Thiết kế theo mùa của bạn đã được lưu, nhưng không thể bắt đầu thanh toán. Bạn chưa bị tính phí; hãy thử lại."
+      },
+      "captions": {
+        "winter": {
+          "tableTent": "Có đồ uống nóng\n{venue}",
+          "windowSticker": "Thực đơn đông",
+          "counterCard": "{venue}\nCó đồ uống nóng"
+        },
+        "spring": {
+          "tableTent": "Thực đơn mùa xuân\n{venue}",
+          "windowSticker": "Thực đơn xuân",
+          "counterCard": "{venue}\nThực đơn mùa xuân"
+        }
+      }
     }
   },
   "batch": {

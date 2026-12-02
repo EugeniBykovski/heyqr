@@ -5444,12 +5444,101 @@
       "placements": "Dodaj lokalizacje",
       "test": "Przetestuj na telefonie",
       "availability": "Wyprzedane dania",
-      "languages": "Języki i alergeny"
+      "languages": "Języki i alergeny",
+      "seasonal": "Projekty sezonowe"
     },
     "empty": {
       "title": "Nie masz jeszcze Café Kit",
       "text": "Henny przygotuje go w około pięć minut: stojak na stolik, naklejkę na szybę i kartę na ladę. Wszystkie otwierają jedno menu, które możesz zmienić w każdej chwili.",
       "alt": "Henny, szczeniak HeyQR"
+    },
+    "seasonal": {
+      "title": "Projekty sezonowe",
+      "lead": "Nowa grafika dla wszystkich trzech materiałów. Ten sam link QR, cel i historia skanów.",
+      "back": "Café Kit",
+      "season": "Sezon",
+      "seasons": {
+        "winter": "Zima 2026",
+        "spring": "Wiosna 2027"
+      },
+      "previewNote": "To jest podgląd. Nic się nie zmieni, dopóki go nie zastosujesz; obecny projekt i jego pliki pozostaną bez zmian.",
+      "keeps": "Bez zmian:",
+      "keepsLinks": "{count, plural, one {link QR {links}} few {linki QR {links}} many {linki QR {links}} other {linki QR {links}}}",
+      "keepsMenu": "menu, jego harmonogram, wyprzedane dania, języki i alergeny",
+      "keepsDest": "cel {dest}",
+      "keepsPlacements": "miejsca {names}",
+      "keepsScans": "{count, plural, =0 {jeszcze brak skanów} one {dotąd # skan} few {dotąd # skany} many {dotąd # skanów} other {dotąd # skanu}}",
+      "now": "Teraz · obecny projekt",
+      "dims": "{w} × {h} mm · bez zmian",
+      "dimsChanged": "{w} × {h} mm · inny rozmiar",
+      "checkOk": "Test skanowania zaliczony · odczytuje {link}",
+      "checkOkMany": "{count, plural, one {Test skanowania zaliczony dla # linku} few {Test skanowania zaliczony dla wszystkich # linków} many {Test skanowania zaliczony dla wszystkich # linków} other {Test skanowania zaliczony dla wszystkich # linku}}",
+      "checkBad": "Test skanowania niezaliczony dla {link}",
+      "checksTitle": "Testy skanowania",
+      "files": "Pliki w zestawie · {season}",
+      "filePdf": "PDF do druku × 3 · spad 3 mm i znaczniki cięcia",
+      "fileSvg": "Edytowalny SVG × 3 i PNG 300 dpi × 3",
+      "fileSpec": "Specyfikacja druku dla wszystkich trzech materiałów",
+      "filePlacements": "{count, plural, one {PNG i SVG każdego materiału dla # miejsca, z własnym linkiem} few {PNG i SVG każdego materiału dla # miejsc, każde z własnym linkiem} many {PNG i SVG każdego materiału dla # miejsc, każde z własnym linkiem} other {PNG i SVG każdego materiału dla # miejsca, każde z własnym linkiem}}",
+      "cost": "Koszt",
+      "costArtwork": "Grafika sezonowa",
+      "noSurcharge": "Bez dopłaty",
+      "costFiles": "Pliki do druku · 3 materiały, 1 QR",
+      "covered": "W ramach Twojego Print Pack dla tego QR",
+      "costKept": "Link QR i historia skanów",
+      "kept": "Zostaje: {link}",
+      "apply": "Zastosuj „{season}”",
+      "applying": "Zapisywanie „{season}”…",
+      "export": "Zastosuj „{season}” i eksportuj pliki",
+      "pay": "Zastosuj „{season}” i przejdź do płatności",
+      "applied": "„{season}” to Twój obecny projekt",
+      "appliedNote": "Aktywny w Twoich plikach · wydrukowane kody bez zmian",
+      "downloadCurrent": "Pobierz obecne pliki ponownie",
+      "downloadRevision": "Pobierz pliki „{season}”",
+      "preparing": "Przygotowywanie plików…",
+      "downloadFailed": "Nie udało się przygotować plików. Nic nie zostało pobrane, a wcześniejsze pliki są nadal dostępne poniżej.",
+      "retry": "Spróbuj ponownie",
+      "historyTitle": "Historia układów",
+      "historyEmpty": "Na razie masz tylko obecny projekt. Po zastosowaniu sezonu zostanie tutaj razem z plikami.",
+      "historyEdited": "Po ostatniej wersji zmieniono materiał w edytorze. Po zastosowaniu sezonu te zmiany też zostaną tutaj.",
+      "rev": "{label} · wer. {n}",
+      "labels": {
+        "launch": "Projekt startowy",
+        "edited": "Twoje zmiany",
+        "winter": "Zima 2026",
+        "spring": "Wiosna 2027"
+      },
+      "from": "Od {date}",
+      "range": "{from} – {to}",
+      "chip": {
+        "current": "Obecny",
+        "previous": "Poprzedni",
+        "archived": "Zarchiwizowany"
+      },
+      "filesButton": "Pliki",
+      "filesLabel": "Pobierz pliki: {name}",
+      "notOwned": "Eksport wymaga pakietu Print Pack dla tego zestawu. Zastosowanie jest bezpłatne; pliki odblokują się po płatności.",
+      "cancelled": "Płatność anulowana. Twój projekt sezonowy jest zapisany; nic nie zostało pobrane.",
+      "paid": "Płatność otrzymana. Pliki odblokują się zaraz po jej potwierdzeniu.",
+      "error": {
+        "scan_check": "Ten projekt nie przeszedł testu skanowania dla każdego materiału i linku, więc nic nie zostało zapisane.",
+        "too_long": "Ten projekt nie pasuje do linku QR. Nic nie zostało zapisane.",
+        "not_found": "Ten zestaw nie jest już dostępny.",
+        "failed": "Coś poszło nie tak. Nic nie zostało zapisane; spróbuj ponownie.",
+        "checkout": "Twój projekt sezonowy jest zapisany, ale nie udało się rozpocząć płatności. Nic nie zostało pobrane; spróbuj ponownie."
+      },
+      "captions": {
+        "winter": {
+          "tableTent": "Ciepłe napoje w środku\n{venue}",
+          "windowSticker": "Zimowe menu",
+          "counterCard": "{venue}\nCiepłe napoje w środku"
+        },
+        "spring": {
+          "tableTent": "Wiosenne menu w środku\n{venue}",
+          "windowSticker": "Wiosenne menu",
+          "counterCard": "{venue}\nWiosenne menu w środku"
+        }
+      }
     }
   },
   "batch": {

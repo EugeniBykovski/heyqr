@@ -36,13 +36,19 @@ export async function loadPrint(
   userId: string,
   layoutId: string,
   raw: Record<string, unknown>,
+  /**
+   * HEY-218: an earlier saved design of this same layout (a Café Kit revision), drawn instead of the current one with
+   * the same code, value and entitlement; `revision` names it (the files' key and render key).
+   */
+  snapshot?: { layout: Layout; revision: string },
 ): Promise<
   | { ok: true; ctx: PrintContext }
   | { ok: false; error: "not_found" | "not_print" | "too_long" | "unsupported_profile" | "profile_unavailable" }
 > {
   const record = await getLayoutWithQr(layoutId);
   if (!record || record.qrCode.userId !== userId) return { ok: false, error: "not_found" };
-  const base = record.design.layout;
+  const base = snapshot?.layout ?? record.design.layout;
+  const revision = snapshot?.revision ?? record.updatedAt.toISOString();
   if (base.unit !== "mm") return { ok: false, error: "not_print" };
   // HEY-196 / HEY-188: a profile this deployment can't produce is refused (422), never answered with an sRGB file.
   if (unsupportedProfile(raw, availableProfiles())) return { ok: false, error: "unsupported_profile" };
@@ -51,7 +57,7 @@ export async function loadPrint(
   const value = encodedValue(record.qrCode);
   let plain: PrintPage;
   try {
-    plain = printPage(layout, value, settings, { layoutId, revision: record.updatedAt.toISOString() });
+    plain = printPage(layout, value, settings, { layoutId, revision });
   } catch {
     return { ok: false, error: "too_long" };
   }
@@ -71,7 +77,7 @@ export async function loadPrint(
       name: record.qrCode.name,
       layoutName: record.name,
       qrCodeId: record.qrCode.id,
-      revision: record.updatedAt.toISOString(),
+      revision,
       entitled,
       unlocked,
       forSale: printPackForSale(await getCurrency()),

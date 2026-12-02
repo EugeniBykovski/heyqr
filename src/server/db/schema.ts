@@ -815,6 +815,40 @@ export const cafeKit = pgTable(
   ],
 );
 
+/** One piece of a kit revision: the layout it was applied to and its exact saved design at the time. */
+export type KitRevisionPiece = { piece: string; layoutId: string; name: string; design: LayoutRecordDesign };
+
+/*
+ * HEY-218 layout history of a Café Kit: every saved design of its three pieces, never changed once written. The first
+ * seasonal reprint saves the kit's design before it (launch); each reprint is the next number. The kit's layouts hold
+ * the current design (the editor, Print Preview and the phone test use them); an older revision's files are drawn from
+ * its own designs with the same QR records and links, so they stay downloadable. `requestKey` makes an apply safe to
+ * repeat: the same key returns the same revision.
+ */
+export const cafeKitRevision = pgTable(
+  "cafe_kit_revision",
+  {
+    id: text("id").primaryKey(),
+    kitId: text("kit_id")
+      .notNull()
+      .references(() => cafeKit.id, { onDelete: "cascade" }),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    /** 1, 2, … in the order saved. */
+    number: integer("number").notNull(),
+    /** launch, edited, winter, spring (KitRevisionLabel). */
+    label: text("label").notNull(),
+    pieces: jsonb("pieces").$type<KitRevisionPiece[]>().notNull(),
+    requestKey: text("request_key"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    uniqueIndex("cafe_kit_revision_number_uq").on(t.kitId, t.number),
+    uniqueIndex("cafe_kit_revision_key_uq").on(t.kitId, t.requestKey),
+  ],
+);
+
 /*
  * HEY-213 Batch Studio. A template is a saved label design (the editor's layout record) with patterns for the QR
  * content, caption and file name; every save is a new revision, and a revision is never changed. A job is one batch

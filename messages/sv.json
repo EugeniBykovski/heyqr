@@ -5440,12 +5440,101 @@
       "placements": "Lägg till placeringar",
       "test": "Testa i mobilen",
       "availability": "Slutsålda rätter",
-      "languages": "Språk & allergener"
+      "languages": "Språk & allergener",
+      "seasonal": "Säsongsdesign"
     },
     "empty": {
       "title": "Inget Café Kit än",
       "text": "Henny kan ta fram ett på ungefär fem minuter: ett bordsställ, en fönsterdekal och ett diskkort som alla öppnar samma meny, och den kan du ändra när du vill.",
       "alt": "Henny, HeyQR:s valp"
+    },
+    "seasonal": {
+      "title": "Säsongsdesign",
+      "lead": "Ny design för alla tre delarna. Samma QR-länk, destination och skanningshistorik.",
+      "back": "Café Kit",
+      "season": "Säsong",
+      "seasons": {
+        "winter": "Vinter 2026",
+        "spring": "Vår 2027"
+      },
+      "previewNote": "Det här är en förhandsvisning. Inget ändras förrän du tillämpar den; din nuvarande design och dess filer förblir som de är.",
+      "keeps": "Förblir detsamma:",
+      "keepsLinks": "{count, plural, one {QR-länken {links}} other {QR-länkarna {links}}}",
+      "keepsMenu": "menyn, dess schema, slutsålda rätter, språk och allergener",
+      "keepsDest": "destinationen {dest}",
+      "keepsPlacements": "placeringarna {names}",
+      "keepsScans": "{count, plural, =0 {inga skanningar än} one {# skanning hittills} other {# skanningar hittills}}",
+      "now": "Nu · nuvarande design",
+      "dims": "{w} × {h} mm · oförändrad",
+      "dimsChanged": "{w} × {h} mm · annan storlek",
+      "checkOk": "Skanningstest godkänt · läser {link}",
+      "checkOkMany": "{count, plural, one {Skanningstest godkänt för # länk} other {Skanningstest godkänt för alla # länkar}}",
+      "checkBad": "Skanningstest misslyckades för {link}",
+      "checksTitle": "Skanningstester",
+      "files": "Inkluderade filer · {season}",
+      "filePdf": "Tryck-PDF × 3 · 3 mm utfall och skärmärken",
+      "fileSvg": "Redigerbar SVG × 3 och PNG 300 dpi × 3",
+      "fileSpec": "Tryckspecifikationer för alla tre delarna",
+      "filePlacements": "{count, plural, one {PNG och SVG av varje del för # placering, med egen länk} other {PNG och SVG av varje del för # placeringar, var och en med egen länk}}",
+      "cost": "Kostnad",
+      "costArtwork": "Säsongsdesign",
+      "noSurcharge": "Inget tillägg",
+      "costFiles": "Tryckfiler · 3 delar, 1 QR",
+      "covered": "Ingår i ditt Print Pack för den här QR-koden",
+      "costKept": "QR-länk och skanningshistorik",
+      "kept": "Behålls: {link}",
+      "apply": "Tillämpa {season}",
+      "applying": "Sparar {season}…",
+      "export": "Tillämpa och exportera filer för {season}",
+      "pay": "Tillämpa {season} och gå till kassan",
+      "applied": "{season} är din nuvarande design",
+      "appliedNote": "Aktiv i dina filer · tryckta koder oförändrade",
+      "downloadCurrent": "Ladda ner nuvarande filer igen",
+      "downloadRevision": "Ladda ner filer för {season}",
+      "preparing": "Förbereder filer…",
+      "downloadFailed": "Filerna kunde inte förberedas. Inget har debiterats, och dina tidigare filer finns kvar nedan.",
+      "retry": "Försök igen",
+      "historyTitle": "Layouthistorik",
+      "historyEmpty": "Din nuvarande design är den enda hittills. När du tillämpar en säsong sparas den här med sina filer.",
+      "historyEdited": "Du ändrade en del i redigeraren efter den senaste revisionen. När du tillämpar en säsong sparas även de ändringarna här.",
+      "rev": "{label} · rev. {n}",
+      "labels": {
+        "launch": "Lanseringsdesign",
+        "edited": "Dina ändringar",
+        "winter": "Vinter 2026",
+        "spring": "Vår 2027"
+      },
+      "from": "Från {date}",
+      "range": "{from} – {to}",
+      "chip": {
+        "current": "Nuvarande",
+        "previous": "Tidigare",
+        "archived": "Arkiverad"
+      },
+      "filesButton": "Filer",
+      "filesLabel": "Ladda ner filerna för {name}",
+      "notOwned": "Export kräver det här kitets Print Pack. Det är gratis att tillämpa; filerna låses upp efter betalning.",
+      "cancelled": "Betalningen avbröts. Din säsongsdesign är sparad; inget har debiterats.",
+      "paid": "Betalningen har tagits emot. Dina filer låses upp så snart den är bekräftad.",
+      "error": {
+        "scan_check": "Den här designen klarade inte skanningstestet för alla delar och länkar, så inget sparades.",
+        "too_long": "Den här designen passar inte QR-länken. Inget sparades.",
+        "not_found": "Det här kitet är inte längre tillgängligt.",
+        "failed": "Något gick fel. Inget sparades; försök igen.",
+        "checkout": "Din säsongsdesign är sparad, men betalningen kunde inte starta. Inget har debiterats; försök igen."
+      },
+      "captions": {
+        "winter": {
+          "tableTent": "Varma drycker inne\n{venue}",
+          "windowSticker": "Vintermeny",
+          "counterCard": "{venue}\nVarma drycker inne"
+        },
+        "spring": {
+          "tableTent": "Vårmeny inne\n{venue}",
+          "windowSticker": "Vårmeny",
+          "counterCard": "{venue}\nVårmeny inne"
+        }
+      }
     }
   },
   "batch": {

@@ -272,8 +272,12 @@ export type KitCheckoutResult =
   | { ok: true; next: "stripe"; url: string }
   | { ok: false; error: "not_found" | "limit" | "owned" | "processing" | "has_plan" | "failed" };
 
-/** Where Stripe returns: the kit's done page on success, its review on cancel (the URL names the outcome). */
-const kitReturnUrl = (locale: string, kitId: string) => `${env.NEXT_PUBLIC_APP_URL}/${localeOf(locale)}/cafe-kit/${kitId}/checkout`;
+/**
+ * Where Stripe returns: the kit's done page on success, its review on cancel (the URL names the outcome); a seasonal
+ * reprint's checkout returns to the seasonal page either way (HEY-218).
+ */
+const kitReturnUrl = (locale: string, kitId: string, then?: "seasonal") =>
+  `${env.NEXT_PUBLIC_APP_URL}/${localeOf(locale)}/cafe-kit/${kitId}/checkout${then ? `?then=${then}` : ""}`;
 
 /**
  * "Continue to checkout" / "Confirm and export": runs the plan's steps in order. Steps inside HeyQR (activate, trial,
@@ -286,6 +290,7 @@ export async function checkoutKit(
   option: "plan" | "trial",
   currency: Currency,
   locale: string,
+  then?: "seasonal",
 ): Promise<KitCheckoutResult> {
   const loaded = await loadKit(user.id, kitId);
   const qr = loaded?.qr;
@@ -318,7 +323,7 @@ export async function checkoutKit(
     }
     if (stripeStep) {
       await reachStep(db, user.id, kitId, "review");
-      const returnUrl = kitReturnUrl(locale, kitId);
+      const returnUrl = kitReturnUrl(locale, kitId, then);
       if (stripeStep === "checkout_pack") {
         const url = await createPrintPackCheckout({
           user,

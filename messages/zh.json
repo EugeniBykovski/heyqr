@@ -5396,12 +5396,101 @@
       "placements": "添加投放位置",
       "test": "用手机测试",
       "availability": "售罄菜品",
-      "languages": "语言与过敏原"
+      "languages": "语言与过敏原",
+      "seasonal": "季节设计"
     },
     "empty": {
       "title": "还没有 Café Kit",
       "text": "Henny 大约五分钟就能帮你准备好一套：桌牌、橱窗贴纸和柜台卡，全部打开同一个菜单，你随时都可以修改。",
       "alt": "HeyQR 的小狗 Henny"
+    },
+    "seasonal": {
+      "title": "季节设计",
+      "lead": "为三件物料换上新设计。QR 链接、跳转地址和扫码记录保持不变。",
+      "back": "Café Kit",
+      "season": "季节",
+      "seasons": {
+        "winter": "2026 冬季",
+        "spring": "2027 春季"
+      },
+      "previewNote": "这是预览。应用之前不会有任何变化，当前设计及其文件保持原样。",
+      "keeps": "保持不变：",
+      "keepsLinks": "{count, plural, other {QR 链接 {links}}}",
+      "keepsMenu": "菜单、菜单时间表、售罄菜品、语言和过敏原",
+      "keepsDest": "跳转地址 {dest}",
+      "keepsPlacements": "摆放位置 {names}",
+      "keepsScans": "{count, plural, =0 {暂无扫码} other {已扫码 # 次}}",
+      "now": "当前 · 正在使用的设计",
+      "dims": "{w} × {h} mm · 未改变",
+      "dimsChanged": "{w} × {h} mm · 尺寸不同",
+      "checkOk": "扫码检查通过 · 识别为 {link}",
+      "checkOkMany": "{count, plural, other {全部 # 个链接均通过扫码检查}}",
+      "checkBad": "{link} 未通过扫码检查",
+      "checksTitle": "扫码检查",
+      "files": "包含的文件 · {season}",
+      "filePdf": "印刷 PDF × 3 · 3 mm 出血和裁切线",
+      "fileSvg": "可编辑 SVG × 3 和 PNG 300 dpi × 3",
+      "fileSpec": "三件物料的印刷规格",
+      "filePlacements": "{count, plural, other {# 个摆放位置的每件物料 PNG 和 SVG，每个位置都有独立链接}}",
+      "cost": "费用",
+      "costArtwork": "季节设计",
+      "noSurcharge": "无额外费用",
+      "costFiles": "印刷文件 · 3 件物料，1 个 QR",
+      "covered": "已包含在此 QR 的 Print Pack 中",
+      "costKept": "QR 链接和扫码记录",
+      "kept": "保留：{link}",
+      "apply": "应用{season}",
+      "applying": "正在保存{season}…",
+      "export": "应用并导出{season}文件",
+      "pay": "应用{season}并前往结账",
+      "applied": "{season}已成为当前设计",
+      "appliedNote": "已在文件中生效 · 已印刷的码不受影响",
+      "downloadCurrent": "重新下载当前文件",
+      "downloadRevision": "下载{season}文件",
+      "preparing": "正在准备文件…",
+      "downloadFailed": "文件准备失败。未产生任何费用，之前的文件仍可在下方下载。",
+      "retry": "重试",
+      "historyTitle": "版面历史",
+      "historyEmpty": "目前只有当前设计。应用季节设计后，当前设计会连同文件保留在这里。",
+      "historyEdited": "在上次修订后，你在编辑器中修改了物料。应用季节设计后，这些修改也会保留在这里。",
+      "rev": "{label} · 第 {n} 版",
+      "labels": {
+        "launch": "初始设计",
+        "edited": "你的修改",
+        "winter": "2026 冬季",
+        "spring": "2027 春季"
+      },
+      "from": "自 {date} 起",
+      "range": "{from} – {to}",
+      "chip": {
+        "current": "当前",
+        "previous": "上一版",
+        "archived": "已归档"
+      },
+      "filesButton": "文件",
+      "filesLabel": "下载{name}的文件",
+      "notOwned": "导出需要此套件的 Print Pack。应用免费，结账后即可解锁文件。",
+      "cancelled": "已取消结账。季节设计已保存，未产生任何费用。",
+      "paid": "已收到付款。确认后即可解锁文件。",
+      "error": {
+        "scan_check": "此设计未能在所有物料和链接上通过扫码检查，因此未保存任何内容。",
+        "too_long": "此设计与 QR 链接不匹配。未保存任何内容。",
+        "not_found": "此套件已不可用。",
+        "failed": "出了点问题。未保存任何内容，请重试。",
+        "checkout": "季节设计已保存，但无法开始结账。未产生任何费用，请重试。"
+      },
+      "captions": {
+        "winter": {
+          "tableTent": "店内供应热饮\n{venue}",
+          "windowSticker": "冬季菜单",
+          "counterCard": "{venue}\n店内供应热饮"
+        },
+        "spring": {
+          "tableTent": "店内供应春季菜单\n{venue}",
+          "windowSticker": "春季菜单",
+          "counterCard": "{venue}\n店内供应春季菜单"
+        }
+      }
     }
   },
   "batch": {

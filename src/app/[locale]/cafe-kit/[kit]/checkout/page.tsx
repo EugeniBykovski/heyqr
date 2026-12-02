@@ -11,6 +11,9 @@ export default async function KitCheckoutReturn({ params, searchParams }: PagePr
   const { kit } = await params;
   const query = await searchParams;
   const id = encodeURIComponent(kit);
+  // HEY-218: a seasonal reprint returns to its page, which shows the outcome and the files.
+  if (query.then === "seasonal")
+    return redirect({ href: `/cafe-kit/${id}/seasonal?checkout=${query.checkout === "success" ? "success" : "cancelled"}`, locale });
   if (query.checkout === "success") return redirect({ href: `/cafe-kit/${id}/done?checkout=success`, locale });
   return redirect({ href: `/cafe-kit/${id}/review?checkout=cancelled`, locale });
 }

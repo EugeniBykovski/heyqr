@@ -5451,12 +5451,101 @@
       "placements": "Konum ekle",
       "test": "Telefonunuzda test edin",
       "availability": "Tükenen yemekler",
-      "languages": "Diller ve alerjenler"
+      "languages": "Diller ve alerjenler",
+      "seasonal": "Sezonluk tasarımlar"
     },
     "empty": {
       "title": "Henüz Café Kit yok",
       "text": "Henny yaklaşık beş dakikada bir tane hazırlayabilir: masa kartı, vitrin etiketi ve tezgâh kartı. Hepsi istediğiniz zaman değiştirebileceğiniz tek bir menüyü açar.",
       "alt": "HeyQR’ın yavru köpeği Henny"
+    },
+    "seasonal": {
+      "title": "Sezonluk tasarımlar",
+      "lead": "Üç materyalin hepsi için yeni görsel. Aynı QR bağlantısı, hedef ve tarama geçmişi.",
+      "back": "Café Kit",
+      "season": "Sezon",
+      "seasons": {
+        "winter": "Kış 2026",
+        "spring": "İlkbahar 2027"
+      },
+      "previewNote": "Bu bir önizleme. Uygulayana kadar hiçbir şey değişmez; mevcut tasarımın ve dosyaları olduğu gibi kalır.",
+      "keeps": "Aynı kalanlar:",
+      "keepsLinks": "{count, plural, one {QR bağlantısı {links}} other {QR bağlantıları {links}}}",
+      "keepsMenu": "menü, menü takvimi, tükenen yemekler, diller ve alerjenler",
+      "keepsDest": "hedef {dest}",
+      "keepsPlacements": "yerleşimler {names}",
+      "keepsScans": "{count, plural, =0 {henüz tarama yok} one {şu ana kadar # tarama} other {şu ana kadar # tarama}}",
+      "now": "Şimdi · mevcut tasarım",
+      "dims": "{w} × {h} mm · değişmedi",
+      "dimsChanged": "{w} × {h} mm · farklı boyut",
+      "checkOk": "Tarama testi başarılı · {link} okunuyor",
+      "checkOkMany": "{count, plural, one {Tarama testi # bağlantı için başarılı} other {Tarama testi # bağlantının tümü için başarılı}}",
+      "checkBad": "{link} için tarama testi başarısız",
+      "checksTitle": "Tarama testleri",
+      "files": "Dahil olan dosyalar · {season}",
+      "filePdf": "Baskı PDF’i × 3 · 3 mm taşma payı ve kesim işaretleri",
+      "fileSvg": "Düzenlenebilir SVG × 3 ve PNG 300 dpi × 3",
+      "fileSpec": "Üç materyalin tümü için baskı özellikleri",
+      "filePlacements": "{count, plural, one {# yerleşim için her materyalin PNG ve SVG dosyası, kendi bağlantısıyla} other {# yerleşim için her materyalin PNG ve SVG dosyası, her biri kendi bağlantısıyla}}",
+      "cost": "Ücret",
+      "costArtwork": "Sezonluk görsel",
+      "noSurcharge": "Ek ücret yok",
+      "costFiles": "Baskı dosyaları · 3 materyal, 1 QR",
+      "covered": "Bu QR için Print Pack’ine dahil",
+      "costKept": "QR bağlantısı ve tarama geçmişi",
+      "kept": "Korunuyor: {link}",
+      "apply": "{season} tasarımını uygula",
+      "applying": "{season} tasarımı kaydediliyor…",
+      "export": "{season} tasarımını uygula ve dosyaları dışa aktar",
+      "pay": "{season} tasarımını uygula ve ödemeye geç",
+      "applied": "{season} artık mevcut tasarımın",
+      "appliedNote": "Dosyalarında yayında · basılı kodlar değişmedi",
+      "downloadCurrent": "Mevcut dosyaları yeniden indir",
+      "downloadRevision": "{season} dosyalarını indir",
+      "preparing": "Dosyalar hazırlanıyor…",
+      "downloadFailed": "Dosyalar hazırlanamadı. Hiçbir ücret alınmadı ve önceki dosyaların aşağıda hâlâ duruyor.",
+      "retry": "Tekrar dene",
+      "historyTitle": "Yerleşim geçmişi",
+      "historyEmpty": "Şimdilik tek tasarımın mevcut tasarım. Bir sezon uyguladığında bu tasarım dosyalarıyla birlikte burada kalır.",
+      "historyEdited": "Son revizyondan sonra düzenleyicide bir materyali değiştirdin. Bir sezon uyguladığında bu düzenlemeler de burada kalır.",
+      "rev": "{label} · rev. {n}",
+      "labels": {
+        "launch": "İlk tasarım",
+        "edited": "Düzenlemelerin",
+        "winter": "Kış 2026",
+        "spring": "İlkbahar 2027"
+      },
+      "from": "{date} itibarıyla",
+      "range": "{from} – {to}",
+      "chip": {
+        "current": "Mevcut",
+        "previous": "Önceki",
+        "archived": "Arşivlendi"
+      },
+      "filesButton": "Dosyalar",
+      "filesLabel": "{name} dosyalarını indir",
+      "notOwned": "Dışa aktarma için bu kitin Print Pack’i gerekir. Uygulamak ücretsiz; dosyalar ödemeden sonra açılır.",
+      "cancelled": "Ödeme iptal edildi. Sezonluk tasarımın kaydedildi; hiçbir ücret alınmadı.",
+      "paid": "Ödeme alındı. Onaylanır onaylanmaz dosyaların açılacak.",
+      "error": {
+        "scan_check": "Bu tasarım her materyal ve bağlantı için tarama testini geçemedi, bu yüzden hiçbir şey kaydedilmedi.",
+        "too_long": "Bu tasarım QR bağlantısına uymuyor. Hiçbir şey kaydedilmedi.",
+        "not_found": "Bu kit artık mevcut değil.",
+        "failed": "Bir sorun oluştu. Hiçbir şey kaydedilmedi; tekrar dene.",
+        "checkout": "Sezonluk tasarımın kaydedildi ama ödeme başlatılamadı. Hiçbir ücret alınmadı; tekrar dene."
+      },
+      "captions": {
+        "winter": {
+          "tableTent": "İçeride sıcak içecekler\n{venue}",
+          "windowSticker": "Kış menüsü",
+          "counterCard": "{venue}\nİçeride sıcak içecekler"
+        },
+        "spring": {
+          "tableTent": "İçeride bahar menüsü\n{venue}",
+          "windowSticker": "Bahar menüsü",
+          "counterCard": "{venue}\nİçeride bahar menüsü"
+        }
+      }
     }
   },
   "batch": {

@@ -5448,12 +5448,101 @@
       "placements": "Adicionar locais",
       "test": "Testar no seu celular",
       "availability": "Pratos esgotados",
-      "languages": "Idiomas e alergênicos"
+      "languages": "Idiomas e alergênicos",
+      "seasonal": "Designs sazonais"
     },
     "empty": {
       "title": "Nenhum Café Kit ainda",
       "text": "O Henny prepara um em cerca de cinco minutos: um display de mesa, um adesivo de vitrine e um cartão de balcão, todos abrindo um único cardápio que você pode alterar quando quiser.",
       "alt": "Henny, o filhote da HeyQR"
+    },
+    "seasonal": {
+      "title": "Designs sazonais",
+      "lead": "Nova arte para as três peças. O mesmo link QR, destino e histórico de leituras.",
+      "back": "Café Kit",
+      "season": "Estação",
+      "seasons": {
+        "winter": "Inverno 2026",
+        "spring": "Primavera 2027"
+      },
+      "previewNote": "Esta é uma prévia. Nada muda até você aplicar; seu design atual e os arquivos dele continuam como estão.",
+      "keeps": "Continua igual:",
+      "keepsLinks": "{count, plural, one {o link QR {links}} many {os links QR {links}} other {os links QR {links}}}",
+      "keepsMenu": "o cardápio, os horários, os pratos esgotados, os idiomas e os alérgenos",
+      "keepsDest": "o destino {dest}",
+      "keepsPlacements": "os locais {names}",
+      "keepsScans": "{count, plural, =0 {nenhuma leitura ainda} one {# leitura até agora} many {# leituras até agora} other {# leituras até agora}}",
+      "now": "Agora · design atual",
+      "dims": "{w} × {h} mm · sem alteração",
+      "dimsChanged": "{w} × {h} mm · outro tamanho",
+      "checkOk": "Teste de leitura aprovado · lê {link}",
+      "checkOkMany": "{count, plural, one {Teste de leitura aprovado para # link} many {Teste de leitura aprovado para todos os # links} other {Teste de leitura aprovado para todos os # links}}",
+      "checkBad": "O teste de leitura falhou para {link}",
+      "checksTitle": "Testes de leitura",
+      "files": "Arquivos incluídos · {season}",
+      "filePdf": "PDF para impressão × 3 · sangria de 3 mm e marcas de corte",
+      "fileSvg": "SVG editável × 3 e PNG 300 dpi × 3",
+      "fileSpec": "Especificações de impressão das três peças",
+      "filePlacements": "{count, plural, one {PNG e SVG de cada peça para # local, com link próprio} many {PNG e SVG de cada peça para # locais, cada um com link próprio} other {PNG e SVG de cada peça para # locais, cada um com link próprio}}",
+      "cost": "Custo",
+      "costArtwork": "Arte sazonal",
+      "noSurcharge": "Sem custo extra",
+      "costFiles": "Arquivos de impressão · 3 peças, 1 QR",
+      "covered": "Incluído no seu Print Pack para este QR",
+      "costKept": "Link QR e histórico de leituras",
+      "kept": "Mantido: {link}",
+      "apply": "Aplicar {season}",
+      "applying": "Salvando {season}…",
+      "export": "Aplicar e exportar arquivos de {season}",
+      "pay": "Aplicar {season} e ir para o pagamento",
+      "applied": "{season} é seu design atual",
+      "appliedNote": "Ativo nos seus arquivos · códigos impressos sem alteração",
+      "downloadCurrent": "Baixar os arquivos atuais de novo",
+      "downloadRevision": "Baixar arquivos de {season}",
+      "preparing": "Preparando arquivos…",
+      "downloadFailed": "Não foi possível preparar os arquivos. Nada foi cobrado, e seus arquivos anteriores continuam disponíveis abaixo.",
+      "retry": "Tentar de novo",
+      "historyTitle": "Histórico de layouts",
+      "historyEmpty": "Por enquanto, seu design atual é o único. Ao aplicar uma estação, ele fica guardado aqui com os arquivos.",
+      "historyEdited": "Você alterou uma peça no editor depois da última revisão. Ao aplicar uma estação, essas edições também ficam guardadas aqui.",
+      "rev": "{label} · rev. {n}",
+      "labels": {
+        "launch": "Design de lançamento",
+        "edited": "Suas edições",
+        "winter": "Inverno 2026",
+        "spring": "Primavera 2027"
+      },
+      "from": "Desde {date}",
+      "range": "{from} – {to}",
+      "chip": {
+        "current": "Atual",
+        "previous": "Anterior",
+        "archived": "Arquivado"
+      },
+      "filesButton": "Arquivos",
+      "filesLabel": "Baixar os arquivos de {name}",
+      "notOwned": "Para exportar, é preciso o Print Pack deste kit. Aplicar é grátis; os arquivos são liberados após o pagamento.",
+      "cancelled": "Pagamento cancelado. Seu design sazonal está salvo; nada foi cobrado.",
+      "paid": "Pagamento recebido. Seus arquivos serão liberados assim que ele for confirmado.",
+      "error": {
+        "scan_check": "Este design não passou no teste de leitura em todas as peças e links, então nada foi salvo.",
+        "too_long": "Este design não é compatível com o link QR. Nada foi salvo.",
+        "not_found": "Este kit não está mais disponível.",
+        "failed": "Algo deu errado. Nada foi salvo; tente de novo.",
+        "checkout": "Seu design sazonal está salvo, mas não foi possível iniciar o pagamento. Nada foi cobrado; tente de novo."
+      },
+      "captions": {
+        "winter": {
+          "tableTent": "Bebidas quentes aqui\n{venue}",
+          "windowSticker": "Menu de inverno",
+          "counterCard": "{venue}\nBebidas quentes aqui"
+        },
+        "spring": {
+          "tableTent": "Menu de primavera aqui\n{venue}",
+          "windowSticker": "Menu primavera",
+          "counterCard": "{venue}\nMenu de primavera aqui"
+        }
+      }
     }
   },
   "batch": {
