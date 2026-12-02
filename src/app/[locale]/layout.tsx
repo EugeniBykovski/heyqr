@@ -62,7 +62,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
           <Providers>
             <CurrencyProvider value={currency}>
               <SiteHeader />
-              <main id="main" className="flex-1">
+              <main id="main" className="flex-1 focus:outline-none">
                 {children}
               </main>
               <SiteFooter />

@@ -5,12 +5,18 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import messages from "../../../messages/en.json";
 import { BackToTop } from "./back-to-top";
 
+const scrollToTop = vi.fn(async () => {
+  Object.defineProperty(window, "scrollY", { value: 0, configurable: true });
+});
+vi.mock("@/shared/lib/scroll-to-top", () => ({ scrollToTop: () => scrollToTop() }));
+
 let reduce = false;
 const scrollTo = vi.fn();
 
 beforeEach(() => {
   reduce = false;
   scrollTo.mockReset();
+  scrollToTop.mockClear();
   vi.stubGlobal("scrollTo", scrollTo);
   vi.stubGlobal("matchMedia", (q: string) => ({ matches: q.includes("reduce") && reduce, media: q }));
   vi.stubGlobal(
@@ -57,22 +63,31 @@ describe("BackToTop", () => {
     expect(shown()).toBe(false);
   });
 
-  it("scrolls smoothly to the top and moves focus to the main content, without touching the URL", async () => {
+  it("a tap scrolls to the top once, leaves focus alone and keeps the URL", async () => {
     mount();
     await scrollPage(1200);
     const before = window.location.href;
-    fireEvent.click(button());
-    expect(scrollTo).toHaveBeenCalledWith({ top: 0, behavior: "smooth" });
-    expect(document.activeElement?.id).toBe("main");
+    button().focus();
+    await act(async () => {
+      fireEvent.click(button(), { detail: 1 });
+    });
+    expect(scrollToTop).toHaveBeenCalledTimes(1);
+    expect(document.activeElement).toBe(document.body);
     expect(window.location.href).toBe(before);
   });
 
-  it("jumps instantly for visitors who prefer reduced motion", async () => {
-    reduce = true;
+  it("from the keyboard, focus moves to the main content once the page is at the top, without scrolling", async () => {
+    const main = document.getElementById("main");
+    const focus = vi.spyOn(HTMLElement.prototype, "focus");
     mount();
     await scrollPage(1200);
-    fireEvent.click(button());
-    expect(scrollTo).toHaveBeenCalledWith({ top: 0, behavior: "instant" });
+    await act(async () => {
+      fireEvent.click(button(), { detail: 0 });
+    });
+    expect(scrollToTop).toHaveBeenCalledTimes(1);
+    expect(document.activeElement).toBe(main);
+    expect(focus).toHaveBeenLastCalledWith({ preventScroll: true });
+    focus.mockRestore();
   });
 
   it("is labelled Up with a fuller name for screen readers", () => {

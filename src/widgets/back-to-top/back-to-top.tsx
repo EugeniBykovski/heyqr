@@ -2,8 +2,9 @@
 
 import { ArrowUpIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { BOTTOM_DOCK_SELECTOR } from "@/shared/lib/bottom-dock";
+import { scrollToTop } from "@/shared/lib/scroll-to-top";
 import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/button";
 
@@ -19,7 +20,7 @@ type Place = { shown: boolean; lift: number };
 /**
  * A floating "Up ↑" in the bottom-right corner (on every page, in both reading directions): it shows once the page
  * is scrolled down and hides near the top, and scrolls back to the top without changing the address (instantly for
- * visitors who prefer reduced motion). It keeps clear of the safe areas and of every bottom-docked element.
+ * visitors who prefer reduced motion, see scrollToTop). It keeps clear of the safe areas and of every bottom-docked element.
  */
 export function BackToTop() {
   const t = useTranslations("nav");
@@ -66,14 +67,21 @@ export function BackToTop() {
     };
   }, []);
 
-  const toTop = () => {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    window.scrollTo({ top: 0, behavior: reduce ? "instant" : "smooth" });
-    // Keyboard and screen-reader users continue from the top of the page, not from a button that just hid.
-    const main = document.getElementById("main");
-    if (main) {
-      if (!main.hasAttribute("tabindex")) main.setAttribute("tabindex", "-1");
-      main.focus({ preventScroll: true });
+  const toTop = async (event: MouseEvent<HTMLButtonElement>) => {
+    // detail 0: activated with Enter / Space (or a screen reader), not a tap or a click.
+    const fromKeyboard = event.detail === 0;
+    const button = event.currentTarget;
+    // A tap leaves nothing focused that could pull the page back: the button is about to hide.
+    if (!fromKeyboard) button.blur();
+    await scrollToTop();
+    // Keyboard and screen-reader users continue from the top of the page, not from a button that just hid. Only once
+    // the page is at the top, and without scrolling, so focus never starts a second scroll.
+    if (fromKeyboard && window.scrollY === 0) {
+      const main = document.getElementById("main");
+      if (main) {
+        if (!main.hasAttribute("tabindex")) main.setAttribute("tabindex", "-1");
+        main.focus({ preventScroll: true });
+      }
     }
   };
 
@@ -83,7 +91,7 @@ export function BackToTop() {
       type="button"
       data-back-to-top=""
       variant="primary"
-      onClick={toTop}
+      onClick={(e) => void toTop(e)}
       // Physical right on purpose: the corner stays bottom-right in right-to-left pages too.
       style={{
         right: "max(1rem, calc(env(safe-area-inset-right) + 0.75rem))",
