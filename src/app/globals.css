@@ -521,6 +521,20 @@
   }
   html {
     @apply scroll-pt-header;
+    /* The page's own scrollbar: thin, with the primary buttons' violet thumb on a transparent track. Standard
+       properties only, so the browser and OS keep their choices (overlay scrollbars, "always show", sizes); browsers
+       without them keep the native scrollbar. */
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-primary) transparent;
+  }
+  /* scrollbar-color is inherited: nested scroll areas (editor panels, menus, tables) keep their own native look. */
+  body {
+    scrollbar-color: auto;
+  }
+  @media (forced-colors: active) {
+    html {
+      scrollbar-color: auto;
+    }
   }
   body {
     @apply bg-page font-sans text-body text-foreground antialiased;

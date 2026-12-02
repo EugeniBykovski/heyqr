@@ -27,7 +27,9 @@
     "apiKeys": "API-ключи",
     "developers": "API для разработчиков",
     "developersShort": "API",
-    "batch": "Batch Studio"
+    "batch": "Batch Studio",
+    "up": "Наверх",
+    "upHint": "Вернуться к началу страницы"
   },
   "payment": {
     "title": "Как устроена оплата",

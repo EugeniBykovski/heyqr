@@ -27,7 +27,9 @@
     "apiKeys": "API 密钥",
     "developers": "面向开发者的 API",
     "developersShort": "API",
-    "batch": "Batch Studio"
+    "batch": "Batch Studio",
+    "up": "顶部",
+    "upHint": "返回页面顶部"
   },
   "payment": {
     "title": "付款方式说明",

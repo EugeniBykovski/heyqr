@@ -27,7 +27,9 @@
     "apiKeys": "API 키",
     "developers": "개발자용 API",
     "developersShort": "API",
-    "batch": "Batch Studio"
+    "batch": "Batch Studio",
+    "up": "위로",
+    "upHint": "페이지 맨 위로 이동"
   },
   "payment": {
     "title": "결제 방식 안내",

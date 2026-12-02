@@ -27,7 +27,9 @@
     "apiKeys": "API-sleutels",
     "developers": "API voor ontwikkelaars",
     "developersShort": "API",
-    "batch": "Batch Studio"
+    "batch": "Batch Studio",
+    "up": "Omhoog",
+    "upHint": "Terug naar boven"
   },
   "payment": {
     "title": "Zo werkt betalen",

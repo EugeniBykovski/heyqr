@@ -27,7 +27,9 @@
     "apiKeys": "Kunci API",
     "developers": "API untuk developer",
     "developersShort": "API",
-    "batch": "Batch Studio"
+    "batch": "Batch Studio",
+    "up": "Ke atas",
+    "upHint": "Kembali ke atas halaman"
   },
   "payment": {
     "title": "Cara pembayaran",

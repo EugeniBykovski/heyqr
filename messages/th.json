@@ -27,7 +27,9 @@
     "apiKeys": "คีย์ API",
     "developers": "API สำหรับนักพัฒนา",
     "developersShort": "API",
-    "batch": "Batch Studio"
+    "batch": "Batch Studio",
+    "up": "ขึ้นบน",
+    "upHint": "กลับไปด้านบนของหน้า"
   },
   "payment": {
     "title": "วิธีการชำระเงิน",

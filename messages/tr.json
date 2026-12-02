@@ -27,7 +27,9 @@
     "apiKeys": "API anahtarları",
     "developers": "Geliştiriciler için API",
     "developersShort": "API",
-    "batch": "Batch Studio"
+    "batch": "Batch Studio",
+    "up": "Yukarı",
+    "upHint": "Sayfanın başına dön"
   },
   "payment": {
     "title": "Ödeme nasıl işler",

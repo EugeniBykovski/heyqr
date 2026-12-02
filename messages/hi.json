@@ -27,7 +27,9 @@
     "apiKeys": "API कुंजियाँ",
     "developers": "डेवलपर्स के लिए API",
     "developersShort": "API",
-    "batch": "Batch Studio"
+    "batch": "Batch Studio",
+    "up": "ऊपर",
+    "upHint": "पेज के ऊपर वापस जाएँ"
   },
   "payment": {
     "title": "भुगतान कैसे होता है",

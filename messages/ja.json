@@ -27,7 +27,9 @@
     "apiKeys": "APIキー",
     "developers": "開発者向けAPI",
     "developersShort": "API",
-    "batch": "Batch Studio"
+    "batch": "Batch Studio",
+    "up": "上へ",
+    "upHint": "ページの先頭に戻る"
   },
   "payment": {
     "title": "お支払いについて",

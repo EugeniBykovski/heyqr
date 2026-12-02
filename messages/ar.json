@@ -27,7 +27,9 @@
     "apiKeys": "مفاتيح API",
     "developers": "API للمطورين",
     "developersShort": "API",
-    "batch": "Batch Studio"
+    "batch": "Batch Studio",
+    "up": "أعلى",
+    "upHint": "العودة إلى أعلى الصفحة"
   },
   "payment": {
     "title": "كيف يتم الدفع",

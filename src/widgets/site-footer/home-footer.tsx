@@ -5,6 +5,7 @@ import { Link } from "@/i18n/navigation";
 import { metaPixelId } from "@/server/marketing/meta-pixel";
 import { supportEmail } from "@/server/support";
 import { Logo } from "@/shared/ui/logo";
+import { BOTTOM_DOCK } from "@/shared/lib/bottom-dock";
 
 const FOOTER_TYPES = ["website", "wifi", "contact", "event"] as const;
 const linkClass =
@@ -15,7 +16,7 @@ export async function HomeFooter() {
   const [t, tNav] = await Promise.all([getTranslations("footer"), getTranslations("nav")]);
   const support = supportEmail();
   return (
-    <footer className="mt-6 flex flex-col gap-7 border-t border-border pt-12 pb-7">
+    <footer {...BOTTOM_DOCK} className="mt-6 flex flex-col gap-7 border-t border-border pt-12 pb-7">
       <div className="grid grid-cols-2 gap-x-6 gap-y-7 md:grid-cols-[1.6fr_repeat(3,minmax(0,1fr))]">
         <div className="col-span-full flex max-w-80 flex-col gap-2.5 md:col-span-1">
           <Logo />

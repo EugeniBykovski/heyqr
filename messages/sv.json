@@ -27,7 +27,9 @@
     "apiKeys": "API-nycklar",
     "developers": "API för utvecklare",
     "developersShort": "API",
-    "batch": "Batch Studio"
+    "batch": "Batch Studio",
+    "up": "Upp",
+    "upHint": "Tillbaka till sidans början"
   },
   "payment": {
     "title": "Så fungerar betalningen",

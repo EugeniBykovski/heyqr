@@ -14,6 +14,7 @@ import { contentAside, contentStepGrid } from "./editor-layout";
 import { HostedForm } from "./hosted-form";
 import type { PdfState } from "./hosted-files";
 import { HostedPreview } from "./hosted-preview";
+import { BOTTOM_DOCK } from "@/shared/lib/bottom-dock";
 
 /*
  * QR details → Edit page: the hosted page of a saved code, with the same form and live preview as the editor.
@@ -141,7 +142,7 @@ export function HostedPageEditor({
             <span>{count === 1 ? tEd("contentStep.errorsOne") : tEd("contentStep.errorsMany", { count })}</span>
           </div>
         ) : null}
-        <div className="sticky bottom-0 flex flex-wrap items-center gap-2 border-t border-border bg-page py-3">
+        <div {...BOTTOM_DOCK} className="sticky bottom-0 flex flex-wrap items-center gap-2 border-t border-border bg-page py-3">
           {dirty ? <span className="text-caption text-muted-foreground">{t("unsaved")}</span> : null}
           <span className="grow" />
           <Button type="submit" variant="secondary" loading={pending} loadingText={t("saving")}>

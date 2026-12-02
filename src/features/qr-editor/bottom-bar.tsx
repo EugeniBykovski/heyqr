@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { cn } from "@/shared/lib/utils";
+import { BOTTOM_DOCK } from "@/shared/lib/bottom-dock";
 
 /*
  * Design "bbar": the step's action bar. Below 1024 px it sticks to the bottom of the screen (translucent surface,
@@ -10,6 +11,7 @@ export function BottomBar({ children, className }: { children: ReactNode; classN
   return (
     <div
       data-slot="bottom-bar"
+      {...BOTTOM_DOCK}
       className={cn(
         "sticky bottom-0 z-15 -mx-4 mt-5 flex items-center gap-3 border-t border-border bg-surface/94 px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur-[10px]",
         "group-has-[input:focus,textarea:focus,select:focus]/step:static sm:-mx-6 sm:px-6",

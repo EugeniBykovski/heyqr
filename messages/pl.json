@@ -27,7 +27,9 @@
     "apiKeys": "Klucze API",
     "developers": "API dla programistów",
     "developersShort": "API",
-    "batch": "Batch Studio"
+    "batch": "Batch Studio",
+    "up": "W górę",
+    "upHint": "Wróć na górę strony"
   },
   "payment": {
     "title": "Jak działa płatność",

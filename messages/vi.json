@@ -27,7 +27,9 @@
     "apiKeys": "Khóa API",
     "developers": "API cho nhà phát triển",
     "developersShort": "API",
-    "batch": "Batch Studio"
+    "batch": "Batch Studio",
+    "up": "Lên đầu",
+    "upHint": "Quay lại đầu trang"
   },
   "payment": {
     "title": "Cách thanh toán",

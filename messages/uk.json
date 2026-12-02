@@ -27,7 +27,9 @@
     "apiKeys": "Ключі API",
     "developers": "API для розробників",
     "developersShort": "API",
-    "batch": "Batch Studio"
+    "batch": "Batch Studio",
+    "up": "Угору",
+    "upHint": "Повернутися на початок сторінки"
   },
   "payment": {
     "title": "Як працює оплата",

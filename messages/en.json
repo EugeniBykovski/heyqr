@@ -27,7 +27,9 @@
     "apiKeys": "API keys",
     "developers": "API for developers",
     "developersShort": "API",
-    "batch": "Batch Studio"
+    "batch": "Batch Studio",
+    "up": "Up",
+    "upHint": "Back to the top of the page"
   },
   "payment": {
     "title": "How payment works",

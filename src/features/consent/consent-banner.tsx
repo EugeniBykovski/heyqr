@@ -5,6 +5,7 @@ import { useEffect, useId, useState } from "react";
 import { Link } from "@/i18n/navigation";
 import { onConsentSettings, openConsentSettings, setMarketingConsent, useMarketingConsent } from "@/shared/lib/consent";
 import { Button } from "@/shared/ui/button";
+import { BOTTOM_DOCK } from "@/shared/lib/bottom-dock";
 
 /**
  * Cookie choices: necessary cookies (always on) and marketing (the Meta Pixel, off until allowed). Shown until the
@@ -27,6 +28,7 @@ export function ConsentBanner() {
     <section
       role="region"
       aria-labelledby={titleId}
+      {...BOTTOM_DOCK}
       className="fixed inset-x-3 bottom-3 z-40 mx-auto flex max-w-xl flex-col gap-3 rounded-2xl border border-border bg-surface p-4 shadow-3 sm:inset-x-6 sm:p-5"
     >
       <h2 id={titleId} className="text-h3">

@@ -14,6 +14,7 @@ import { ConsentBanner } from "@/features/consent";
 import { MetaPixel } from "@/features/marketing";
 import { metaPixelId } from "@/server/marketing/meta-pixel";
 import { Providers } from "@/shared/lib/providers";
+import { BackToTop } from "@/widgets/back-to-top";
 import { SiteFooter } from "@/widgets/site-footer";
 import { SiteHeader } from "@/widgets/site-header";
 import "../globals.css";
@@ -65,6 +66,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
                 {children}
               </main>
               <SiteFooter />
+              <BackToTop />
               {pixelId ? (
                 <>
                   <MetaPixel pixelId={pixelId} />
