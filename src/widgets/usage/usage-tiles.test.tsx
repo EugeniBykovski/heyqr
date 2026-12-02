@@ -79,4 +79,21 @@ describe("UsageTiles (HEY-136)", () => {
     await show(usage({ plan: { ...starter(true), endsAt }, dynamic: { used: 1, limit: 5 }, unlocks: { used: 0, limit: 10 } }));
     expect(tile("unlocks")).toContain("Plan ends Dec 10, 2026 · no reset");
   });
+
+  it("labels monthly allowances with the billing period's dates, across a month and a year boundary", async () => {
+    const crossing = { ...studio, periodStart: new Date("2026-11-29T00:00:00Z"), periodEnd: new Date("2026-12-29T00:00:00Z") };
+    await show(usage({ plan: crossing, dynamic: { used: 1, limit: 25 }, unlocks: { used: 2, limit: 40 }, packs: { used: 1, limit: 5 } }));
+    expect(tile("unlocks")).toContain("Nov 29 – Dec 29");
+    expect(tile("unlocks")).not.toMatch(/November/);
+    expect(tile("unlocks")).toContain("2 of 40 · 38 left this month");
+    expect(tile("unlocks")).toContain("Resets Dec 29, 2026");
+    expect(tile("packs")).toContain("Nov 29 – Dec 29");
+    cleanup();
+    const newYear = { ...studio, periodStart: new Date("2026-12-15T00:00:00Z"), periodEnd: new Date("2027-01-15T00:00:00Z") };
+    await show(usage({ plan: newYear, unlocks: { used: 0, limit: 40 } }));
+    expect(tile("unlocks")).toContain("Dec 15, 2026 – Jan 15, 2027");
+    cleanup();
+    await show(usage({ plan: { ...studio, periodEnd: null }, unlocks: { used: 0, limit: 40 } }));
+    expect(tile("unlocks")).toContain("November");
+  });
 });

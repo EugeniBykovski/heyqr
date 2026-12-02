@@ -62,8 +62,10 @@ No frame was inaccessible. HEY-218's own frames (MO218-01, MO218-02, PR-17, PR-1
 | Export wraps at ≥ 1920 px                 | Editor-Widths                | The stage note truncates (full text on hover)                                                                                                                                                                                            | Fixed                                                 |
 | Menu draft skeleton shows "Website"       | S-E08 (low)                  | The editor URL keeps the draft's type past the Type step                                                                                                                                                                                 | Fixed                                                 |
 
-Not changed, noted for a decision: the "Static unlocks" usage tile is labelled with the billing period's start month
-("November" on Dec 2 for a Nov 29 – Dec 29 period).
+Fixed in release preparation: the "Static unlocks" and "Included Print Packs" tiles were labelled with the billing
+period's start month ("November" on Dec 2 for a Nov 29 – Dec 29 period). They now show the period's dates, localized
+("Nov 29 – Dec 29", "29. Nov. – 29. Dez.", "11/29～12/29"; both years when the period crosses one). See
+`docs/qa/HEY-218.md` → Release status.
 
 ## Not verified
 

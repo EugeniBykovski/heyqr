@@ -27,7 +27,17 @@ export async function UsageTiles({
 }) {
   const [t, format] = await Promise.all([getTranslations("billing"), getFormatter()]);
   const plan = usage.plan;
-  const month = plan ? format.dateTime(plan.periodStart, { month: "long" }) : "";
+  // The billing period the monthly allowances count in ("Nov 29 – Dec 29"), in the visitor's language. A period
+  // that crosses a year names both years. Without a known end (no subscription period yet), its start month.
+  const period = !plan
+    ? ""
+    : plan.periodEnd
+      ? format.dateTimeRange(plan.periodStart, plan.periodEnd, {
+          month: "short",
+          day: "numeric",
+          ...(plan.periodStart.getUTCFullYear() !== plan.periodEnd.getUTCFullYear() ? { year: "numeric" } : {}),
+        })
+      : format.dateTime(plan.periodStart, { month: "long" });
   const until = plan?.cancelAtPeriodEnd ? plan.endsAt : plan?.periodEnd;
   const end = until ? format.dateTime(until, { dateStyle: "medium" }) : "";
   const resets = !end ? "" : plan?.cancelAtPeriodEnd ? t("tiles.noReset", { date: end }) : t("resets", { date: end });
@@ -59,7 +69,7 @@ export async function UsageTiles({
     });
     tiles.push({
       k: t("tiles.unlocks"),
-      tag: month,
+      tag: period,
       used: usage.unlocks.used,
       limit: usage.unlocks.limit,
       n: usage.unlocks.used,
@@ -71,7 +81,7 @@ export async function UsageTiles({
     if (usage.packs.limit)
       tiles.push({
         k: t("tiles.packs"),
-        tag: month,
+        tag: period,
         used: usage.packs.used,
         limit: usage.packs.limit,
         n: usage.packs.used,
