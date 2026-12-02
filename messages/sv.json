@@ -5932,5 +5932,19 @@
         "done": "”{name}” har raderats."
       }
     }
+  },
+  "consent": {
+    "title": "Cookies",
+    "text": "HeyQR använder nödvändiga cookies för att driva webbplatsen. Med ditt tillstånd mäter Meta även besök på våra offentliga sidor för HeyQR:s egen annonsering.",
+    "necessary": "Nödvändiga",
+    "necessaryText": "Inloggning, språk och det här valet. Alltid på.",
+    "marketing": "Marknadsföring",
+    "marketingText": "Meta Pixel endast på offentliga sidor (startsida, priser, Café Kit, juridiska sidor och utvecklarsidor). Aldrig på dina QR-koder, menyer eller ditt konto.",
+    "on": "På",
+    "off": "Av",
+    "necessaryOnly": "Endast nödvändiga",
+    "allow": "Tillåt marknadsföringscookies",
+    "privacy": "Integritetspolicy",
+    "settings": "Cookieinställningar"
   }
 }

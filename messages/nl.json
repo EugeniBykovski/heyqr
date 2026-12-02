@@ -5939,5 +5939,19 @@
         "done": "“{name}” verwijderd."
       }
     }
+  },
+  "consent": {
+    "title": "Cookies",
+    "text": "HeyQR gebruikt noodzakelijke cookies om de site te laten werken. Met je toestemming meet Meta ook bezoeken aan onze openbare pagina’s voor de eigen advertenties van HeyQR.",
+    "necessary": "Noodzakelijk",
+    "necessaryText": "Inloggen, taal en deze keuze. Altijd aan.",
+    "marketing": "Marketing",
+    "marketingText": "Meta Pixel alleen op openbare pagina’s (home, prijzen, Café Kit, juridische en ontwikkelaarspagina’s). Nooit op je QR-codes, menukaarten of account.",
+    "on": "Aan",
+    "off": "Uit",
+    "necessaryOnly": "Alleen noodzakelijk",
+    "allow": "Marketingcookies toestaan",
+    "privacy": "Privacybeleid",
+    "settings": "Cookie-instellingen"
   }
 }

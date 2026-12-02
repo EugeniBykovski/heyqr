@@ -5888,5 +5888,19 @@
         "done": "已删除“{name}”。"
       }
     }
+  },
+  "consent": {
+    "title": "Cookie",
+    "text": "HeyQR 使用必要的 Cookie 来运行网站。经你同意后，Meta 还会统计我们公开页面的访问量，用于 HeyQR 自身的广告。",
+    "necessary": "必要",
+    "necessaryText": "登录、语言和此项选择。始终开启。",
+    "marketing": "营销",
+    "marketingText": "Meta Pixel 仅用于公开页面（首页、价格、Café Kit、法律页面和开发者页面）。绝不会用于你的二维码、菜单或账户。",
+    "on": "开启",
+    "off": "关闭",
+    "necessaryOnly": "仅必要",
+    "allow": "允许营销 Cookie",
+    "privacy": "隐私政策",
+    "settings": "Cookie 设置"
   }
 }

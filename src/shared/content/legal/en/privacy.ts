@@ -44,7 +44,7 @@ export const privacy: LegalDocument = {
             "to find and fix errors.",
           ],
         },
-        "HeyQR doesn’t sell personal data, show ads or build advertising profiles. [[legal bases for each purpose, where the law requires them]]",
+        "HeyQR doesn’t sell personal data or show ads. Only if you allow marketing cookies, Meta learns which of HeyQR’s public pages this browser viewed, to measure HeyQR’s own advertising (see Cookies). [[legal bases for each purpose, where the law requires them]]",
       ],
     },
     {
@@ -62,10 +62,12 @@ export const privacy: LegalDocument = {
           list: [
             "Sign-in cookies (Better Auth): keep you signed in. They are set only when you sign in.",
             "NEXT_LOCALE: remembers the language you chose.",
+            "hq_consent: remembers your cookie choice (180 days).",
+            "Marketing cookies (Meta Pixel: _fbp, _fbc), only if you allow them: Meta receives a page view when this browser opens one of HeyQR’s public pages (home, Pricing, Café Kit, Privacy, Terms, API documentation). No account details, QR content, menus or sign-in and checkout pages are sent. Change or withdraw your choice at any time under Cookie settings at the bottom of every page.",
             "Browser storage (localStorage): keeps a guest’s design in this browser until you sign in, unsaved layout edits for recovery, and editor view preferences. It stays on your device.",
           ],
         },
-        "HeyQR uses no advertising or analytics cookies.",
+        "HeyQR uses no other advertising or analytics cookies.",
       ],
     },
     {
@@ -76,6 +78,7 @@ export const privacy: LegalDocument = {
         {
           list: [
             "Google: sign-in.",
+            "Meta Platforms: the Meta Pixel, only with your consent (see Cookies).",
             "Stripe: payments and subscriptions; it receives your email address, HeyQR’s account ID for you and what you’re buying.",
             "Vercel: hosts the website.",
             "Neon: hosts the database, in AWS us-east-2 (Ohio, United States).",

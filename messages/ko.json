@@ -5920,5 +5920,19 @@
         "done": "‘{name}’ 템플릿이 삭제되었어요."
       }
     }
+  },
+  "consent": {
+    "title": "쿠키",
+    "text": "HeyQR은 사이트 운영에 필요한 쿠키를 사용합니다. 동의하시면 Meta가 HeyQR 자체 광고를 위해 공개 페이지 방문도 측정합니다.",
+    "necessary": "필수",
+    "necessaryText": "로그인, 언어 및 이 선택. 항상 사용.",
+    "marketing": "마케팅",
+    "marketingText": "Meta Pixel은 공개 페이지에서만 사용됩니다(홈, 요금, Café Kit, 법적 고지 및 개발자 페이지). 회원님의 QR 코드, 메뉴, 계정에서는 절대 사용되지 않습니다.",
+    "on": "사용",
+    "off": "사용 안 함",
+    "necessaryOnly": "필수만",
+    "allow": "마케팅 쿠키 허용",
+    "privacy": "개인정보 처리방침",
+    "settings": "쿠키 설정"
   }
 }

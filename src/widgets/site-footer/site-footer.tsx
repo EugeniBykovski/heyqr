@@ -1,5 +1,7 @@
 import { getTranslations } from "next-intl/server";
+import { ConsentSettingsButton } from "@/features/consent";
 import { Link } from "@/i18n/navigation";
+import { metaPixelId } from "@/server/marketing/meta-pixel";
 import { supportEmail } from "@/server/support";
 import { HideOnHome } from "./hide-on-home";
 
@@ -24,6 +26,8 @@ export async function SiteFooter() {
             <Link href="/terms" className={linkClass}>
               {t("terms")}
             </Link>
+            {/* Marketing consent: change or withdraw it (only where the Meta Pixel is on). */}
+            {metaPixelId() ? <ConsentSettingsButton className={linkClass} /> : null}
             {/* HEY-109: the confirmed support contact, the same one Pricing and Export show; none until configured. */}
             {support ? (
               <a href={`mailto:${support}`} className={linkClass}>

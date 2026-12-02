@@ -5920,5 +5920,19 @@
         "done": "“{name}” removed."
       }
     }
+  },
+  "consent": {
+    "title": "Cookies",
+    "text": "HeyQR uses necessary cookies to run the site. With your permission, Meta also measures visits to our public pages for HeyQR’s own advertising.",
+    "necessary": "Necessary",
+    "necessaryText": "Sign-in, language and this choice. Always on.",
+    "marketing": "Marketing",
+    "marketingText": "Meta Pixel on public pages only (home, pricing, Café Kit, legal and developer pages). Never on your QR codes, menus or account.",
+    "on": "On",
+    "off": "Off",
+    "necessaryOnly": "Necessary only",
+    "allow": "Allow marketing cookies",
+    "privacy": "Privacy policy",
+    "settings": "Cookie settings"
   }
 }

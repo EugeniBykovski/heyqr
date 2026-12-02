@@ -5944,5 +5944,19 @@
         "done": "「{name}」を削除しました。"
       }
     }
+  },
+  "consent": {
+    "title": "Cookie",
+    "text": "HeyQR はサイトの運営に必要な Cookie を使用します。お客様の許可がある場合、Meta が HeyQR 自身の広告のために公開ページへの訪問も計測します。",
+    "necessary": "必須",
+    "necessaryText": "サインイン、言語、およびこの選択。常にオン。",
+    "marketing": "マーケティング",
+    "marketingText": "Meta Pixel は公開ページのみ（ホーム、料金、Café Kit、法的情報ページ、開発者向けページ）。お客様の QRコード、メニュー、アカウントでは使用しません。",
+    "on": "オン",
+    "off": "オフ",
+    "necessaryOnly": "必須のみ",
+    "allow": "マーケティング Cookie を許可",
+    "privacy": "プライバシーポリシー",
+    "settings": "Cookie 設定"
   }
 }

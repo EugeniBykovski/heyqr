@@ -5936,5 +5936,19 @@
         "done": "Đã xóa “{name}”."
       }
     }
+  },
+  "consent": {
+    "title": "Cookie",
+    "text": "HeyQR sử dụng cookie cần thiết để vận hành trang web. Khi bạn cho phép, Meta cũng đo lượt truy cập các trang công khai của chúng tôi cho quảng cáo của chính HeyQR.",
+    "necessary": "Cần thiết",
+    "necessaryText": "Đăng nhập, ngôn ngữ và lựa chọn này. Luôn bật.",
+    "marketing": "Tiếp thị",
+    "marketingText": "Meta Pixel chỉ trên các trang công khai (trang chủ, bảng giá, Café Kit, trang pháp lý và trang dành cho nhà phát triển). Không bao giờ trên mã QR, thực đơn hay tài khoản của bạn.",
+    "on": "Bật",
+    "off": "Tắt",
+    "necessaryOnly": "Chỉ cần thiết",
+    "allow": "Cho phép cookie tiếp thị",
+    "privacy": "Chính sách quyền riêng tư",
+    "settings": "Cài đặt cookie"
   }
 }

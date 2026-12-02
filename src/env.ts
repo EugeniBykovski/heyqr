@@ -75,6 +75,16 @@ export const env = createEnv({
     // Optional: the release name (defaults to the Vercel commit SHA) and environment (defaults to APP_ENV).
     SENTRY_RELEASE: z.string().optional(),
     SENTRY_ENVIRONMENT: z.string().optional(),
+    // Meta Pixel (PageView only, after marketing consent). auto: on in production only (never local or Preview);
+    // on / off force it. The ID is public by design (it's in every page that loads the pixel).
+    META_PIXEL: z.preprocess((v) => (v === "" ? undefined : v), z.enum(["auto", "on", "off"]).optional()),
+    META_PIXEL_ID: z.preprocess(
+      (v) => (v === "" ? undefined : v),
+      z
+        .string()
+        .regex(/^\d{6,20}$/)
+        .optional(),
+    ),
   },
   client: {
     NEXT_PUBLIC_APP_URL: z.url(),

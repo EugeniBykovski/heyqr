@@ -5943,5 +5943,19 @@
         "done": "„{name}“ gelöscht."
       }
     }
+  },
+  "consent": {
+    "title": "Cookies",
+    "text": "HeyQR verwendet notwendige Cookies, um die Website zu betreiben. Mit deiner Erlaubnis misst Meta außerdem Besuche auf unseren öffentlichen Seiten für die eigene Werbung von HeyQR.",
+    "necessary": "Notwendig",
+    "necessaryText": "Anmeldung, Sprache und diese Auswahl. Immer aktiv.",
+    "marketing": "Marketing",
+    "marketingText": "Meta Pixel nur auf öffentlichen Seiten (Startseite, Preise, Café Kit, rechtliche Seiten und Entwicklerseiten). Nie auf deinen QR-Codes, Speisekarten oder in deinem Konto.",
+    "on": "An",
+    "off": "Aus",
+    "necessaryOnly": "Nur notwendige",
+    "allow": "Marketing-Cookies erlauben",
+    "privacy": "Datenschutzerklärung",
+    "settings": "Cookie-Einstellungen"
   }
 }

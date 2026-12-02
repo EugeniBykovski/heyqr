@@ -5943,5 +5943,19 @@
         "done": "“{name}” silindi."
       }
     }
+  },
+  "consent": {
+    "title": "Çerezler",
+    "text": "HeyQR, siteyi çalıştırmak için gerekli çerezleri kullanır. İzin verirseniz Meta, HeyQR’ın kendi reklamları için herkese açık sayfalarımıza yapılan ziyaretleri de ölçer.",
+    "necessary": "Gerekli",
+    "necessaryText": "Oturum açma, dil ve bu tercih. Her zaman açık.",
+    "marketing": "Pazarlama",
+    "marketingText": "Meta Pixel yalnızca herkese açık sayfalarda (ana sayfa, fiyatlar, Café Kit, yasal sayfalar ve geliştirici sayfaları). QR kodlarınızda, menülerinizde veya hesabınızda asla kullanılmaz.",
+    "on": "Açık",
+    "off": "Kapalı",
+    "necessaryOnly": "Yalnızca gerekli",
+    "allow": "Pazarlama çerezlerine izin ver",
+    "privacy": "Gizlilik Politikası",
+    "settings": "Çerez ayarları"
   }
 }

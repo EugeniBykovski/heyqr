@@ -5936,5 +5936,19 @@
         "done": "Usunięto „{name}”."
       }
     }
+  },
+  "consent": {
+    "title": "Pliki cookie",
+    "text": "HeyQR używa niezbędnych plików cookie do działania serwisu. Za Twoją zgodą Meta mierzy też odwiedziny naszych publicznych stron na potrzeby własnych reklam HeyQR.",
+    "necessary": "Niezbędne",
+    "necessaryText": "Logowanie, język i ten wybór. Zawsze włączone.",
+    "marketing": "Marketingowe",
+    "marketingText": "Meta Pixel tylko na stronach publicznych (strona główna, cennik, Café Kit, strony prawne i dla programistów). Nigdy w Twoich kodach QR, menu ani na koncie.",
+    "on": "Wł.",
+    "off": "Wył.",
+    "necessaryOnly": "Tylko niezbędne",
+    "allow": "Zezwól na marketingowe pliki cookie",
+    "privacy": "Polityka prywatności",
+    "settings": "Ustawienia plików cookie"
   }
 }

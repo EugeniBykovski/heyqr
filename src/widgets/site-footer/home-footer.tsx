@@ -1,6 +1,8 @@
 import { getTranslations } from "next-intl/server";
 import { TypeLink } from "@/features/qr-editor";
+import { ConsentSettingsButton } from "@/features/consent";
 import { Link } from "@/i18n/navigation";
+import { metaPixelId } from "@/server/marketing/meta-pixel";
 import { supportEmail } from "@/server/support";
 import { Logo } from "@/shared/ui/logo";
 
@@ -45,6 +47,8 @@ export async function HomeFooter() {
           <Link href="/terms" className={linkClass}>
             {t("terms")}
           </Link>
+          {/* Marketing consent: change or withdraw it (only where the Meta Pixel is on). */}
+          {metaPixelId() ? <ConsentSettingsButton className={linkClass} /> : null}
           {/* HEY-109: the confirmed support contact, the same one Pricing and Export show; none until configured. */}
           {support ? (
             <a href={`mailto:${support}`} className={linkClass}>

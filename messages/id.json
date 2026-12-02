@@ -5940,5 +5940,19 @@
         "done": "“{name}” dihapus."
       }
     }
+  },
+  "consent": {
+    "title": "Cookie",
+    "text": "HeyQR menggunakan cookie yang diperlukan untuk menjalankan situs. Dengan izin Anda, Meta juga mengukur kunjungan ke halaman publik kami untuk iklan HeyQR sendiri.",
+    "necessary": "Diperlukan",
+    "necessaryText": "Masuk, bahasa, dan pilihan ini. Selalu aktif.",
+    "marketing": "Pemasaran",
+    "marketingText": "Meta Pixel hanya di halaman publik (beranda, harga, Café Kit, halaman hukum, dan halaman developer). Tidak pernah di kode QR, menu, atau akun Anda.",
+    "on": "Aktif",
+    "off": "Nonaktif",
+    "necessaryOnly": "Hanya yang diperlukan",
+    "allow": "Izinkan cookie pemasaran",
+    "privacy": "Kebijakan Privasi",
+    "settings": "Pengaturan cookie"
   }
 }
