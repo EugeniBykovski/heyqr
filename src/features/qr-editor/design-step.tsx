@@ -282,7 +282,10 @@ export function DesignStep({
             ) : (
               <Badge variant="danger">{t("tooLong.badge")}</Badge>
             )}
-            <span className="text-caption text-muted-foreground max-2xl:hidden">{note}</span>
+            {/* Editor-Widths 1920+: the note shrinks and truncates (full text on hover), so Export stays on the same row. */}
+            <span title={note} className="min-w-0 flex-1 truncate text-caption text-muted-foreground max-2xl:hidden">
+              {note}
+            </span>
             {action("md", "max-lg:hidden")}
           </StageFoot>
         </Stage>

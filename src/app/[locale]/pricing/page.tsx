@@ -240,7 +240,8 @@ export default async function PricingPage({ params }: PageProps<"/[locale]/prici
                 </div>
               </div>
               <ul className="flex flex-col gap-2 text-[0.875rem]">
-                {(["a", "b", "c"] as const).map((k) => (
+                {/* Design PR-01: Hosted Menu tools and link monitoring are part of both plans. */}
+                {(["a", "b", "menu", "monitor", "c"] as const).map((k) => (
                   <li key={k} className="flex items-start gap-2.5">
                     <Check />
                     {t(`${plan}.${k}`, { price: pp })}
@@ -302,7 +303,12 @@ export default async function PricingPage({ params }: PageProps<"/[locale]/prici
             na: t("cmp.na"),
           }}
         />
-        <p className="text-caption text-muted-foreground">{t("cmp.foot")}</p>
+        <p className="text-caption text-muted-foreground">
+          {t("cmp.foot")}{" "}
+          <a href="#print-pack" className="font-semibold text-accent-text underline">
+            {t("cmp.ppDetails")}
+          </a>
+        </p>
       </section>
     </div>
   );

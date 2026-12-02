@@ -559,6 +559,30 @@
           "packaging": "Kemasan",
           "avail": "Setiap penempatan menggunakan satu slot Dinamis (Starter memiliki {dyn}). Penempatan dimulai dari kode Dinamis yang membuka situs web; menu yang di-hosting oleh HeyQR belum bisa dibagi menjadi penempatan.",
           "cta": "Mulai dengan tautan menu Anda"
+        },
+        "inPlans": "Termasuk dalam Starter dan Studio",
+        "seePlans": "Lihat paket",
+        "schedule": {
+          "title": "Menu terjadwal",
+          "text": "Sarapan sampai 11:00, lalu makan siang, Happy Hour setiap Jumat, di kode cetak yang sama.",
+          "breakfast": "Sarapan",
+          "until": "sampai 11:00",
+          "lunch": "Makan siang",
+          "now": "Sekarang"
+        },
+        "soldOut": {
+          "title": "Habis dengan sekali ketuk",
+          "text": "Staf menyembunyikan hidangan di semua bahasa yang dipublikasikan. Hidangan kembali di tempat yang sama.",
+          "dish": "Roti panggang Fern",
+          "chip": "Habis"
+        },
+        "seasonal": {
+          "title": "Cetak ulang musiman",
+          "text": "Desain baru untuk ketiga item. Tautan QR dan riwayat pindaian tetap sama.",
+          "rev": "Musim dingin 2026 · rev 2",
+          "same": "Tautan QR sama",
+          "avail": "Satu Print Pack seharga {pack}, atau jatah paket Anda",
+          "cta": "Detail Print Pack"
         }
       }
     }
@@ -1312,7 +1336,8 @@
       "contrast": {
         "ok": "Kode di atas latar: {ratio}:1 · mudah dibaca. Pemeriksaan pindai yang menentukan.",
         "warn": "Kode di atas latar: {ratio}:1 · terbaca, tetapi kontras lebih tinggi lebih aman.",
-        "err": "Kode di atas latar: {ratio}:1 · terlalu rendah untuk dipindai dengan andal."
+        "err": "Kode di atas latar: {ratio}:1 · terlalu rendah untuk dipindai dengan andal.",
+        "accentLow": "Aksen pada latar: {ratio}:1, di bawah {min}:1 yang dibutuhkan pusat sudut. Gelapkan aksen atau terangkan latar."
       },
       "appColors": "Warna ini hanya untuk QR Anda. Tombol dan menu HeyQR tetap memakai warnanya sendiri.",
       "step3": "3 · Pilih arah",
@@ -1654,8 +1679,12 @@
         "noNext": "Tidak ada perubahan dalam seminggu ke depan",
         "today": "hari ini {time}",
         "dayTime": "{day} {time}",
-        "publishNote": "Menyimpan akan menjaga ini sebagai draf. Memublikasikan akan menayangkan jadwal beserta menunya sekaligus di QR cetak dan tautan pendek yang sama. Penjadwalan memerlukan paket Dinamis yang aktif: Starter, Studio, atau uji coba Starter Anda."
-      }
+        "publishNote": "Menyimpan akan menjaga ini sebagai draf. Memublikasikan akan menayangkan jadwal beserta menunya sekaligus di QR cetak dan tautan pendek yang sama. Penjadwalan memerlukan paket Dinamis yang aktif: Starter, Studio, atau uji coba Starter Anda.",
+        "unpublished": "Perubahan belum dipublikasikan"
+      },
+      "trialCovers": "Ditanggung uji coba Anda: menggunakan 1 QR Dinamis uji coba Anda.",
+      "readySlot": "Siap dipublikasikan: menggunakan 1 dari {limit} slot Dinamis Anda di {plan} ({used} terpakai).",
+      "atLimit": "Semua {limit} slot Dinamis di {plan} terpakai: jeda sebuah kode di Kode QR saya atau pindah ke Studio untuk 25 slot agar bisa memublikasikan."
     }
   },
   "scan": {
@@ -1999,8 +2028,8 @@
         "layouts": "Tata letak baru dan edit desain sudah termasuk"
       },
       "dimsSquare": "{size} persegi",
-      "print": "Cetak · mm",
-      "screen": "Layar · px",
+      "print": "Cetak",
+      "screen": "Layar",
       "setupPrint": "Siapkan untuk cetak",
       "pack": {
         "needsMm": "Print Pack memerlukan tata letak cetak yang diukur dalam mm. Siapkan tata letak untuk cetak di Edit desain → Ukuran, lalu periksa di Pratinjau Cetak.",
@@ -2194,7 +2223,10 @@
       "noneListedHint": "Jika tidak ada yang dipilih, tamu melihat “Tidak ada alergen yang dicantumkan”.",
       "verify": "Saya sudah memeriksa informasi ini (tamu melihat “Diperiksa oleh tempat makan”)",
       "unknownHint": "Tamu melihat “Info alergen tidak tersedia”, dan hidangan disembunyikan saat mereka memfilter.",
-      "saveAllergens": "Simpan info alergen"
+      "saveAllergens": "Simpan info alergen",
+      "previewTitle": "Pratinjau tamu",
+      "previewPhone": "Bahasa ponsel",
+      "previewNote": "Menu yang dipublikasikan, seperti yang diterima ponsel berbahasa ini. Publikasikan untuk memperbaruinya."
     }
   },
   "billing": {
@@ -2353,7 +2385,8 @@
     "details": "Memuat kode QR",
     "billing": "Memuat paket dan pembelian Anda",
     "export": "Memuat file Anda",
-    "editor": "Memuat editor"
+    "editor": "Memuat editor",
+    "placements": "Memuat penempatan"
   },
   "trial": {
     "badge": "Uji coba Starter",
@@ -2796,7 +2829,9 @@
       "trial": "Mulai uji coba gratis 7 hari",
       "openTrial": "Buka uji coba Anda",
       "subscribe": "Berlangganan sekarang · {price}/bulan",
-      "note": "Uji coba: tanpa kartu, tanpa tagihan otomatis."
+      "note": "Uji coba: tanpa kartu, tanpa tagihan otomatis.",
+      "menu": "Alat Menu di-hosting: jadwal, habis, bahasa, filter alergen",
+      "monitor": "Pemantauan tautan dan peringatan email"
     },
     "studio": {
       "title": "Studio",
@@ -2804,7 +2839,9 @@
       "a": "Analitik pindaian per kode",
       "b": "Ubah tujuan Dinamis kapan saja",
       "c": "Print Pack tambahan +{price} per QR",
-      "cta": "Pilih Studio"
+      "cta": "Pilih Studio",
+      "menu": "Alat Menu di-hosting: jadwal, habis, bahasa, filter alergen",
+      "monitor": "Pemantauan tautan dan peringatan email"
     },
     "rules": {
       "title": "Cara kerja buka kunci dan batas",
@@ -2867,12 +2904,20 @@
       "phoneTestFree": "Gratis",
       "monitor": "Pemantauan tujuan dan peringatan email",
       "monitorHint": "Pemeriksaan dasar untuk kode QR Dinamis aktif yang didukung",
-      "menuSchedule": "Alat Menu di-hosting",
-      "menuScheduleHint": "Menu terjadwal dan Habis sekali ketuk, di QR yang sama",
+      "menuSchedule": "Menu terjadwal",
       "menuLanguages": "Versi bahasa yang dipublikasikan",
       "menuLanguagesHint": "Bahasa yang Anda tambahkan dan publikasikan. Menu tidak diterjemahkan secara otomatis.",
       "menuAllergens": "Filter alergen untuk tamu",
-      "menuAllergensHint": "Berdasarkan informasi bahan dan alergen yang Anda berikan"
+      "menuAllergensHint": "Berdasarkan informasi bahan dan alergen yang Anda berikan",
+      "menuSoldOut": "Kontrol stok habis di ponsel",
+      "groups": {
+        "price": "Harga dan kode",
+        "design": "Desain dan cetak",
+        "menu": "Alat Menu di-hosting",
+        "menuNote": "Untuk menu yang di-hosting HeyQR pada QR Dinamis aktif",
+        "after": "Setelah dicetak"
+      },
+      "ppDetails": "Detail Print Pack"
     },
     "errors": {
       "not_offered": "Ini belum dapat dibeli dalam mata uang yang dipilih. Tidak ada biaya yang ditagih.",
@@ -5111,7 +5156,9 @@
         "changed": "Slot kosong Anda berubah. Jumlahnya sudah diperbarui: sesuaikan daftar dan coba lagi.",
         "no_plan": "Penempatan memerlukan paket Starter atau Studio yang aktif."
       },
-      "create": "{count, plural, =0 {Buat penempatan} other {Buat # kode QR}}"
+      "create": "{count, plural, =0 {Buat penempatan} other {Buat # kode QR}}",
+      "creating": "{count, plural, other {Membuat # kode QR…}}",
+      "creatingOne": "Membuat…"
     },
     "codes": {
       "title": "{count, plural, other {# penempatan}}",
@@ -5329,7 +5376,9 @@
       "continue": "Pratinjau kit",
       "saving": "Menyimpan…",
       "failed": "Warna tidak dapat disimpan. Coba lagi.",
-      "remove": "Hapus logo"
+      "remove": "Hapus logo",
+      "logoAlt": "Logo Anda",
+      "colorsFound": "{count, plural, other {# warna ditemukan}}"
     },
     "preview": {
       "kicker": "Langkah 3 · Pratinjau",
@@ -5448,12 +5497,106 @@
       "placements": "Tambahkan penempatan",
       "test": "Uji di ponsel Anda",
       "availability": "Hidangan habis",
-      "languages": "Bahasa & alergen"
+      "languages": "Bahasa & alergen",
+      "seasonal": "Desain musiman",
+      "schedule": "Menu & jadwal"
     },
     "empty": {
       "title": "Belum ada Café Kit",
       "text": "Henny bisa menyiapkannya dalam sekitar lima menit: papan meja, stiker jendela, dan kartu kasir, yang semuanya membuka satu menu yang bisa Anda ubah kapan saja.",
       "alt": "Henny, anak anjing HeyQR"
+    },
+    "seasonal": {
+      "title": "Desain musiman",
+      "lead": "Desain baru untuk ketiga media. Link QR, tujuan, dan riwayat pemindaian tetap sama.",
+      "back": "Café Kit",
+      "season": "Musim",
+      "seasons": {
+        "winter": "Musim dingin 2026",
+        "spring": "Musim semi 2027"
+      },
+      "previewNote": "Ini pratinjau. Tidak ada yang berubah sampai Anda menerapkannya; desain saat ini dan file-nya tetap seperti semula.",
+      "keeps": "Tetap sama:",
+      "keepsLinks": "{count, plural, other {link QR {links}}}",
+      "keepsMenu": "menu, jadwalnya, hidangan yang habis, bahasa, dan alergen",
+      "keepsDest": "tujuan {dest}",
+      "keepsPlacements": "penempatan {names}",
+      "keepsScans": "{count, plural, =0 {belum ada pemindaian} other {# pemindaian sejauh ini}}",
+      "now": "Sekarang · desain saat ini",
+      "dims": "{w} × {h} mm · tidak berubah",
+      "dimsChanged": "{w} × {h} mm · ukuran berbeda",
+      "checkOk": "Uji pindai lolos · membaca {link}",
+      "checkOkMany": "{count, plural, other {Uji pindai lolos untuk semua # link}}",
+      "checkBad": "Uji pindai gagal untuk {link}",
+      "checksTitle": "Uji pindai",
+      "files": "File yang disertakan · {season}",
+      "filePdf": "PDF cetak × 3 · bleed 3 mm dan tanda potong",
+      "fileSvg": "SVG yang dapat diedit × 3 dan PNG 300 dpi × 3",
+      "fileSpec": "Spesifikasi cetak untuk ketiga media",
+      "filePlacements": "{count, plural, other {PNG dan SVG setiap media untuk # penempatan, masing-masing dengan link sendiri}}",
+      "cost": "Biaya",
+      "costArtwork": "Desain musiman",
+      "noSurcharge": "Tanpa biaya tambahan",
+      "costFiles": "File cetak · 3 media, 1 QR",
+      "covered": "Termasuk dalam Print Pack Anda untuk QR ini",
+      "costKept": "Link QR dan riwayat pemindaian",
+      "kept": "Dipertahankan: {link}",
+      "apply": "Terapkan {season}",
+      "applying": "Menyimpan {season}…",
+      "export": "Ekspor file {season}",
+      "pay": "Terapkan {season} dan lanjut ke pembayaran",
+      "applied": "{season} adalah desain Anda saat ini",
+      "appliedNote": "Aktif di file Anda · kode yang sudah dicetak tidak berubah",
+      "downloadCurrent": "Unduh lagi file saat ini",
+      "downloadRevision": "Unduh file {season}",
+      "preparing": "Menyiapkan file…",
+      "downloadFailed": "File tidak dapat disiapkan. Tidak ada biaya yang ditagih, dan file sebelumnya masih tersedia di bawah.",
+      "retry": "Coba lagi",
+      "historyTitle": "Riwayat tata letak",
+      "historyEmpty": "Sejauh ini hanya ada desain saat ini. Saat Anda menerapkan musim, desain ini tetap tersimpan di sini beserta file-nya.",
+      "historyEdited": "Anda mengubah satu media di editor setelah revisi terakhir. Saat Anda menerapkan musim, perubahan itu juga tetap tersimpan di sini.",
+      "rev": "{label} · rev {n}",
+      "labels": {
+        "launch": "Desain awal",
+        "edited": "Hasil edit Anda",
+        "winter": "Musim dingin 2026",
+        "spring": "Musim semi 2027"
+      },
+      "from": "Sejak {date}",
+      "range": "{from} – {to}",
+      "chip": {
+        "current": "Saat ini",
+        "previous": "Sebelumnya",
+        "archived": "Diarsipkan"
+      },
+      "filesButton": "File",
+      "filesLabel": "Unduh file {name}",
+      "notOwned": "Ekspor memerlukan Print Pack kit ini. Menerapkan gratis; file terbuka setelah pembayaran.",
+      "cancelled": "Pembayaran dibatalkan. Desain musiman Anda tersimpan; tidak ada biaya yang ditagih.",
+      "paid": "Pembayaran diterima. File Anda terbuka begitu pembayaran dikonfirmasi.",
+      "error": {
+        "scan_check": "Desain ini tidak lolos uji pindai untuk setiap media dan link, jadi tidak ada yang disimpan.",
+        "too_long": "Desain ini tidak cocok untuk link QR. Tidak ada yang disimpan.",
+        "not_found": "Kit ini sudah tidak tersedia.",
+        "failed": "Terjadi kesalahan. Tidak ada yang disimpan; coba lagi.",
+        "checkout": "Desain musiman Anda tersimpan, tetapi pembayaran tidak dapat dimulai. Tidak ada biaya yang ditagih; coba lagi."
+      },
+      "captions": {
+        "winter": {
+          "tableTent": "Minuman hangat di dalam\n{venue}",
+          "windowSticker": "Menu hangat",
+          "counterCard": "{venue}\nMinuman hangat di dalam"
+        },
+        "spring": {
+          "tableTent": "Menu musim semi di dalam\n{venue}",
+          "windowSticker": "Menu musim semi",
+          "counterCard": "{venue}\nMenu musim semi di dalam"
+        }
+      },
+      "contrast": "kontras {ratio}:1",
+      "costPack": "Print Pack {price}, sekali sebelum ekspor",
+      "costAllowance": "Termasuk · memakai {n} dari {limit} Print Pack {plan} bulan ini",
+      "payPrice": "Bayar {price} dan ekspor {season}"
     }
   },
   "batch": {
@@ -5797,5 +5940,19 @@
         "done": "“{name}” dihapus."
       }
     }
+  },
+  "consent": {
+    "title": "Cookie",
+    "text": "HeyQR menggunakan cookie yang diperlukan untuk menjalankan situs. Dengan izin Anda, Meta juga mengukur kunjungan ke halaman publik kami untuk iklan HeyQR sendiri.",
+    "necessary": "Diperlukan",
+    "necessaryText": "Masuk, bahasa, dan pilihan ini. Selalu aktif.",
+    "marketing": "Pemasaran",
+    "marketingText": "Meta Pixel hanya di halaman publik (beranda, harga, Café Kit, halaman hukum, dan halaman developer). Tidak pernah di kode QR, menu, atau akun Anda.",
+    "on": "Aktif",
+    "off": "Nonaktif",
+    "necessaryOnly": "Hanya yang diperlukan",
+    "allow": "Izinkan cookie pemasaran",
+    "privacy": "Kebijakan Privasi",
+    "settings": "Pengaturan cookie"
   }
 }

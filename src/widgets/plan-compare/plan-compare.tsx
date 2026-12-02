@@ -14,7 +14,19 @@ export type ComparePlan = {
   prices: { price: string; unit?: string }[];
   highlight?: boolean;
 };
-export type CompareRow = { id: string; label: string; hint?: string; cells: CompareCell[] };
+/** A row; rows with the same `group` are shown together under that heading (design PR-01–04), in their order. */
+export type CompareRow = { id: string; label: string; hint?: string; group?: string; groupNote?: string; cells: CompareCell[] };
+
+/** Consecutive rows of the same group. */
+function groupsOf(rows: CompareRow[]) {
+  const groups: { key: string; label?: string; note?: string; rows: CompareRow[] }[] = [];
+  for (const row of rows) {
+    const last = groups.at(-1);
+    if (last && last.label === row.group) last.rows.push(row);
+    else groups.push({ key: row.group ?? row.id, label: row.group, note: row.groupNote, rows: [row] });
+  }
+  return groups;
+}
 export type PlanCompareProps = {
   plans: ComparePlan[];
   rows: CompareRow[];
@@ -210,24 +222,40 @@ function Table({ plans, rows, columns, labels, compact }: TableProps) {
           })}
         </tr>
       </thead>
-      <tbody>
-        {rows.map((row) => (
-          <tr key={row.id}>
-            <th scope="row" className={cn(pad, sticky, "border-t border-border text-start align-top font-semibold")}>
-              {row.label}
-              {row.hint ? <span className="mt-0.5 block text-caption font-normal text-muted-foreground">{row.hint}</span> : null}
-            </th>
-            {columns.map((c) => (
-              <td
-                key={plans[c]?.id}
-                className={cn(pad, "border-t border-border text-start align-top break-words", plans[c]?.highlight && "bg-accent/45")}
+      {groupsOf(rows).map((group) => (
+        <tbody key={group.key}>
+          {group.label ? (
+            <tr>
+              <th
+                scope="rowgroup"
+                colSpan={columns.length + 1}
+                className={cn(pad, "border-t border-border bg-subtle text-start text-caption font-semibold text-secondary-foreground")}
               >
-                <Cell cell={row.cells[c] ?? { kind: "no" }} labels={labels} />
-              </td>
-            ))}
-          </tr>
-        ))}
-      </tbody>
+                <span className={cn(!compact && "sticky start-4")}>
+                  {group.label}
+                  {group.note ? <span className="ms-2 font-normal text-muted-foreground">{group.note}</span> : null}
+                </span>
+              </th>
+            </tr>
+          ) : null}
+          {group.rows.map((row) => (
+            <tr key={row.id}>
+              <th scope="row" className={cn(pad, sticky, "border-t border-border text-start align-top font-semibold")}>
+                {row.label}
+                {row.hint ? <span className="mt-0.5 block text-caption font-normal text-muted-foreground">{row.hint}</span> : null}
+              </th>
+              {columns.map((c) => (
+                <td
+                  key={plans[c]?.id}
+                  className={cn(pad, "border-t border-border text-start align-top break-words", plans[c]?.highlight && "bg-accent/45")}
+                >
+                  <Cell cell={row.cells[c] ?? { kind: "no" }} labels={labels} />
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      ))}
     </table>
   );
 }

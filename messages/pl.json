@@ -559,6 +559,30 @@
           "packaging": "Opakowanie",
           "avail": "Każda lokalizacja zajmuje jeden Dynamiczny slot (Starter ma ich {dyn}). Lokalizacje tworzy się z Dynamicznego kodu, który otwiera stronę internetową; menu hostowanego w HeyQR nie można jeszcze podzielić na lokalizacje.",
           "cta": "Zacznij od linku do menu"
+        },
+        "inPlans": "W planach Starter i Studio",
+        "seePlans": "Zobacz plany",
+        "schedule": {
+          "title": "Menu według harmonogramu",
+          "text": "Śniadanie do 11:00, potem lunch, w piątki Happy Hour – na tym samym wydrukowanym kodzie.",
+          "breakfast": "Śniadanie",
+          "until": "do 11:00",
+          "lunch": "Lunch",
+          "now": "Teraz"
+        },
+        "soldOut": {
+          "title": "Wyprzedane jednym dotknięciem",
+          "text": "Obsługa ukrywa danie we wszystkich opublikowanych językach. Wraca ono w to samo miejsce.",
+          "dish": "Tost Fern",
+          "chip": "Wyprzedane"
+        },
+        "seasonal": {
+          "title": "Sezonowe dodruki",
+          "text": "Nowa grafika dla wszystkich trzech elementów. Ten sam link QR i historia skanów.",
+          "rev": "Zima 2026 · wer. 2",
+          "same": "Ten sam link QR",
+          "avail": "Jeden Print Pack za {pack} lub limit w Twoim planie",
+          "cta": "Szczegóły Print Pack"
         }
       }
     }
@@ -1312,7 +1336,8 @@
       "contrast": {
         "ok": "Kod na tle: {ratio}:1 · łatwy do odczytania. Ostatnie słowo ma sprawdzanie skanowania.",
         "warn": "Kod na tle: {ratio}:1 · czytelny, ale większy kontrast jest bezpieczniejszy.",
-        "err": "Kod na tle: {ratio}:1 · za mało, by niezawodnie się skanował."
+        "err": "Kod na tle: {ratio}:1 · za mało, by niezawodnie się skanował.",
+        "accentLow": "Akcent na tle: {ratio}:1, poniżej {min}:1 wymaganego dla środków narożników. Przyciemnij akcent lub rozjaśnij tło."
       },
       "appColors": "Te kolory zmieniają tylko Twój kod QR. Przyciski i menu HeyQR zachowują własne kolory.",
       "step3": "3 · Wybierz kierunek",
@@ -1654,8 +1679,12 @@
         "noNext": "Brak zmian w ciągu najbliższego tygodnia",
         "today": "dziś o {time}",
         "dayTime": "{day}, {time}",
-        "publishNote": "Zapisanie zostawia to jako szkic. Publikacja uruchamia harmonogram i jego menu jednocześnie na tym samym wydrukowanym kodzie QR i krótkim linku. Harmonogram wymaga aktywnego planu Dynamicznego: Starter, Studio lub Twojego okresu próbnego Starter."
-      }
+        "publishNote": "Zapisanie zostawia to jako szkic. Publikacja uruchamia harmonogram i jego menu jednocześnie na tym samym wydrukowanym kodzie QR i krótkim linku. Harmonogram wymaga aktywnego planu Dynamicznego: Starter, Studio lub Twojego okresu próbnego Starter.",
+        "unpublished": "Nieopublikowane zmiany"
+      },
+      "trialCovers": "W ramach okresu próbnego: wykorzystuje Twój 1 testowy Dynamiczny kod QR.",
+      "readySlot": "Gotowe do publikacji: zajmie 1 z {limit} Dynamicznych slotów w {plan} (zajęte: {used}).",
+      "atLimit": "Wszystkie Dynamiczne sloty w {plan} ({limit}) są zajęte: wstrzymaj kod w Moich kodach QR lub przejdź na Studio z 25 slotami, aby opublikować."
     }
   },
   "scan": {
@@ -1999,8 +2028,8 @@
         "layouts": "Nowe układy i zmiany wyglądu w cenie"
       },
       "dimsSquare": "Kwadrat {size}",
-      "print": "Druk · mm",
-      "screen": "Ekran · px",
+      "print": "Druk",
+      "screen": "Ekran",
       "setupPrint": "Przygotuj do druku",
       "pack": {
         "needsMm": "Print Pack wymaga układu do druku mierzonego w mm. Przygotuj układ do druku w Edytuj wygląd → Rozmiar, a potem sprawdź go w podglądzie wydruku.",
@@ -2194,7 +2223,10 @@
       "noneListedHint": "Gdy nic nie jest zaznaczone, goście widzą „Brak podanych alergenów”.",
       "verify": "Te informacje są sprawdzone (goście widzą „Zweryfikowane przez lokal”)",
       "unknownHint": "Goście widzą „Brak informacji o alergenach”, a danie jest ukryte, gdy filtrują.",
-      "saveAllergens": "Zapisz informacje o alergenach"
+      "saveAllergens": "Zapisz informacje o alergenach",
+      "previewTitle": "Podgląd dla gościa",
+      "previewPhone": "Język telefonu",
+      "previewNote": "Opublikowane menu tak, jak zobaczy je telefon w tym języku. Opublikuj, aby je zaktualizować."
     }
   },
   "billing": {
@@ -2353,7 +2385,8 @@
     "details": "Ładowanie kodu QR",
     "billing": "Ładowanie planu i zakupów",
     "export": "Ładowanie pliku",
-    "editor": "Ładowanie edytora"
+    "editor": "Ładowanie edytora",
+    "placements": "Wczytywanie lokalizacji"
   },
   "trial": {
     "badge": "Okres próbny Starter",
@@ -2796,7 +2829,9 @@
       "trial": "Rozpocznij 7-dniowy darmowy okres próbny",
       "openTrial": "Otwórz okres próbny",
       "subscribe": "Subskrybuj teraz · {price}/mies.",
-      "note": "Okres próbny: bez karty, bez automatycznego obciążenia."
+      "note": "Okres próbny: bez karty, bez automatycznego obciążenia.",
+      "menu": "Narzędzia hostowanego menu: harmonogramy, wyprzedane, języki, filtry alergenów",
+      "monitor": "Monitorowanie linków i alerty e-mail"
     },
     "studio": {
       "title": "Studio",
@@ -2804,7 +2839,9 @@
       "a": "Analityka skanów dla każdego kodu",
       "b": "Zmieniaj adresy docelowe kodów Dynamicznych w każdej chwili",
       "c": "Dodatkowe Print Packi +{price} za kod QR",
-      "cta": "Wybierz Studio"
+      "cta": "Wybierz Studio",
+      "menu": "Narzędzia hostowanego menu: harmonogramy, wyprzedane, języki, filtry alergenów",
+      "monitor": "Monitorowanie linków i alerty e-mail"
     },
     "rules": {
       "title": "Jak działają odblokowania i limity",
@@ -2867,12 +2904,20 @@
       "phoneTestFree": "Za darmo",
       "monitor": "Monitorowanie adresu docelowego i alerty e-mail",
       "monitorHint": "Podstawowe sprawdzanie obsługiwanych aktywnych Dynamicznych kodów QR",
-      "menuSchedule": "Narzędzia hostowanego menu",
-      "menuScheduleHint": "Menu według harmonogramu i „Wyprzedane” jednym stuknięciem na tym samym kodzie QR",
+      "menuSchedule": "Menu według harmonogramu",
       "menuLanguages": "Opublikowane wersje językowe",
       "menuLanguagesHint": "Języki, które dodajesz i publikujesz. Menu nie są tłumaczone automatycznie.",
       "menuAllergens": "Filtry alergenów dla gości",
-      "menuAllergensHint": "Na podstawie podanych przez Ciebie informacji o składnikach i alergenach"
+      "menuAllergensHint": "Na podstawie podanych przez Ciebie informacji o składnikach i alergenach",
+      "menuSoldOut": "Oznaczanie wyprzedanych z telefonu",
+      "groups": {
+        "price": "Cena i kody",
+        "design": "Projekt i druk",
+        "menu": "Narzędzia hostowanego menu",
+        "menuNote": "Dla menu hostowanych przez HeyQR na aktywnym Dynamicznym kodzie QR",
+        "after": "Po wydrukowaniu"
+      },
+      "ppDetails": "Szczegóły Print Pack"
     },
     "errors": {
       "not_offered": "Tego nie można jeszcze kupić w wybranej walucie. Nie pobrano opłaty.",
@@ -5107,7 +5152,9 @@
         "changed": "Liczba wolnych slotów się zmieniła. Liczby są zaktualizowane: popraw listę i spróbuj ponownie.",
         "no_plan": "Lokalizacje wymagają aktywnego planu Starter lub Studio."
       },
-      "create": "{count, plural, =0 {Utwórz lokalizacje} one {Utwórz # kod QR} few {Utwórz # kody QR} many {Utwórz # kodów QR} other {Utwórz # kodu QR}}"
+      "create": "{count, plural, =0 {Utwórz lokalizacje} one {Utwórz # kod QR} few {Utwórz # kody QR} many {Utwórz # kodów QR} other {Utwórz # kodu QR}}",
+      "creating": "{count, plural, one {Tworzenie # kodu QR…} few {Tworzenie # kodów QR…} many {Tworzenie # kodów QR…} other {Tworzenie # kodu QR…}}",
+      "creatingOne": "Tworzenie…"
     },
     "codes": {
       "title": "{count, plural, one {# lokalizacja} few {# lokalizacje} many {# lokalizacji} other {# lokalizacji}}",
@@ -5325,7 +5372,9 @@
       "continue": "Podgląd zestawu",
       "saving": "Zapisywanie…",
       "failed": "Nie udało się zapisać kolorów. Spróbuj ponownie.",
-      "remove": "Usuń logo"
+      "remove": "Usuń logo",
+      "logoAlt": "Twoje logo",
+      "colorsFound": "{count, plural, one {Znaleziono # kolor} few {Znaleziono # kolory} many {Znaleziono # kolorów} other {Znaleziono # koloru}}"
     },
     "preview": {
       "kicker": "Krok 3 · Podgląd",
@@ -5444,12 +5493,106 @@
       "placements": "Dodaj lokalizacje",
       "test": "Przetestuj na telefonie",
       "availability": "Wyprzedane dania",
-      "languages": "Języki i alergeny"
+      "languages": "Języki i alergeny",
+      "seasonal": "Projekty sezonowe",
+      "schedule": "Menu i harmonogram"
     },
     "empty": {
       "title": "Nie masz jeszcze Café Kit",
       "text": "Henny przygotuje go w około pięć minut: stojak na stolik, naklejkę na szybę i kartę na ladę. Wszystkie otwierają jedno menu, które możesz zmienić w każdej chwili.",
       "alt": "Henny, szczeniak HeyQR"
+    },
+    "seasonal": {
+      "title": "Projekty sezonowe",
+      "lead": "Nowa grafika dla wszystkich trzech materiałów. Ten sam link QR, cel i historia skanów.",
+      "back": "Café Kit",
+      "season": "Sezon",
+      "seasons": {
+        "winter": "Zima 2026",
+        "spring": "Wiosna 2027"
+      },
+      "previewNote": "To jest podgląd. Nic się nie zmieni, dopóki go nie zastosujesz; obecny projekt i jego pliki pozostaną bez zmian.",
+      "keeps": "Bez zmian:",
+      "keepsLinks": "{count, plural, one {link QR {links}} few {linki QR {links}} many {linki QR {links}} other {linki QR {links}}}",
+      "keepsMenu": "menu, jego harmonogram, wyprzedane dania, języki i alergeny",
+      "keepsDest": "cel {dest}",
+      "keepsPlacements": "miejsca {names}",
+      "keepsScans": "{count, plural, =0 {jeszcze brak skanów} one {dotąd # skan} few {dotąd # skany} many {dotąd # skanów} other {dotąd # skanu}}",
+      "now": "Teraz · obecny projekt",
+      "dims": "{w} × {h} mm · bez zmian",
+      "dimsChanged": "{w} × {h} mm · inny rozmiar",
+      "checkOk": "Test skanowania zaliczony · odczytuje {link}",
+      "checkOkMany": "{count, plural, one {Test skanowania zaliczony dla # linku} few {Test skanowania zaliczony dla wszystkich # linków} many {Test skanowania zaliczony dla wszystkich # linków} other {Test skanowania zaliczony dla wszystkich # linku}}",
+      "checkBad": "Test skanowania niezaliczony dla {link}",
+      "checksTitle": "Testy skanowania",
+      "files": "Pliki w zestawie · {season}",
+      "filePdf": "PDF do druku × 3 · spad 3 mm i znaczniki cięcia",
+      "fileSvg": "Edytowalny SVG × 3 i PNG 300 dpi × 3",
+      "fileSpec": "Specyfikacja druku dla wszystkich trzech materiałów",
+      "filePlacements": "{count, plural, one {PNG i SVG każdego materiału dla # miejsca, z własnym linkiem} few {PNG i SVG każdego materiału dla # miejsc, każde z własnym linkiem} many {PNG i SVG każdego materiału dla # miejsc, każde z własnym linkiem} other {PNG i SVG każdego materiału dla # miejsca, każde z własnym linkiem}}",
+      "cost": "Koszt",
+      "costArtwork": "Grafika sezonowa",
+      "noSurcharge": "Bez dopłaty",
+      "costFiles": "Pliki do druku · 3 materiały, 1 QR",
+      "covered": "W ramach Twojego Print Pack dla tego QR",
+      "costKept": "Link QR i historia skanów",
+      "kept": "Zostaje: {link}",
+      "apply": "Zastosuj „{season}”",
+      "applying": "Zapisywanie „{season}”…",
+      "export": "Eksportuj pliki „{season}”",
+      "pay": "Zastosuj „{season}” i przejdź do płatności",
+      "applied": "„{season}” to Twój obecny projekt",
+      "appliedNote": "Aktywny w Twoich plikach · wydrukowane kody bez zmian",
+      "downloadCurrent": "Pobierz obecne pliki ponownie",
+      "downloadRevision": "Pobierz pliki „{season}”",
+      "preparing": "Przygotowywanie plików…",
+      "downloadFailed": "Nie udało się przygotować plików. Nic nie zostało pobrane, a wcześniejsze pliki są nadal dostępne poniżej.",
+      "retry": "Spróbuj ponownie",
+      "historyTitle": "Historia układów",
+      "historyEmpty": "Na razie masz tylko obecny projekt. Po zastosowaniu sezonu zostanie tutaj razem z plikami.",
+      "historyEdited": "Po ostatniej wersji zmieniono materiał w edytorze. Po zastosowaniu sezonu te zmiany też zostaną tutaj.",
+      "rev": "{label} · wer. {n}",
+      "labels": {
+        "launch": "Projekt startowy",
+        "edited": "Twoje zmiany",
+        "winter": "Zima 2026",
+        "spring": "Wiosna 2027"
+      },
+      "from": "Od {date}",
+      "range": "{from} – {to}",
+      "chip": {
+        "current": "Obecny",
+        "previous": "Poprzedni",
+        "archived": "Zarchiwizowany"
+      },
+      "filesButton": "Pliki",
+      "filesLabel": "Pobierz pliki: {name}",
+      "notOwned": "Eksport wymaga pakietu Print Pack dla tego zestawu. Zastosowanie jest bezpłatne; pliki odblokują się po płatności.",
+      "cancelled": "Płatność anulowana. Twój projekt sezonowy jest zapisany; nic nie zostało pobrane.",
+      "paid": "Płatność otrzymana. Pliki odblokują się zaraz po jej potwierdzeniu.",
+      "error": {
+        "scan_check": "Ten projekt nie przeszedł testu skanowania dla każdego materiału i linku, więc nic nie zostało zapisane.",
+        "too_long": "Ten projekt nie pasuje do linku QR. Nic nie zostało zapisane.",
+        "not_found": "Ten zestaw nie jest już dostępny.",
+        "failed": "Coś poszło nie tak. Nic nie zostało zapisane; spróbuj ponownie.",
+        "checkout": "Twój projekt sezonowy jest zapisany, ale nie udało się rozpocząć płatności. Nic nie zostało pobrane; spróbuj ponownie."
+      },
+      "captions": {
+        "winter": {
+          "tableTent": "Ciepłe napoje w środku\n{venue}",
+          "windowSticker": "Zimowe menu",
+          "counterCard": "{venue}\nCiepłe napoje w środku"
+        },
+        "spring": {
+          "tableTent": "Wiosenne menu w środku\n{venue}",
+          "windowSticker": "Wiosenne menu",
+          "counterCard": "{venue}\nWiosenne menu w środku"
+        }
+      },
+      "contrast": "kontrast {ratio}:1",
+      "costPack": "Print Pack {price}, jednorazowo przed eksportem",
+      "costAllowance": "W planie · {n} z {limit} Print Packów w {plan} w tym miesiącu",
+      "payPrice": "Zapłać {price} i eksportuj „{season}”"
     }
   },
   "batch": {
@@ -5793,5 +5936,19 @@
         "done": "Usunięto „{name}”."
       }
     }
+  },
+  "consent": {
+    "title": "Pliki cookie",
+    "text": "HeyQR używa niezbędnych plików cookie do działania serwisu. Za Twoją zgodą Meta mierzy też odwiedziny naszych publicznych stron na potrzeby własnych reklam HeyQR.",
+    "necessary": "Niezbędne",
+    "necessaryText": "Logowanie, język i ten wybór. Zawsze włączone.",
+    "marketing": "Marketingowe",
+    "marketingText": "Meta Pixel tylko na stronach publicznych (strona główna, cennik, Café Kit, strony prawne i dla programistów). Nigdy w Twoich kodach QR, menu ani na koncie.",
+    "on": "Wł.",
+    "off": "Wył.",
+    "necessaryOnly": "Tylko niezbędne",
+    "allow": "Zezwól na marketingowe pliki cookie",
+    "privacy": "Polityka prywatności",
+    "settings": "Ustawienia plików cookie"
   }
 }

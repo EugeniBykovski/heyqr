@@ -26,6 +26,8 @@ export const STATIC_SEGMENTS = new Set(
     "qr-purge " +
     // HEY-216: menu languages and allergens.
     "languages " +
+    // HEY-218: seasonal reprints and a kit revision's files.
+    "seasonal revisions " +
     // HEY-212: the homepage example's piece images.
     "demo"
   ).split(" "),

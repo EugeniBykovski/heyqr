@@ -1,6 +1,6 @@
 "use client";
 
-import { contrastRatio } from "@heyqr/qr-core";
+import { contrastRatio, MIN_CONTRAST } from "@heyqr/qr-core";
 import { CheckIcon, ImageIcon, InfoIcon, RotateCcwIcon, Trash2Icon, UploadIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useRef, useState, type DragEvent } from "react";
@@ -132,7 +132,10 @@ export function BrandGroup({
 
   const setRoleColor = (r: BrandRole, hex: string) => onChange(brandColorPatch({ ...colors, [r]: hex }));
   const ratio = contrastRatio(colors.primary, colors.bg);
-  const tone = ratio >= 4 ? "ok" : ratio >= 3 ? "warn" : "err";
+  // Design 2.9: the accent fills the corner centres, which the scan check holds to their own minimum.
+  const accentRatio = contrastRatio(colors.accent, colors.bg);
+  const accentLow = accentRatio < MIN_CONTRAST.eyeCenter;
+  const tone = accentLow && ratio >= 3 ? "warn" : ratio >= 4 ? "ok" : ratio >= 3 ? "warn" : "err";
 
   return (
     <div className="flex flex-col gap-6">
@@ -313,7 +316,10 @@ export function BrandGroup({
               )}
             >
               <InfoIcon aria-hidden className="mt-0.5 size-4 shrink-0" />
-              {t(`contrast.${tone}`, { ratio: ratio.toFixed(1) })}
+              <span>
+                {t(`contrast.${accentLow && ratio >= 4 ? "ok" : tone}`, { ratio: ratio.toFixed(1) })}
+                {accentLow ? <> {t("contrast.accentLow", { ratio: accentRatio.toFixed(1), min: MIN_CONTRAST.eyeCenter })}</> : null}
+              </span>
             </p>
             <p className="text-caption text-muted-foreground">{t("appColors")}</p>
           </section>

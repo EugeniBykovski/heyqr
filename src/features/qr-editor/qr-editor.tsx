@@ -66,13 +66,19 @@ const isStep = (v: string | null): v is EditorStep => EDITOR_STEPS.includes(v as
  * Design "editor": Type → Content → Design, then Export. The step lives in the URL (?step=), so refresh, browser
  * Back/Forward and reopening land on the same step; the draft itself is the versioned guest draft (use-draft).
  */
+/** Design PR-05–08: what publishing a hosted page needs for this owner (no plan, the trial, a free slot, all slots used). */
+export type PublishState =
+  { kind: "needs" } | { kind: "trial" } | { kind: "slot" | "limit"; plan: "starter" | "studio"; used: number; limit: number };
+
 export function QrEditor({
   signedIn,
   resume,
   kit,
+  publish = { kind: "needs" },
 }: {
   signedIn: boolean;
   resume: boolean;
+  publish?: PublishState;
   /**
    * HEY-211: building the menu of a Café Kit (/create?step=content&type=menu&kit=…). The editor stays on Content with the
    * Hosted Menu form; "Publish menu and return" saves the menu as the kit's code, publishes it the usual way and goes
@@ -82,6 +88,7 @@ export function QrEditor({
 }) {
   const t = useTranslations("editor");
   const tKit = useTranslations("cafeKit.menu");
+  const tPlan = useTranslations("print");
   const locale = useLocale();
   const tErrors = useTranslations("errors");
   const tTypes = useTranslations("contentTypes");
@@ -143,7 +150,10 @@ export function QrEditor({
     const url = new URL(window.location.href);
     url.searchParams.set("step", next);
     url.searchParams.delete("resume");
-    url.searchParams.delete("type");
+    // Design S-E08: past the Type step the URL names the draft's type, so a reload's skeleton shows the right one
+    // (it's the draft's own type, so reading it again on load changes nothing).
+    if (next === "type") url.searchParams.delete("type");
+    else url.searchParams.set("type", design.content.type);
     window.history.pushState(null, "", url);
     window.scrollTo({ top: 0 });
   };
@@ -395,10 +405,18 @@ export function QrEditor({
           shortLabel={shortLabel}
           pdfState={pdfState}
           onPdfState={setPdfState}
-          hostedNeeds={t("hosted.needsPlan", {
-            starter: formatMoney(prices.cents.starter, prices.currency),
-            studio: formatMoney(prices.cents.studio, prices.currency),
-          })}
+          hostedNeeds={
+            publish.kind === "trial"
+              ? t("hosted.trialCovers")
+              : publish.kind === "slot"
+                ? t("hosted.readySlot", { used: publish.used, limit: publish.limit, plan: tPlan(`plan.${publish.plan}`) })
+                : publish.kind === "limit"
+                  ? t("hosted.atLimit", { limit: publish.limit, plan: tPlan(`plan.${publish.plan}`) })
+                  : t("hosted.needsPlan", {
+                      starter: formatMoney(prices.cents.starter, prices.currency),
+                      studio: formatMoney(prices.cents.studio, prices.currency),
+                    })
+          }
           qrPreview={<QrPreview layout={shownLayout} value={shownValue} label={t("hosted.qrDesign")} className="w-full max-w-[18.75rem]" />}
         />
       </TabsPrimitive.Content>

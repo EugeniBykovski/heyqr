@@ -160,6 +160,7 @@ export function PlacementWizard({
                   id={id}
                   value={name}
                   maxLength={60}
+                  disabled={busy}
                   aria-label={t("rowLabel", { n: i + 1 })}
                   aria-invalid={p ? true : undefined}
                   aria-describedby={p ? `${id}-error` : undefined}
@@ -170,6 +171,7 @@ export function PlacementWizard({
                   type="button"
                   size="icon-sm"
                   variant="ghost-danger"
+                  disabled={busy}
                   aria-label={t("remove", { name: name.trim() || t("rowLabel", { n: i + 1 }) })}
                   onClick={() => edit(names.filter((_, j) => j !== i))}
                 >
@@ -194,11 +196,11 @@ export function PlacementWizard({
             )
             .slice(0, 4)
             .map((q) => (
-              <Button key={q} type="button" size="sm" variant="secondary" disabled={names.length >= MAX} onClick={() => add(q)}>
+              <Button key={q} type="button" size="sm" variant="secondary" disabled={busy || names.length >= MAX} onClick={() => add(q)}>
                 {q}
               </Button>
             ))}
-          <Button type="button" size="sm" variant="ghost" disabled={names.length >= MAX} onClick={() => add()}>
+          <Button type="button" size="sm" variant="ghost" disabled={busy || names.length >= MAX} onClick={() => add()}>
             <PlusIcon aria-hidden />
             {t("add")}
           </Button>
@@ -274,6 +276,24 @@ export function PlacementWizard({
         <Button type="button" variant="primary" size="lg" loading={busy} disabled={filled === 0 || over} onClick={() => void create()}>
           {t("create", { count: filled })}
         </Button>
+        {/* Design CK-210-04: what is being created. The batch is all-or-nothing, so every code shares one state. */}
+        <div role="status" aria-live="polite" className="text-caption text-secondary-foreground">
+          {busy ? (
+            <>
+              <b>{t("creating", { count: filled })}</b>
+              <ul className="mt-1 flex flex-col gap-0.5">
+                {names
+                  .filter((n) => n.trim())
+                  .map((n, i) => (
+                    <li key={`${n}-${i}`} className="flex justify-between gap-2 [overflow-wrap:anywhere]">
+                      <span>{n.trim()}</span>
+                      <span className="text-muted-foreground">{t("creatingOne")}</span>
+                    </li>
+                  ))}
+              </ul>
+            </>
+          ) : null}
+        </div>
       </aside>
     </div>
   );

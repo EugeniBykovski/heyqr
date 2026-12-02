@@ -159,3 +159,14 @@ describe("checkout (HEY-60)", () => {
     expect(await createCheckout({ ...base, currency: "USD" })).toMatchObject({ url: expect.any(String) });
   });
 });
+
+describe("Stripe Checkout language (design PR-14 / PR-15)", () => {
+  it("follows the site's locale; locales Stripe doesn't offer fall back to the browser's", async () => {
+    const { stripeLocale } = await import("./checkout");
+    expect(stripeLocale("https://heyqr.test/de/cafe-kit/k1/checkout")).toBe("de");
+    expect(stripeLocale("https://heyqr.test/hi/pricing")).toBe("hi-IN");
+    expect(stripeLocale("https://heyqr.test/ar/print?qr=1")).toBe("auto");
+    expect(stripeLocale("https://heyqr.test/uk/dashboard/billing")).toBe("auto");
+    expect(stripeLocale("not a url")).toBe("auto");
+  });
+});

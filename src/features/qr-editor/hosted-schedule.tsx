@@ -26,6 +26,7 @@ import {
   type MenuSchedule,
   type ScheduleDay,
 } from "@/entities/qr";
+import { stableJson } from "@/shared/lib/stable-json";
 import { cn } from "@/shared/lib/utils";
 import { Badge } from "@/shared/ui/badge";
 import { Button } from "@/shared/ui/button";
@@ -206,7 +207,7 @@ export function SchedulePanel({
   onChange: (content: MenuContent) => void;
   err: (path: string) => string | undefined;
   /** What guests get now from the published version (QR details → Edit page), or null when nothing is published. */
-  live?: { name: string; next: { name: string; at: string } | null; timeZone: string } | null;
+  live?: { name: string; next: { name: string; at: string } | null; timeZone: string; published?: string } | null;
   onTurnOff: () => void;
 }) {
   const t = useTranslations("editor.hosted.schedule");
@@ -281,6 +282,10 @@ export function SchedulePanel({
           {live ? (
             <>
               <Badge variant="success">{t("liveNow", { menu: live.name })}</Badge>
+              {/* Design MO214-03: the draft schedule differs from the one guests get until it's published. */}
+              {live.published !== undefined && live.published !== stableJson(s) ? (
+                <Badge variant="warning">{t("unpublished")}</Badge>
+              ) : null}
               {live.next && client ? (
                 <span className="text-secondary-foreground">
                   {t("liveNext", { menu: live.next.name, when: when(new Date(live.next.at), new Date(), live.timeZone) })}

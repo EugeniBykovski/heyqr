@@ -10,6 +10,9 @@ import type { ReactNode } from "react";
 import { env } from "@/env";
 import { textDirection, type Locale } from "@/i18n/locales";
 import { routing } from "@/i18n/routing";
+import { ConsentBanner } from "@/features/consent";
+import { MetaPixel } from "@/features/marketing";
+import { metaPixelId } from "@/server/marketing/meta-pixel";
 import { Providers } from "@/shared/lib/providers";
 import { SiteFooter } from "@/widgets/site-footer";
 import { SiteHeader } from "@/widgets/site-header";
@@ -41,6 +44,8 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
   const [t, currency] = await Promise.all([getTranslations("nav"), getCurrency()]);
+  // Meta Pixel: production only (metaPixelId), and only after marketing consent (MetaPixel, ConsentBanner).
+  const pixelId = metaPixelId();
 
   return (
     <html lang={locale} dir={textDirection(locale)} className={`${dmSans.variable} ${plexMono.variable}`}>
@@ -60,6 +65,12 @@ export default async function LocaleLayout({ children, params }: { children: Rea
                 {children}
               </main>
               <SiteFooter />
+              {pixelId ? (
+                <>
+                  <MetaPixel pixelId={pixelId} />
+                  <ConsentBanner />
+                </>
+              ) : null}
             </CurrencyProvider>
           </Providers>
         </NextIntlClientProvider>

@@ -92,6 +92,8 @@ export function DestinationForm({
     const parts = splitScheme(typed);
     if (parts.scheme) setScheme(parts.scheme);
     setValue(parts.rest);
+    // Design 4.5: fixing the address clears the last Save's error, and the short-link hint comes back.
+    setProblem(null);
   };
 
   const save = () =>

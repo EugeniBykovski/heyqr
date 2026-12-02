@@ -559,6 +559,30 @@
           "packaging": "Bao bì",
           "avail": "Mỗi vị trí đặt dùng một suất Động (Starter có {dyn} suất). Vị trí đặt bắt đầu từ một mã Động mở trang web; thực đơn do HeyQR lưu trữ chưa thể chia thành vị trí đặt.",
           "cta": "Bắt đầu với liên kết thực đơn"
+        },
+        "inPlans": "Có trong Starter và Studio",
+        "seePlans": "Xem các gói",
+        "schedule": {
+          "title": "Thực đơn theo lịch",
+          "text": "Bữa sáng đến 11:00, sau đó bữa trưa, Happy Hour vào thứ Sáu, trên cùng một mã đã in.",
+          "breakfast": "Bữa sáng",
+          "until": "đến 11:00",
+          "lunch": "Bữa trưa",
+          "now": "Hiện tại"
+        },
+        "soldOut": {
+          "title": "Báo hết món chỉ một chạm",
+          "text": "Nhân viên ẩn một món ở mọi ngôn ngữ đã xuất bản. Món sẽ trở lại đúng vị trí cũ.",
+          "dish": "Bánh mì nướng Fern",
+          "chip": "Hết hàng"
+        },
+        "seasonal": {
+          "title": "In lại theo mùa",
+          "text": "Hình ảnh mới cho cả ba ấn phẩm. Vẫn liên kết QR và lịch sử quét đó.",
+          "rev": "Đông 2026 · bản 2",
+          "same": "Cùng liên kết QR",
+          "avail": "Một Print Pack giá {pack}, hoặc hạn mức trong gói của bạn",
+          "cta": "Chi tiết Print Pack"
         }
       }
     }
@@ -1308,7 +1332,8 @@
       "contrast": {
         "ok": "Mã trên nền: {ratio}:1 · dễ đọc. Kiểm tra quét sẽ đưa ra kết luận cuối cùng.",
         "warn": "Mã trên nền: {ratio}:1 · đọc được, nhưng tương phản cao hơn sẽ an toàn hơn.",
-        "err": "Mã trên nền: {ratio}:1 · quá thấp để quét ổn định."
+        "err": "Mã trên nền: {ratio}:1 · quá thấp để quét ổn định.",
+        "accentLow": "Màu nhấn trên nền: {ratio}:1, thấp hơn {min}:1 mà tâm các góc cần. Làm màu nhấn đậm hơn hoặc nền sáng hơn."
       },
       "appColors": "Những màu này chỉ áp dụng cho mã QR của bạn. Nút và menu của HeyQR vẫn giữ màu riêng.",
       "step3": "3 · Chọn phong cách",
@@ -1650,8 +1675,12 @@
         "noNext": "Không thay đổi trong tuần tới",
         "today": "hôm nay lúc {time}",
         "dayTime": "{day} lúc {time}",
-        "publishNote": "Lưu sẽ giữ nội dung này dưới dạng bản nháp. Xuất bản sẽ đưa lịch và các thực đơn của nó lên cùng lúc trên cùng mã QR đã in và liên kết rút gọn. Lên lịch cần gói Động đang hoạt động: Starter, Studio hoặc bản dùng thử Starter của bạn."
-      }
+        "publishNote": "Lưu sẽ giữ nội dung này dưới dạng bản nháp. Xuất bản sẽ đưa lịch và các thực đơn của nó lên cùng lúc trên cùng mã QR đã in và liên kết rút gọn. Lên lịch cần gói Động đang hoạt động: Starter, Studio hoặc bản dùng thử Starter của bạn.",
+        "unpublished": "Thay đổi chưa xuất bản"
+      },
+      "trialCovers": "Nằm trong bản dùng thử: dùng 1 mã QR Động thử nghiệm của bạn.",
+      "readySlot": "Sẵn sàng xuất bản: dùng 1 trong {limit} suất Động của bạn trên {plan} ({used} đang dùng).",
+      "atLimit": "Cả {limit} suất Động trên {plan} đều đang dùng: hãy tạm dừng một mã trong Mã QR của tôi hoặc chuyển sang Studio với 25 suất để xuất bản."
     }
   },
   "scan": {
@@ -1995,8 +2024,8 @@
         "layouts": "Bao gồm bố cục mới và chỉnh sửa thiết kế"
       },
       "dimsSquare": "Vuông {size}",
-      "print": "In · mm",
-      "screen": "Màn hình · px",
+      "print": "In",
+      "screen": "Màn hình",
       "setupPrint": "Thiết lập để in",
       "pack": {
         "needsMm": "Print Pack cần một bố cục in tính bằng mm. Hãy thiết lập bố cục để in trong Sửa thiết kế → Kích thước, rồi kiểm tra trong Xem trước bản in.",
@@ -2190,7 +2219,10 @@
       "noneListedHint": "Nếu không chọn gì, khách sẽ thấy “Không có chất gây dị ứng được liệt kê”.",
       "verify": "Tôi đã kiểm tra thông tin này (khách sẽ thấy “Đã được quán kiểm tra”)",
       "unknownHint": "Khách sẽ thấy “Chưa có thông tin về chất gây dị ứng”, và món bị ẩn khi họ lọc.",
-      "saveAllergens": "Lưu thông tin chất gây dị ứng"
+      "saveAllergens": "Lưu thông tin chất gây dị ứng",
+      "previewTitle": "Xem trước của khách",
+      "previewPhone": "Ngôn ngữ điện thoại",
+      "previewNote": "Thực đơn đã xuất bản, như điện thoại dùng ngôn ngữ này nhận được. Hãy xuất bản để cập nhật."
     }
   },
   "billing": {
@@ -2349,7 +2381,8 @@
     "details": "Đang tải mã QR",
     "billing": "Đang tải gói và giao dịch mua của bạn",
     "export": "Đang tải tệp của bạn",
-    "editor": "Đang tải trình chỉnh sửa"
+    "editor": "Đang tải trình chỉnh sửa",
+    "placements": "Đang tải vị trí đặt"
   },
   "trial": {
     "badge": "Dùng thử Starter",
@@ -2792,7 +2825,9 @@
       "trial": "Bắt đầu dùng thử miễn phí 7 ngày",
       "openTrial": "Mở bản dùng thử",
       "subscribe": "Đăng ký ngay · {price}/tháng",
-      "note": "Dùng thử: không cần thẻ, không tự động trừ tiền."
+      "note": "Dùng thử: không cần thẻ, không tự động trừ tiền.",
+      "menu": "Công cụ thực đơn lưu trữ: lịch, hết hàng, ngôn ngữ, bộ lọc chất gây dị ứng",
+      "monitor": "Giám sát liên kết và cảnh báo qua email"
     },
     "studio": {
       "title": "Studio",
@@ -2800,7 +2835,9 @@
       "a": "Phân tích lượt quét theo từng mã",
       "b": "Đổi đích đến mã Động bất cứ lúc nào",
       "c": "Print Pack thêm +{price} mỗi QR",
-      "cta": "Chọn Studio"
+      "cta": "Chọn Studio",
+      "menu": "Công cụ thực đơn lưu trữ: lịch, hết hàng, ngôn ngữ, bộ lọc chất gây dị ứng",
+      "monitor": "Giám sát liên kết và cảnh báo qua email"
     },
     "rules": {
       "title": "Cách hoạt động của lượt mở khóa và giới hạn",
@@ -2863,12 +2900,20 @@
       "phoneTestFree": "Miễn phí",
       "monitor": "Giám sát đích đến và cảnh báo qua email",
       "monitorHint": "Kiểm tra cơ bản cho các mã QR Động đang hoạt động được hỗ trợ",
-      "menuSchedule": "Công cụ thực đơn lưu trữ",
-      "menuScheduleHint": "Thực đơn theo lịch và Hết món chỉ một chạm, trên cùng mã QR",
+      "menuSchedule": "Thực đơn theo lịch",
       "menuLanguages": "Phiên bản ngôn ngữ đã xuất bản",
       "menuLanguagesHint": "Các ngôn ngữ bạn thêm và xuất bản. Thực đơn không được dịch tự động.",
       "menuAllergens": "Bộ lọc chất gây dị ứng cho khách",
-      "menuAllergensHint": "Dựa trên thông tin thành phần và chất gây dị ứng bạn cung cấp"
+      "menuAllergensHint": "Dựa trên thông tin thành phần và chất gây dị ứng bạn cung cấp",
+      "menuSoldOut": "Báo hết hàng trên điện thoại",
+      "groups": {
+        "price": "Giá và mã",
+        "design": "Thiết kế và in",
+        "menu": "Công cụ thực đơn lưu trữ",
+        "menuNote": "Cho thực đơn do HeyQR lưu trữ trên một mã QR Động đang hoạt động",
+        "after": "Sau khi in"
+      },
+      "ppDetails": "Chi tiết Print Pack"
     },
     "errors": {
       "not_offered": "Hiện chưa thể mua mục này bằng loại tiền tệ đã chọn. Bạn chưa bị trừ tiền.",
@@ -5107,7 +5152,9 @@
         "changed": "Số suất trống của bạn đã thay đổi. Số liệu đã được cập nhật: hãy điều chỉnh danh sách rồi thử lại.",
         "no_plan": "Vị trí đặt cần gói Starter hoặc Studio đang hoạt động."
       },
-      "create": "{count, plural, =0 {Tạo vị trí đặt} other {Tạo # mã QR}}"
+      "create": "{count, plural, =0 {Tạo vị trí đặt} other {Tạo # mã QR}}",
+      "creating": "{count, plural, other {Đang tạo # mã QR…}}",
+      "creatingOne": "Đang tạo…"
     },
     "codes": {
       "title": "{count, plural, other {# vị trí đặt}}",
@@ -5325,7 +5372,9 @@
       "continue": "Xem trước bộ ấn phẩm",
       "saving": "Đang lưu…",
       "failed": "Không thể lưu màu sắc. Hãy thử lại.",
-      "remove": "Xóa logo"
+      "remove": "Xóa logo",
+      "logoAlt": "Logo của bạn",
+      "colorsFound": "{count, plural, other {Tìm thấy # màu}}"
     },
     "preview": {
       "kicker": "Bước 3 · Xem trước",
@@ -5444,12 +5493,106 @@
       "placements": "Thêm vị trí đặt",
       "test": "Thử trên điện thoại",
       "availability": "Món đã hết",
-      "languages": "Ngôn ngữ & chất gây dị ứng"
+      "languages": "Ngôn ngữ & chất gây dị ứng",
+      "seasonal": "Thiết kế theo mùa",
+      "schedule": "Thực đơn & lịch"
     },
     "empty": {
       "title": "Chưa có Café Kit",
       "text": "Henny có thể chuẩn bị một bộ trong khoảng năm phút: bảng để bàn, nhãn dán cửa kính và thẻ để quầy, tất cả cùng mở một thực đơn mà bạn có thể thay đổi bất cứ lúc nào.",
       "alt": "Henny, chú chó con của HeyQR"
+    },
+    "seasonal": {
+      "title": "Thiết kế theo mùa",
+      "lead": "Hình ảnh mới cho cả ba ấn phẩm. Vẫn liên kết QR, đích đến và lịch sử quét như cũ.",
+      "back": "Café Kit",
+      "season": "Mùa",
+      "seasons": {
+        "winter": "Đông 2026",
+        "spring": "Xuân 2027"
+      },
+      "previewNote": "Đây là bản xem trước. Không có gì thay đổi cho đến khi bạn áp dụng; thiết kế hiện tại và các tệp của nó vẫn giữ nguyên.",
+      "keeps": "Giữ nguyên:",
+      "keepsLinks": "{count, plural, other {liên kết QR {links}}}",
+      "keepsMenu": "thực đơn, lịch hiển thị, món hết hàng, ngôn ngữ và chất gây dị ứng",
+      "keepsDest": "đích đến {dest}",
+      "keepsPlacements": "vị trí đặt {names}",
+      "keepsScans": "{count, plural, =0 {chưa có lượt quét nào} other {đã có # lượt quét}}",
+      "now": "Hiện tại · thiết kế đang dùng",
+      "dims": "{w} × {h} mm · không đổi",
+      "dimsChanged": "{w} × {h} mm · kích thước khác",
+      "checkOk": "Kiểm tra quét đạt · đọc được {link}",
+      "checkOkMany": "{count, plural, other {Kiểm tra quét đạt cho cả # liên kết}}",
+      "checkBad": "Kiểm tra quét không đạt với {link}",
+      "checksTitle": "Kiểm tra quét",
+      "files": "Tệp đi kèm · {season}",
+      "filePdf": "PDF in × 3 · tràn lề 3 mm và dấu cắt",
+      "fileSvg": "SVG chỉnh sửa được × 3 và PNG 300 dpi × 3",
+      "fileSpec": "Thông số in cho cả ba ấn phẩm",
+      "filePlacements": "{count, plural, other {PNG và SVG của từng ấn phẩm cho # vị trí đặt, mỗi vị trí có liên kết riêng}}",
+      "cost": "Chi phí",
+      "costArtwork": "Hình ảnh theo mùa",
+      "noSurcharge": "Không phụ phí",
+      "costFiles": "Tệp in · 3 ấn phẩm, 1 QR",
+      "covered": "Đã bao gồm trong Print Pack của bạn cho QR này",
+      "costKept": "Liên kết QR và lịch sử quét",
+      "kept": "Giữ nguyên: {link}",
+      "apply": "Áp dụng {season}",
+      "applying": "Đang lưu {season}…",
+      "export": "Xuất tệp {season}",
+      "pay": "Áp dụng {season} và tiếp tục thanh toán",
+      "applied": "{season} là thiết kế hiện tại của bạn",
+      "appliedNote": "Đã có trong tệp của bạn · mã đã in không đổi",
+      "downloadCurrent": "Tải lại tệp hiện tại",
+      "downloadRevision": "Tải tệp {season}",
+      "preparing": "Đang chuẩn bị tệp…",
+      "downloadFailed": "Không thể chuẩn bị tệp. Bạn chưa bị tính phí, và các tệp trước đó vẫn có ở bên dưới.",
+      "retry": "Thử lại",
+      "historyTitle": "Lịch sử bố cục",
+      "historyEmpty": "Hiện bạn mới có thiết kế này. Khi áp dụng một mùa, thiết kế này vẫn được giữ ở đây cùng các tệp.",
+      "historyEdited": "Bạn đã sửa một ấn phẩm trong trình chỉnh sửa sau bản sửa đổi gần nhất. Khi áp dụng một mùa, các chỉnh sửa đó cũng được giữ ở đây.",
+      "rev": "{label} · bản {n}",
+      "labels": {
+        "launch": "Thiết kế ban đầu",
+        "edited": "Chỉnh sửa của bạn",
+        "winter": "Đông 2026",
+        "spring": "Xuân 2027"
+      },
+      "from": "Từ {date}",
+      "range": "{from} – {to}",
+      "chip": {
+        "current": "Hiện tại",
+        "previous": "Trước đó",
+        "archived": "Đã lưu trữ"
+      },
+      "filesButton": "Tệp",
+      "filesLabel": "Tải tệp của {name}",
+      "notOwned": "Cần Print Pack của bộ này để xuất tệp. Áp dụng miễn phí; tệp sẽ mở khóa sau khi thanh toán.",
+      "cancelled": "Đã hủy thanh toán. Thiết kế theo mùa của bạn đã được lưu; bạn chưa bị tính phí.",
+      "paid": "Đã nhận thanh toán. Tệp của bạn sẽ mở khóa ngay khi thanh toán được xác nhận.",
+      "error": {
+        "scan_check": "Thiết kế này không đạt kiểm tra quét ở mọi ấn phẩm và liên kết, nên chưa có gì được lưu.",
+        "too_long": "Thiết kế này không vừa với liên kết QR. Chưa có gì được lưu.",
+        "not_found": "Bộ này không còn khả dụng.",
+        "failed": "Đã xảy ra lỗi. Chưa có gì được lưu; hãy thử lại.",
+        "checkout": "Thiết kế theo mùa của bạn đã được lưu, nhưng không thể bắt đầu thanh toán. Bạn chưa bị tính phí; hãy thử lại."
+      },
+      "captions": {
+        "winter": {
+          "tableTent": "Có đồ uống nóng\n{venue}",
+          "windowSticker": "Thực đơn đông",
+          "counterCard": "{venue}\nCó đồ uống nóng"
+        },
+        "spring": {
+          "tableTent": "Thực đơn mùa xuân\n{venue}",
+          "windowSticker": "Thực đơn xuân",
+          "counterCard": "{venue}\nThực đơn mùa xuân"
+        }
+      },
+      "contrast": "tương phản {ratio}:1",
+      "costPack": "Print Pack {price}, một lần trước khi xuất",
+      "costAllowance": "Đã bao gồm · dùng {n}/{limit} Print Pack của {plan} tháng này",
+      "payPrice": "Thanh toán {price} và xuất {season}"
     }
   },
   "batch": {
@@ -5793,5 +5936,19 @@
         "done": "Đã xóa “{name}”."
       }
     }
+  },
+  "consent": {
+    "title": "Cookie",
+    "text": "HeyQR sử dụng cookie cần thiết để vận hành trang web. Khi bạn cho phép, Meta cũng đo lượt truy cập các trang công khai của chúng tôi cho quảng cáo của chính HeyQR.",
+    "necessary": "Cần thiết",
+    "necessaryText": "Đăng nhập, ngôn ngữ và lựa chọn này. Luôn bật.",
+    "marketing": "Tiếp thị",
+    "marketingText": "Meta Pixel chỉ trên các trang công khai (trang chủ, bảng giá, Café Kit, trang pháp lý và trang dành cho nhà phát triển). Không bao giờ trên mã QR, thực đơn hay tài khoản của bạn.",
+    "on": "Bật",
+    "off": "Tắt",
+    "necessaryOnly": "Chỉ cần thiết",
+    "allow": "Cho phép cookie tiếp thị",
+    "privacy": "Chính sách quyền riêng tư",
+    "settings": "Cài đặt cookie"
   }
 }

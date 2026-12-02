@@ -46,9 +46,14 @@ export function KitCheckout({
   kitId,
   label,
   trial,
+  then,
+  onDone,
 }: {
   kitId: string;
   label: string;
+  /** HEY-218: a seasonal reprint's checkout returns to the seasonal page; without a payment, onDone runs instead. */
+  then?: "seasonal";
+  onDone?: () => void;
   /** The Starter trial offered as the other way to go live (no card). */
   trial?: { title: string; text: string; action: string };
 }) {
@@ -62,13 +67,14 @@ export function KitCheckout({
     start(async () => {
       setWhich(option);
       setError(null);
-      const r = await checkoutKitAction({ kitId, option, locale }).catch(() => null);
+      const r = await checkoutKitAction({ kitId, option, locale, then }).catch(() => null);
       if (!r?.ok) {
         const e = r?.error;
         setError(e === "limit" || e === "processing" || e === "not_offered" ? e : "failed");
         return;
       }
       if (r.data.next === "stripe") window.location.assign(r.data.url);
+      else if (onDone) onDone();
       else router.push(`/cafe-kit/${kitId}/done`);
     });
   return (

@@ -54,6 +54,13 @@ afterEach(() => {
 });
 
 describe("guest allergen filter", () => {
+  it("isolates each price left to right, so an RTL page keeps the currency sign in place (MO-Guest)", () => {
+    view();
+    const prices = [...document.querySelectorAll("bdi")];
+    expect(prices.length).toBe(4);
+    for (const p of prices) expect(p.getAttribute("dir")).toBe("ltr");
+  });
+
   it("shows every dish with its declared status; verified only when confirmed", () => {
     view();
     expect(screen.getByText("Allergen info not provided")).toBeTruthy();

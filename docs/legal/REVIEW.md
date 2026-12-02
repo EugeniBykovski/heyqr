@@ -23,6 +23,7 @@ needs a decision is a highlighted placeholder (`[[…]]` in `src/shared/content/
 | 13  | Both                                                | Effective date: resolved in HEY-188, 2026-11-27 for both documents (confirmed by the owner). Open: whether the text must be translated                                                                                                        |
 | 14  | Product gap                                         | No self-service account deletion or data export (backlog HEY-6): requests go by email for now                                                                                                                                                 |
 | 15  | Product gap                                         | `user.locale` and Google sign-in tokens (`account.access_token`, `refresh_token`, `id_token`) are stored by Better Auth; confirm they are needed or stop storing the tokens                                                                   |
+| 16  | Privacy · cookies, providers                        | Meta Pixel (2026-12-02): PageView on public pages only after opt-in marketing consent (`hq_consent`, Cookie settings in the footer). Confirm the wording, the legal basis, Meta as a recipient (joint controllership / data transfer terms)   |
 
 ## Evidence for each statement
 

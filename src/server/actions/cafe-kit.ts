@@ -6,7 +6,9 @@ import { requireUser } from "../auth";
 import { db } from "../db";
 import { checkMenuLink, type MenuLinkCheck } from "../cafe-kit/destination";
 import { kitOf, reachStep, setKitLink, setKitModel } from "../cafe-kit/kit";
-import { checkoutKit, publishMenu, saveBrand, startLink, startMenu, type PublishMenuResult } from "../cafe-kit/service";
+import { KIT_SEASONS } from "@/entities/cafe-kit";
+import { applySeasonFor } from "../cafe-kit/seasonal";
+import { checkoutKit, loadKit, publishMenu, saveBrand, startLink, startMenu, type PublishMenuResult } from "../cafe-kit/service";
 import { getCurrency } from "../currency";
 import { guard, type ActionResult } from "./result";
 
@@ -141,14 +143,41 @@ export async function checkoutKitAction(input: {
   kitId: string;
   option: "plan" | "trial";
   locale: string;
+  /** HEY-218: a seasonal reprint's checkout comes back to the seasonal page. */
+  then?: "seasonal";
 }): Promise<ActionResult<{ next: "done" } | { next: "stripe"; url: string }>> {
   return guard(async () => {
     const user = await requireUser();
-    const parsed = z.object({ kitId, option: z.enum(["plan", "trial"]), locale }).safeParse(input);
+    const parsed = z.object({ kitId, option: z.enum(["plan", "trial"]), locale, then: z.literal("seasonal").optional() }).safeParse(input);
     if (!parsed.success) return { ok: false, error: "invalid" };
-    const r = await checkoutKit(user, parsed.data.kitId, parsed.data.option, await getCurrency(), parsed.data.locale);
+    const r = await checkoutKit(user, parsed.data.kitId, parsed.data.option, await getCurrency(), parsed.data.locale, parsed.data.then);
     refresh();
     if (!r.ok) return { ok: false, error: r.error === "has_plan" ? "invalid" : r.error };
     return { ok: true, data: r.next === "stripe" ? { next: "stripe", url: r.url } : { next: "done" } };
   }, "checkout.create");
+}
+
+/**
+ * HEY-218 "Apply Winter 2026": saves the season as a new revision of the kit's three pieces (applySeasonFor: the checks
+ * first, the request key makes a repeat return the same revision). Nothing is charged here; export follows the kit's
+ * checkout plan.
+ */
+export async function applySeasonAction(input: {
+  kitId: string;
+  season: string;
+  requestKey: string;
+  locale: string;
+}): Promise<ActionResult<{ number: number; created: boolean }>> {
+  return guard(async () => {
+    const user = await requireUser();
+    const parsed = z.object({ kitId, season: z.enum(KIT_SEASONS), requestKey: key, locale }).safeParse(input);
+    if (!parsed.success) return { ok: false, error: "invalid" };
+    const loaded = await loadKit(user.id, parsed.data.kitId);
+    if (!loaded?.qr) return { ok: false, error: "not_found" };
+    const r = await applySeasonFor(user, loaded, parsed.data.season, parsed.data.requestKey, parsed.data.locale);
+    if (!r.ok)
+      return { ok: false, error: r.error === "not_found" || r.error === "scan_check" || r.error === "too_long" ? r.error : "invalid" };
+    refresh();
+    return { ok: true, data: { number: r.number, created: r.created } };
+  });
 }

@@ -48,7 +48,7 @@ export type HostedFormProps = {
   couponPreview: "valid" | "expired";
   onCouponPreview: (v: "valid" | "expired") => void;
   /** HEY-214: what the published schedule shows now (QR details → Edit page); undefined in the create flow. */
-  scheduleLive?: { name: string; next: { name: string; at: string } | null; timeZone: string } | null;
+  scheduleLive?: { name: string; next: { name: string; at: string } | null; timeZone: string; published?: string } | null;
 };
 
 export function HostedForm(props: HostedFormProps) {

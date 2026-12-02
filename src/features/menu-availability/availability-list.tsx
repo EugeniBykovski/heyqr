@@ -116,7 +116,13 @@ export function AvailabilityList({
           <span className="flex min-w-0 flex-1 flex-col">
             <b className={cn("[overflow-wrap:anywhere]", isSold && "text-secondary-foreground line-through")}>{d.name || t("unnamed")}</b>
             <span className="text-caption text-muted-foreground">
-              {[multiMenu ? d.menuName : "", d.section, price].filter(Boolean).join(" · ")}
+              {[multiMenu ? d.menuName : "", d.section].filter(Boolean).join(" · ")}
+              {price ? (
+                <>
+                  {multiMenu || d.section ? " · " : null}
+                  <bdi dir="ltr">{price}</bdi>
+                </>
+              ) : null}
             </span>
           </span>
           <Button
@@ -140,7 +146,8 @@ export function AvailabilityList({
         {s.kind === "error" ? (
           <div role="alert" className="flex flex-wrap items-center gap-2 rounded-lg bg-danger-soft px-3 py-2 text-caption text-danger">
             <CircleAlertIcon aria-hidden className="size-4 shrink-0" />
-            <span className="min-w-0 flex-1">
+            {/* A real basis: on a phone Retry wraps to its own line instead of squeezing the message (MO215-04). */}
+            <span className="min-w-0 flex-[1_1_12rem]">
               {s.reason === "plan" ? t("planRequired") : t("error", { state: t(isSold ? "stateSoldOut" : "stateOn") })}
             </span>
             {s.reason === "failed" ? (

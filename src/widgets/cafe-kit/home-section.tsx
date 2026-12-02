@@ -1,7 +1,10 @@
 import {
   ArrowRightIcon,
   BellRingIcon,
+  CalendarClockIcon,
   CircleCheckIcon,
+  CircleSlashIcon,
+  LeafIcon,
   LinkIcon,
   MapPinIcon,
   SmartphoneIcon,
@@ -82,8 +85,8 @@ function Tile({
  * Little Fern Café kit on the homepage, between Explore QR types and My QR codes. The journey: a menu (bring a link or
  * build one) → three print pieces on one QR with a live guest menu → after printing (phone test, destination monitoring,
  * placements), each a labelled demo with a working link. Plan and Print Pack rules come from the catalog, as Pricing and
- * the kit's review state them. Server-rendered only: no client code of its own. Menu schedules, sold-out controls,
- * seasonal reprints (HEY-214, HEY-215, HEY-218) and Batch Studio aren't shown: their flows don't exist yet.
+ * the kit's review state them. Server-rendered only: no client code of its own. Design PR-22 / PR-23 add the shipped
+ * menu operations: menus on a schedule (HEY-214), Sold out in one tap (HEY-215) and seasonal reprints (HEY-218).
  */
 export async function CafeKitHomeSection() {
   const [t, tk, locale, format, currency] = await Promise.all([
@@ -245,6 +248,42 @@ export async function CafeKitHomeSection() {
           </div>
           <ul className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-3">
             <Tile
+              id="home-kit-schedule"
+              icon={CalendarClockIcon}
+              title={t("after.schedule.title")}
+              text={t("after.schedule.text")}
+              demoLabel={demoLabel}
+              demo={
+                <ul className="flex flex-col gap-1 text-caption">
+                  <li className="flex justify-between gap-2">
+                    <span>{t("after.schedule.breakfast")}</span>
+                    <span className="text-muted-foreground">{t("after.schedule.until")}</span>
+                  </li>
+                  <li className="flex justify-between gap-2 font-semibold">
+                    <span>{t("after.schedule.lunch")}</span>
+                    <span className="rounded-full bg-success-soft px-2 text-success">{t("after.schedule.now")}</span>
+                  </li>
+                </ul>
+              }
+              avail={t("after.inPlans")}
+              cta={{ href: "/pricing#pr-month", label: t("after.seePlans") }}
+            />
+            <Tile
+              id="home-kit-soldout"
+              icon={CircleSlashIcon}
+              title={t("after.soldOut.title")}
+              text={t("after.soldOut.text")}
+              demoLabel={demoLabel}
+              demo={
+                <p className="flex flex-wrap items-center justify-between gap-2 text-caption">
+                  <span className="text-muted-foreground line-through">{t("after.soldOut.dish")}</span>
+                  <span className="rounded-full bg-warning-soft px-2 py-0.5 font-semibold">{t("after.soldOut.chip")}</span>
+                </p>
+              }
+              avail={t("after.inPlans")}
+              cta={{ href: "/pricing#pr-month", label: t("after.seePlans") }}
+            />
+            <Tile
               id="home-kit-test"
               icon={SmartphoneIcon}
               title={t("after.test.title")}
@@ -283,6 +322,23 @@ export async function CafeKitHomeSection() {
               }
               avail={t("after.monitor.avail")}
               cta={{ href: "/pricing#pr-month", label: t("after.monitor.cta") }}
+            />
+            <Tile
+              id="home-kit-seasonal"
+              icon={LeafIcon}
+              title={t("after.seasonal.title")}
+              text={t("after.seasonal.text")}
+              demoLabel={demoLabel}
+              demo={
+                <p className="flex flex-col gap-1 text-caption">
+                  <span className="font-semibold">{t("after.seasonal.rev")}</span>
+                  <span className="text-muted-foreground">
+                    {t("after.seasonal.same")} · <bdi dir="ltr">hqr.to/fErn1</bdi>
+                  </span>
+                </p>
+              }
+              avail={t("after.seasonal.avail", { pack: money(sheet.printPack) })}
+              cta={{ href: "/pricing#print-pack", label: t("after.seasonal.cta") }}
             />
             <Tile
               id="home-kit-placements"

@@ -559,6 +559,30 @@
           "packaging": "Verpakking",
           "avail": "Elke plaatsing gebruikt één Dynamische plek (Starter heeft er {dyn}). Plaatsingen beginnen bij een Dynamische code die een website opent; een menukaart die door HeyQR wordt gehost, kan nog niet in plaatsingen worden opgesplitst.",
           "cta": "Begin met je menulink"
+        },
+        "inPlans": "Inbegrepen in Starter en Studio",
+        "seePlans": "Bekijk abonnementen",
+        "schedule": {
+          "title": "Menu’s volgens planning",
+          "text": "Ontbijt tot 11:00, daarna lunch, op vrijdag Happy Hour, met dezelfde geprinte code.",
+          "breakfast": "Ontbijt",
+          "until": "tot 11:00",
+          "lunch": "Lunch",
+          "now": "Nu"
+        },
+        "soldOut": {
+          "title": "Uitverkocht met één tik",
+          "text": "Personeel verbergt een gerecht in elke gepubliceerde taal. Het komt terug op dezelfde plek.",
+          "dish": "Fern-toast",
+          "chip": "Uitverkocht"
+        },
+        "seasonal": {
+          "title": "Seizoensherdrukken",
+          "text": "Nieuw ontwerp voor alle drie de stukken. Dezelfde QR-link en scangeschiedenis.",
+          "rev": "Winter 2026 · rev. 2",
+          "same": "Dezelfde QR-link",
+          "avail": "Eén Print Pack voor {pack}, of je abonnementstegoed",
+          "cta": "Print Pack-details"
         }
       }
     }
@@ -1308,7 +1332,8 @@
       "contrast": {
         "ok": "Code op achtergrond: {ratio}:1 · goed leesbaar. De scancheck heeft het laatste woord.",
         "warn": "Code op achtergrond: {ratio}:1 · leesbaar, maar meer contrast is veiliger.",
-        "err": "Code op achtergrond: {ratio}:1 · te laag om betrouwbaar te scannen."
+        "err": "Code op achtergrond: {ratio}:1 · te laag om betrouwbaar te scannen.",
+        "accentLow": "Accent op achtergrond: {ratio}:1, onder de {min}:1 die de hoekcentra nodig hebben. Maak het accent donkerder of de achtergrond lichter."
       },
       "appColors": "Deze kleuren gelden alleen voor je QR. De knoppen en menu’s van HeyQR houden hun eigen kleuren.",
       "step3": "3 · Kies een richting",
@@ -1650,8 +1675,12 @@
         "noNext": "Geen wijziging in de komende week",
         "today": "vandaag om {time}",
         "dayTime": "{day} om {time}",
-        "publishNote": "Opslaan bewaart dit als concept. Publiceren zet de planning en de menukaarten samen live, op dezelfde geprinte QR en korte link. Plannen vereist een actief Dynamisch abonnement: Starter, Studio of je Starter-proefperiode."
-      }
+        "publishNote": "Opslaan bewaart dit als concept. Publiceren zet de planning en de menukaarten samen live, op dezelfde geprinte QR en korte link. Plannen vereist een actief Dynamisch abonnement: Starter, Studio of je Starter-proefperiode.",
+        "unpublished": "Niet-gepubliceerde wijzigingen"
+      },
+      "trialCovers": "Gedekt door je proefperiode: gebruikt je 1 Dynamische test-QR.",
+      "readySlot": "Klaar om te publiceren: gebruikt 1 van je {limit} Dynamische plekken op {plan} ({used} in gebruik).",
+      "atLimit": "Alle {limit} Dynamische plekken op {plan} zijn in gebruik: pauzeer een code in Mijn QR-codes of stap over op Studio met 25 plekken om te publiceren."
     }
   },
   "scan": {
@@ -1995,8 +2024,8 @@
         "layouts": "Nieuwe lay-outs en ontwerpwijzigingen inbegrepen"
       },
       "dimsSquare": "{size} vierkant",
-      "print": "Print · mm",
-      "screen": "Scherm · px",
+      "print": "Print",
+      "screen": "Scherm",
       "setupPrint": "Instellen voor print",
       "pack": {
         "needsMm": "Print Pack heeft een printlay-out in mm nodig. Stel een lay-out in voor print in Ontwerp bewerken → Formaat en controleer hem daarna in Printvoorbeeld.",
@@ -2190,7 +2219,10 @@
       "noneListedHint": "Als niets is geselecteerd, zien gasten “Geen allergenen opgegeven”.",
       "verify": "Ik heb deze informatie gecontroleerd (gasten zien “Gecontroleerd door de zaak”)",
       "unknownHint": "Gasten zien “Geen allergeneninformatie opgegeven” en het gerecht is verborgen terwijl ze filteren.",
-      "saveAllergens": "Allergeneninformatie opslaan"
+      "saveAllergens": "Allergeneninformatie opslaan",
+      "previewTitle": "Voorbeeld voor gasten",
+      "previewPhone": "Taal van de telefoon",
+      "previewNote": "Het gepubliceerde menu zoals een telefoon in deze taal het krijgt. Publiceer om het bij te werken."
     }
   },
   "billing": {
@@ -2349,7 +2381,8 @@
     "details": "QR-code laden",
     "billing": "Je abonnement en aankopen laden",
     "export": "Je bestand laden",
-    "editor": "Editor laden"
+    "editor": "Editor laden",
+    "placements": "Plaatsingen laden"
   },
   "trial": {
     "badge": "Starter-proefperiode",
@@ -2792,7 +2825,9 @@
       "trial": "Start 7 dagen gratis proberen",
       "openTrial": "Open je proefperiode",
       "subscribe": "Nu abonneren · {price}/maand",
-      "note": "Proefperiode: geen kaart, geen automatische afschrijving."
+      "note": "Proefperiode: geen kaart, geen automatische afschrijving.",
+      "menu": "Tools voor gehoste menukaarten: planning, uitverkocht, talen, allergenenfilters",
+      "monitor": "Linkbewaking en e-mailmeldingen"
     },
     "studio": {
       "title": "Studio",
@@ -2800,7 +2835,9 @@
       "a": "Scanstatistieken per code",
       "b": "Wijzig Dynamische bestemmingen wanneer je wilt",
       "c": "Extra Print Packs +{price} per QR",
-      "cta": "Kies Studio"
+      "cta": "Kies Studio",
+      "menu": "Tools voor gehoste menukaarten: planning, uitverkocht, talen, allergenenfilters",
+      "monitor": "Linkbewaking en e-mailmeldingen"
     },
     "rules": {
       "title": "Zo werken ontgrendelingen en limieten",
@@ -2863,12 +2900,20 @@
       "phoneTestFree": "Gratis",
       "monitor": "Bewaking van de bestemming en e-mailmeldingen",
       "monitorHint": "Basiscontroles voor ondersteunde actieve Dynamische QR-codes",
-      "menuSchedule": "Tools voor gehoste menukaarten",
-      "menuScheduleHint": "Geplande menukaarten en “Uitverkocht” met één tik, op dezelfde QR",
+      "menuSchedule": "Menu’s volgens planning",
       "menuLanguages": "Gepubliceerde taalversies",
       "menuLanguagesHint": "Talen die je toevoegt en publiceert. Menukaarten worden niet automatisch vertaald.",
       "menuAllergens": "Allergenenfilters voor gasten",
-      "menuAllergensHint": "Op basis van de informatie over ingrediënten en allergenen die jij opgeeft"
+      "menuAllergensHint": "Op basis van de informatie over ingrediënten en allergenen die jij opgeeft",
+      "menuSoldOut": "Uitverkocht beheren op mobiel",
+      "groups": {
+        "price": "Prijs en codes",
+        "design": "Ontwerp en print",
+        "menu": "Tools voor gehoste menukaarten",
+        "menuNote": "Voor menukaarten die HeyQR host op een actieve Dynamische QR",
+        "after": "Na het printen"
+      },
+      "ppDetails": "Print Pack-details"
     },
     "errors": {
       "not_offered": "Dit kan nog niet in de gekozen valuta worden gekocht. Er is niets afgeschreven.",
@@ -5110,7 +5155,9 @@
         "changed": "Je vrije plekken zijn veranderd. De aantallen zijn bijgewerkt: pas de lijst aan en probeer het opnieuw.",
         "no_plan": "Voor plaatsingen heb je een actief Starter- of Studio-abonnement nodig."
       },
-      "create": "{count, plural, =0 {Plaatsingen maken} one {# QR-code maken} other {# QR-codes maken}}"
+      "create": "{count, plural, =0 {Plaatsingen maken} one {# QR-code maken} other {# QR-codes maken}}",
+      "creating": "{count, plural, one {# QR-code maken…} other {# QR-codes maken…}}",
+      "creatingOne": "Bezig met maken…"
     },
     "codes": {
       "title": "{count, plural, one {# plaatsing} other {# plaatsingen}}",
@@ -5328,7 +5375,9 @@
       "continue": "Bekijk de kit",
       "saving": "Opslaan…",
       "failed": "De kleuren konden niet worden opgeslagen. Probeer het opnieuw.",
-      "remove": "Logo verwijderen"
+      "remove": "Logo verwijderen",
+      "logoAlt": "Je logo",
+      "colorsFound": "{count, plural, one {# kleur gevonden} other {# kleuren gevonden}}"
     },
     "preview": {
       "kicker": "Stap 3 · Voorbeeld",
@@ -5447,12 +5496,106 @@
       "placements": "Plaatsingen toevoegen",
       "test": "Test op je telefoon",
       "availability": "Uitverkochte gerechten",
-      "languages": "Talen & allergenen"
+      "languages": "Talen & allergenen",
+      "seasonal": "Seizoensontwerpen",
+      "schedule": "Menu & planning"
     },
     "empty": {
       "title": "Nog geen Café Kit",
       "text": "Henny maakt er in ongeveer vijf minuten een voor je: een tafelstandaard, een raamsticker en een toonbankkaart, die allemaal één menukaart openen die je altijd kunt aanpassen.",
       "alt": "Henny, de pup van HeyQR"
+    },
+    "seasonal": {
+      "title": "Seizoensontwerpen",
+      "lead": "Nieuw ontwerp voor alle drie de items. Dezelfde QR-link, bestemming en scangeschiedenis.",
+      "back": "Café Kit",
+      "season": "Seizoen",
+      "seasons": {
+        "winter": "Winter 2026",
+        "spring": "Lente 2027"
+      },
+      "previewNote": "Dit is een voorbeeld. Er verandert niets tot je het toepast; je huidige ontwerp en de bestanden blijven zoals ze zijn.",
+      "keeps": "Blijft hetzelfde:",
+      "keepsLinks": "{count, plural, one {QR-link {links}} other {QR-links {links}}}",
+      "keepsMenu": "het menu, de planning, uitverkochte gerechten, talen en allergenen",
+      "keepsDest": "de bestemming {dest}",
+      "keepsPlacements": "plaatsingen {names}",
+      "keepsScans": "{count, plural, =0 {nog geen scans} one {tot nu toe # scan} other {tot nu toe # scans}}",
+      "now": "Nu · huidig ontwerp",
+      "dims": "{w} × {h} mm · ongewijzigd",
+      "dimsChanged": "{w} × {h} mm · ander formaat",
+      "checkOk": "Scantest geslaagd · leest {link}",
+      "checkOkMany": "{count, plural, one {Scantest geslaagd voor # link} other {Scantest geslaagd voor alle # links}}",
+      "checkBad": "Scantest mislukt voor {link}",
+      "checksTitle": "Scantests",
+      "files": "Inbegrepen bestanden · {season}",
+      "filePdf": "Print-PDF × 3 · 3 mm afloop en snijtekens",
+      "fileSvg": "Bewerkbare SVG × 3 en PNG 300 dpi × 3",
+      "fileSpec": "Drukspecificaties voor alle drie de items",
+      "filePlacements": "{count, plural, one {PNG en SVG van elk item voor # plaatsing, met een eigen link} other {PNG en SVG van elk item voor # plaatsingen, elk met een eigen link}}",
+      "cost": "Kosten",
+      "costArtwork": "Seizoensontwerp",
+      "noSurcharge": "Geen toeslag",
+      "costFiles": "Drukbestanden · 3 items, 1 QR",
+      "covered": "Valt onder je Print Pack voor deze QR",
+      "costKept": "QR-link en scangeschiedenis",
+      "kept": "Blijft: {link}",
+      "apply": "{season} toepassen",
+      "applying": "{season} opslaan…",
+      "export": "{season}-bestanden exporteren",
+      "pay": "{season} toepassen en afrekenen",
+      "applied": "{season} is je huidige ontwerp",
+      "appliedNote": "Actief in je bestanden · geprinte codes ongewijzigd",
+      "downloadCurrent": "Huidige bestanden opnieuw downloaden",
+      "downloadRevision": "{season}-bestanden downloaden",
+      "preparing": "Bestanden voorbereiden…",
+      "downloadFailed": "De bestanden konden niet worden voorbereid. Er is niets in rekening gebracht en je eerdere bestanden staan hieronder nog klaar.",
+      "retry": "Opnieuw proberen",
+      "historyTitle": "Lay-outgeschiedenis",
+      "historyEmpty": "Je huidige ontwerp is tot nu toe het enige. Pas je een seizoen toe, dan blijft het hier bewaard met de bestanden.",
+      "historyEdited": "Je hebt na de laatste revisie een item in de editor aangepast. Pas je een seizoen toe, dan blijven ook die wijzigingen hier bewaard.",
+      "rev": "{label} · rev. {n}",
+      "labels": {
+        "launch": "Startontwerp",
+        "edited": "Jouw wijzigingen",
+        "winter": "Winter 2026",
+        "spring": "Lente 2027"
+      },
+      "from": "Vanaf {date}",
+      "range": "{from} – {to}",
+      "chip": {
+        "current": "Huidig",
+        "previous": "Vorig",
+        "archived": "Gearchiveerd"
+      },
+      "filesButton": "Bestanden",
+      "filesLabel": "Bestanden van {name} downloaden",
+      "notOwned": "Voor exporteren heb je het Print Pack van deze kit nodig. Toepassen is gratis; de bestanden komen vrij na het afrekenen.",
+      "cancelled": "Afrekenen geannuleerd. Je seizoensontwerp is opgeslagen; er is niets in rekening gebracht.",
+      "paid": "Betaling ontvangen. Je bestanden komen vrij zodra die is bevestigd.",
+      "error": {
+        "scan_check": "Dit ontwerp is niet voor elk item en elke link door de scantest gekomen, dus er is niets opgeslagen.",
+        "too_long": "Dit ontwerp past niet bij de QR-link. Er is niets opgeslagen.",
+        "not_found": "Deze kit is niet meer beschikbaar.",
+        "failed": "Er ging iets mis. Er is niets opgeslagen; probeer het opnieuw.",
+        "checkout": "Je seizoensontwerp is opgeslagen, maar afrekenen kon niet starten. Er is niets in rekening gebracht; probeer het opnieuw."
+      },
+      "captions": {
+        "winter": {
+          "tableTent": "Warme drankjes binnen\n{venue}",
+          "windowSticker": "Wintermenu",
+          "counterCard": "{venue}\nWarme drankjes binnen"
+        },
+        "spring": {
+          "tableTent": "Lentemenu binnen\n{venue}",
+          "windowSticker": "Lentemenu",
+          "counterCard": "{venue}\nLentemenu binnen"
+        }
+      },
+      "contrast": "contrast {ratio}:1",
+      "costPack": "Print Pack {price}, eenmalig vóór export",
+      "costAllowance": "Inbegrepen · gebruikt {n} van {limit} {plan}-Print Packs deze maand",
+      "payPrice": "{price} betalen en {season} exporteren"
     }
   },
   "batch": {
@@ -5796,5 +5939,19 @@
         "done": "“{name}” verwijderd."
       }
     }
+  },
+  "consent": {
+    "title": "Cookies",
+    "text": "HeyQR gebruikt noodzakelijke cookies om de site te laten werken. Met je toestemming meet Meta ook bezoeken aan onze openbare pagina’s voor de eigen advertenties van HeyQR.",
+    "necessary": "Noodzakelijk",
+    "necessaryText": "Inloggen, taal en deze keuze. Altijd aan.",
+    "marketing": "Marketing",
+    "marketingText": "Meta Pixel alleen op openbare pagina’s (home, prijzen, Café Kit, juridische en ontwikkelaarspagina’s). Nooit op je QR-codes, menukaarten of account.",
+    "on": "Aan",
+    "off": "Uit",
+    "necessaryOnly": "Alleen noodzakelijk",
+    "allow": "Marketingcookies toestaan",
+    "privacy": "Privacybeleid",
+    "settings": "Cookie-instellingen"
   }
 }

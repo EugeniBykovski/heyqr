@@ -28,7 +28,9 @@ export type ActionResult<T = undefined> =
         // HEY-199: Undo came after the restore window; the codes stay deleted.
         | "expired"
         // HEY-214: a scheduled menu on a live code needs an active Dynamic plan (or the trial's code).
-        | "plan_required";
+        | "plan_required"
+        // HEY-218: a seasonal design didn't pass the scan check for every piece and link; nothing was saved.
+        | "scan_check";
       /** HEY-119: the field the error belongs to, and why (a destination: empty, spaces or invalid). */
       field?: "destination";
       problem?: "empty" | "spaces" | "invalid";

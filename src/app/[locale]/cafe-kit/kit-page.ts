@@ -12,7 +12,7 @@ type Query = Record<string, string | string[] | undefined>;
  * A kit step page's start: the signed-in owner (else sign in and come back to this exact step), the owner's kit and its
  * code, or 404 (another account's kit is never found).
  */
-export async function kitPage(params: Promise<{ locale: string; kit: string }>, step: KitStep, query: Query) {
+export async function kitPage(params: Promise<{ locale: string; kit: string }>, step: KitStep | "seasonal", query: Query) {
   const locale = await resolveLocale(params);
   const { kit: kitId } = await params;
   const user = await requireAccount(locale, `/cafe-kit/${encodeURIComponent(kitId)}/${step}`, query);

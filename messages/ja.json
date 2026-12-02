@@ -559,6 +559,30 @@
           "packaging": "パッケージ",
           "avail": "設置場所ごとに動的コード枠を1つ使います（Starterは{dyn}枠）。設置場所はウェブサイトを開く動的コードから作成します。HeyQRでホストするメニューはまだ設置場所に分けられません。",
           "cta": "メニューのリンクから始める"
+        },
+        "inPlans": "StarterとStudioに含まれます",
+        "seePlans": "プランを見る",
+        "schedule": {
+          "title": "スケジュールでメニュー切り替え",
+          "text": "11:00まで朝食、その後はランチ、金曜はHappy Hour。印刷した同じコードのままです。",
+          "breakfast": "朝食",
+          "until": "11:00まで",
+          "lunch": "ランチ",
+          "now": "表示中"
+        },
+        "soldOut": {
+          "title": "ワンタップで売り切れ",
+          "text": "スタッフが料理を公開中のすべての言語で非表示にします。戻すと同じ位置に表示されます。",
+          "dish": "ファーン・トースト",
+          "chip": "売り切れ"
+        },
+        "seasonal": {
+          "title": "季節の刷り直し",
+          "text": "3点すべてに新しいデザイン。QRリンクとスキャン履歴はそのままです。",
+          "rev": "2026年 冬 · 改訂2",
+          "same": "同じQRリンク",
+          "avail": "Print Pack 1回分 {pack}、またはプランの付与分",
+          "cta": "Print Packの詳細"
         }
       }
     }
@@ -1308,7 +1332,8 @@
       "contrast": {
         "ok": "背景に対するコード：{ratio}:1・読み取りやすいです。最終判断はスキャンチェックで行います。",
         "warn": "背景に対するコード：{ratio}:1・読み取れますが、コントラストを上げるとより安全です。",
-        "err": "背景に対するコード：{ratio}:1・低すぎて確実に読み取れません。"
+        "err": "背景に対するコード：{ratio}:1・低すぎて確実に読み取れません。",
+        "accentLow": "背景に対するアクセント：{ratio}:1・コーナー中心に必要な {min}:1 を下回っています。アクセントを濃くするか背景を明るくしてください。"
       },
       "appColors": "これらの色はQRにのみ適用されます。HeyQRのボタンやメニューの色は変わりません。",
       "step3": "3・方向性を選ぶ",
@@ -1650,8 +1675,12 @@
         "noNext": "今後1週間は変更なし",
         "today": "今日 {time}",
         "dayTime": "{day} {time}",
-        "publishNote": "保存すると下書きのままになります。公開すると、スケジュールとそのメニューが、印刷済みの同じQRコードと短縮リンクで一緒に公開されます。スケジュール設定には有効な動的プラン（Starter、Studio、またはStarterトライアル）が必要です。"
-      }
+        "publishNote": "保存すると下書きのままになります。公開すると、スケジュールとそのメニューが、印刷済みの同じQRコードと短縮リンクで一緒に公開されます。スケジュール設定には有効な動的プラン（Starter、Studio、またはStarterトライアル）が必要です。",
+        "unpublished": "未公開の変更"
+      },
+      "trialCovers": "トライアルの対象です：テスト用の動的QR 1つを使います。",
+      "readySlot": "公開できます：{plan}の動的コード枠{limit}件のうち1件を使います（使用中{used}件）。",
+      "atLimit": "{plan}の動的コード枠{limit}件はすべて使用中です。公開するには、マイQRコードでコードを一時停止するか、25枠のStudioに切り替えてください。"
     }
   },
   "scan": {
@@ -1995,8 +2024,8 @@
         "layouts": "新しいレイアウトとデザインの編集を含む"
       },
       "dimsSquare": "{size}の正方形",
-      "print": "印刷 · mm",
-      "screen": "画面 · px",
+      "print": "印刷",
+      "screen": "画面",
       "setupPrint": "印刷用に設定",
       "pack": {
         "needsMm": "Print Packにはmm単位の印刷用レイアウトが必要です。「デザインを編集」→「サイズ」でレイアウトを印刷用に設定し、印刷プレビューで確認してください。",
@@ -2190,7 +2219,10 @@
       "noneListedHint": "何も選択しない場合、お客様には「記載されたアレルゲンなし」と表示されます。",
       "verify": "この情報を確認しました（お客様には「店舗が確認済み」と表示されます）",
       "unknownHint": "お客様には「アレルゲン情報の記載なし」と表示され、絞り込み中はこの料理が非表示になります。",
-      "saveAllergens": "アレルゲン情報を保存"
+      "saveAllergens": "アレルゲン情報を保存",
+      "previewTitle": "お客様向けプレビュー",
+      "previewPhone": "スマートフォンの言語",
+      "previewNote": "この言語のスマートフォンに表示される公開中のメニューです。更新するには公開してください。"
     }
   },
   "billing": {
@@ -2349,7 +2381,8 @@
     "details": "QRコードを読み込み中",
     "billing": "プランと購入履歴を読み込み中",
     "export": "ファイルを読み込み中",
-    "editor": "エディターを読み込み中"
+    "editor": "エディターを読み込み中",
+    "placements": "設置場所を読み込み中"
   },
   "trial": {
     "badge": "Starterトライアル",
@@ -2792,7 +2825,9 @@
       "trial": "7日間の無料トライアルを開始",
       "openTrial": "トライアルを開く",
       "subscribe": "今すぐ登録 · {price}/月",
-      "note": "トライアル：カード不要、自動請求なし。"
+      "note": "トライアル：カード不要、自動請求なし。",
+      "menu": "ホストメニューのツール：スケジュール、売り切れ、言語、アレルゲンフィルター",
+      "monitor": "リンク監視とメール通知"
     },
     "studio": {
       "title": "Studio",
@@ -2800,7 +2835,9 @@
       "a": "QRコードごとのスキャン分析",
       "b": "動的コードのリンク先をいつでも変更",
       "c": "追加のPrint Pack：QRコード1件あたり+{price}",
-      "cta": "Studioを選択"
+      "cta": "Studioを選択",
+      "menu": "ホストメニューのツール：スケジュール、売り切れ、言語、アレルゲンフィルター",
+      "monitor": "リンク監視とメール通知"
     },
     "rules": {
       "title": "ロック解除と上限の仕組み",
@@ -2863,12 +2900,20 @@
       "phoneTestFree": "無料",
       "monitor": "リンク先の監視とメール通知",
       "monitorHint": "対応している有効な動的QRコードの基本チェック",
-      "menuSchedule": "ホストメニューのツール",
-      "menuScheduleHint": "スケジュール設定メニューとワンタップの売り切れを同じQRコードで",
+      "menuSchedule": "スケジュール表示のメニュー",
       "menuLanguages": "公開済みの言語版",
       "menuLanguagesHint": "追加して公開した言語。メニューは自動翻訳されません。",
       "menuAllergens": "お客様向けアレルゲンフィルター",
-      "menuAllergensHint": "ご入力いただいた原材料とアレルゲンの情報に基づきます"
+      "menuAllergensHint": "ご入力いただいた原材料とアレルゲンの情報に基づきます",
+      "menuSoldOut": "スマホで売り切れ設定",
+      "groups": {
+        "price": "料金とコード",
+        "design": "デザインと印刷",
+        "menu": "ホストメニューのツール",
+        "menuNote": "アクティブな動的QRでHeyQRがホストするメニュー向け",
+        "after": "印刷後"
+      },
+      "ppDetails": "Print Packの詳細"
     },
     "errors": {
       "not_offered": "選択した通貨ではまだ購入できません。請求は発生していません。",
@@ -5115,7 +5160,9 @@
         "changed": "空き枠の数が変わりました。数を更新したので、リストを調整してもう一度お試しください。",
         "no_plan": "設置場所には有効なStarterまたはStudioプランが必要です。"
       },
-      "create": "{count, plural, =0 {設置場所を作成} other {QRコードを#件作成}}"
+      "create": "{count, plural, =0 {設置場所を作成} other {QRコードを#件作成}}",
+      "creating": "{count, plural, other {QRコードを#件作成中…}}",
+      "creatingOne": "作成中…"
     },
     "codes": {
       "title": "{count, plural, other {#か所の設置場所}}",
@@ -5333,7 +5380,9 @@
       "continue": "キットをプレビュー",
       "saving": "保存中…",
       "failed": "色を保存できませんでした。もう一度お試しください。",
-      "remove": "ロゴを削除"
+      "remove": "ロゴを削除",
+      "logoAlt": "ロゴ",
+      "colorsFound": "{count, plural, other {#色が見つかりました}}"
     },
     "preview": {
       "kicker": "ステップ3 · プレビュー",
@@ -5452,12 +5501,106 @@
       "placements": "設置場所を追加",
       "test": "スマートフォンでテスト",
       "availability": "売り切れの料理",
-      "languages": "言語とアレルゲン"
+      "languages": "言語とアレルゲン",
+      "seasonal": "季節のデザイン",
+      "schedule": "メニューとスケジュール"
     },
     "empty": {
       "title": "Café Kitはまだありません",
       "text": "Hennyなら約5分で用意できます。テーブルPOP、ウィンドウステッカー、カウンターカードの3点が、いつでも変更できる1つのメニューを開きます。",
       "alt": "HeyQRの子犬、Henny"
+    },
+    "seasonal": {
+      "title": "季節のデザイン",
+      "lead": "3つのアイテムすべてに新しいデザインを。QRリンク、リンク先、スキャン履歴はそのままです。",
+      "back": "Café Kit",
+      "season": "シーズン",
+      "seasons": {
+        "winter": "2026年 冬",
+        "spring": "2027年 春"
+      },
+      "previewNote": "これはプレビューです。適用するまで何も変わりません。現在のデザインとそのファイルはそのまま残ります。",
+      "keeps": "変わらないもの：",
+      "keepsLinks": "{count, plural, other {QRリンク {links}}}",
+      "keepsMenu": "メニュー、表示スケジュール、売り切れの料理、言語、アレルゲン",
+      "keepsDest": "リンク先 {dest}",
+      "keepsPlacements": "設置場所 {names}",
+      "keepsScans": "{count, plural, =0 {まだスキャンはありません} other {これまでに # 回スキャン}}",
+      "now": "現在 · 使用中のデザイン",
+      "dims": "{w} × {h} mm · 変更なし",
+      "dimsChanged": "{w} × {h} mm · サイズが異なります",
+      "checkOk": "スキャンチェック合格 · {link} を読み取り",
+      "checkOkMany": "{count, plural, other {# 件すべてのリンクでスキャンチェック合格}}",
+      "checkBad": "{link} のスキャンチェックに失敗しました",
+      "checksTitle": "スキャンチェック",
+      "files": "含まれるファイル · {season}",
+      "filePdf": "印刷用 PDF × 3 · 塗り足し 3 mm とトンボ付き",
+      "fileSvg": "編集可能な SVG × 3 と PNG 300 dpi × 3",
+      "fileSpec": "3つのアイテムすべての印刷仕様",
+      "filePlacements": "{count, plural, other {# か所の設置場所ごとに各アイテムの PNG と SVG（それぞれ専用リンク付き）}}",
+      "cost": "料金",
+      "costArtwork": "季節のデザイン",
+      "noSurcharge": "追加料金なし",
+      "costFiles": "印刷用ファイル · 3 アイテム、1 QR",
+      "covered": "この QR の Print Pack に含まれています",
+      "costKept": "QR リンクとスキャン履歴",
+      "kept": "維持：{link}",
+      "apply": "{season}を適用",
+      "applying": "{season}を保存中…",
+      "export": "{season}のファイルを書き出す",
+      "pay": "{season}を適用して支払いへ進む",
+      "applied": "{season}が現在のデザインです",
+      "appliedNote": "ファイルに反映済み · 印刷済みのコードはそのまま",
+      "downloadCurrent": "現在のファイルを再ダウンロード",
+      "downloadRevision": "{season}のファイルをダウンロード",
+      "preparing": "ファイルを準備中…",
+      "downloadFailed": "ファイルを準備できませんでした。料金は発生しておらず、以前のファイルは下から引き続きダウンロードできます。",
+      "retry": "再試行",
+      "historyTitle": "レイアウト履歴",
+      "historyEmpty": "現在のデザインのみです。シーズンを適用すると、このデザインはファイルとともにここに残ります。",
+      "historyEdited": "前回のリビジョン以降、エディタでアイテムを変更しました。シーズンを適用すると、その編集もここに残ります。",
+      "rev": "{label} · rev {n}",
+      "labels": {
+        "launch": "初期デザイン",
+        "edited": "あなたの編集",
+        "winter": "2026年 冬",
+        "spring": "2027年 春"
+      },
+      "from": "{date} から",
+      "range": "{from} – {to}",
+      "chip": {
+        "current": "現在",
+        "previous": "以前",
+        "archived": "アーカイブ済み"
+      },
+      "filesButton": "ファイル",
+      "filesLabel": "{name}のファイルをダウンロード",
+      "notOwned": "書き出しにはこのキットの Print Pack が必要です。適用は無料で、支払い後にファイルが利用可能になります。",
+      "cancelled": "支払いをキャンセルしました。季節のデザインは保存済みで、料金は発生していません。",
+      "paid": "お支払いを受け付けました。確認が済みしだい、ファイルが利用可能になります。",
+      "error": {
+        "scan_check": "このデザインは一部のアイテムまたはリンクでスキャンチェックに合格しなかったため、保存されませんでした。",
+        "too_long": "このデザインは QR リンクに対応していません。保存されませんでした。",
+        "not_found": "このキットは利用できなくなりました。",
+        "failed": "問題が発生しました。保存されていません。もう一度お試しください。",
+        "checkout": "季節のデザインは保存されましたが、支払いを開始できませんでした。料金は発生していません。もう一度お試しください。"
+      },
+      "captions": {
+        "winter": {
+          "tableTent": "温かいドリンクあります\n{venue}",
+          "windowSticker": "冬のメニュー",
+          "counterCard": "{venue}\n温かいドリンクあります"
+        },
+        "spring": {
+          "tableTent": "春のメニューあります\n{venue}",
+          "windowSticker": "春のメニュー",
+          "counterCard": "{venue}\n春のメニューあります"
+        }
+      },
+      "contrast": "コントラスト {ratio}:1",
+      "costPack": "Print Pack {price}、書き出し前に1回",
+      "costAllowance": "含まれています · 今月の{plan}のPrint Pack {limit}件中{n}件を使用",
+      "payPrice": "{price}を支払って{season}を書き出す"
     }
   },
   "batch": {
@@ -5801,5 +5944,19 @@
         "done": "「{name}」を削除しました。"
       }
     }
+  },
+  "consent": {
+    "title": "Cookie",
+    "text": "HeyQR はサイトの運営に必要な Cookie を使用します。お客様の許可がある場合、Meta が HeyQR 自身の広告のために公開ページへの訪問も計測します。",
+    "necessary": "必須",
+    "necessaryText": "サインイン、言語、およびこの選択。常にオン。",
+    "marketing": "マーケティング",
+    "marketingText": "Meta Pixel は公開ページのみ（ホーム、料金、Café Kit、法的情報ページ、開発者向けページ）。お客様の QRコード、メニュー、アカウントでは使用しません。",
+    "on": "オン",
+    "off": "オフ",
+    "necessaryOnly": "必須のみ",
+    "allow": "マーケティング Cookie を許可",
+    "privacy": "プライバシーポリシー",
+    "settings": "Cookie 設定"
   }
 }
