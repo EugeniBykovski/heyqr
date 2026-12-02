@@ -559,6 +559,30 @@
           "packaging": "Ambalaj",
           "avail": "Her konum bir Dinamik yer kullanır (Starter’da {dyn} yer vardır). Konumlar, bir web sitesi açan Dinamik bir koddan başlar; HeyQR’da barındırılan bir menü henüz konumlara ayrılamaz.",
           "cta": "Menü bağlantınızla başlayın"
+        },
+        "inPlans": "Starter ve Studio’ya dahil",
+        "seePlans": "Planları gör",
+        "schedule": {
+          "title": "Programlı menüler",
+          "text": "Saat 11:00’e kadar kahvaltı, sonra öğle yemeği, cumaları Happy Hour; hepsi aynı basılı kodda.",
+          "breakfast": "Kahvaltı",
+          "until": "11:00’e kadar",
+          "lunch": "Öğle yemeği",
+          "now": "Şimdi"
+        },
+        "soldOut": {
+          "title": "Tek dokunuşla tükendi",
+          "text": "Personel bir yemeği yayınlanan tüm dillerde gizler. Yemek aynı yerine geri döner.",
+          "dish": "Fern tostu",
+          "chip": "Tükendi"
+        },
+        "seasonal": {
+          "title": "Sezonluk yeniden baskılar",
+          "text": "Üç parça için yeni görsel. Aynı QR bağlantısı ve tarama geçmişi.",
+          "rev": "Kış 2026 · rev. 2",
+          "same": "Aynı QR bağlantısı",
+          "avail": "{pack} karşılığında bir Print Pack veya planınızdaki hak",
+          "cta": "Print Pack ayrıntıları"
         }
       }
     }
@@ -1312,7 +1336,8 @@
       "contrast": {
         "ok": "Arka plan üzerinde kod: {ratio}:1 · kolay okunur. Son sözü tarama kontrolü söyler.",
         "warn": "Arka plan üzerinde kod: {ratio}:1 · okunabilir, ancak daha fazla kontrast daha güvenli.",
-        "err": "Arka plan üzerinde kod: {ratio}:1 · güvenilir tarama için çok düşük."
+        "err": "Arka plan üzerinde kod: {ratio}:1 · güvenilir tarama için çok düşük.",
+        "accentLow": "Arka plan üzerinde vurgu: {ratio}:1, köşe merkezlerinin ihtiyaç duyduğu {min}:1’in altında. Vurguyu koyulaştırın veya arka planı açın."
       },
       "appColors": "Bu renkler yalnızca QR’ınızı biçimlendirir. HeyQR’ın düğmeleri ve menüleri kendi renklerini korur.",
       "step3": "3 · Bir yön seçin",
@@ -1654,8 +1679,12 @@
         "noNext": "Önümüzdeki hafta değişiklik yok",
         "today": "bugün {time}",
         "dayTime": "{day} {time}",
-        "publishNote": "Kaydetmek bunu taslak olarak tutar. Yayınlamak, programı ve menülerini aynı basılı QR ve kısa bağlantıda birlikte yayına alır. Zamanlama için etkin bir Dinamik plan gerekir: Starter, Studio veya Starter denemeniz."
-      }
+        "publishNote": "Kaydetmek bunu taslak olarak tutar. Yayınlamak, programı ve menülerini aynı basılı QR ve kısa bağlantıda birlikte yayına alır. Zamanlama için etkin bir Dinamik plan gerekir: Starter, Studio veya Starter denemeniz.",
+        "unpublished": "Yayınlanmamış değişiklikler"
+      },
+      "trialCovers": "Denemeniz kapsamında: 1 test Dinamik QR’ınızı kullanır.",
+      "readySlot": "Yayına hazır: {plan} planındaki {limit} Dinamik yerinizden 1’ini kullanır ({used} kullanımda).",
+      "atLimit": "{plan} planındaki {limit} Dinamik yerin tümü kullanımda: yayınlamak için QR kodlarım’da bir kodu duraklatın veya 25 yerli Studio’ya geçin."
     }
   },
   "scan": {
@@ -1999,8 +2028,8 @@
         "layouts": "Yeni düzenler ve tasarım düzenlemeleri dahil"
       },
       "dimsSquare": "{size} kare",
-      "print": "Baskı · mm",
-      "screen": "Ekran · px",
+      "print": "Baskı",
+      "screen": "Ekran",
       "setupPrint": "Baskı için ayarla",
       "pack": {
         "needsMm": "Print Pack, mm cinsinden ölçülen bir baskı düzeni gerektirir. Tasarımı düzenle → Boyut bölümünden bir düzeni baskı için ayarlayın, ardından Baskı Önizlemesinde kontrol edin.",
@@ -2194,7 +2223,10 @@
       "noneListedHint": "Hiçbir şey seçilmezse misafirler “Belirtilen alerjen yok” görür.",
       "verify": "Bu bilgiyi kontrol ettim (misafirler “İşletme tarafından doğrulandı” görür)",
       "unknownHint": "Misafirler “Alerjen bilgisi verilmedi” görür ve filtreleme yaparken yemek gizlenir.",
-      "saveAllergens": "Alerjen bilgisini kaydet"
+      "saveAllergens": "Alerjen bilgisini kaydet",
+      "previewTitle": "Misafir önizlemesi",
+      "previewPhone": "Telefon dili",
+      "previewNote": "Yayınlanan menü, bu dildeki bir telefona göründüğü şekliyle. Güncellemek için yayınlayın."
     }
   },
   "billing": {
@@ -2353,7 +2385,8 @@
     "details": "QR kod yükleniyor",
     "billing": "Planınız ve satın alımlarınız yükleniyor",
     "export": "Dosyanız yükleniyor",
-    "editor": "Düzenleyici yükleniyor"
+    "editor": "Düzenleyici yükleniyor",
+    "placements": "Konumlar yükleniyor"
   },
   "trial": {
     "badge": "Starter denemesi",
@@ -2796,7 +2829,9 @@
       "trial": "7 günlük ücretsiz denemeyi başlatın",
       "openTrial": "Denemenizi açın",
       "subscribe": "Şimdi abone olun · {price}/ay",
-      "note": "Deneme: kart yok, otomatik ödeme yok."
+      "note": "Deneme: kart yok, otomatik ödeme yok.",
+      "menu": "Barındırılan menü araçları: programlar, tükendi, diller, alerjen filtreleri",
+      "monitor": "Bağlantı izleme ve e-posta uyarıları"
     },
     "studio": {
       "title": "Studio",
@@ -2804,7 +2839,9 @@
       "a": "Kod başına tarama analizi",
       "b": "Dinamik hedefleri istediğiniz zaman değiştirin",
       "c": "Ek Print Pack’ler QR başına +{price}",
-      "cta": "Studio’yu seç"
+      "cta": "Studio’yu seç",
+      "menu": "Barındırılan menü araçları: programlar, tükendi, diller, alerjen filtreleri",
+      "monitor": "Bağlantı izleme ve e-posta uyarıları"
     },
     "rules": {
       "title": "Kilit açmalar ve sınırlar nasıl çalışır",
@@ -2867,12 +2904,20 @@
       "phoneTestFree": "Ücretsiz",
       "monitor": "Hedef izleme ve e-posta uyarıları",
       "monitorHint": "Desteklenen etkin Dinamik QR kodları için temel kontroller",
-      "menuSchedule": "Barındırılan menü araçları",
-      "menuScheduleHint": "Zamanlanmış menüler ve tek dokunuşla Tükendi, aynı QR’da",
+      "menuSchedule": "Programlı menüler",
       "menuLanguages": "Yayınlanan dil sürümleri",
       "menuLanguagesHint": "Eklediğiniz ve yayınladığınız diller. Menüler otomatik olarak çevrilmez.",
       "menuAllergens": "Misafirler için alerjen filtreleri",
-      "menuAllergensHint": "Sağladığınız içerik ve alerjen bilgilerine göre"
+      "menuAllergensHint": "Sağladığınız içerik ve alerjen bilgilerine göre",
+      "menuSoldOut": "Mobilden tükendi kontrolü",
+      "groups": {
+        "price": "Fiyat ve kodlar",
+        "design": "Tasarım ve baskı",
+        "menu": "Barındırılan menü araçları",
+        "menuNote": "Etkin bir Dinamik QR’da HeyQR tarafından barındırılan menüler için",
+        "after": "Baskıdan sonra"
+      },
+      "ppDetails": "Print Pack ayrıntıları"
     },
     "errors": {
       "not_offered": "Bu, seçili para biriminde henüz satın alınamıyor. Ücret alınmadı.",
@@ -5114,7 +5159,9 @@
         "changed": "Boş yerleriniz değişti. Sayılar güncellendi: listeyi düzenleyip tekrar deneyin.",
         "no_plan": "Konumlar için etkin bir Starter veya Studio planı gerekir."
       },
-      "create": "{count, plural, =0 {Konumları oluştur} one {# QR kodu oluştur} other {# QR kodu oluştur}}"
+      "create": "{count, plural, =0 {Konumları oluştur} one {# QR kodu oluştur} other {# QR kodu oluştur}}",
+      "creating": "{count, plural, one {# QR kod oluşturuluyor…} other {# QR kod oluşturuluyor…}}",
+      "creatingOne": "Oluşturuluyor…"
     },
     "codes": {
       "title": "{count, plural, one {# konum} other {# konum}}",
@@ -5332,7 +5379,9 @@
       "continue": "Kiti önizle",
       "saving": "Kaydediliyor…",
       "failed": "Renkler kaydedilemedi. Tekrar deneyin.",
-      "remove": "Logoyu kaldır"
+      "remove": "Logoyu kaldır",
+      "logoAlt": "Logonuz",
+      "colorsFound": "{count, plural, one {# renk bulundu} other {# renk bulundu}}"
     },
     "preview": {
       "kicker": "Adım 3 · Önizleme",
@@ -5452,7 +5501,8 @@
       "test": "Telefonunuzda test edin",
       "availability": "Tükenen yemekler",
       "languages": "Diller ve alerjenler",
-      "seasonal": "Sezonluk tasarımlar"
+      "seasonal": "Sezonluk tasarımlar",
+      "schedule": "Menü ve program"
     },
     "empty": {
       "title": "Henüz Café Kit yok",
@@ -5496,7 +5546,7 @@
       "kept": "Korunuyor: {link}",
       "apply": "{season} tasarımını uygula",
       "applying": "{season} tasarımı kaydediliyor…",
-      "export": "{season} tasarımını uygula ve dosyaları dışa aktar",
+      "export": "{season} dosyalarını dışa aktar",
       "pay": "{season} tasarımını uygula ve ödemeye geç",
       "applied": "{season} artık mevcut tasarımın",
       "appliedNote": "Dosyalarında yayında · basılı kodlar değişmedi",
@@ -5545,7 +5595,11 @@
           "windowSticker": "Bahar menüsü",
           "counterCard": "{venue}\nİçeride bahar menüsü"
         }
-      }
+      },
+      "contrast": "kontrast {ratio}:1",
+      "costPack": "Print Pack {price}, dışa aktarmadan önce bir kez",
+      "costAllowance": "Dahil · bu ay {plan} planındaki {limit} Print Pack’ten {n} tanesini kullanır",
+      "payPrice": "{price} öde ve {season} dosyalarını dışa aktar"
     }
   },
   "batch": {

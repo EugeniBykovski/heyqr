@@ -373,7 +373,12 @@ function Dish({
           </span>
         ) : null}
       </span>
-      {price ? <span className="font-bold whitespace-nowrap tabular-nums">{price}</span> : null}
+      {/* An isolated left-to-right price: in RTL text the bidi algorithm would move the currency sign ("$US 9.00"). */}
+      {price ? (
+        <bdi dir="ltr" className="font-bold whitespace-nowrap tabular-nums">
+          {price}
+        </bdi>
+      ) : null}
     </li>
   );
 }

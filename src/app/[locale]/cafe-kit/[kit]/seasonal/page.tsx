@@ -11,6 +11,7 @@ import { kitRevision, totalScans } from "@/server/cafe-kit/revisions";
 import { kitHistory, previewSeason } from "@/server/cafe-kit/seasonal";
 import { getCurrency } from "@/server/currency";
 import { db } from "@/server/db";
+import { formatMoney } from "@/shared/config/catalog";
 import { cn } from "@/shared/lib/utils";
 import { KitHeader, KitPriceSummary, mmNumber } from "@/widgets/cafe-kit";
 import { destinationLabel } from "../../destination-label";
@@ -35,9 +36,10 @@ export default async function KitSeasonalPage({ params, searchParams }: PageProp
   const query = await searchParams;
   const loaded = await kitPage(params, "seasonal", query);
   const { kit, user, qr, hosted, destination, locale } = loaded;
-  const [t, tk, format, n] = await Promise.all([
+  const [t, tk, tp, format, n] = await Promise.all([
     getTranslations("cafeKit.seasonal"),
     getTranslations("cafeKit"),
+    getTranslations("print"),
     getFormatter(),
     mmNumber(),
   ]);
@@ -69,6 +71,20 @@ export default async function KitSeasonalPage({ params, searchParams }: PageProp
   const paidPending = checkout === "success" && !owned;
   const date = (d: Date) => format.dateTime(d, { dateStyle: "medium" });
   const labelOf = (label: string) => t(`labels.${label as "launch"}`);
+  // Design PR-18 / PR-19: when the Print Pack is the only thing due, one cost row says it (the price once, or the plan
+  // allowance it uses); anything more (a plan to start, a trial) keeps the kit's full checkout summary.
+  const onlyPack =
+    plan.kind === "ready" &&
+    plan.lines.every((l) => (l.part === "once" ? l.key === "pack" || l.key === "packIncluded" : l.key === "plan" && !l.adds));
+  const pack = onlyPack ? (plan.lines.find((l) => l.key === "pack") ?? null) : null;
+  const included = onlyPack ? (plan.lines.find((l) => l.key === "packIncluded") ?? null) : null;
+  const planLine = plan.lines.find((l) => l.key === "plan");
+  const filesCost =
+    pack?.key === "pack"
+      ? t("costPack", { price: formatMoney(pack.cents, currency) })
+      : included?.key === "packIncluded" && planLine?.key === "plan"
+        ? t("costAllowance", { n: included.limit - included.left + 1, limit: included.limit, plan: tp(`plan.${planLine.plan}`) })
+        : null;
   const beforeName = replacedEntry ? t("rev", { label: labelOf(replacedEntry.label), n: replacedEntry.number }) : t("now");
 
   return (
@@ -171,6 +187,8 @@ export default async function KitSeasonalPage({ params, searchParams }: PageProp
                       {p.checks.length === 1
                         ? t("checkOk", { link: shown(p.checks[0]?.link.value ?? "") })
                         : t("checkOkMany", { count: p.checks.length })}
+                      {" · "}
+                      {t("contrast", { ratio: format.number(p.contrast, { maximumFractionDigits: 1 }) })}
                     </span>
                   </span>
                 ) : (
@@ -235,10 +253,10 @@ export default async function KitSeasonalPage({ params, searchParams }: PageProp
               <dt>{t("costArtwork")}</dt>
               <dd className="font-semibold">{t("noSurcharge")}</dd>
             </div>
-            {owned ? (
+            {owned || filesCost ? (
               <div className="flex flex-wrap justify-between gap-x-4 gap-y-0.5">
                 <dt>{t("costFiles")}</dt>
-                <dd className="font-semibold">{t("covered")}</dd>
+                <dd className="font-semibold">{owned ? t("covered") : filesCost}</dd>
               </div>
             ) : null}
             <div className="flex flex-wrap justify-between gap-x-4 gap-y-0.5">
@@ -248,7 +266,7 @@ export default async function KitSeasonalPage({ params, searchParams }: PageProp
               </dd>
             </div>
           </dl>
-          {!owned && plan.kind !== "owned" ? (
+          {!owned && plan.kind !== "owned" && !filesCost ? (
             <>
               <p className="text-caption text-secondary-foreground">{t("notOwned")}</p>
               <KitPriceSummary plan={plan} currency={currency} model={qr.model} />
@@ -291,6 +309,13 @@ export default async function KitSeasonalPage({ params, searchParams }: PageProp
               label={seasonName}
               owned={owned}
               pay={plan.kind === "ready" && plan.dueCents > 0}
+              cta={
+                pack
+                  ? t("payPrice", { season: seasonName, price: formatMoney(pack.cents, currency) })
+                  : plan.kind === "ready" && plan.dueCents > 0
+                    ? undefined
+                    : t("export", { season: seasonName })
+              }
             />
           ) : null}
           {owned && !applied && current ? (

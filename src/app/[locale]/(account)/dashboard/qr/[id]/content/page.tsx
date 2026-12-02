@@ -6,6 +6,7 @@ import { menuName, nextChange, readHostedContent, resolveAt } from "@/entities/q
 import { db } from "@/server/db";
 import { latestHostedVersion } from "@/server/qr/hosted";
 import { HostedPageEditor } from "@/features/qr-editor";
+import { stableJson } from "@/shared/lib/stable-json";
 import { resolveLocale } from "@/i18n/server";
 import { getQrCode } from "@/server/qr/repository";
 import { previewShortLink, shortLinkUrl } from "@/shared/lib/short-link";
@@ -40,6 +41,7 @@ export default async function HostedContentPage({ params, searchParams }: PagePr
             name: menuName(ps, resolveAt(ps, now).menu),
             next: next ? { name: menuName(ps, next.menu), at: next.at.toISOString() } : null,
             timeZone: ps.timeZone,
+            published: stableJson(ps),
           }
         : null;
   return <HostedPageEditor qrCodeId={qr.id} initial={content} shortLabel={short} scheduleLive={scheduleLive} />;

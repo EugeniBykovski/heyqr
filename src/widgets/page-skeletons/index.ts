@@ -1,1 +1,1 @@
-export { BillingSkeleton, ExportSkeleton, PageSkeleton, QrDetailsSkeleton } from "./page-skeletons";
+export { BillingSkeleton, ExportSkeleton, PageSkeleton, PlacementsSkeleton, QrDetailsSkeleton } from "./page-skeletons";

@@ -32,7 +32,7 @@ export function HostedPageEditor({
   shortLabel: string;
   signedIn?: boolean;
   /** HEY-214: the published schedule's menu now and its next change (null: no published schedule). */
-  scheduleLive?: { name: string; next: { name: string; at: string } | null; timeZone: string } | null;
+  scheduleLive?: { name: string; next: { name: string; at: string } | null; timeZone: string; published?: string } | null;
 }) {
   const t = useTranslations("qr.hostedEditor");
   const tHosted = useTranslations("qr.hostedPage");

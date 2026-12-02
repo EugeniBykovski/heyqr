@@ -593,7 +593,11 @@ function ProductPage({ content, mode }: HostedPageProps & { content: ProductCont
       </div>
       <div className="mx-3.5 flex flex-col items-start gap-1.5">
         {content.name.trim() ? <h1 className={title}>{content.name}</h1> : <Ph mode={mode} className="h-5 w-2/3" />}
-        {price ? <span className="text-[1.125rem] font-extrabold tracking-[-0.01em]">{price}</span> : null}
+        {price ? (
+          <bdi dir="ltr" className="text-[1.125rem] font-extrabold tracking-[-0.01em]">
+            {price}
+          </bdi>
+        ) : null}
         {content.desc.trim() ? <p className={cn(sub, "whitespace-pre-line text-secondary-foreground")}>{content.desc}</p> : null}
       </div>
       <Action mode={mode} href={href} className={cn(pad, primaryBtn)}>

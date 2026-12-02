@@ -76,10 +76,40 @@ type SessionInput = {
   metadata: Record<string, string>;
 };
 
+/**
+ * Stripe Checkout in the site's language (design PR-14 / PR-15), read from the return URL's locale segment (every
+ * return URL is /<locale>/…). Locales Stripe Checkout doesn't offer (ar, be, uk) stay `auto`, the browser's language.
+ */
+const STRIPE_LOCALES: Record<string, Stripe.Checkout.SessionCreateParams.Locale> = {
+  de: "de",
+  en: "en",
+  es: "es",
+  fr: "fr",
+  hi: "hi-IN",
+  id: "id",
+  it: "it",
+  ja: "ja",
+  ko: "ko",
+  nl: "nl",
+  pl: "pl",
+  pt: "pt",
+  ru: "ru",
+  sv: "sv",
+  th: "th",
+  tr: "tr",
+  vi: "vi",
+  zh: "zh",
+};
+export function stripeLocale(back: string): Stripe.Checkout.SessionCreateParams.Locale {
+  const segment = URL.canParse(back) ? new URL(back).pathname.split("/")[1] : undefined;
+  return (segment && STRIPE_LOCALES[segment]) || "auto";
+}
+
 function sessionParams(customer: string, input: SessionInput): Stripe.Checkout.SessionCreateParams {
   const join = input.back.includes("?") ? "&" : "?";
   return {
     mode: input.mode,
+    locale: stripeLocale(input.back),
     customer,
     line_items: input.prices.map((price) => ({ price, quantity: 1 })),
     success_url: `${input.back}${join}checkout=success&session_id={CHECKOUT_SESSION_ID}`,

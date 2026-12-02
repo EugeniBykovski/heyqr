@@ -133,6 +133,22 @@ export function BrandStep({
                 onFeedback={setFeedback}
               />
             </div>
+            {/* Design CK-211-06: the uploaded logo itself and how many colours were read from it. */}
+            {brand.logo.kind === "image" ? (
+              <span className="flex items-center gap-2">
+                {/* eslint-disable-next-line @next/next/no-img-element -- a local data URL or the owner's stored logo */}
+                <img
+                  src={brand.logo.href}
+                  alt={t("logoAlt")}
+                  width={48}
+                  height={48}
+                  className="size-12 rounded-md border border-border bg-surface object-contain p-1"
+                />
+                {palette.length ? (
+                  <span className="text-caption text-secondary-foreground">{t("colorsFound", { count: palette.length })}</span>
+                ) : null}
+              </span>
+            ) : null}
             {brand.logo.kind === "image" ? (
               <Button variant="ghost" size="sm" onClick={() => setBrand((b) => ({ ...b, logo: { kind: "none" } }))}>
                 <XIcon aria-hidden />

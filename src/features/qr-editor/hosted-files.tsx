@@ -185,12 +185,13 @@ export function PdfField({
   const [drag, setDrag] = useState(false);
 
   const upload = (f: File) => {
-    if (!signedIn) return onState({ status: "error", message: t("signIn") });
+    // Design S-Y12: the file's own problems first, so a guest isn't asked to sign in only to have the file refused.
     if (!/\.pdf$/i.test(f.name) && f.type !== "application/pdf")
       return onState({ status: "error", message: t("notPdf", { name: f.name }) });
     if (f.size === 0) return onState({ status: "error", message: t("empty", { name: f.name }) });
     if (f.size > HOSTED_LIMITS.pdfBytes)
       return onState({ status: "error", message: t("tooLarge", { name: f.name, size: formatFileSize(f.size) }) });
+    if (!signedIn) return onState({ status: "error", message: t("signIn") });
     const body = new FormData();
     body.append("file", f);
     const req = new XMLHttpRequest();

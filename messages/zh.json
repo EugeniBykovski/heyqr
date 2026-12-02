@@ -559,6 +559,30 @@
           "packaging": "包装",
           "avail": "每个投放位置占用一个动态名额（Starter 有 {dyn} 个）。投放位置从打开网站的动态二维码开始创建；由 HeyQR 托管的菜单暂时无法拆分为投放位置。",
           "cta": "从你的菜单链接开始"
+        },
+        "inPlans": "Starter 和 Studio 均包含",
+        "seePlans": "查看套餐",
+        "schedule": {
+          "title": "按时间表切换菜单",
+          "text": "11:00 前是早餐，之后是午餐，周五还有 Happy Hour，都在同一个印刷的二维码上。",
+          "breakfast": "早餐",
+          "until": "至 11:00",
+          "lunch": "午餐",
+          "now": "当前"
+        },
+        "soldOut": {
+          "title": "一键标记售罄",
+          "text": "店员可在所有已发布语言中隐藏菜品，恢复后仍在原来的位置。",
+          "dish": "蕨叶吐司",
+          "chip": "售罄"
+        },
+        "seasonal": {
+          "title": "季节性重印",
+          "text": "三件物料全部换新设计，二维码链接和扫描记录保持不变。",
+          "rev": "2026 冬季 · 第 2 版",
+          "same": "同一个二维码链接",
+          "avail": "一个 Print Pack {pack}，或使用套餐额度",
+          "cta": "Print Pack 详情"
         }
       }
     }
@@ -1300,7 +1324,8 @@
       "contrast": {
         "ok": "二维码与背景对比度：{ratio}:1 · 清晰易读。最终以扫描检查结果为准。",
         "warn": "二维码与背景对比度：{ratio}:1 · 可以识别，但对比度更高会更稳妥。",
-        "err": "二维码与背景对比度：{ratio}:1 · 过低，无法可靠扫描。"
+        "err": "二维码与背景对比度：{ratio}:1 · 过低，无法可靠扫描。",
+        "accentLow": "强调色与背景：{ratio}:1，低于角点中心所需的 {min}:1。请加深强调色或调亮背景。"
       },
       "appColors": "这些颜色仅用于你的二维码。HeyQR 的按钮和菜单保持自身的颜色。",
       "step3": "3 · 选择风格方向",
@@ -1642,8 +1667,12 @@
         "noNext": "未来一周没有变化",
         "today": "今天 {time}",
         "dayTime": "{day} {time}",
-        "publishNote": "保存后仍为草稿。发布后，时间表及其菜单会一起在同一个印好的二维码和短链接上生效。时间表功能需要有效的动态套餐：Starter、Studio 或你的 Starter 试用。"
-      }
+        "publishNote": "保存后仍为草稿。发布后，时间表及其菜单会一起在同一个印好的二维码和短链接上生效。时间表功能需要有效的动态套餐：Starter、Studio 或你的 Starter 试用。",
+        "unpublished": "有未发布的更改"
+      },
+      "trialCovers": "包含在试用中：将使用你的 1 个测试动态二维码。",
+      "readySlot": "可以发布：将占用 {plan} 的 {limit} 个动态名额中的 1 个（已用 {used} 个）。",
+      "atLimit": "{plan} 的 {limit} 个动态名额已全部占用：请在“我的二维码”中暂停一个码，或升级到拥有 25 个名额的 Studio 后发布。"
     }
   },
   "scan": {
@@ -1987,8 +2016,8 @@
         "layouts": "包含新版式和设计修改"
       },
       "dimsSquare": "{size} 正方形",
-      "print": "打印 · mm",
-      "screen": "屏幕 · px",
+      "print": "打印",
+      "screen": "屏幕",
       "setupPrint": "设置打印",
       "pack": {
         "needsMm": "Print Pack 需要以 mm 为单位的打印版式。请在“编辑设计 → 尺寸”中将版式设置为打印用途，然后在打印预览中检查。",
@@ -2182,7 +2211,10 @@
       "noneListedHint": "如果什么都不选，顾客会看到“未列出过敏原”。",
       "verify": "我已核对此信息（顾客会看到“已由店家核实”）",
       "unknownHint": "顾客会看到“未提供过敏原信息”，且在筛选时该菜品会被隐藏。",
-      "saveAllergens": "保存过敏原信息"
+      "saveAllergens": "保存过敏原信息",
+      "previewTitle": "顾客预览",
+      "previewPhone": "手机语言",
+      "previewNote": "已发布的菜单，即该语言手机上看到的样子。发布后即可更新。"
     }
   },
   "billing": {
@@ -2341,7 +2373,8 @@
     "details": "正在加载二维码",
     "billing": "正在加载你的套餐和购买记录",
     "export": "正在加载你的文件",
-    "editor": "正在加载编辑器"
+    "editor": "正在加载编辑器",
+    "placements": "正在加载投放位置"
   },
   "trial": {
     "badge": "Starter 试用",
@@ -2779,7 +2812,9 @@
       "trial": "开始 7 天免费试用",
       "openTrial": "打开你的试用",
       "subscribe": "立即订阅 · {price}/月",
-      "note": "试用：无需银行卡，不会自动扣费。"
+      "note": "试用：无需银行卡，不会自动扣费。",
+      "menu": "托管菜单工具：时间表、售罄、多语言、过敏原筛选",
+      "monitor": "链接监控和邮件提醒"
     },
     "studio": {
       "title": "Studio",
@@ -2787,7 +2822,9 @@
       "a": "按二维码的扫描分析",
       "b": "随时修改动态二维码的目标链接",
       "c": "额外 Print Pack 每个二维码 +{price}",
-      "cta": "选择 Studio"
+      "cta": "选择 Studio",
+      "menu": "托管菜单工具：时间表、售罄、多语言、过敏原筛选",
+      "monitor": "链接监控和邮件提醒"
     },
     "rules": {
       "title": "解锁和限额的规则",
@@ -2850,12 +2887,20 @@
       "phoneTestFree": "免费",
       "monitor": "目标链接监控和邮件警报",
       "monitorHint": "对支持的生效中动态二维码进行基础检查",
-      "menuSchedule": "托管菜单工具",
-      "menuScheduleHint": "定时菜单与一键售罄，同一个二维码",
+      "menuSchedule": "按时间表显示菜单",
       "menuLanguages": "已发布的语言版本",
       "menuLanguagesHint": "你添加并发布的语言。菜单不会自动翻译。",
       "menuAllergens": "顾客过敏原筛选",
-      "menuAllergensHint": "基于你提供的配料和过敏原信息"
+      "menuAllergensHint": "基于你提供的配料和过敏原信息",
+      "menuSoldOut": "手机端售罄管理",
+      "groups": {
+        "price": "价格与二维码",
+        "design": "设计与印刷",
+        "menu": "托管菜单工具",
+        "menuNote": "适用于 HeyQR 在有效动态二维码上托管的菜单",
+        "after": "印刷之后"
+      },
+      "ppDetails": "Print Pack 详情"
     },
     "errors": {
       "not_offered": "暂不支持以所选币种购买。未收取任何费用。",
@@ -5059,7 +5104,9 @@
         "changed": "你的可用名额已变化，数量已更新：请调整列表后重试。",
         "no_plan": "投放位置需要有效的 Starter 或 Studio 套餐。"
       },
-      "create": "{count, plural, =0 {创建投放位置} other {创建 # 个二维码}}"
+      "create": "{count, plural, =0 {创建投放位置} other {创建 # 个二维码}}",
+      "creating": "{count, plural, other {正在创建 # 个二维码…}}",
+      "creatingOne": "正在创建…"
     },
     "codes": {
       "title": "{count, plural, other {# 个投放位置}}",
@@ -5277,7 +5324,9 @@
       "continue": "预览物料",
       "saving": "正在保存…",
       "failed": "颜色未能保存。请重试。",
-      "remove": "移除 Logo"
+      "remove": "移除 Logo",
+      "logoAlt": "你的标志",
+      "colorsFound": "{count, plural, other {找到 # 种颜色}}"
     },
     "preview": {
       "kicker": "第 3 步 · 预览",
@@ -5397,7 +5446,8 @@
       "test": "用手机测试",
       "availability": "售罄菜品",
       "languages": "语言与过敏原",
-      "seasonal": "季节设计"
+      "seasonal": "季节设计",
+      "schedule": "菜单与时间表"
     },
     "empty": {
       "title": "还没有 Café Kit",
@@ -5441,7 +5491,7 @@
       "kept": "保留：{link}",
       "apply": "应用{season}",
       "applying": "正在保存{season}…",
-      "export": "应用并导出{season}文件",
+      "export": "导出{season}文件",
       "pay": "应用{season}并前往结账",
       "applied": "{season}已成为当前设计",
       "appliedNote": "已在文件中生效 · 已印刷的码不受影响",
@@ -5490,7 +5540,11 @@
           "windowSticker": "春季菜单",
           "counterCard": "{venue}\n店内供应春季菜单"
         }
-      }
+      },
+      "contrast": "对比度 {ratio}:1",
+      "costPack": "Print Pack {price}，导出前一次性支付",
+      "costAllowance": "已包含 · 本月使用 {plan} 的 {limit} 个 Print Pack 中的 {n} 个",
+      "payPrice": "支付 {price} 并导出{season}"
     }
   },
   "batch": {

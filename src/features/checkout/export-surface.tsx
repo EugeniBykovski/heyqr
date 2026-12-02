@@ -554,10 +554,12 @@ export function ExportSurface(props: ExportSurfaceProps) {
           </a>
         </Button>
       );
+    // Design 3.11: a code bought before this visit opens on "Download again" (the format shows in the panel above).
+    const boughtBefore = props.mode === "signed" && props.entitled && Boolean(props.receipt) && props.checkout !== "success";
     return (
       <Button variant="primary" size="lg" className="w-full" onClick={() => void prepare()}>
         <DownloadIcon aria-hidden />
-        {t("download", { format: fmt })}
+        {boughtBefore ? t("downloadAgain") : t("download", { format: fmt })}
       </Button>
     );
   })();

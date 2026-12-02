@@ -53,6 +53,37 @@ export function QrDetailsSkeleton({ label }: { label: string }) {
   );
 }
 
+/** Design CK-210-05 Placements: back link and title, the create card with its slot meter, then the scans report. */
+export function PlacementsSkeleton({ label }: { label: string }) {
+  return (
+    <div aria-busy="true" className="flex flex-col gap-6">
+      <Status label={label} />
+      <Skeleton className="h-9 w-36 rounded-full" />
+      <Skeleton className="h-9 w-2/3 max-w-120 rounded-full" />
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
+        <div className={card}>
+          <Skeleton className="h-5 w-40 rounded-full" />
+          {[0, 1, 2].map((i) => (
+            <Skeleton key={i} className="h-11 w-full rounded-md" />
+          ))}
+          <Skeleton className="h-10 w-44 rounded-full" />
+        </div>
+        <div className={card}>
+          <Skeleton className="h-5 w-28 rounded-full" />
+          <Skeleton className="h-2 w-full rounded-full bg-skeleton-accent" />
+          <Skeleton className="h-4 w-1/2 rounded-full" />
+        </div>
+      </div>
+      <div className={card}>
+        <Skeleton className="h-5 w-48 rounded-full" />
+        {[90, 60, 35].map((w) => (
+          <Skeleton key={w} className="h-3 rounded-full" style={{ width: `${w}%` }} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 /** Plan & billing (4.9): title, plan card, purchases list. */
 export function BillingSkeleton({ label }: { label: string }) {
   return (

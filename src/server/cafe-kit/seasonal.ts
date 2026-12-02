@@ -1,6 +1,6 @@
 import "server-only";
 import { decodeSvg } from "@heyqr/qr-core/verify";
-import { PNG_DEFAULTS, type Layout } from "@heyqr/qr-core";
+import { contrastRatio, PNG_DEFAULTS, type Layout } from "@heyqr/qr-core";
 import { getTranslations } from "next-intl/server";
 import { KIT_PIECES, seasonDesigns, type KitCaptions, type KitPiece, type KitSeason } from "@/entities/cafe-kit";
 import { designToLayout, DEFAULT_PRINT_SETTINGS, isHostedContent, type EditorDesign } from "@/entities/qr";
@@ -90,6 +90,8 @@ export type SeasonPiece = {
   after: Layout;
   finished: { width: number; height: number };
   sameSize: boolean;
+  /** Module colour against the code's background (design: "Scan check passed · contrast 8.3:1"). */
+  contrast: number;
   checks: ScanCheck[];
 };
 
@@ -124,6 +126,7 @@ export async function previewSeason(
       name: p.name,
       before: was ?? p.layout,
       after,
+      contrast: contrastRatio(after.colors.fg, after.colors.bg),
       finished,
       sameSize: Math.abs(finished.width - p.finished.width) < 0.05 && Math.abs(finished.height - p.finished.height) < 0.05,
       checks: await Promise.all(links.map((l) => scanCheck(after, l))),

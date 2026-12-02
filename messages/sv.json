@@ -559,6 +559,30 @@
           "packaging": "Förpackning",
           "avail": "Varje placering använder en dynamisk plats (Starter har {dyn}). Placeringar utgår från en dynamisk kod som öppnar en webbplats; en meny som HeyQR hostar kan inte delas upp i placeringar än.",
           "cta": "Börja med din menylänk"
+        },
+        "inPlans": "Ingår i Starter och Studio",
+        "seePlans": "Se planer",
+        "schedule": {
+          "title": "Menyer enligt schema",
+          "text": "Frukost till 11:00, lunch efter det, Happy Hour på fredagar, med samma tryckta kod.",
+          "breakfast": "Frukost",
+          "until": "till 11:00",
+          "lunch": "Lunch",
+          "now": "Nu"
+        },
+        "soldOut": {
+          "title": "Slutsåld med ett tryck",
+          "text": "Personalen döljer en rätt på alla publicerade språk. Den kommer tillbaka på samma plats.",
+          "dish": "Fern-toast",
+          "chip": "Slutsåld"
+        },
+        "seasonal": {
+          "title": "Säsongsomtryck",
+          "text": "Ny design för alla tre delarna. Samma QR-länk och skanningshistorik.",
+          "rev": "Vinter 2026 · rev. 2",
+          "same": "Samma QR-länk",
+          "avail": "Ett Print Pack för {pack}, eller det som ingår i din plan",
+          "cta": "Om Print Pack"
         }
       }
     }
@@ -1308,7 +1332,8 @@
       "contrast": {
         "ok": "Kod mot bakgrund: {ratio}:1 · lätt att läsa. Skanningskontrollen har sista ordet.",
         "warn": "Kod mot bakgrund: {ratio}:1 · läsbar, men mer kontrast är säkrare.",
-        "err": "Kod mot bakgrund: {ratio}:1 · för låg för att skannas pålitligt."
+        "err": "Kod mot bakgrund: {ratio}:1 · för låg för att skannas pålitligt.",
+        "accentLow": "Accent mot bakgrund: {ratio}:1, under de {min}:1 som hörnens mittpunkter behöver. Gör accenten mörkare eller bakgrunden ljusare."
       },
       "appColors": "Färgerna gäller bara din QR. HeyQR:s knappar och menyer behåller sina egna färger.",
       "step3": "3 · Välj en riktning",
@@ -1650,8 +1675,12 @@
         "noNext": "Ingen ändring den närmaste veckan",
         "today": "i dag {time}",
         "dayTime": "{day} {time}",
-        "publishNote": "När du sparar förblir detta ett utkast. När du publicerar går schemat och dess menyer live tillsammans på samma tryckta QR och kortlänk. Schemaläggning kräver en aktiv dynamisk plan: Starter, Studio eller din Starter-provperiod."
-      }
+        "publishNote": "När du sparar förblir detta ett utkast. När du publicerar går schemat och dess menyer live tillsammans på samma tryckta QR och kortlänk. Schemaläggning kräver en aktiv dynamisk plan: Starter, Studio eller din Starter-provperiod.",
+        "unpublished": "Opublicerade ändringar"
+      },
+      "trialCovers": "Ingår i din provperiod: använder din 1 dynamiska test-QR.",
+      "readySlot": "Redo att publicera: använder 1 av dina {limit} dynamiska platser i {plan} ({used} används).",
+      "atLimit": "Alla {limit} dynamiska platser i {plan} används: pausa en kod i Mina QR-koder eller byt till Studio med 25 platser för att publicera."
     }
   },
   "scan": {
@@ -1995,8 +2024,8 @@
         "layouts": "Nya layouter och designändringar ingår"
       },
       "dimsSquare": "{size} kvadratisk",
-      "print": "Tryck · mm",
-      "screen": "Skärm · px",
+      "print": "Tryck",
+      "screen": "Skärm",
       "setupPrint": "Ställ in för tryck",
       "pack": {
         "needsMm": "Print Pack kräver en trycklayout mätt i mm. Ställ in en layout för tryck under Redigera design → Storlek och kontrollera den sedan i tryckförhandsvisningen.",
@@ -2190,7 +2219,10 @@
       "noneListedHint": "Om inget är markerat ser gästerna ”Inga angivna allergener”.",
       "verify": "Jag har kontrollerat informationen (gästerna ser ”Kontrollerat av restaurangen”)",
       "unknownHint": "Gästerna ser ”Allergeninformation saknas” och rätten döljs medan de filtrerar.",
-      "saveAllergens": "Spara allergeninformation"
+      "saveAllergens": "Spara allergeninformation",
+      "previewTitle": "Gästförhandsvisning",
+      "previewPhone": "Telefonens språk",
+      "previewNote": "Den publicerade menyn som en telefon på det här språket får den. Publicera för att uppdatera den."
     }
   },
   "billing": {
@@ -2349,7 +2381,8 @@
     "details": "Laddar QR-koden",
     "billing": "Laddar din plan och dina köp",
     "export": "Laddar din fil",
-    "editor": "Laddar redigeraren"
+    "editor": "Laddar redigeraren",
+    "placements": "Läser in placeringar"
   },
   "trial": {
     "badge": "Starter-provperiod",
@@ -2792,7 +2825,9 @@
       "trial": "Starta 7 dagars gratis provperiod",
       "openTrial": "Öppna din provperiod",
       "subscribe": "Prenumerera nu · {price}/månad",
-      "note": "Provperiod: inget kort, ingen automatisk debitering."
+      "note": "Provperiod: inget kort, ingen automatisk debitering.",
+      "menu": "Verktyg för hostade menyer: scheman, slutsålt, språk, allergenfilter",
+      "monitor": "Länkövervakning och e-postaviseringar"
     },
     "studio": {
       "title": "Studio",
@@ -2800,7 +2835,9 @@
       "a": "Skanningsstatistik per kod",
       "b": "Ändra dynamiska destinationer när du vill",
       "c": "Extra Print Packs +{price} per QR",
-      "cta": "Välj Studio"
+      "cta": "Välj Studio",
+      "menu": "Verktyg för hostade menyer: scheman, slutsålt, språk, allergenfilter",
+      "monitor": "Länkövervakning och e-postaviseringar"
     },
     "rules": {
       "title": "Så fungerar upplåsningar och gränser",
@@ -2863,12 +2900,20 @@
       "phoneTestFree": "Gratis",
       "monitor": "Destinationsövervakning och varningar via e-post",
       "monitorHint": "Grundläggande kontroller för aktiva dynamiska QR-koder som stöds",
-      "menuSchedule": "Verktyg för hostade menyer",
-      "menuScheduleHint": "Schemalagda menyer och Slutsåld med ett tryck, på samma QR",
+      "menuSchedule": "Menyer enligt schema",
       "menuLanguages": "Publicerade språkversioner",
       "menuLanguagesHint": "Språk som du lägger till och publicerar. Menyer översätts inte automatiskt.",
       "menuAllergens": "Allergenfilter för gäster",
-      "menuAllergensHint": "Baserat på den ingrediens- och allergeninformation du anger"
+      "menuAllergensHint": "Baserat på den ingrediens- och allergeninformation du anger",
+      "menuSoldOut": "Slutsålt-styrning i mobilen",
+      "groups": {
+        "price": "Pris och koder",
+        "design": "Design och tryck",
+        "menu": "Verktyg för hostade menyer",
+        "menuNote": "För menyer som HeyQR hostar på en aktiv dynamisk QR",
+        "after": "Efter tryck"
+      },
+      "ppDetails": "Om Print Pack"
     },
     "errors": {
       "not_offered": "Det här kan inte köpas i den valda valutan än. Inget har debiterats.",
@@ -5103,7 +5148,9 @@
         "changed": "Dina lediga platser har ändrats. Siffrorna är uppdaterade: justera listan och försök igen.",
         "no_plan": "Placeringar kräver en aktiv Starter- eller Studio-plan."
       },
-      "create": "{count, plural, =0 {Skapa placeringar} one {Skapa # QR-kod} other {Skapa # QR-koder}}"
+      "create": "{count, plural, =0 {Skapa placeringar} one {Skapa # QR-kod} other {Skapa # QR-koder}}",
+      "creating": "{count, plural, one {Skapar # QR-kod…} other {Skapar # QR-koder…}}",
+      "creatingOne": "Skapar…"
     },
     "codes": {
       "title": "{count, plural, one {# placering} other {# placeringar}}",
@@ -5321,7 +5368,9 @@
       "continue": "Förhandsvisa kitet",
       "saving": "Sparar…",
       "failed": "Färgerna kunde inte sparas. Försök igen.",
-      "remove": "Ta bort logotyp"
+      "remove": "Ta bort logotyp",
+      "logoAlt": "Din logotyp",
+      "colorsFound": "{count, plural, one {# färg hittades} other {# färger hittades}}"
     },
     "preview": {
       "kicker": "Steg 3 · Förhandsvisning",
@@ -5441,7 +5490,8 @@
       "test": "Testa i mobilen",
       "availability": "Slutsålda rätter",
       "languages": "Språk & allergener",
-      "seasonal": "Säsongsdesign"
+      "seasonal": "Säsongsdesign",
+      "schedule": "Meny & schema"
     },
     "empty": {
       "title": "Inget Café Kit än",
@@ -5485,7 +5535,7 @@
       "kept": "Behålls: {link}",
       "apply": "Tillämpa {season}",
       "applying": "Sparar {season}…",
-      "export": "Tillämpa och exportera filer för {season}",
+      "export": "Exportera filer för {season}",
       "pay": "Tillämpa {season} och gå till kassan",
       "applied": "{season} är din nuvarande design",
       "appliedNote": "Aktiv i dina filer · tryckta koder oförändrade",
@@ -5534,7 +5584,11 @@
           "windowSticker": "Vårmeny",
           "counterCard": "{venue}\nVårmeny inne"
         }
-      }
+      },
+      "contrast": "kontrast {ratio}:1",
+      "costPack": "Print Pack {price}, en gång före export",
+      "costAllowance": "Ingår · använder {n} av {limit} Print Pack i {plan} den här månaden",
+      "payPrice": "Betala {price} och exportera {season}"
     }
   },
   "batch": {

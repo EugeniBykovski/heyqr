@@ -6,7 +6,7 @@ import dynamic from "next/dynamic";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { env } from "@/env";
-import { isHostedType, type HostedType } from "@/entities/qr";
+import { HOSTED_TYPES, isHostedType, type HostedType, type QrType } from "@/entities/qr";
 import { previewShortLink } from "@/shared/lib/short-link";
 import { cn } from "@/shared/lib/utils";
 import { Skeleton, SkeletonGhostText, SkeletonText, skeletonReveal } from "@/shared/ui/skeleton";
@@ -33,6 +33,16 @@ import {
 function TypeSkeleton() {
   const t = useTranslations("editor.typeStep");
   const tTypes = useTranslations("home.types");
+  const card = (type: QrType) => (
+    <div key={type} className={typeCard}>
+      <Skeleton className="size-12 rounded-md" />
+      <span className="flex min-w-0 flex-col gap-1 pe-5">
+        <SkeletonGhostText className="text-h3" barClassName="w-1/2" text={tTypes(`${type}.label`)} />
+        <SkeletonGhostText className="text-secondary-foreground" barClassName="w-5/6" text={tTypes(`${type}.desc`)} />
+        <SkeletonGhostText className="truncate text-caption" barClassName="w-2/3" text={t("example", { example: t(`examples.${type}`) })} />
+      </span>
+    </div>
+  );
   return (
     <div className={cn("group/step @container/panel", typeStepRoot)}>
       {/* The heading is fixed copy, so it is shown as is: only what depends on the draft is a placeholder. */}
@@ -40,22 +50,17 @@ function TypeSkeleton() {
         <p className="text-h1">{t("title")}</p>
         <p className="text-secondary-foreground">{t("lead")}</p>
       </header>
-      <div className={typeGrid}>
-        {QR_CONTENT_TYPES.map((type) => (
-          <div key={type} className={typeCard}>
-            <Skeleton className="size-12 rounded-md" />
-            <span className="flex min-w-0 flex-col gap-1 pe-5">
-              <SkeletonGhostText className="text-h3" barClassName="w-1/2" text={tTypes(`${type}.label`)} />
-              <SkeletonGhostText className="text-secondary-foreground" barClassName="w-5/6" text={tTypes(`${type}.desc`)} />
-              <SkeletonGhostText
-                className="truncate text-caption"
-                barClassName="w-2/3"
-                text={t("example", { example: t(`examples.${type}`) })}
-              />
-            </span>
-          </div>
-        ))}
-      </div>
+      {/* Design 2.1: both groups as the step renders them (label, Hosted pages head, card counts), so nothing jumps. */}
+      <p className="mb-2.5 text-label text-secondary-foreground">{t("directGroup")}</p>
+      <div className={typeGrid}>{QR_CONTENT_TYPES.map(card)}</div>
+      <section className="mt-8 border-t border-border pt-8">
+        <div className="mb-3 flex flex-col gap-1">
+          <p className="text-h3">{t("hostedGroup")}</p>
+          <SkeletonText className="max-w-[48rem] text-caption" barClassName="w-5/6" />
+          <SkeletonText className="max-w-[48rem] text-caption" barClassName="w-1/2" />
+        </div>
+        <div className={typeGrid}>{HOSTED_TYPES.map(card)}</div>
+      </section>
       {/* The mode card's own markup, invisible, reserves its exact size; the placeholder sits on top. */}
       <div className="relative mt-5">
         <div aria-hidden className="invisible">

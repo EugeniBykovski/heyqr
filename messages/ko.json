@@ -559,6 +559,30 @@
           "packaging": "포장",
           "avail": "설치 위치마다 동적 슬롯 1개를 사용해요(Starter는 {dyn}개). 설치 위치는 웹사이트를 여는 동적 코드에서 시작해요. HeyQR에서 호스팅하는 메뉴는 아직 설치 위치로 나눌 수 없어요.",
           "cta": "메뉴 링크로 시작하기"
+        },
+        "inPlans": "Starter와 Studio에 포함",
+        "seePlans": "요금제 보기",
+        "schedule": {
+          "title": "일정에 따른 메뉴",
+          "text": "11:00까지 아침 메뉴, 그 후 점심, 금요일엔 Happy Hour까지 인쇄한 같은 코드로.",
+          "breakfast": "아침",
+          "until": "11:00까지",
+          "lunch": "점심",
+          "now": "현재"
+        },
+        "soldOut": {
+          "title": "탭 한 번으로 품절",
+          "text": "직원이 게시된 모든 언어에서 메뉴를 숨겨요. 다시 표시하면 같은 자리로 돌아와요.",
+          "dish": "펀 토스트",
+          "chip": "품절"
+        },
+        "seasonal": {
+          "title": "시즌 재인쇄",
+          "text": "세 가지 인쇄물 모두 새 디자인. QR 링크와 스캔 기록은 그대로예요.",
+          "rev": "2026 겨울 · 개정 2",
+          "same": "같은 QR 링크",
+          "avail": "Print Pack 1회 {pack} 또는 요금제 제공량",
+          "cta": "Print Pack 자세히"
         }
       }
     }
@@ -1300,7 +1324,8 @@
       "contrast": {
         "ok": "배경 대비 코드: {ratio}:1 · 읽기 쉬워요. 최종 판단은 스캔 확인으로 해요.",
         "warn": "배경 대비 코드: {ratio}:1 · 읽을 수 있지만 대비가 더 높으면 안전해요.",
-        "err": "배경 대비 코드: {ratio}:1 · 대비가 너무 낮아 안정적으로 스캔되지 않아요."
+        "err": "배경 대비 코드: {ratio}:1 · 대비가 너무 낮아 안정적으로 스캔되지 않아요.",
+        "accentLow": "배경 대비 강조색: {ratio}:1, 모서리 중심에 필요한 {min}:1보다 낮습니다. 강조색을 어둡게 하거나 배경을 밝게 하세요."
       },
       "appColors": "이 색상은 QR에만 적용돼요. HeyQR의 버튼과 메뉴 색상은 바뀌지 않아요.",
       "step3": "3 · 방향 선택",
@@ -1642,8 +1667,12 @@
         "noNext": "앞으로 일주일 동안 변경 없음",
         "today": "오늘 {time}",
         "dayTime": "{day} {time}",
-        "publishNote": "저장하면 초안으로 남아요. 게시하면 일정과 메뉴가 인쇄된 같은 QR과 단축 링크에서 함께 공개돼요. 일정을 쓰려면 활성 동적 요금제(Starter, Studio 또는 Starter 체험)가 필요해요."
-      }
+        "publishNote": "저장하면 초안으로 남아요. 게시하면 일정과 메뉴가 인쇄된 같은 QR과 단축 링크에서 함께 공개돼요. 일정을 쓰려면 활성 동적 요금제(Starter, Studio 또는 Starter 체험)가 필요해요.",
+        "unpublished": "게시되지 않은 변경 사항"
+      },
+      "trialCovers": "체험에 포함: 테스트용 동적 QR 1개를 사용해요.",
+      "readySlot": "게시 준비 완료: {plan}의 동적 슬롯 {limit}개 중 1개를 사용해요(사용 중 {used}개).",
+      "atLimit": "{plan}의 동적 슬롯 {limit}개를 모두 사용 중이에요. 게시하려면 내 QR 코드에서 코드를 일시 중지하거나 슬롯 25개인 Studio로 변경하세요."
     }
   },
   "scan": {
@@ -1987,8 +2016,8 @@
         "layouts": "새 레이아웃 및 디자인 수정 포함"
       },
       "dimsSquare": "{size} 정사각형",
-      "print": "인쇄 · mm",
-      "screen": "화면 · px",
+      "print": "인쇄",
+      "screen": "화면",
       "setupPrint": "인쇄용으로 설정",
       "pack": {
         "needsMm": "Print Pack을 사용하려면 mm 단위의 인쇄 레이아웃이 필요해요. 디자인 편집 → 크기에서 레이아웃을 인쇄용으로 설정한 후 인쇄 미리보기에서 확인하세요.",
@@ -2182,7 +2211,10 @@
       "noneListedHint": "아무것도 선택하지 않으면 손님에게 “표시된 알레르기 유발 성분 없음”이 보여요.",
       "verify": "이 정보를 확인했어요(손님에게 “매장에서 확인함”이 보여요)",
       "unknownHint": "손님에게 “알레르기 정보 없음”이 보이고, 필터를 쓰는 동안 이 요리는 숨겨져요.",
-      "saveAllergens": "알레르기 정보 저장"
+      "saveAllergens": "알레르기 정보 저장",
+      "previewTitle": "손님 화면 미리보기",
+      "previewPhone": "휴대폰 언어",
+      "previewNote": "이 언어로 설정된 휴대폰에 보이는 게시된 메뉴예요. 업데이트하려면 게시하세요."
     }
   },
   "billing": {
@@ -2341,7 +2373,8 @@
     "details": "QR 코드를 불러오는 중",
     "billing": "요금제와 구매 내역을 불러오는 중",
     "export": "파일을 불러오는 중",
-    "editor": "편집기를 불러오는 중"
+    "editor": "편집기를 불러오는 중",
+    "placements": "설치 위치 불러오는 중"
   },
   "trial": {
     "badge": "Starter 체험",
@@ -2784,7 +2817,9 @@
       "trial": "7일 무료 체험 시작",
       "openTrial": "체험 열기",
       "subscribe": "지금 구독 · 월 {price}",
-      "note": "체험: 카드 등록 없음, 자동 결제 없음."
+      "note": "체험: 카드 등록 없음, 자동 결제 없음.",
+      "menu": "호스팅 메뉴 도구: 일정, 품절, 언어, 알레르기 필터",
+      "monitor": "링크 모니터링 및 이메일 알림"
     },
     "studio": {
       "title": "Studio",
@@ -2792,7 +2827,9 @@
       "a": "코드별 스캔 분석",
       "b": "언제든 동적 연결 주소 변경",
       "c": "추가 Print Pack QR당 +{price}",
-      "cta": "Studio 선택"
+      "cta": "Studio 선택",
+      "menu": "호스팅 메뉴 도구: 일정, 품절, 언어, 알레르기 필터",
+      "monitor": "링크 모니터링 및 이메일 알림"
     },
     "rules": {
       "title": "잠금 해제와 한도 안내",
@@ -2855,12 +2892,20 @@
       "phoneTestFree": "무료",
       "monitor": "연결 주소 모니터링 및 이메일 알림",
       "monitorHint": "지원되는 활성 동적 QR 코드 기본 확인",
-      "menuSchedule": "호스팅 메뉴 도구",
-      "menuScheduleHint": "일정 메뉴와 원탭 품절을 같은 QR에서",
+      "menuSchedule": "일정별 메뉴",
       "menuLanguages": "게시된 언어 버전",
       "menuLanguagesHint": "직접 추가하고 게시한 언어예요. 메뉴는 자동으로 번역되지 않아요.",
       "menuAllergens": "손님용 알레르기 필터",
-      "menuAllergensHint": "직접 입력한 재료 및 알레르기 정보를 기준으로 해요"
+      "menuAllergensHint": "직접 입력한 재료 및 알레르기 정보를 기준으로 해요",
+      "menuSoldOut": "모바일 품절 관리",
+      "groups": {
+        "price": "가격 및 코드",
+        "design": "디자인 및 인쇄",
+        "menu": "호스팅 메뉴 도구",
+        "menuNote": "활성 동적 QR에서 HeyQR이 호스팅하는 메뉴용",
+        "after": "인쇄 후"
+      },
+      "ppDetails": "Print Pack 자세히"
     },
     "errors": {
       "not_offered": "선택한 통화로는 아직 구매할 수 없어요. 청구된 요금은 없어요.",
@@ -5091,7 +5136,9 @@
         "changed": "사용 가능한 슬롯 수가 바뀌었어요. 숫자가 업데이트되었으니 목록을 조정한 후 다시 시도해 주세요.",
         "no_plan": "설치 위치를 사용하려면 활성 Starter 또는 Studio 요금제가 필요해요."
       },
-      "create": "{count, plural, =0 {설치 위치 만들기} other {QR 코드 #개 만들기}}"
+      "create": "{count, plural, =0 {설치 위치 만들기} other {QR 코드 #개 만들기}}",
+      "creating": "{count, plural, other {QR 코드 #개 만드는 중…}}",
+      "creatingOne": "만드는 중…"
     },
     "codes": {
       "title": "{count, plural, other {설치 위치 #곳}}",
@@ -5309,7 +5356,9 @@
       "continue": "키트 미리보기",
       "saving": "저장하는 중…",
       "failed": "색상을 저장하지 못했어요. 다시 시도하세요.",
-      "remove": "로고 삭제"
+      "remove": "로고 삭제",
+      "logoAlt": "내 로고",
+      "colorsFound": "{count, plural, other {색상 #개 찾음}}"
     },
     "preview": {
       "kicker": "3단계 · 미리보기",
@@ -5429,7 +5478,8 @@
       "test": "휴대폰으로 테스트",
       "availability": "품절 요리",
       "languages": "언어 및 알레르기 정보",
-      "seasonal": "시즌 디자인"
+      "seasonal": "시즌 디자인",
+      "schedule": "메뉴 및 일정"
     },
     "empty": {
       "title": "아직 Café Kit가 없어요",
@@ -5473,7 +5523,7 @@
       "kept": "유지: {link}",
       "apply": "{season} 적용",
       "applying": "{season} 저장 중…",
-      "export": "{season} 적용 후 파일 내보내기",
+      "export": "{season} 파일 내보내기",
       "pay": "{season} 적용 후 결제하기",
       "applied": "{season}이(가) 현재 디자인입니다",
       "appliedNote": "파일에 반영됨 · 인쇄된 코드는 그대로",
@@ -5522,7 +5572,11 @@
           "windowSticker": "봄 메뉴",
           "counterCard": "{venue}\n봄 메뉴 있어요"
         }
-      }
+      },
+      "contrast": "대비 {ratio}:1",
+      "costPack": "Print Pack {price}, 내보내기 전 1회",
+      "costAllowance": "포함 · 이번 달 {plan} Print Pack {limit}개 중 {n}개 사용",
+      "payPrice": "{price} 결제 후 {season} 내보내기"
     }
   },
   "batch": {

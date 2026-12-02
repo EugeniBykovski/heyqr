@@ -1,4 +1,13 @@
-import { DownloadIcon, LeafIcon, LoaderCircleIcon, MapPinIcon, SmartphoneIcon, UtensilsCrossedIcon, LanguagesIcon } from "lucide-react";
+import {
+  CalendarClockIcon,
+  DownloadIcon,
+  LeafIcon,
+  LoaderCircleIcon,
+  MapPinIcon,
+  SmartphoneIcon,
+  UtensilsCrossedIcon,
+  LanguagesIcon,
+} from "lucide-react";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { DEFAULT_PRINT_SETTINGS, printSettingsQuery } from "@/entities/qr";
@@ -176,6 +185,15 @@ export default async function KitDonePage({ params, searchParams }: PageProps<"/
                 {t("seasonal")}
               </Link>
             </Button>
+            {/* HEY-214 (design MO214-01): the menu and its schedule, edited and published on the same printed QR. */}
+            {hosted ? (
+              <Button asChild size="sm" variant="ghost">
+                <Link href={`/dashboard/qr/${qr.id}/content`}>
+                  <CalendarClockIcon aria-hidden />
+                  {t("schedule")}
+                </Link>
+              </Button>
+            ) : null}
             {/* HEY-216: languages and allergen information for a menu built in HeyQR. */}
             {hosted ? (
               <Button asChild size="sm" variant="ghost">

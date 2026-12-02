@@ -559,6 +559,30 @@
           "packaging": "Confezione",
           "avail": "Ogni collocazione usa un posto Dinamico (Starter ne ha {dyn}). Le collocazioni partono da un codice Dinamico che apre un sito web; un menu ospitato da HeyQR non si può ancora suddividere in collocazioni.",
           "cta": "Inizia dal link del tuo menu"
+        },
+        "inPlans": "Incluso in Starter e Studio",
+        "seePlans": "Vedi i piani",
+        "schedule": {
+          "title": "Menu programmati",
+          "text": "Colazione fino alle 11:00, poi pranzo, Happy Hour il venerdì, con lo stesso codice stampato.",
+          "breakfast": "Colazione",
+          "until": "fino alle 11:00",
+          "lunch": "Pranzo",
+          "now": "Ora"
+        },
+        "soldOut": {
+          "title": "Esaurito con un tocco",
+          "text": "Lo staff nasconde un piatto in tutte le lingue pubblicate. Torna nello stesso punto.",
+          "dish": "Toast Fern",
+          "chip": "Esaurito"
+        },
+        "seasonal": {
+          "title": "Ristampe stagionali",
+          "text": "Nuova grafica per tutti e tre i pezzi. Stesso link QR e stessa cronologia delle scansioni.",
+          "rev": "Inverno 2026 · rev. 2",
+          "same": "Stesso link QR",
+          "avail": "Un Print Pack a {pack} o quanto incluso nel tuo piano",
+          "cta": "Dettagli del Print Pack"
         }
       }
     }
@@ -1308,7 +1332,8 @@
       "contrast": {
         "ok": "Codice su sfondo: {ratio}:1 · facile da leggere. L’ultima parola spetta alla verifica di lettura.",
         "warn": "Codice su sfondo: {ratio}:1 · leggibile, ma un contrasto maggiore è più sicuro.",
-        "err": "Codice su sfondo: {ratio}:1 · troppo basso per una lettura affidabile."
+        "err": "Codice su sfondo: {ratio}:1 · troppo basso per una lettura affidabile.",
+        "accentLow": "Accento sullo sfondo: {ratio}:1, sotto il {min}:1 richiesto dai centri degli angoli. Scurisci l’accento o schiarisci lo sfondo."
       },
       "appColors": "Questi colori si applicano solo al tuo QR. I pulsanti e i menu di HeyQR mantengono i loro colori.",
       "step3": "3 · Scegli uno stile",
@@ -1650,8 +1675,12 @@
         "noNext": "Nessun cambio nella prossima settimana",
         "today": "oggi alle {time}",
         "dayTime": "{day} alle {time}",
-        "publishNote": "Salvando, resta una bozza. Pubblicando, la programmazione e i suoi menu vanno online insieme sullo stesso QR stampato e link breve. La programmazione richiede un piano Dinamico attivo: Starter, Studio o la tua prova Starter."
-      }
+        "publishNote": "Salvando, resta una bozza. Pubblicando, la programmazione e i suoi menu vanno online insieme sullo stesso QR stampato e link breve. La programmazione richiede un piano Dinamico attivo: Starter, Studio o la tua prova Starter.",
+        "unpublished": "Modifiche non pubblicate"
+      },
+      "trialCovers": "Coperto dalla prova: usa il tuo QR Dinamico di prova.",
+      "readySlot": "Pronto da pubblicare: usa 1 dei tuoi {limit} posti Dinamici su {plan} ({used} in uso).",
+      "atLimit": "Tutti i {limit} posti Dinamici su {plan} sono in uso: metti in pausa un codice in I miei codici QR o passa a Studio, con 25 posti, per pubblicare."
     }
   },
   "scan": {
@@ -1995,8 +2024,8 @@
         "layouts": "Nuovi layout e modifiche al design inclusi"
       },
       "dimsSquare": "{size} quadrato",
-      "print": "Stampa · mm",
-      "screen": "Schermo · px",
+      "print": "Stampa",
+      "screen": "Schermo",
       "setupPrint": "Imposta per la stampa",
       "pack": {
         "needsMm": "Il Print Pack richiede un layout di stampa misurato in mm. Imposta un layout per la stampa in Modifica design → Dimensione, poi controllalo nell’Anteprima di stampa.",
@@ -2190,7 +2219,10 @@
       "noneListedHint": "Se non selezioni nulla, i clienti vedono “Nessun allergene indicato”.",
       "verify": "Ho controllato queste informazioni (i clienti vedono “Verificato dal locale”)",
       "unknownHint": "I clienti vedono “Informazioni sugli allergeni non fornite” e il piatto resta nascosto mentre filtrano.",
-      "saveAllergens": "Salva le informazioni sugli allergeni"
+      "saveAllergens": "Salva le informazioni sugli allergeni",
+      "previewTitle": "Anteprima cliente",
+      "previewPhone": "Lingua del telefono",
+      "previewNote": "Il menu pubblicato, come lo riceve un telefono in questa lingua. Pubblica per aggiornarlo."
     }
   },
   "billing": {
@@ -2349,7 +2381,8 @@
     "details": "Caricamento del codice QR",
     "billing": "Caricamento del piano e degli acquisti",
     "export": "Caricamento del file",
-    "editor": "Caricamento dell’editor"
+    "editor": "Caricamento dell’editor",
+    "placements": "Caricamento delle collocazioni"
   },
   "trial": {
     "badge": "Prova Starter",
@@ -2792,7 +2825,9 @@
       "trial": "Inizia la prova gratuita di 7 giorni",
       "openTrial": "Apri la tua prova",
       "subscribe": "Abbonati ora · {price}/mese",
-      "note": "Prova: nessuna carta, nessun addebito automatico."
+      "note": "Prova: nessuna carta, nessun addebito automatico.",
+      "menu": "Strumenti per menu ospitati: orari, esauriti, lingue, filtri allergeni",
+      "monitor": "Monitoraggio dei link e avvisi via email"
     },
     "studio": {
       "title": "Studio",
@@ -2800,7 +2835,9 @@
       "a": "Statistiche delle scansioni per codice",
       "b": "Cambia le destinazioni Dinamiche quando vuoi",
       "c": "Print Pack extra +{price} per QR",
-      "cta": "Scegli Studio"
+      "cta": "Scegli Studio",
+      "menu": "Strumenti per menu ospitati: orari, esauriti, lingue, filtri allergeni",
+      "monitor": "Monitoraggio dei link e avvisi via email"
     },
     "rules": {
       "title": "Come funzionano sblocchi e limiti",
@@ -2863,12 +2900,20 @@
       "phoneTestFree": "Gratis",
       "monitor": "Monitoraggio della destinazione e avvisi via email",
       "monitorHint": "Controlli di base per i codici QR Dinamici attivi supportati",
-      "menuSchedule": "Strumenti per menu ospitati",
-      "menuScheduleHint": "Menu programmati ed “Esaurito” con un tocco, sullo stesso QR",
+      "menuSchedule": "Menu programmati",
       "menuLanguages": "Versioni linguistiche pubblicate",
       "menuLanguagesHint": "Le lingue che aggiungi e pubblichi. I menu non vengono tradotti automaticamente.",
       "menuAllergens": "Filtri allergeni per i clienti",
-      "menuAllergensHint": "In base alle informazioni su ingredienti e allergeni che fornisci"
+      "menuAllergensHint": "In base alle informazioni su ingredienti e allergeni che fornisci",
+      "menuSoldOut": "Gestione esauriti da mobile",
+      "groups": {
+        "price": "Prezzo e codici",
+        "design": "Design e stampa",
+        "menu": "Strumenti per menu ospitati",
+        "menuNote": "Per i menu ospitati da HeyQR su un QR Dinamico attivo",
+        "after": "Dopo la stampa"
+      },
+      "ppDetails": "Dettagli del Print Pack"
     },
     "errors": {
       "not_offered": "Non è ancora acquistabile nella valuta selezionata. Non è stato addebitato nulla.",
@@ -5110,7 +5155,9 @@
         "changed": "I tuoi posti liberi sono cambiati. I numeri sono aggiornati: modifica l’elenco e riprova.",
         "no_plan": "Le collocazioni richiedono un piano Starter o Studio attivo."
       },
-      "create": "{count, plural, =0 {Crea collocazioni} one {Crea # codice QR} many {Crea # codici QR} other {Crea # codici QR}}"
+      "create": "{count, plural, =0 {Crea collocazioni} one {Crea # codice QR} many {Crea # codici QR} other {Crea # codici QR}}",
+      "creating": "{count, plural, one {Creazione di # codice QR…} many {Creazione di # codici QR…} other {Creazione di # codici QR…}}",
+      "creatingOne": "Creazione…"
     },
     "codes": {
       "title": "{count, plural, one {# collocazione} many {# collocazioni} other {# collocazioni}}",
@@ -5328,7 +5375,9 @@
       "continue": "Anteprima del kit",
       "saving": "Salvataggio…",
       "failed": "Non è stato possibile salvare i colori. Riprova.",
-      "remove": "Rimuovi il logo"
+      "remove": "Rimuovi il logo",
+      "logoAlt": "Il tuo logo",
+      "colorsFound": "{count, plural, one {# colore trovato} many {# colori trovati} other {# colori trovati}}"
     },
     "preview": {
       "kicker": "Passaggio 3 · Anteprima",
@@ -5448,7 +5497,8 @@
       "test": "Prova sul tuo telefono",
       "availability": "Piatti esauriti",
       "languages": "Lingue e allergeni",
-      "seasonal": "Design stagionali"
+      "seasonal": "Design stagionali",
+      "schedule": "Menu e orari"
     },
     "empty": {
       "title": "Nessun Café Kit per ora",
@@ -5492,7 +5542,7 @@
       "kept": "Invariato: {link}",
       "apply": "Applica {season}",
       "applying": "Salvataggio di {season}…",
-      "export": "Applica ed esporta i file {season}",
+      "export": "Esporta i file {season}",
       "pay": "Applica {season} e vai al pagamento",
       "applied": "{season} è il tuo design attuale",
       "appliedNote": "Attivo nei tuoi file · codici stampati invariati",
@@ -5541,7 +5591,11 @@
           "windowSticker": "Menu primaverile",
           "counterCard": "{venue}\nMenu di primavera dentro"
         }
-      }
+      },
+      "contrast": "contrasto {ratio}:1",
+      "costPack": "Print Pack {price}, una volta prima dell’esportazione",
+      "costAllowance": "Incluso · usa {n} dei {limit} Print Pack di {plan} questo mese",
+      "payPrice": "Paga {price} ed esporta {season}"
     }
   },
   "batch": {
