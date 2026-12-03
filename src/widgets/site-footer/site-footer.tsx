@@ -14,7 +14,7 @@ export async function SiteFooter() {
   const support = supportEmail();
   return (
     <HideOnHome>
-      <footer {...BOTTOM_DOCK} className="mx-auto w-full max-w-page px-4 sm:px-6 lg:px-8">
+      <footer {...BOTTOM_DOCK} className="mx-auto w-full max-w-page px-4 sm:px-6 lg:px-8 print:hidden">
         <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 border-t border-border pt-5 pb-8 text-caption text-muted-foreground">
           <span>{t("rights", { year: new Date().getFullYear() })}</span>
           <nav aria-label={t("label")} className="flex flex-wrap items-center gap-x-5 gap-y-2">

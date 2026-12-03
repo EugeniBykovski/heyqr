@@ -2349,13 +2349,16 @@
       "title": "Conditions d’utilisation"
     },
     "privacy": {
-      "title": "Politique de confidentialité"
+      "title": "Politique de confidentialité et de cookies"
     },
     "updated": "Dernière mise à jour : {date}",
     "effective": "En vigueur depuis le {date}",
     "onThisPage": "Sur cette page",
-    "englishOnly": "Ce document n’est disponible qu’en anglais pour le moment.",
-    "placeholder": "À confirmer"
+    "englishOnly": "Ce document n’est disponible qu’en anglais et en polonais pour le moment.",
+    "placeholder": "À confirmer",
+    "effectivePending": "Date d’entrée en vigueur fixée à la publication",
+    "print": "Imprimer ou enregistrer en PDF",
+    "supportPending": "adresse e-mail du support"
   },
   "errors": {
     "notFound": {
@@ -5973,5 +5976,8 @@
     "allow": "Autoriser les cookies marketing",
     "privacy": "Politique de confidentialité",
     "settings": "Paramètres des cookies"
+  },
+  "checkoutTerms": {
+    "note": "En poursuivant vers le paiement, vous acceptez les <terms>Conditions d’utilisation</terms>, que vous pouvez enregistrer ou imprimer. Traitement de vos données : <privacy>Politique de confidentialité et de cookies</privacy>."
   }
 }

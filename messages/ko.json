@@ -2337,13 +2337,16 @@
       "title": "서비스 약관"
     },
     "privacy": {
-      "title": "개인정보 처리방침"
+      "title": "개인정보 처리방침 및 쿠키 정책"
     },
     "updated": "최종 업데이트: {date}",
     "effective": "시행일: {date}",
     "onThisPage": "이 페이지의 내용",
-    "englishOnly": "이 문서는 현재 영어로만 제공돼요.",
-    "placeholder": "확인 예정"
+    "englishOnly": "이 문서는 현재 영어와 폴란드어로만 제공돼요.",
+    "placeholder": "확인 예정",
+    "effectivePending": "시행일은 게시 시 확정됩니다",
+    "print": "인쇄 또는 PDF로 저장",
+    "supportPending": "고객지원 이메일 주소"
   },
   "errors": {
     "notFound": {
@@ -5943,5 +5946,8 @@
     "allow": "마케팅 쿠키 허용",
     "privacy": "개인정보 처리방침",
     "settings": "쿠키 설정"
+  },
+  "checkoutTerms": {
+    "note": "결제를 계속 진행하면 <terms>서비스 약관</terms>에 동의하는 것으로 간주됩니다. 약관은 저장하거나 인쇄할 수 있습니다. 데이터 처리 방식: <privacy>개인정보 처리방침 및 쿠키 정책</privacy>."
   }
 }

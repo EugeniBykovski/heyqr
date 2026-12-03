@@ -16,6 +16,7 @@ import { cn } from "@/shared/lib/utils";
 import { KitHeader, KitPriceSummary, mmNumber } from "@/widgets/cafe-kit";
 import { destinationLabel } from "../../destination-label";
 import { kitPage, one } from "../../kit-page";
+import { CheckoutTerms } from "@/features/checkout";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("cafeKit.seasonal");
@@ -288,14 +289,17 @@ export default async function KitSeasonalPage({ params, searchParams }: PageProp
               ) : !owned && !paidPending && plan.kind !== "blocked" ? (
                 // Applied, not paid yet (checkout cancelled or abandoned): the same season again is no new revision,
                 // so this only starts the checkout for its files.
-                <SeasonalApply
-                  kitId={kit.id}
-                  season={season}
-                  label={seasonName}
-                  owned={false}
-                  pay={plan.kind === "ready" && plan.dueCents > 0}
-                  cta={tk("review.checkout")}
-                />
+                <>
+                  <SeasonalApply
+                    kitId={kit.id}
+                    season={season}
+                    label={seasonName}
+                    owned={false}
+                    pay={plan.kind === "ready" && plan.dueCents > 0}
+                    cta={tk("review.checkout")}
+                  />
+                  {plan.kind === "ready" && plan.dueCents > 0 ? <CheckoutTerms /> : null}
+                </>
               ) : null}
             </div>
           ) : plan.kind === "blocked" ? (
@@ -303,20 +307,23 @@ export default async function KitSeasonalPage({ params, searchParams }: PageProp
               {tk("review.freeSlots")}
             </Link>
           ) : preview?.ok ? (
-            <SeasonalApply
-              kitId={kit.id}
-              season={season}
-              label={seasonName}
-              owned={owned}
-              pay={plan.kind === "ready" && plan.dueCents > 0}
-              cta={
-                pack
-                  ? t("payPrice", { season: seasonName, price: formatMoney(pack.cents, currency) })
-                  : plan.kind === "ready" && plan.dueCents > 0
-                    ? undefined
-                    : t("export", { season: seasonName })
-              }
-            />
+            <>
+              <SeasonalApply
+                kitId={kit.id}
+                season={season}
+                label={seasonName}
+                owned={owned}
+                pay={plan.kind === "ready" && plan.dueCents > 0}
+                cta={
+                  pack
+                    ? t("payPrice", { season: seasonName, price: formatMoney(pack.cents, currency) })
+                    : plan.kind === "ready" && plan.dueCents > 0
+                      ? undefined
+                      : t("export", { season: seasonName })
+                }
+              />
+              {plan.kind === "ready" && plan.dueCents > 0 ? <CheckoutTerms /> : null}
+            </>
           ) : null}
           {owned && !applied && current ? (
             <RevisionDownload kitId={kit.id} number={current.number} label={t("downloadCurrent")} />

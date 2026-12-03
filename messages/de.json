@@ -2345,13 +2345,16 @@
       "title": "Nutzungsbedingungen"
     },
     "privacy": {
-      "title": "Datenschutzerklärung"
+      "title": "Datenschutz- und Cookie-Erklärung"
     },
     "updated": "Zuletzt aktualisiert: {date}",
     "effective": "Gültig ab {date}",
     "onThisPage": "Auf dieser Seite",
-    "englishOnly": "Dieser Text ist vorerst nur auf Englisch verfügbar.",
-    "placeholder": "Noch zu bestätigen"
+    "englishOnly": "Dieser Text ist vorerst nur auf Englisch und Polnisch verfügbar.",
+    "placeholder": "Noch zu bestätigen",
+    "effectivePending": "Datum des Inkrafttretens wird bei Veröffentlichung festgelegt",
+    "print": "Drucken oder als PDF speichern",
+    "supportPending": "E-Mail-Adresse des Supports"
   },
   "errors": {
     "notFound": {
@@ -5966,5 +5969,8 @@
     "allow": "Marketing-Cookies erlauben",
     "privacy": "Datenschutzerklärung",
     "settings": "Cookie-Einstellungen"
+  },
+  "checkoutTerms": {
+    "note": "Wenn du zur Zahlung fortfährst, akzeptierst du die <terms>Nutzungsbedingungen</terms>, die du speichern oder ausdrucken kannst. So gehen wir mit deinen Daten um: <privacy>Datenschutz- und Cookie-Erklärung</privacy>."
   }
 }

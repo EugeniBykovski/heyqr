@@ -2345,13 +2345,16 @@
       "title": "Termini di servizio"
     },
     "privacy": {
-      "title": "Informativa sulla privacy"
+      "title": "Informativa sulla privacy e sui cookie"
     },
     "updated": "Ultimo aggiornamento: {date}",
     "effective": "In vigore dal {date}",
     "onThisPage": "In questa pagina",
-    "englishOnly": "Per ora questo documento è disponibile solo in inglese.",
-    "placeholder": "Da confermare"
+    "englishOnly": "Per ora questo documento è disponibile solo in inglese e polacco.",
+    "placeholder": "Da confermare",
+    "effectivePending": "Data di entrata in vigore fissata alla pubblicazione",
+    "print": "Stampa o salva come PDF",
+    "supportPending": "indirizzo email dell’assistenza"
   },
   "errors": {
     "notFound": {
@@ -5962,5 +5965,8 @@
     "allow": "Consenti cookie di marketing",
     "privacy": "Informativa sulla privacy",
     "settings": "Impostazioni cookie"
+  },
+  "checkoutTerms": {
+    "note": "Procedendo al pagamento, accetti i <terms>Termini di servizio</terms>, che puoi salvare o stampare. Come trattiamo i tuoi dati: <privacy>Informativa sulla privacy e sui cookie</privacy>."
   }
 }

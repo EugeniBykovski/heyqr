@@ -2345,13 +2345,16 @@
       "title": "Användarvillkor"
     },
     "privacy": {
-      "title": "Integritetspolicy"
+      "title": "Integritets- och cookiepolicy"
     },
     "updated": "Senast uppdaterad {date}",
     "effective": "Gäller från {date}",
     "onThisPage": "På den här sidan",
-    "englishOnly": "Den här texten finns för närvarande bara på engelska.",
-    "placeholder": "Ska bekräftas"
+    "englishOnly": "Den här texten finns för närvarande bara på engelska och polska.",
+    "placeholder": "Ska bekräftas",
+    "effectivePending": "Ikraftträdandedatum fastställs vid publicering",
+    "print": "Skriv ut eller spara som PDF",
+    "supportPending": "e-postadress till supporten"
   },
   "errors": {
     "notFound": {
@@ -5955,5 +5958,8 @@
     "allow": "Tillåt marknadsföringscookies",
     "privacy": "Integritetspolicy",
     "settings": "Cookieinställningar"
+  },
+  "checkoutTerms": {
+    "note": "Genom att gå vidare till betalningen godkänner du våra <terms>Användarvillkor</terms>, som du kan spara eller skriva ut. Så hanterar vi dina uppgifter: <privacy>Integritets- och cookiepolicy</privacy>."
   }
 }

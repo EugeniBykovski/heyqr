@@ -2337,13 +2337,16 @@
       "title": "服务条款"
     },
     "privacy": {
-      "title": "隐私政策"
+      "title": "隐私与 Cookie 政策"
     },
     "updated": "最后更新：{date}",
     "effective": "生效日期：{date}",
     "onThisPage": "本页内容",
-    "englishOnly": "本文本目前仅提供英文版。",
-    "placeholder": "待确认"
+    "englishOnly": "本文本目前仅提供英文版和波兰文版。",
+    "placeholder": "待确认",
+    "effectivePending": "生效日期将在发布时确定",
+    "print": "打印或另存为 PDF",
+    "supportPending": "客服邮箱地址"
   },
   "errors": {
     "notFound": {
@@ -5911,5 +5914,8 @@
     "allow": "允许营销 Cookie",
     "privacy": "隐私政策",
     "settings": "Cookie 设置"
+  },
+  "checkoutTerms": {
+    "note": "继续付款即表示你接受<terms>服务条款</terms>，你可以保存或打印该条款。我们如何处理你的数据：<privacy>隐私与 Cookie 政策</privacy>。"
   }
 }

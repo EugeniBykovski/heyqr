@@ -2345,13 +2345,16 @@
       "title": "Điều khoản dịch vụ"
     },
     "privacy": {
-      "title": "Chính sách quyền riêng tư"
+      "title": "Chính sách quyền riêng tư và cookie"
     },
     "updated": "Cập nhật lần cuối: {date}",
     "effective": "Có hiệu lực từ {date}",
     "onThisPage": "Trên trang này",
-    "englishOnly": "Hiện văn bản này chỉ có bằng tiếng Anh.",
-    "placeholder": "Chờ xác nhận"
+    "englishOnly": "Hiện văn bản này chỉ có bằng tiếng Anh và tiếng Ba Lan.",
+    "placeholder": "Chờ xác nhận",
+    "effectivePending": "Ngày hiệu lực sẽ được xác định khi công bố",
+    "print": "In hoặc lưu dưới dạng PDF",
+    "supportPending": "địa chỉ email hỗ trợ"
   },
   "errors": {
     "notFound": {
@@ -5959,5 +5962,8 @@
     "allow": "Cho phép cookie tiếp thị",
     "privacy": "Chính sách quyền riêng tư",
     "settings": "Cài đặt cookie"
+  },
+  "checkoutTerms": {
+    "note": "Khi tiếp tục thanh toán, bạn chấp nhận <terms>Điều khoản dịch vụ</terms>; bạn có thể lưu hoặc in văn bản này. Cách chúng tôi xử lý dữ liệu của bạn: <privacy>Chính sách quyền riêng tư và cookie</privacy>."
   }
 }

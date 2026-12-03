@@ -2349,13 +2349,16 @@
       "title": "Hizmet Koşulları"
     },
     "privacy": {
-      "title": "Gizlilik Politikası"
+      "title": "Gizlilik ve Çerez Politikası"
     },
     "updated": "Son güncelleme: {date}",
     "effective": "Yürürlük tarihi: {date}",
     "onThisPage": "Bu sayfada",
-    "englishOnly": "Bu metin şimdilik yalnızca İngilizce olarak sunuluyor.",
-    "placeholder": "Onaylanacak"
+    "englishOnly": "Bu metin şimdilik yalnızca İngilizce ve Lehçe olarak sunuluyor.",
+    "placeholder": "Onaylanacak",
+    "effectivePending": "Yürürlük tarihi yayımlandığında belirlenecek",
+    "print": "Yazdır veya PDF olarak kaydet",
+    "supportPending": "destek e-posta adresi"
   },
   "errors": {
     "notFound": {
@@ -5966,5 +5969,8 @@
     "allow": "Pazarlama çerezlerine izin ver",
     "privacy": "Gizlilik Politikası",
     "settings": "Çerez ayarları"
+  },
+  "checkoutTerms": {
+    "note": "Ödemeye devam ederek, kaydedebileceğiniz veya yazdırabileceğiniz <terms>Hizmet Koşulları</terms>’nı kabul etmiş olursunuz. Verilerinizi nasıl işlediğimiz: <privacy>Gizlilik ve Çerez Politikası</privacy>."
   }
 }

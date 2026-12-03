@@ -3,7 +3,7 @@
 import Script from "next/script";
 import { useEffect, useSyncExternalStore } from "react";
 import { usePathname } from "@/i18n/navigation";
-import { isPixelRoute, useMarketingConsent } from "@/shared/lib/consent";
+import { isPixelRoute, META_PIXEL_COOKIES, useMarketingConsent } from "@/shared/lib/consent";
 
 type Fbq = ((...args: unknown[]) => void) & {
   callMethod?: (...args: unknown[]) => void;
@@ -51,7 +51,7 @@ function installFbq(pixelId: string) {
 /** Removes Meta's first-party cookies after the visitor withdraws consent. */
 function clearMetaCookies() {
   const host = window.location.hostname;
-  for (const name of ["_fbp", "_fbc"])
+  for (const name of META_PIXEL_COOKIES)
     for (const domain of ["", `; Domain=${host}`, `; Domain=.${host.split(".").slice(-2).join(".")}`])
       document.cookie = `${name}=; Path=/; Max-Age=0${domain}`;
 }

@@ -2,6 +2,7 @@ import { useId } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/shared/lib/utils";
+import { CheckoutTerms } from "./checkout-terms";
 
 const linkClass = "font-semibold text-foreground underline underline-offset-3";
 
@@ -49,6 +50,7 @@ export function PaymentInfo({
           </li>
         ) : null}
       </ul>
+      <CheckoutTerms />
       <nav aria-label={t("title")} className="flex flex-wrap gap-x-4 gap-y-1">
         <Link href="/terms" className={linkClass}>
           {t("terms")}

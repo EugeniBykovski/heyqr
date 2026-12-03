@@ -14,3 +14,4 @@ export { ActivatePlanButton, StartTrialButton, UseTrialButton } from "./trial-ac
 export { CurrencySelect } from "./currency-select";
 export { PaymentInfo } from "./payment-info";
 export { PackPicker, PlanCheckoutButton, type PackOption } from "./offer-actions";
+export { CheckoutTerms } from "./checkout-terms";

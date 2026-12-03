@@ -1,7 +1,7 @@
 import { desc, eq } from "drizzle-orm";
 import type { Metadata } from "next";
 import { getFormatter, getTranslations } from "next-intl/server";
-import { BillingPortalButton, PlanCheckoutButton, ResumeSubscriptionButton } from "@/features/checkout";
+import { BillingPortalButton, CheckoutTerms, PlanCheckoutButton, ResumeSubscriptionButton } from "@/features/checkout";
 import { Link } from "@/i18n/navigation";
 import { resolveLocale } from "@/i18n/server";
 import { requireAccount } from "../../require-account";
@@ -156,6 +156,7 @@ export default async function BillingPage({ params, searchParams }: PageProps<"/
                 {t("ended.reactivate", { plan: t(`plans.${ended.id}`), price: formatMoney(sheet[ended.id], currency) })}
               </PlanCheckoutButton>
             </div>
+            <CheckoutTerms />
           </div>
         ) : null}
         <UsageTiles usage={usage} printPackCents={sheet.printPack} currency={currency} credits="always" />

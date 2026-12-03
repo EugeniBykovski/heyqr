@@ -2341,13 +2341,16 @@
       "title": "Terms of Service"
     },
     "privacy": {
-      "title": "Privacy Policy"
+      "title": "Privacy & Cookies Policy"
     },
     "updated": "Last updated {date}",
     "effective": "Effective {date}",
     "onThisPage": "On this page",
-    "englishOnly": "This policy is available in English only for now.",
-    "placeholder": "To be confirmed"
+    "englishOnly": "This document is available in English and Polish only for now.",
+    "placeholder": "To be confirmed",
+    "effectivePending": "Effective date set on publication",
+    "print": "Print or save as PDF",
+    "supportPending": "support email address"
   },
   "errors": {
     "notFound": {
@@ -5943,5 +5946,8 @@
     "allow": "Allow marketing cookies",
     "privacy": "Privacy policy",
     "settings": "Cookie settings"
+  },
+  "checkoutTerms": {
+    "note": "By continuing to payment, you accept the <terms>Terms of Service</terms>, which you can save or print. How we handle your data: <privacy>Privacy & Cookies Policy</privacy>."
   }
 }

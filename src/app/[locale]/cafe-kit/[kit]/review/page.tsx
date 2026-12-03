@@ -13,6 +13,7 @@ import { KitHeader, KitPriceSummary, mmSize } from "@/widgets/cafe-kit";
 import { TestChip } from "@/widgets/cafe-kit/piece-card";
 import { destinationLabel } from "../../destination-label";
 import { kitPage, one } from "../../kit-page";
+import { CheckoutTerms } from "@/features/checkout";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("cafeKit");
@@ -202,6 +203,7 @@ export default async function KitReviewPage({ params, searchParams }: PageProps<
               trial={plan.trialOffered ? { title: t("trialChoice"), text: t("trialChoiceText"), action: t("trialAction") } : undefined}
             />
           )}
+          {plan.kind === "ready" && plan.dueCents > 0 ? <CheckoutTerms /> : null}
           <Link href="/pricing#print-pack" className="text-caption font-semibold text-accent-text underline">
             {t("pricing")}
           </Link>

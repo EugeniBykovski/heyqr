@@ -98,7 +98,7 @@ export function BackToTop() {
         bottom: place.lift ? `${place.lift + GAP_PX}px` : "max(1rem, calc(env(safe-area-inset-bottom) + 0.75rem))",
       }}
       className={cn(
-        "fixed z-30 min-h-12 min-w-12 gap-1.5 rounded-full px-4 shadow-3 transition-[opacity,translate,visibility] duration-(--motion-fast)",
+        "fixed z-30 min-h-12 min-w-12 gap-1.5 rounded-full px-4 shadow-3 transition-[opacity,translate,visibility] duration-(--motion-fast) print:hidden",
         // Hidden is `visibility: hidden`: out of the tab order and the accessibility tree, after the fade.
         place.shown ? "visible translate-y-0 opacity-100" : "invisible translate-y-2 opacity-0",
       )}

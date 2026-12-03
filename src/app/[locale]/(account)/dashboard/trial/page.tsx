@@ -5,7 +5,7 @@ import { getFormatter, getTranslations } from "next-intl/server";
 import { env } from "@/env";
 import { PLANS } from "@/shared/config/catalog-core";
 import { QrPreview } from "@/entities/qr";
-import { ActivatePlanButton, StartTrialButton } from "@/features/checkout";
+import { ActivatePlanButton, CheckoutTerms, StartTrialButton } from "@/features/checkout";
 import { Link } from "@/i18n/navigation";
 import { getCurrency } from "@/server/currency";
 import { resolveLocale } from "@/i18n/server";
@@ -176,6 +176,7 @@ export default async function TrialPage({ params, searchParams }: PageProps<"/[l
                 {tPlans("terms")}
               </p>
             )}
+            {state === "upgraded" || !activate ? null : <CheckoutTerms />}
             <span className="text-caption text-inverse-muted">{s("foot")}</span>
           </section>
 

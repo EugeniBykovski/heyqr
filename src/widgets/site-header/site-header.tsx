@@ -50,7 +50,7 @@ export async function SiteHeader() {
   ];
 
   return (
-    <header className="sticky top-0 z-30 border-b border-border bg-page/86 backdrop-blur-[14px] backdrop-saturate-160">
+    <header className="sticky top-0 z-30 border-b border-border bg-page/86 backdrop-blur-[14px] backdrop-saturate-160 print:hidden">
       {/* HEY-191: at 600–767 the nav and Create QR code share the row, so gaps stay at 12 px until 768 (16 px there
           overflowed the viewport by 13 px at 600). */}
       <div className="relative mx-auto flex h-header max-w-wide items-center gap-3 ps-3 pe-4 sm:ps-5 sm:pe-6 md:gap-4">

@@ -2345,13 +2345,16 @@
       "title": "Servicevoorwaarden"
     },
     "privacy": {
-      "title": "Privacybeleid"
+      "title": "Privacy- en cookiebeleid"
     },
     "updated": "Laatst bijgewerkt: {date}",
     "effective": "Van kracht vanaf {date}",
     "onThisPage": "Op deze pagina",
-    "englishOnly": "Deze tekst is voorlopig alleen in het Engels beschikbaar.",
-    "placeholder": "Nog te bevestigen"
+    "englishOnly": "Deze tekst is voorlopig alleen in het Engels en het Pools beschikbaar.",
+    "placeholder": "Nog te bevestigen",
+    "effectivePending": "Ingangsdatum wordt bij publicatie vastgesteld",
+    "print": "Afdrukken of opslaan als PDF",
+    "supportPending": "e-mailadres van support"
   },
   "errors": {
     "notFound": {
@@ -5962,5 +5965,8 @@
     "allow": "Marketingcookies toestaan",
     "privacy": "Privacybeleid",
     "settings": "Cookie-instellingen"
+  },
+  "checkoutTerms": {
+    "note": "Door verder te gaan naar de betaling, ga je akkoord met de <terms>Servicevoorwaarden</terms>, die je kunt opslaan of afdrukken. Zo gaan we met je gegevens om: <privacy>Privacy- en cookiebeleid</privacy>."
   }
 }

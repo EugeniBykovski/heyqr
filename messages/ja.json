@@ -2345,13 +2345,16 @@
       "title": "利用規約"
     },
     "privacy": {
-      "title": "プライバシーポリシー"
+      "title": "プライバシーおよびCookieポリシー"
     },
     "updated": "最終更新日：{date}",
     "effective": "発効日：{date}",
     "onThisPage": "このページの内容",
-    "englishOnly": "この文書は現在、英語版のみご利用いただけます。",
-    "placeholder": "確認中"
+    "englishOnly": "この文書は現在、英語版とポーランド語版のみご利用いただけます。",
+    "placeholder": "確認中",
+    "effectivePending": "施行日は公開時に設定されます",
+    "print": "印刷または PDF として保存",
+    "supportPending": "サポートのメールアドレス"
   },
   "errors": {
     "notFound": {
@@ -5967,5 +5970,8 @@
     "allow": "マーケティング Cookie を許可",
     "privacy": "プライバシーポリシー",
     "settings": "Cookie 設定"
+  },
+  "checkoutTerms": {
+    "note": "お支払いに進むと、<terms>利用規約</terms>に同意したものとみなされます。利用規約は保存または印刷できます。お客様のデータの取り扱い：<privacy>プライバシーおよびCookieポリシー</privacy>。"
   }
 }

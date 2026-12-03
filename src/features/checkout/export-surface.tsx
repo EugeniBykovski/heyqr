@@ -20,6 +20,7 @@ import { useEffect, useRef, useState, useTransition, type ReactNode } from "reac
 import { toast } from "sonner";
 import { QrPreview } from "@/entities/qr";
 import { Link, useRouter } from "@/i18n/navigation";
+import { CheckoutTerms } from "./checkout-terms";
 import { PaymentInfo } from "./payment-info";
 import { activateDynamic, makeStatic, takeIncludedPrintPack, unlockWithAllowance } from "@/server/actions/billing";
 import { startCheckout, startPrintPackCheckout } from "@/server/actions/qr";
@@ -1030,6 +1031,9 @@ export function ExportSurface(props: ExportSurfaceProps) {
           {/* HEY-109: shown where the next step is a Single QR payment on Stripe (as a guest, or the Pay path). */}
           {props.model === "static" && !entitled && !confirming && (props.mode === "guest" || offer?.path === "buy") ? (
             <PaymentInfo compact price={amount} support={props.support ?? null} className="rounded-lg bg-subtle p-3.5" />
+          ) : !entitled && !confirming && dueTodayCents > 0 ? (
+            // Every other path that ends on Stripe (a plan, a Print Pack after a free step): the Terms before payment.
+            <CheckoutTerms className="text-center" />
           ) : null}
         </aside>
       </div>

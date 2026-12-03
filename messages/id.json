@@ -2349,13 +2349,16 @@
       "title": "Ketentuan Layanan"
     },
     "privacy": {
-      "title": "Kebijakan Privasi"
+      "title": "Kebijakan Privasi dan Cookie"
     },
     "updated": "Terakhir diperbarui {date}",
     "effective": "Berlaku sejak {date}",
     "onThisPage": "Di halaman ini",
-    "englishOnly": "Untuk saat ini, dokumen ini hanya tersedia dalam bahasa Inggris.",
-    "placeholder": "Akan dikonfirmasi"
+    "englishOnly": "Untuk saat ini, dokumen ini hanya tersedia dalam bahasa Inggris dan Polandia.",
+    "placeholder": "Akan dikonfirmasi",
+    "effectivePending": "Tanggal berlaku ditetapkan saat publikasi",
+    "print": "Cetak atau simpan sebagai PDF",
+    "supportPending": "alamat email dukungan"
   },
   "errors": {
     "notFound": {
@@ -5963,5 +5966,8 @@
     "allow": "Izinkan cookie pemasaran",
     "privacy": "Kebijakan Privasi",
     "settings": "Pengaturan cookie"
+  },
+  "checkoutTerms": {
+    "note": "Dengan melanjutkan ke pembayaran, Anda menerima <terms>Ketentuan Layanan</terms>, yang dapat Anda simpan atau cetak. Cara kami menangani data Anda: <privacy>Kebijakan Privasi dan Cookie</privacy>."
   }
 }

@@ -29,7 +29,7 @@ export function ConsentBanner() {
       role="region"
       aria-labelledby={titleId}
       {...BOTTOM_DOCK}
-      className="fixed inset-x-3 bottom-3 z-40 mx-auto flex max-w-xl flex-col gap-3 rounded-2xl border border-border bg-surface p-4 shadow-3 sm:inset-x-6 sm:p-5"
+      className="fixed inset-x-3 bottom-3 z-40 mx-auto flex max-w-xl flex-col gap-3 rounded-2xl border border-border bg-surface p-4 shadow-3 sm:inset-x-6 sm:p-5 print:hidden"
     >
       <h2 id={titleId} className="text-h3">
         {t("title")}

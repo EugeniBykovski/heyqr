@@ -34,6 +34,7 @@ import { Badge } from "@/shared/ui/badge";
 import { Button } from "@/shared/ui/button";
 import { formatMoney, type Currency } from "@/shared/config/catalog-core";
 import { PhoneTestCard, type PhoneTestOffer } from "./phone-test-card";
+import { CheckoutTerms } from "@/features/checkout";
 
 type Preview = {
   svg: string;
@@ -585,6 +586,7 @@ export function PrintPreview({
                     <span className="text-caption text-muted-foreground">
                       {t("unlock.includedLeft", { left: included.left, limit: included.limit, resets: included.resets })}
                     </span>
+                    {(preview?.forSale ?? forSale) ? <CheckoutTerms /> : null}
                   </>
                 ) : !(preview?.forSale ?? forSale) ? (
                   <p className="text-caption font-medium text-secondary-foreground">{t("unlock.notForSale")}</p>
@@ -594,6 +596,7 @@ export function PrintPreview({
                       {t("unlock.action", { price: amount })}
                     </Button>
                     <span className="text-caption text-muted-foreground">{t("unlock.sub")}</span>
+                    <CheckoutTerms />
                   </>
                 )}
               </div>

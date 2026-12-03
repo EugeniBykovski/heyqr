@@ -2349,13 +2349,16 @@
       "title": "Termos de Serviço"
     },
     "privacy": {
-      "title": "Política de Privacidade"
+      "title": "Política de Privacidade e Cookies"
     },
     "updated": "Última atualização: {date}",
     "effective": "Em vigor desde {date}",
     "onThisPage": "Nesta página",
-    "englishOnly": "Por enquanto, este documento está disponível apenas em inglês.",
-    "placeholder": "A confirmar"
+    "englishOnly": "Por enquanto, este documento está disponível apenas em inglês e polonês.",
+    "placeholder": "A confirmar",
+    "effectivePending": "Data de vigência definida na publicação",
+    "print": "Imprimir ou salvar como PDF",
+    "supportPending": "endereço de e-mail do suporte"
   },
   "errors": {
     "notFound": {
@@ -5963,5 +5966,8 @@
     "allow": "Permitir cookies de marketing",
     "privacy": "Política de Privacidade",
     "settings": "Configurações de cookies"
+  },
+  "checkoutTerms": {
+    "note": "Ao continuar para o pagamento, você aceita os <terms>Termos de Serviço</terms>, que pode salvar ou imprimir. Como tratamos os seus dados: <privacy>Política de Privacidade e Cookies</privacy>."
   }
 }

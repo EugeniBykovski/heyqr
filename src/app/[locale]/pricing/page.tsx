@@ -1,7 +1,7 @@
 import { CheckIcon, CircleDotIcon, InfoIcon, RotateCcwIcon } from "lucide-react";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { CurrencySelect, PackPicker, PaymentInfo, PlanCheckoutButton, StartTrialButton } from "@/features/checkout";
+import { CheckoutTerms, CurrencySelect, PackPicker, PaymentInfo, PlanCheckoutButton, StartTrialButton } from "@/features/checkout";
 import { Link } from "@/i18n/navigation";
 import { resolveLocale } from "@/i18n/server";
 import { getSession } from "@/server/auth";
@@ -265,6 +265,7 @@ export default async function PricingPage({ params }: PageProps<"/[locale]/prici
             </article>
           ))}
         </div>
+        <CheckoutTerms />
       </section>
 
       <section aria-labelledby="pr-rules" className="mt-8 flex flex-col gap-4">

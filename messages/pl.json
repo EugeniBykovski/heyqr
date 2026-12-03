@@ -2349,13 +2349,16 @@
       "title": "Regulamin"
     },
     "privacy": {
-      "title": "Polityka prywatności"
+      "title": "Polityka prywatności i plików cookie"
     },
     "updated": "Ostatnia aktualizacja: {date}",
     "effective": "Obowiązuje od {date}",
     "onThisPage": "Na tej stronie",
     "englishOnly": "Na razie ten dokument jest dostępny tylko po angielsku.",
-    "placeholder": "Do potwierdzenia"
+    "placeholder": "Do potwierdzenia",
+    "effectivePending": "Data wejścia w życie zostanie ustalona przy publikacji",
+    "print": "Drukuj lub zapisz jako PDF",
+    "supportPending": "adres e-mail obsługi"
   },
   "errors": {
     "notFound": {
@@ -5959,5 +5962,8 @@
     "allow": "Zezwól na marketingowe pliki cookie",
     "privacy": "Polityka prywatności",
     "settings": "Ustawienia plików cookie"
+  },
+  "checkoutTerms": {
+    "note": "Przechodząc do płatności, akceptujesz <terms>Regulamin</terms>, który możesz zapisać lub wydrukować. Jak przetwarzamy dane: <privacy>Polityka prywatności i plików cookie</privacy>."
   }
 }
