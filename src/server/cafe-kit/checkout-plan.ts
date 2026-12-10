@@ -123,17 +123,20 @@ export function kitCheckoutPlan(code: KitCode, account: KitAccount, prices: KitP
       actions.push("unlock_credit");
       lines.push({ part: "once", key: "credit", credits: account.credits });
     } else {
-      // Single QR and the Print Pack in one order (single_qr_print_pack), as Export.
+      // Single QR and the Print Pack in one order (single_qr_print_pack), as Export. A Print Pack left in the plan's
+      // allowance is applied first: the code then owns it, so createCheckout charges the Single QR alone.
       lines.push({ part: "once", key: "single", cents: prices.single });
+      due = prices.single;
       if (code.printPackAt) lines.push({ part: "once", key: "packOwned" });
-      else lines.push({ part: "once", key: "pack", cents: prices.printPack });
-      return {
-        kind: "ready",
-        lines,
-        dueCents: prices.single + (code.printPackAt ? 0 : prices.printPack),
-        actions: ["checkout_single"],
-        trialOffered: false,
-      };
+      else if (packLeft > 0 && plan) {
+        actions.push("pack_allowance");
+        lines.push({ part: "once", key: "packIncluded", left: packLeft, limit: plan.packs.limit });
+      } else {
+        lines.push({ part: "once", key: "pack", cents: prices.printPack });
+        due += prices.printPack;
+      }
+      actions.push("checkout_single");
+      return { kind: "ready", lines, dueCents: due, actions, trialOffered: false };
     }
   }
   pack();

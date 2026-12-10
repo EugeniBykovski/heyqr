@@ -444,7 +444,7 @@ async function fresh() {
     p,
     async () => {
       const paid = purchases(user).filter((x) => x.status === "paid");
-      ok(paid.length === 1 && paid[0].amount === 499 && paid[0].currency === "usd", `paid orders ${JSON.stringify(paid)}`);
+      ok(paid.length === 1 && paid[0].amount === 199 && paid[0].currency === "usd", `paid orders ${JSON.stringify(paid)}`);
       const st = stripeFor(user);
       ok(st.sessions.length === 1 && st.sessions[0].livemode === false && st.succeededCharges.length === 1, `stripe ${JSON.stringify(st)}`);
       evidence.afterPayment = { purchases: purchases(user), stripe: st };

@@ -32,7 +32,7 @@ const starter = (cancelAtPeriodEnd = false) => ({
 });
 const studio = { id: "studio" as const, periodStart, periodEnd, cancelAtPeriodEnd: false, endsAt: null, overdue: false };
 const show = async (u: Usage, credits: "always" | "never" | "auto" = "auto") =>
-  render(<>{await UsageTiles({ usage: u, printPackCents: 299, currency: "USD", credits })}</>);
+  render(<>{await UsageTiles({ usage: u, printPackCents: 50, currency: "USD", credits })}</>);
 const tile = (slot: string) => document.querySelector(`[data-slot="usage-${slot}"]`)?.textContent?.replace(/\s+/g, " ").trim() ?? null;
 
 /* HEY-136: what is used and what is left, from accountUsage(); monthly allowances say when (and whether) they reset. */
@@ -54,7 +54,7 @@ describe("UsageTiles (HEY-136)", () => {
     await show(usage({ plan: studio, dynamic: { used: 25, limit: 25 }, unlocks: { used: 1, limit: 40 }, packs: { used: 5, limit: 5 } }));
     expect(tile("dynamic")).toContain("25 of 25 · 0 available");
     expect(tile("packs")).toContain("5 of 5 · 0 left this month");
-    expect(tile("packs")).toContain("Resets Dec 1, 2026 · then +$2.99");
+    expect(tile("packs")).toContain("Resets Dec 1, 2026 · then +$0.50");
   });
 
   it("a scheduled cancellation shows when the plan ends instead of a reset", async () => {

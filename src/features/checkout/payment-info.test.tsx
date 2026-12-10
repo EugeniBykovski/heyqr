@@ -20,9 +20,9 @@ const show = (support: string | null, price?: string) =>
 /* HEY-109: what a buyer is told before going to Stripe, with nothing shown that isn't confirmed. */
 describe("payment explanation", () => {
   it("one-time price, Stripe checkout, receipt in Billing, the support contact, Terms and Privacy", () => {
-    show("help@example.test", "$4.99");
+    show("help@example.test", "$1.99");
     expect(screen.getByRole("heading", { name: "How payment works" })).toBeInTheDocument();
-    expect(screen.getByText(/one-time payment of \$4\.99 per code/)).toBeInTheDocument();
+    expect(screen.getByText(/one-time payment of \$1\.99 per code/)).toBeInTheDocument();
     expect(screen.getByText(/isn’t a subscription and nothing renews/)).toBeInTheDocument();
     expect(screen.getByText(/Stripe’s secure checkout page/)).toBeInTheDocument();
     expect(screen.getByText(/under Billing, next to the purchase/)).toBeInTheDocument();
@@ -33,7 +33,7 @@ describe("payment explanation", () => {
   });
 
   it("without a confirmed contact: no support line or link, and no placeholder", () => {
-    const { container } = show(null, "$4.99");
+    const { container } = show(null, "$1.99");
     expect(screen.queryByRole("link", { name: "Support" })).toBeNull();
     expect(container.textContent).not.toMatch(/Email|@|support/i);
     expect(screen.getByRole("link", { name: "Terms" })).toBeInTheDocument();

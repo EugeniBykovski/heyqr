@@ -378,7 +378,7 @@ async function journey() {
       async () => {
         const hold = Boolean(process.env.STRIPE_LISTEN_CMD);
         if (hold) execFileSync("pkill", ["-f", "stripe listen"]);
-        await p.getByRole("button", { name: /^Subscribe for \$9\.00/ }).click();
+        await p.getByRole("button", { name: /^Subscribe for \$4\.99/ }).click();
         await stripeFill(p, "4242 4242 4242 4242");
         await p.waitForURL((u) => u.host === new URL(BASE).host && /checkout=success/.test(u.search), { timeout: 90000 });
         if (hold) {
@@ -421,7 +421,7 @@ async function journey() {
           `charges ${JSON.stringify(l.stripe.charges)}`,
         );
         evidence.activation = l;
-        return `subscription ${sub.stripe} ${sub.status} (${sub.plan}, limit ${sub.limit}); charge ${l.stripe.charges[0].id} $9.00; ${evidence.webhookEvents?.length ?? 0} held events delivered`;
+        return `subscription ${sub.stripe} ${sub.status} (${sub.plan}, limit ${sub.limit}); charge ${l.stripe.charges[0].id} $4.99; ${evidence.webhookEvents?.length ?? 0} held events delivered`;
       },
     );
   else

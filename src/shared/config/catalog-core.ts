@@ -31,7 +31,7 @@ export const DRAFT_LIMIT = 10;
 /** Static Packs: credits per pack. One credit unlocks one static QR; credits don't expire. */
 export const PACK_CREDITS = { pack3: 3, pack10: 10 } as const;
 
-/** Design MONEY_LOCALE: each currency is written the way its market writes it ($4.99, 19,99 zł). */
+/** Design MONEY_LOCALE: each currency is written the way its market writes it ($1.99, 7,99 zł). */
 const MONEY_LOCALE: Record<Currency, string> = { USD: "en-US", PLN: "pl-PL" };
 
 /** A price in minor units, formatted for its currency; "—" when the offer has no price in that currency. */

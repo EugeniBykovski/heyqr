@@ -10,9 +10,11 @@ vi.mock("@/env", () => ({
       PLN: { single: "price_pln_single", studio: "price_pln_studio", pack3: "not-a-price" },
       EUR: { single: "price_eur_single" },
     }),
+    STRIPE_PRICES_RETIRED: JSON.stringify({ starter: ["price_usd_starter_v1", "price_pln_starter_v1"], studio: ["price_usd_studio_v1"] }),
   },
 }));
-const { missingSettings, planForPrice, priceMatches, purchasable, stripePriceFor, stripePriceMap } = await import("./catalog");
+const { missingSettings, planForPrice, priceMatches, purchasable, retiredPlanPrices, stripePriceFor, stripePriceMap } =
+  await import("./catalog");
 const { CURRENCIES, DEFAULT_CURRENCY, isCurrency, priceSheet, pricePoint } = await import("@/shared/config/catalog");
 
 /* Design 4.8 / 7.1 catalog: an offer is charged only with its own currency's Stripe Price, at the price shown. */
@@ -31,12 +33,12 @@ describe("catalog", () => {
     expect(planForPrice("price_usd_starter")).toBe("starter");
   });
 
-  it("HEY-60: exactly USD and PLN, at the design's separately defined price points; an old EUR / GBP choice falls back to USD", () => {
+  it("HEY-60: exactly USD and PLN, at separately defined price points; an old EUR / GBP choice falls back to USD", () => {
     expect(CURRENCIES).toEqual(["USD", "PLN"]);
-    // Handoff Commerce 3.0 §6 and Main PRICE_TABLE.
-    expect(priceSheet("USD")).toEqual({ single: 499, pack3: 1199, pack10: 2499, starter: 900, studio: 2400, printPack: 299 });
-    expect(priceSheet("PLN")).toEqual({ single: 1999, pack3: 4799, pack10: 9999, starter: 3500, studio: 9500, printPack: 1199 });
-    expect(pricePoint("PLN", "pack10")).toBe(9999);
+    // The owner's price list of 2026-12-10.
+    expect(priceSheet("USD")).toEqual({ single: 199, pack3: 399, pack10: 799, starter: 499, studio: 999, printPack: 50 });
+    expect(priceSheet("PLN")).toEqual({ single: 799, pack3: 1599, pack10: 3299, starter: 1999, studio: 3999, printPack: 209 });
+    expect(pricePoint("PLN", "pack10")).toBe(3299);
     for (const old of ["EUR", "GBP", "usd", ""]) expect(isCurrency(old)).toBe(false);
     expect(DEFAULT_CURRENCY).toBe("USD");
     expect(purchasable("PLN", "single")).toBe(true);
@@ -46,15 +48,27 @@ describe("catalog", () => {
     expect(missing).toContainEqual({ currency: "USD", offer: "printPack", missing: ["Stripe Price"] });
   });
 
+  it("after a price change, existing subscriptions' old Prices still name their plan and are never sold", () => {
+    expect(planForPrice("price_usd_starter_v1")).toBe("starter");
+    expect(planForPrice("price_pln_starter_v1")).toBe("starter");
+    // Studio by its Price, whatever the subscription's metadata says (an upgrade in the Portal keeps "starter" there).
+    expect(planForPrice("price_usd_studio_v1")).toBe("studio");
+    expect(planForPrice("price_unknown")).toBeNull();
+    expect(stripePriceFor("USD", "starter")).toBe("price_usd_starter");
+    expect(stripePriceFor("USD", "studio")).toBeNull();
+    for (const bad of ["", "{oops", "[]", '{"starter":"price_x"}']) expect(retiredPlanPrices(bad).studio).toEqual([]);
+    expect(retiredPlanPrices('{"starter":["price_a","nope",1]}')).toEqual({ starter: ["price_a"], studio: [] });
+  });
+
   it("a Stripe Price must match the shown price's currency, amount and interval", () => {
-    const one = { currency: "usd", unit_amount: 499, recurring: null, active: true };
+    const one = { currency: "usd", unit_amount: 199, recurring: null, active: true };
     expect(priceMatches(one, "USD", "single")).toBe(true);
     expect(priceMatches({ ...one, unit_amount: 599 }, "USD", "single")).toBe(false);
     expect(priceMatches({ ...one, currency: "eur" }, "USD", "single")).toBe(false);
     expect(priceMatches({ ...one, active: false }, "USD", "single")).toBe(false);
-    expect(priceMatches({ currency: "usd", unit_amount: 900, recurring: { interval: "month" }, active: true }, "USD", "starter")).toBe(
+    expect(priceMatches({ currency: "usd", unit_amount: 499, recurring: { interval: "month" }, active: true }, "USD", "starter")).toBe(
       true,
     );
-    expect(priceMatches({ currency: "usd", unit_amount: 900, recurring: null, active: true }, "USD", "starter")).toBe(false);
+    expect(priceMatches({ currency: "usd", unit_amount: 499, recurring: null, active: true }, "USD", "starter")).toBe(false);
   });
 });

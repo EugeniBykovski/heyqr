@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { checkoutStep, kitCheckoutPlan, type KitAccount, type KitCode } from "./checkout-plan";
 
-const prices = { single: 499, printPack: 299, starter: 900 };
+const prices = { single: 199, printPack: 50, starter: 499 };
 const draft: KitCode = { model: "dynamic", status: "draft", shortCode: null, isTrial: false, purchasedAt: null, printPackAt: null };
 const none: KitAccount = { entitled: false, plan: null, credits: 0, trial: "none", trialCoversCode: false };
 const starter = (used: number, packsUsed = 0): KitAccount["plan"] => ({
@@ -24,16 +24,16 @@ describe("Café Kit checkout plan (HEY-211, Handoff · Entitlements §3)", () =>
     if (p.kind !== "ready") return;
     expect(p.actions).toEqual(["checkout_subscription"]);
     expect(p.lines).toEqual([
-      { part: "ongoing", key: "starter", cents: 900 },
-      { part: "once", key: "pack", cents: 299 },
+      { part: "ongoing", key: "starter", cents: 499 },
+      { part: "once", key: "pack", cents: 50 },
     ]);
-    expect(p.dueCents).toBe(1199);
+    expect(p.dueCents).toBe(549);
   });
 
   it("offers the Starter trial when the account can use it, and then charges only the Print Pack", () => {
     const p = kitCheckoutPlan(draft, { ...none, trial: "start" }, prices, "trial");
     expect(p.kind === "ready" && p.actions).toEqual(["trial", "checkout_pack"]);
-    expect(p.dueCents).toBe(299);
+    expect(p.dueCents).toBe(50);
     expect(kitCheckoutPlan(draft, { ...none, trial: "start" }, prices).kind === "ready").toBe(true);
   });
 
@@ -41,7 +41,7 @@ describe("Café Kit checkout plan (HEY-211, Handoff · Entitlements §3)", () =>
     const p = kitCheckoutPlan(draft, { ...none, plan: starter(2) }, prices);
     expect(p.kind === "ready" && p.actions).toEqual(["activate", "checkout_pack"]);
     expect(p.lines[0]).toEqual({ part: "ongoing", key: "plan", plan: "starter", used: 2, limit: 5, adds: true });
-    expect(p.dueCents).toBe(299);
+    expect(p.dueCents).toBe(50);
   });
 
   it("a plan at its Dynamic limit is blocked, with nothing charged", () => {
@@ -81,12 +81,26 @@ describe("Café Kit checkout plan (HEY-211, Handoff · Entitlements §3)", () =>
     const s: KitCode = { ...draft, model: "static" };
     const buy = kitCheckoutPlan(s, none, prices);
     expect(buy.kind === "ready" && buy.actions).toEqual(["checkout_single"]);
-    expect(buy.dueCents).toBe(798);
+    expect(buy.dueCents).toBe(249);
     expect(buy.lines[0]).toEqual({ part: "ongoing", key: "none" });
     const credit = kitCheckoutPlan(s, { ...none, credits: 2 }, prices);
     expect(credit.kind === "ready" && credit.actions).toEqual(["unlock_credit", "checkout_pack"]);
     const unlock = kitCheckoutPlan(s, { ...none, plan: studio(0) }, prices);
     expect(unlock.kind === "ready" && unlock.actions).toEqual(["unlock_plan", "pack_allowance"]);
     expect(unlock.dueCents).toBe(0);
+  });
+
+  it("Static, unlocks used up but a Print Pack left in the plan: pays the Single QR only", () => {
+    const s: KitCode = { ...draft, model: "static" };
+    const plan = { ...studio(1), unlocks: { used: 40, limit: 40 } } as KitAccount["plan"];
+    const p = kitCheckoutPlan(s, { ...none, plan }, prices);
+    // The allowance first: the code then owns its Print Pack and the checkout charges nothing for it.
+    expect(p.kind === "ready" && p.actions).toEqual(["pack_allowance", "checkout_single"]);
+    expect(p.lines.at(-1)).toEqual({ part: "once", key: "packIncluded", left: 4, limit: 5 });
+    expect(p.dueCents).toBe(199);
+    // Owned already: nothing for the pack either.
+    const owned = kitCheckoutPlan({ ...s, printPackAt: new Date() }, none, prices);
+    expect(owned.kind === "ready" && owned.actions).toEqual(["checkout_single"]);
+    expect(owned.dueCents).toBe(199);
   });
 });

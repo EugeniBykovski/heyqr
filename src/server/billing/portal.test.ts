@@ -16,7 +16,7 @@ vi.mock("./stripe", () => ({
     customers: { retrieve: customers },
   }),
 }));
-const { createPortalSession, paymentSummary, portalFeatures, portalReturnUrl } = await import("./portal");
+const { createPortalSession, paymentSummary, portalFeatures, portalReturnUrl, renewalPrice } = await import("./portal");
 beforeEach(() => {
   for (const f of [sessions, configs, subscriptions, customers]) f.mockClear();
 });
@@ -61,6 +61,13 @@ describe("Stripe Customer Portal (HEY-139)", () => {
   it("offers Upgrade only when the Portal can update to a catalog Studio Price", async () => {
     configs.mockResolvedValueOnce(config());
     expect(await portalFeatures()).toEqual({ paymentMethodUpdate: true, cancel: true, upgrade: false });
+  });
+
+  it("the renewal amount is the subscription's own Price, not the catalog's; none when Stripe fails", async () => {
+    subscriptions.mockResolvedValueOnce({ items: { data: [{ price: { unit_amount: 900, currency: "usd" } }] } });
+    expect(await renewalPrice("sub_old")).toEqual({ cents: 900, currency: "USD" });
+    subscriptions.mockRejectedValueOnce(new Error("stripe down"));
+    expect(await renewalPrice("sub_old")).toBeNull();
   });
 
   it("masks the payment method: the subscription's own, else the Customer's default; none when Stripe fails", async () => {
