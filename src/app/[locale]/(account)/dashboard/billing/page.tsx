@@ -7,7 +7,7 @@ import { resolveLocale } from "@/i18n/server";
 import { requireAccount } from "../../require-account";
 import { accountUsage, endedPlan, overdueSubscription } from "@/server/billing/allowances";
 import { activeSubscription, userTrial } from "@/server/billing/entitlements";
-import { paymentSummary, portalFeatures } from "@/server/billing/portal";
+import { paymentSummary, portalFeatures, renewalPrice } from "@/server/billing/portal";
 import { storedCustomer } from "@/server/billing/customer";
 import { trialCode } from "@/server/billing/trial";
 import { getCurrency } from "@/server/currency";
@@ -53,7 +53,10 @@ export default async function BillingPage({ params, searchParams }: PageProps<"/
     // HEY-185: the plan that ended, for Reactivate.
     endedPlan(db, user.id),
   ]);
-  const payment = customer && subscription ? await paymentSummary(customer, subscription.stripeSubscriptionId) : null;
+  const [payment, renewal] = await Promise.all([
+    customer && subscription ? paymentSummary(customer, subscription.stripeSubscriptionId) : null,
+    subscription ? renewalPrice(subscription.stripeSubscriptionId) : null,
+  ]);
   const brand = (b: string) =>
     ({
       visa: "Visa",
@@ -69,14 +72,16 @@ export default async function BillingPage({ params, searchParams }: PageProps<"/
   const trialSlotUsed = Boolean(test && test.status === "active" && trialLive);
   const plan = usage.plan;
   const sheet = priceSheet(currency);
+  // An existing subscription keeps the price and currency it was bought at; only new purchases use the catalog's.
+  const planCurrency = renewal && isCurrency(renewal.currency) ? renewal.currency : currency;
+  const charged = (cents: number, cur: string) =>
+    isCurrency(cur) ? formatMoney(cents, cur) : format.number(cents / 100, { style: "currency", currency: cur });
   const date = (d: Date) => format.dateTime(d, { dateStyle: "medium" });
   const status = !plan ? "statusNone" : plan.overdue ? "overdue.status" : plan.cancelAtPeriodEnd ? "statusCanceling" : "statusActive";
 
   // Receipt lines: a Single QR with its Print Pack is two lines of one payment, as charged, in the currency paid.
   const rows = purchases.flatMap((p) => {
     const cur = p.currency.toUpperCase();
-    const money = (cents: number) =>
-      isCurrency(cur) ? formatMoney(cents, cur) : format.number(cents / 100, { style: "currency", currency: cur });
     const name = p.qrCode?.name ?? "";
     const fallback = p.item === "print_pack" ? "printPack" : p.item === "pack10" ? "pack10" : p.item === "pack3" ? "pack3" : "single";
     const lines = p.lines?.length ? p.lines : [{ offer: fallback, amount: p.amountTotal }];
@@ -88,7 +93,7 @@ export default async function BillingPage({ params, searchParams }: PageProps<"/
           ? t("credits", { n: l.offer === "pack10" ? 10 : 3 })
           : `${t(l.offer === "printPack" ? "items.printPack" : "items.single")} · ${name}`,
       date: date(p.paidAt ?? p.createdAt),
-      amount: money(l.amount),
+      amount: charged(l.amount, cur),
       status: p.status,
     }));
   });
@@ -162,10 +167,14 @@ export default async function BillingPage({ params, searchParams }: PageProps<"/
         <UsageTiles usage={usage} printPackCents={sheet.printPack} currency={currency} credits="always" />
         {plan ? (
           <dl className="flex flex-col gap-2 text-[0.875rem]">
-            <div className="flex justify-between gap-3">
-              <dt className="text-secondary-foreground">{t("price")}</dt>
-              <dd className="font-semibold tabular-nums">{t("perMonth", { price: formatMoney(sheet[plan.id], currency) })}</dd>
-            </div>
+            {renewal ? (
+              <div className="flex justify-between gap-3">
+                <dt className="text-secondary-foreground">{t("price")}</dt>
+                <dd data-slot="plan-price" className="font-semibold tabular-nums">
+                  {t("perMonth", { price: charged(renewal.cents, renewal.currency) })}
+                </dd>
+              </div>
+            ) : null}
             {/* HEY-139: the renewal date, or when a scheduled cancellation takes effect (Stripe's cancel_at). */}
             {/* HEY-141: no renewal date while the renewal itself is unpaid. */}
             {!plan.overdue && (plan.cancelAtPeriodEnd ? plan.endsAt : plan.periodEnd) ? (
@@ -193,7 +202,11 @@ export default async function BillingPage({ params, searchParams }: PageProps<"/
         <div className="flex flex-wrap gap-2.5">
           {/* HEY-139: only actions the account's state and the Portal configuration allow. */}
           {plan?.id === "starter" && customer && features.upgrade && !plan.cancelAtPeriodEnd && !plan.overdue ? (
-            <BillingPortalButton intent="upgrade" variant="primary" label={t("upgrade", { price: formatMoney(sheet.studio, currency) })} />
+            <BillingPortalButton
+              intent="upgrade"
+              variant="primary"
+              label={t("upgrade", { price: formatMoney(priceSheet(planCurrency).studio, planCurrency) })}
+            />
           ) : null}
           {!plan && !ended ? (
             <Button asChild variant="primary">

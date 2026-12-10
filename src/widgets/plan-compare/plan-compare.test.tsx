@@ -89,7 +89,7 @@ describe("Pricing compare data (HEY-72)", () => {
     expect(cells("printPack")?.[4]).toEqual({
       kind: "text",
       text: `${PLANS.studio.packs} included each month`,
-      note: "Then +$2.99 per QR",
+      note: "Then +$0.50 per QR",
     });
   });
 });
@@ -101,8 +101,8 @@ describe("Pricing compare table (HEY-72)", () => {
     if (!full) throw new Error("no table");
     const h = heads(full);
     expect(h).toHaveLength(6);
-    expect(h[3]).toBe("CreditsStatic Packs$11.99for 3 credits$24.99for 10 credits");
-    expect(h[5]).toContain("Monthly subscriptionStudio$24.00/mo");
+    expect(h[3]).toBe("CreditsStatic Packs$3.99for 3 credits$7.99for 10 credits");
+    expect(h[5]).toContain("Monthly subscriptionStudio$9.99/mo");
   });
 
   it("gives checkmarks and dashes a text equivalent", () => {

@@ -10,23 +10,23 @@ describe("export checkout offers and totals", () => {
   });
 
   it("due today is the plan's first month plus one-time items; only the plan renews", () => {
-    expect(orderTotals([{ offer: "starter", cents: 900 }])).toEqual({ dueTodayCents: 900, renewalCents: 900 });
+    expect(orderTotals([{ offer: "starter", cents: 499 }])).toEqual({ dueTodayCents: 499, renewalCents: 499 });
     expect(
       orderTotals([
-        { offer: "starter", cents: 900 },
-        { offer: "printPack", cents: 299 },
+        { offer: "starter", cents: 499 },
+        { offer: "printPack", cents: 50 },
       ]),
-    ).toEqual({ dueTodayCents: 1199, renewalCents: 900 });
+    ).toEqual({ dueTodayCents: 549, renewalCents: 499 });
     expect(
       orderTotals([
-        { offer: "single", cents: 499 },
-        { offer: "printPack", cents: 299 },
+        { offer: "single", cents: 199 },
+        { offer: "printPack", cents: 50 },
       ]),
-    ).toEqual({ dueTodayCents: 798, renewalCents: null });
+    ).toEqual({ dueTodayCents: 249, renewalCents: null });
     expect(orderTotals([])).toEqual({ dueTodayCents: 0, renewalCents: null });
   });
 
   it("refuses amounts that aren't whole minor units", () => {
-    expect(() => orderTotals([{ offer: "printPack", cents: 2.99 }])).toThrow(RangeError);
+    expect(() => orderTotals([{ offer: "printPack", cents: 0.5 }])).toThrow(RangeError);
   });
 });

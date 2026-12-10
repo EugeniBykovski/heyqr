@@ -152,9 +152,9 @@ Totals for this pass: **18 of 77** frames pass visual acceptance, **4** are comp
 | Google OAuth consent                     | Needs a real Google account                                                       | 3.2 beyond the sign-in page                                                                                |
 | ICC / CMYK conversion                    | Not available                                                                     | CMYK profiles and 100% K (shown unavailable; sRGB fully usable)                                            |
 
-Currencies (HEY-60): USD and PLN only. Prices are the design's table in `src/shared/config/catalog.ts` (Single QR
-$4.99 / 19,99 zł, Static Pack 3 $11.99 / 47,99 zł, Static Pack 10 $24.99 / 99,99 zł, Starter $9 / 35 zł a month,
-Studio $24 / 95 zł a month, Print Pack $2.99 / 11,99 zł) and are no longer set through environment variables. A saved
+Currencies (HEY-60): USD and PLN only. Prices are the table in `src/shared/config/catalog.ts` (since 2026-12-10: Single QR
+$1.99 / 7,99 zł, Static Pack 3 $3.99 / 15,99 zł, Static Pack 10 $7.99 / 32,99 zł, Starter $4.99 / 19,99 zł a month,
+Studio $9.99 / 39,99 zł a month, Print Pack $0.50 / 2,09 zł) and are no longer set through environment variables. A saved
 EUR or GBP choice shows USD; older purchases keep their recorded amounts and currency.
 
 Checkout never charges a different amount than shown: it retrieves the Stripe Price and refuses a checkout whose

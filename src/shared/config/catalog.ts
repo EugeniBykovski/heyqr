@@ -10,12 +10,13 @@ export * from "./catalog-core";
  */
 
 /**
- * Handoff "Design assumptions to confirm" · launch price points (Commerce 3.0 §6 and Main PRICE_TABLE), in minor units:
- * Single QR, Static Pack 3 / 10, Starter / month, Studio / month, Print Pack per QR.
+ * The owner's price list of 2026-12-10, in minor units (cents / grosz): Single QR, Static Pack 3 / 10, Starter / month,
+ * Studio / month, Print Pack per QR. Changing an amount needs new Stripe Prices in the same release
+ * (docs/PRICE_CHANGE.md); existing subscriptions keep the Stripe Price they were bought at.
  */
 export const PRICE_POINTS: Record<Currency, Record<Offer, number>> = {
-  USD: { single: 499, pack3: 1199, pack10: 2499, starter: 900, studio: 2400, printPack: 299 },
-  PLN: { single: 1999, pack3: 4799, pack10: 9999, starter: 3500, studio: 9500, printPack: 1199 },
+  USD: { single: 199, pack3: 399, pack10: 799, starter: 499, studio: 999, printPack: 50 },
+  PLN: { single: 799, pack3: 1599, pack10: 3299, starter: 1999, studio: 3999, printPack: 209 },
 };
 
 /** The display price of an offer in a currency (minor units), or null when that currency has no price for it. */

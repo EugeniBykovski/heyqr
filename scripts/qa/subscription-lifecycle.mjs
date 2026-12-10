@@ -424,7 +424,7 @@ async function journey() {
     );
 
   await check("Subscribe (Stripe test Checkout 4242): the webhook activates Starter and the code goes live", "stripe-test", p, async () => {
-    await p.getByRole("button", { name: /^Subscribe for \$9\.00/ }).click();
+    await p.getByRole("button", { name: /^Subscribe for \$4\.99/ }).click();
     await stripeFill(p, "4242 4242 4242 4242");
     await p.waitForURL((u) => u.host === new URL(BASE).host && /checkout=success/.test(u.search), { timeout: 90000 });
     await p
@@ -439,7 +439,7 @@ async function journey() {
     subId = l.subscriptions[0].stripe;
     periodEnd = l.stripe.subscriptions[0].periodEnd;
     evidence.subscribed = l;
-    return `${subId} active; period end ${new Date(periodEnd * 1000).toISOString()}; charge ${l.stripe.charges[0].id} $9.00`;
+    return `${subId} active; period end ${new Date(periodEnd * 1000).toISOString()}; charge ${l.stripe.charges[0].id} $4.99`;
   });
 
   await check("Download: the PNG decodes (ZXing) to the permanent short link; a signed-out visitor reaches A", "browser", p, async () => {

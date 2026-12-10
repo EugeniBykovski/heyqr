@@ -38,6 +38,8 @@ export const env = createEnv({
     // Design 4.8 catalog: Stripe Price IDs per currency and offer, as JSON, e.g.
     // {"PLN":{"single":"price_…","pack3":"price_…","starter":"price_…"}}. USD falls back to the STRIPE_PRICE_* above.
     STRIPE_PRICES: z.string().optional(),
+    // Plan Price IDs no longer sold but still billed to existing subscribers, as JSON: {"starter":["price_…"],"studio":["price_…"]}.
+    STRIPE_PRICES_RETIRED: z.string().optional(),
     DYNAMIC_ACTIVE_CODE_LIMIT: z.coerce.number().int().positive().default(10),
     RESEND_API_KEY: z.string().startsWith("re_").optional(),
     EMAIL_FROM: z.string().min(3).optional(),

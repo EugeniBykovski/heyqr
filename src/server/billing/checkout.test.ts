@@ -20,12 +20,12 @@ vi.mock("@/env", () => ({
 const PRICES: Record<string, { currency: string; unit_amount: number; recurring: { interval: string } | null; active: boolean }> = {};
 const resetPrices = () =>
   Object.assign(PRICES, {
-    price_usd_single: { currency: "usd", unit_amount: 499, recurring: null, active: true },
-    price_usd_pp: { currency: "usd", unit_amount: 299, recurring: null, active: true },
-    price_usd_starter: { currency: "usd", unit_amount: 900, recurring: { interval: "month" }, active: true },
-    price_pln_single: { currency: "pln", unit_amount: 1999, recurring: null, active: true },
-    price_pln_pp: { currency: "pln", unit_amount: 1199, recurring: null, active: true },
-    price_pln_starter: { currency: "pln", unit_amount: 3500, recurring: { interval: "month" }, active: true },
+    price_usd_single: { currency: "usd", unit_amount: 199, recurring: null, active: true },
+    price_usd_pp: { currency: "usd", unit_amount: 50, recurring: null, active: true },
+    price_usd_starter: { currency: "usd", unit_amount: 499, recurring: { interval: "month" }, active: true },
+    price_pln_single: { currency: "pln", unit_amount: 799, recurring: null, active: true },
+    price_pln_pp: { currency: "pln", unit_amount: 209, recurring: null, active: true },
+    price_pln_starter: { currency: "pln", unit_amount: 1999, recurring: { interval: "month" }, active: true },
   });
 const create = vi.fn();
 vi.mock("./stripe", () => ({
@@ -92,7 +92,7 @@ describe("checkout (HEY-60)", () => {
     qr = { id: "q1", model: "static", printPackAt: null, layouts: [{ id: "l1", design: { layout: { unit: "mm" } } }] };
   });
 
-  it("Print Pack on, PLN: Single QR + Print Pack PLN Prices, purchase 19,99 + 11,99 zł in PLN", async () => {
+  it("Print Pack on, PLN: Single QR + Print Pack PLN Prices, purchase 7,99 + 2,09 zł in PLN", async () => {
     await createCheckout({ ...base, currency: "PLN", printPack: true });
     const params = create.mock.calls[0]?.[0];
     expect(params.mode).toBe("payment");
@@ -109,8 +109,8 @@ describe("checkout (HEY-60)", () => {
         item: "single_qr_print_pack",
         currency: "PLN",
         lines: [
-          { offer: "single", amount: 1999 },
-          { offer: "printPack", amount: 1199 },
+          { offer: "single", amount: 799 },
+          { offer: "printPack", amount: 209 },
         ],
       },
     });
@@ -120,7 +120,7 @@ describe("checkout (HEY-60)", () => {
   it("Print Pack off by default, USD: Single QR only; a px layout never adds a Print Pack", async () => {
     await createCheckout({ ...base, currency: "USD" });
     expect(create.mock.calls[0]?.[0].line_items).toEqual([{ price: "price_usd_single", quantity: 1 }]);
-    expect(orders[0]?.charge).toMatchObject({ item: "single_qr", currency: "USD", lines: [{ offer: "single", amount: 499 }] });
+    expect(orders[0]?.charge).toMatchObject({ item: "single_qr", currency: "USD", lines: [{ offer: "single", amount: 199 }] });
     qr.layouts = [{ id: "l1", design: { layout: { unit: "px" } } }];
     await createCheckout({ ...base, currency: "USD", printPack: true });
     expect(create.mock.calls[1]?.[0].line_items).toEqual([{ price: "price_usd_single", quantity: 1 }]);
@@ -137,7 +137,7 @@ describe("checkout (HEY-60)", () => {
   it("refuses a Stripe Price that differs from the catalog, and an offer without one; nothing is created", async () => {
     PRICES.price_pln_pp = { currency: "pln", unit_amount: 999, recurring: null, active: true };
     await expect(createCheckout({ ...base, currency: "PLN", printPack: true })).rejects.toMatchObject({ code: "price_mismatch" });
-    PRICES.price_usd_single = { currency: "eur", unit_amount: 499, recurring: null, active: true };
+    PRICES.price_usd_single = { currency: "eur", unit_amount: 199, recurring: null, active: true };
     await expect(createCheckout({ ...base, currency: "USD" })).rejects.toBeInstanceOf(CatalogError);
     qr.model = "dynamic";
     await expect(createCheckout({ ...base, currency: "PLN", plan: "studio" })).rejects.toMatchObject({ code: "not_offered" });

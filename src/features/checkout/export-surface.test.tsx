@@ -53,7 +53,7 @@ const base = {
   layoutName: "Business card",
   backHref: "/edit/q1?layout=l1",
   initial: {},
-  price: { cents: 499, currency: "USD" as const },
+  price: { cents: 199, currency: "USD" as const },
 };
 const signed = (p: Partial<ExportSurfaceProps> & { layout?: ExportSurfaceProps["layout"]; entitled?: boolean } = {}) =>
   render(
@@ -192,7 +192,7 @@ describe("file states (design 3.7–3.10)", () => {
     startCheckout.mockResolvedValue({ ok: false, error: "failed" });
     signed({ entitled: false, checkout: "cancelled" });
     expect(screen.getByText(/You weren’t charged/)).toBeInTheDocument();
-    await act(async () => fireEvent.click(screen.getByRole("button", { name: "Pay $4.99 and download" })));
+    await act(async () => fireEvent.click(screen.getByRole("button", { name: "Pay $1.99 and download" })));
     expect(startCheckout).toHaveBeenCalledWith({
       qrCodeId: "q1",
       layoutId: "l1",
@@ -210,7 +210,7 @@ describe("the note under the main action (HEY-180, design 3.11)", () => {
   const INCLUDED = "Included in your purchase. Nothing to pay.";
   const offer = (path: ExportOffer["path"]): ExportOffer => ({
     path,
-    cents: { single: 499, pack3: 1199, studio: 2400 },
+    cents: { single: 199, pack3: 399, studio: 999 },
     credits: 2,
     planName: "Starter",
     unlocks: { left: 9, limit: 10 },
@@ -263,7 +263,7 @@ describe("guest export (design 3.1)", () => {
     );
     fireEvent.click(screen.getByRole("button", { name: "4×" }));
     expect(screen.getByRole("button", { name: "Continue with Google png 4 solid" })).toBeTruthy();
-    expect(screen.getAllByText("$4.99").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("$1.99").length).toBeGreaterThan(0);
     expect(screen.queryByRole("button", { name: /Download/ })).toBeNull();
   });
 
@@ -312,7 +312,7 @@ describe("order summary with a subscription and a one-time Print Pack", () => {
   const pp = (over: Partial<NonNullable<ExportOffer["printPack"]>> = {}): NonNullable<ExportOffer["printPack"]> => ({
     owned: false,
     included: null,
-    cents: 299,
+    cents: 50,
     forSale: true,
     previewHref: "/print?qr=q1&layout=l1",
     files: [],
@@ -320,11 +320,11 @@ describe("order summary with a subscription and a one-time Print Pack", () => {
   });
   const dyn = (path: ExportOffer["path"], printPack: ExportOffer["printPack"], over: Partial<ExportOffer> = {}): ExportOffer => ({
     path,
-    cents: { single: 499, pack3: 1199, studio: 2400 },
+    cents: { single: 199, pack3: 399, studio: 999 },
     printPack,
     ...over,
   });
-  /** The value next to a summary label ("Due today, before tax" → "$11.99"). */
+  /** The value next to a summary label ("Due today, before tax" → "$5.49"). */
   const value = (label: string) => {
     const summary = within(screen.getByRole("region", { name: "Order summary" }));
     return summary.queryAllByText(label).find((el) => el.nextElementSibling)?.nextElementSibling?.textContent ?? null;
@@ -335,39 +335,39 @@ describe("order summary with a subscription and a one-time Print Pack", () => {
       entitled: false,
       model: "dynamic",
       layout: mmLayout,
-      price: { cents: 900, currency: "USD" },
+      price: { cents: 499, currency: "USD" },
       offer: dyn("subscribe", printPack),
       ...p,
     });
 
-  it("Starter monthly: $9.00 today and $9.00/month; adding the Print Pack makes it $11.99 today, $9.00/month after", async () => {
+  it("Starter monthly: $4.99 today and $4.99/month; adding the Print Pack makes it $5.49 today, $4.99/month after", async () => {
     startCheckout.mockResolvedValue({ ok: false, error: "failed" });
     starter(pp());
-    expect(value("Due today, before tax")).toBe("$9.00");
-    expect(value("Then, on renewal")).toBe("$9.00/month");
-    expect(screen.getByRole("button", { name: "Subscribe for $9.00 / month" })).toBeInTheDocument();
+    expect(value("Due today, before tax")).toBe("$4.99");
+    expect(value("Then, on renewal")).toBe("$4.99/month");
+    expect(screen.getByRole("button", { name: "Subscribe for $4.99 / month" })).toBeInTheDocument();
 
     toggle();
-    expect(value("Starter · monthly")).toBe("$9.00/month");
-    expect(value("Print Pack")).toBe("$2.99 one time");
-    expect(value("Due today, before tax")).toBe("$11.99");
-    expect(value("Then, on renewal")).toBe("$9.00/month");
+    expect(value("Starter · monthly")).toBe("$4.99/month");
+    expect(value("Print Pack")).toBe("$0.50 one time");
+    expect(value("Due today, before tax")).toBe("$5.49");
+    expect(value("Then, on renewal")).toBe("$4.99/month");
     expect(screen.queryByRole("button", { name: /Subscribe for/ })).toBeNull();
     await act(async () => fireEvent.click(screen.getByRole("button", { name: "Continue to checkout" })));
     expect(startCheckout).toHaveBeenCalledWith(expect.objectContaining({ printPack: true }));
 
     toggle();
     expect(value("Print Pack")).toBeNull();
-    expect(value("Due today, before tax")).toBe("$9.00");
-    expect(screen.getByRole("button", { name: "Subscribe for $9.00 / month" })).toBeInTheDocument();
+    expect(value("Due today, before tax")).toBe("$4.99");
+    expect(screen.getByRole("button", { name: "Subscribe for $4.99 / month" })).toBeInTheDocument();
   });
 
   it("a Print Pack already bought is never charged again", () => {
     starter(pp({ owned: true }), { initial: { printPack: true } } as Partial<ExportSurfaceProps>);
     expect(screen.queryByRole("switch", { checked: true })).toBeNull();
     expect(value("Print Pack")).toBeNull();
-    expect(value("Due today, before tax")).toBe("$9.00");
-    expect(screen.getByRole("button", { name: "Subscribe for $9.00 / month" })).toBeInTheDocument();
+    expect(value("Due today, before tax")).toBe("$4.99");
+    expect(screen.getByRole("button", { name: "Subscribe for $4.99 / month" })).toBeInTheDocument();
   });
 
   it("a Print Pack from the plan's allowance shows as included, with nothing added to pay", async () => {
@@ -386,7 +386,7 @@ describe("order summary with a subscription and a one-time Print Pack", () => {
     expect(startPrintPackCheckout).not.toHaveBeenCalled();
   });
 
-  it("a plan slot with a Print Pack to pay for: goes live, then the Print Pack's own checkout charges $2.99", async () => {
+  it("a plan slot with a Print Pack to pay for: goes live, then the Print Pack's own checkout charges $0.50", async () => {
     activateDynamic.mockResolvedValue({ ok: true, data: { shortCode: "abc" } });
     startPrintPackCheckout.mockResolvedValue({ ok: false, error: "failed" });
     signed({
@@ -396,26 +396,26 @@ describe("order summary with a subscription and a one-time Print Pack", () => {
       offer: dyn("activate", pp(), { planName: "Starter", dynamic: { used: 1, limit: 5 } }),
     });
     toggle();
-    expect(value("Total")).toBe("$2.99");
-    await act(async () => fireEvent.click(screen.getByRole("button", { name: "Go live, then pay $2.99 for the Print Pack" })));
+    expect(value("Total")).toBe("$0.50");
+    await act(async () => fireEvent.click(screen.getByRole("button", { name: "Go live, then pay $0.50 for the Print Pack" })));
     expect(activateDynamic).toHaveBeenCalledWith("q1");
     expect(startPrintPackCheckout).toHaveBeenCalledWith(expect.objectContaining({ qrCodeId: "q1", layoutId: "l1" }));
   });
 
   it("the trial's paid alternative follows the same totals", () => {
     starter(pp(), { canUseTrial: true } as Partial<ExportSurfaceProps>);
-    expect(screen.getByRole("button", { name: "Subscribe for $9.00 / month" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Subscribe for $4.99 / month" })).toBeInTheDocument();
     toggle();
-    expect(value("Due today, before tax")).toBe("$11.99");
+    expect(value("Due today, before tax")).toBe("$5.49");
     expect(screen.getByRole("button", { name: "Continue to checkout" })).toBeInTheDocument();
   });
 
-  it("Static QR + Print Pack: one payment, $4.99 + $2.99 = $7.98, nothing recurring", () => {
+  it("Static QR + Print Pack: one payment, $1.99 + $0.50 = $2.49, nothing recurring", () => {
     signed({ entitled: false, layout: mmLayout, offer: dyn("buy", pp()) });
-    expect(value("Total")).toBe("$4.99");
+    expect(value("Total")).toBe("$1.99");
     toggle();
-    expect(value("Total")).toBe("$7.98");
+    expect(value("Total")).toBe("$2.49");
     expect(screen.queryByText("Then, on renewal")).toBeNull();
-    expect(screen.getByRole("button", { name: "Pay $7.98 and download" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Pay $2.49 and download" })).toBeInTheDocument();
   });
 });

@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { env } from "@/env";
-import { CURRENCIES, OFFERS, pricePoint, type Currency, type Offer } from "@/shared/config/catalog";
+import { CURRENCIES, OFFERS, pricePoint, type Currency, type Offer, type PlanId } from "@/shared/config/catalog";
 
 /*
  * Design 4.8 catalog on the server: which Stripe Price charges an offer in a currency, and the check that the charge
@@ -76,13 +76,35 @@ export function priceMatches(
   );
 }
 
-/** Which plan a Stripe Price is (any currency), from the catalog; null for other prices. */
-export function planForPrice(priceId: string | undefined): "starter" | "studio" | null {
+/**
+ * Plan Prices no longer sold but still billed: subscriptions keep the Stripe Price they were bought at, so their
+ * webhooks must still resolve to the right plan after a price change. STRIPE_PRICES_RETIRED is JSON, plan → Price IDs
+ * of every currency, e.g. {"starter":["price_…","price_…"],"studio":["price_…"]}. Never used for a new checkout.
+ */
+export function retiredPlanPrices(raw: string | undefined = env.STRIPE_PRICES_RETIRED): Record<PlanId, string[]> {
+  let parsed: unknown = null;
+  try {
+    parsed = raw ? JSON.parse(raw) : null;
+  } catch {
+    parsed = null;
+  }
+  const ids = (plan: PlanId) => {
+    const list = parsed && typeof parsed === "object" ? (parsed as Record<string, unknown>)[plan] : null;
+    return Array.isArray(list) ? list.filter((id): id is string => priceId.safeParse(id).success) : [];
+  };
+  return { starter: ids("starter"), studio: ids("studio") };
+}
+
+/** Which plan a Stripe Price is (any currency), current or retired; null for other prices. */
+export function planForPrice(priceId: string | undefined): PlanId | null {
   if (!priceId) return null;
   const map = stripePriceMap();
   for (const c of CURRENCIES) {
     if (map[c].studio === priceId) return "studio";
     if (map[c].starter === priceId) return "starter";
   }
+  const retired = retiredPlanPrices();
+  if (retired.studio.includes(priceId)) return "studio";
+  if (retired.starter.includes(priceId)) return "starter";
   return null;
 }

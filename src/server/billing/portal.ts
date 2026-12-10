@@ -88,6 +88,20 @@ export async function createPortalSession(
   return portal.url;
 }
 
+/**
+ * What a subscription renews at: its own Stripe Price, which a catalog price change doesn't touch. Null when Stripe
+ * can't be reached: the page then shows no price rather than the catalog's, which may not be this subscriber's.
+ */
+export async function renewalPrice(subscriptionId: string): Promise<{ cents: number; currency: string } | null> {
+  try {
+    const sub = await stripe().subscriptions.retrieve(subscriptionId);
+    const price = sub.items.data[0]?.price;
+    return price && price.unit_amount !== null ? { cents: price.unit_amount, currency: price.currency.toUpperCase() } : null;
+  } catch {
+    return null;
+  }
+}
+
 /** A card or other method, masked for display. */
 export type PaymentSummary = { kind: "card"; brand: string; last4: string } | { kind: "other"; type: string };
 
