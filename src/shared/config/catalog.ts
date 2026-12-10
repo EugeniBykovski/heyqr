@@ -16,7 +16,7 @@ export * from "./catalog-core";
  */
 export const PRICE_POINTS: Record<Currency, Record<Offer, number>> = {
   USD: { single: 199, pack3: 399, pack10: 799, starter: 499, studio: 999, printPack: 50 },
-  PLN: { single: 799, pack3: 1599, pack10: 3299, starter: 1999, studio: 3999, printPack: 209 },
+  PLN: { single: 799, pack3: 1599, pack10: 3299, starter: 1999, studio: 3999, printPack: 200 },
 };
 
 /** The display price of an offer in a currency (minor units), or null when that currency has no price for it. */

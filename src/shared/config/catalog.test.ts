@@ -17,15 +17,15 @@ describe("price list", () => {
       "32,99 zł",
       "19,99 zł",
       "39,99 zł",
-      "2,09 zł",
+      "2,00 zł",
     ]);
   });
 
   it("Single QR + Print Pack is one payment; a plan + Print Pack renews at the plan alone", () => {
     expect(totals("USD", "static", true)).toEqual(["$2.49", null]);
-    expect(totals("PLN", "static", true)).toEqual(["10,08 zł", null]);
+    expect(totals("PLN", "static", true)).toEqual(["9,99 zł", null]);
     expect(totals("USD", "dynamic", true)).toEqual(["$5.49", "$4.99"]);
-    expect(totals("PLN", "dynamic", true)).toEqual(["22,08 zł", "19,99 zł"]);
+    expect(totals("PLN", "dynamic", true)).toEqual(["21,99 zł", "19,99 zł"]);
   });
 
   it("without a Print Pack to pay for (owned or included), it adds nothing", () => {

@@ -37,7 +37,7 @@ describe("catalog", () => {
     expect(CURRENCIES).toEqual(["USD", "PLN"]);
     // The owner's price list of 2026-12-10.
     expect(priceSheet("USD")).toEqual({ single: 199, pack3: 399, pack10: 799, starter: 499, studio: 999, printPack: 50 });
-    expect(priceSheet("PLN")).toEqual({ single: 799, pack3: 1599, pack10: 3299, starter: 1999, studio: 3999, printPack: 209 });
+    expect(priceSheet("PLN")).toEqual({ single: 799, pack3: 1599, pack10: 3299, starter: 1999, studio: 3999, printPack: 200 });
     expect(pricePoint("PLN", "pack10")).toBe(3299);
     for (const old of ["EUR", "GBP", "usd", ""]) expect(isCurrency(old)).toBe(false);
     expect(DEFAULT_CURRENCY).toBe("USD");

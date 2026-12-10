@@ -10,13 +10,14 @@ import { ExportSurface, exportFileUrl, fileNameFrom, type ExportOffer, type Expo
 const startCheckout = vi.fn();
 const startPrintPackCheckout = vi.fn();
 const activateDynamic = vi.fn();
+const takeIncludedPrintPack = vi.fn();
 vi.mock("@/server/actions/qr", () => ({
   startCheckout: (...a: unknown[]) => startCheckout(...a),
   startPrintPackCheckout: (...a: unknown[]) => startPrintPackCheckout(...a),
 }));
 vi.mock("@/server/actions/billing", () => ({
   unlockWithAllowance: vi.fn(),
-  takeIncludedPrintPack: vi.fn(),
+  takeIncludedPrintPack: (...a: unknown[]) => takeIncludedPrintPack(...a),
   activateDynamic: (...a: unknown[]) => activateDynamic(...a),
   makeStatic: vi.fn(),
 }));
@@ -31,6 +32,8 @@ beforeEach(() => {
   startCheckout.mockReset();
   startPrintPackCheckout.mockReset();
   activateDynamic.mockReset();
+  takeIncludedPrintPack.mockReset();
+  takeIncludedPrintPack.mockResolvedValue({ ok: true, data: undefined });
   refresh.mockReset();
   push.mockReset();
   vi.stubGlobal("URL", Object.assign(URL, { createObjectURL: vi.fn(() => "blob:file"), revokeObjectURL: vi.fn() }));
@@ -382,8 +385,11 @@ describe("order summary with a subscription and a one-time Print Pack", () => {
     expect(value("Print Pack · included with Studio · 4 of 5 left")).toBe("Included");
     expect(value("Total")).toBe("$0.00");
     expect(screen.queryByText("Then, on renewal")).toBeNull();
+    expect(takeIncludedPrintPack).not.toHaveBeenCalled();
     await act(async () => fireEvent.click(screen.getByRole("button", { name: "Go live and download" })));
     expect(startPrintPackCheckout).not.toHaveBeenCalled();
+    // What the summary lists as included is granted from the allowance.
+    expect(takeIncludedPrintPack).toHaveBeenCalledWith("q1");
   });
 
   it("a plan slot with a Print Pack to pay for: goes live, then the Print Pack's own checkout charges $0.50", async () => {
