@@ -24,7 +24,7 @@ const resetPrices = () =>
     price_usd_pp: { currency: "usd", unit_amount: 50, recurring: null, active: true },
     price_usd_starter: { currency: "usd", unit_amount: 499, recurring: { interval: "month" }, active: true },
     price_pln_single: { currency: "pln", unit_amount: 799, recurring: null, active: true },
-    price_pln_pp: { currency: "pln", unit_amount: 209, recurring: null, active: true },
+    price_pln_pp: { currency: "pln", unit_amount: 200, recurring: null, active: true },
     price_pln_starter: { currency: "pln", unit_amount: 1999, recurring: { interval: "month" }, active: true },
   });
 const create = vi.fn();
@@ -92,7 +92,7 @@ describe("checkout (HEY-60)", () => {
     qr = { id: "q1", model: "static", printPackAt: null, layouts: [{ id: "l1", design: { layout: { unit: "mm" } } }] };
   });
 
-  it("Print Pack on, PLN: Single QR + Print Pack PLN Prices, purchase 7,99 + 2,09 zł in PLN", async () => {
+  it("Print Pack on, PLN: Single QR + Print Pack PLN Prices, purchase 7,99 + 2,00 zł in PLN", async () => {
     await createCheckout({ ...base, currency: "PLN", printPack: true });
     const params = create.mock.calls[0]?.[0];
     expect(params.mode).toBe("payment");
@@ -110,7 +110,7 @@ describe("checkout (HEY-60)", () => {
         currency: "PLN",
         lines: [
           { offer: "single", amount: 799 },
-          { offer: "printPack", amount: 209 },
+          { offer: "printPack", amount: 200 },
         ],
       },
     });

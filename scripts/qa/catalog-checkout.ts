@@ -30,7 +30,7 @@ if (!process.env.EMAIL_SINK_DIR) throw new Error("Set EMAIL_SINK_DIR so receipts
 /** The requested price list, written out here on purpose: not read from the catalog it checks. */
 const LIST = {
   USD: { single: 199, pack3: 399, pack10: 799, printPack: 50, starter: 499, studio: 999 },
-  PLN: { single: 799, pack3: 1599, pack10: 3299, printPack: 209, starter: 1999, studio: 3999 },
+  PLN: { single: 799, pack3: 1599, pack10: 3299, printPack: 200, starter: 1999, studio: 3999 },
 } as const;
 const run = Date.now().toString(36);
 let failed = 0;

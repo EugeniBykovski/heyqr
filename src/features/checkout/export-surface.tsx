@@ -425,6 +425,8 @@ export function ExportSurface(props: ExportSurfaceProps) {
         toast.error(t(`unlockErrors.${result.error === "limit" ? "limit" : "failed"}`), { id: "unlock" });
         return;
       }
+      // Shown as included with the plan: granted from its allowance, as an included unlock does.
+      if (ppOn && ppIncluded) await takeIncludedPrintPack(props.qrCodeId).catch(() => null);
       if (ppPaid) return buyPrintPack();
       wantDownload.current = true;
       router.refresh();
